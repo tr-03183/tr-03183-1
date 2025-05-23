@@ -1,0 +1,13 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Cyber Resilience Act - Control Set Scheme",
+    "type": "object",
+    "properties": {
+        "exampleProperty": {
+            "type": "string",
+            "description": "An example property"
+        }
+    },
+    "required": ["exampleProperty"],
+    "additionalProperties": false
+}
