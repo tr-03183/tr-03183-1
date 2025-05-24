@@ -1,4 +1,4 @@
-# Relevance of (Cybersecurity) Risks {#scroll-bookmark-2}
+# Relevance of (Cybersecurity) Risks
 
 According to Article 13 and Annex I Part 1 manufacturers shall ensure
 that their products are designed, developed and produced according to
@@ -26,7 +26,7 @@ will not be used, as it is generally not the goal to reduce the
 associated risk to a minimum as that is generally not feasible and not
 necessary to handle risks in an appropriate manner.
 
-# Explanation on Risk-Terms {#scroll-bookmark-3}
+# Explanation on Risk-Terms
 
 For the risk assessment the terms asset, (cybersecurity) threat,
 (cybersecurity) risk and (cybersecurity) incident will be used.
@@ -64,7 +64,7 @@ As this technical guideline will only handle risks related to
 cybersecurity, the term cybersecurity will not be explicitly stated
 anymore in conjunction with incident, threat and risk.
 
-# Tailoring of the risk-based approach {#scroll-bookmark-4}
+# Tailoring of the risk-based approach
 
 The appropriate handling of risks is highly specific to the type of PwDE
 and its *intended purpose and foreseeable use*. The risk handling in
@@ -81,10 +81,11 @@ document if encouraged.
 It is generally advisable to use well known standards and frameworks for
 the tailoring of the risk based approach to incorporate existing
 sectorial knowledge about existing product specific risks and their
-appropriate treatment.
+appropriate treatment. 
 
+This guideline can be used standalone or in conjuntion with other sector specific standards.
 
-# Risk Handling {#scroll-bookmark-5}
+# Risk Handling
 
 The minimal risk handling activities as shown in figure TODO REF
 consists of the risk assessment consisting of identification,
@@ -103,17 +104,15 @@ Those activities are also partially included in the manufacturers
 obligations of updating the risk assessment and reporting risks and will
 be described separately, if needed.
 
-![image](images/plugins/servlet/confluence/placeholder/unknown-macro-name-scroll-docbook-drawio-locale-en_us-version-2.png)
+![image](images/GenericArchitecture.png)
 
-
-
-## Risk Context {#scroll-bookmark-6}
+## Risk Context
 
 The risk context contains all information necessary to perform the risk
 assessment. The risk context is highly individual for the specific
 product with digital elements and consists of the following components:
 
-### Intended purpose {#scroll-bookmark-7}
+### Intended purpose
 
 *Risks which only impact the manufacturer, i.e. costs of necessary
 cybersecurity measures or the impact of cybersecurity measures on
@@ -155,19 +154,16 @@ assessment based on the intended purpose of the product as well as the
 reasonable foreseeable use. Following article 13 number 3 this includes
 among other things
 
--   The functionality of the product required to serve the intended
-    purpose
+- The functionality of the product required to serve the intended purpose
 
--   The potential degrees of freedom which will enable the customer for
+- The potential degrees of freedom which will enable the customer for
     a reasonable forseeable use not included in the intended purpose
 
--   The (operational) environment in which the product will be used
-    (e.g. indoor or outside, private or office environment, \...)
+- The (operational) environment in which the product will be used  (indoor or outside, private or office environment or other)
 
--   The intended target user and usage scenarios ( layman or
-    professional users, single or multi user, \....)
+- The intended target user and usage scenarios ( layman or professional users, single or multi user or other)
 
--   Length of time the product is expected to be in use
+- Length of time the product is expected to be in use
 
 ### Product architecture {#scroll-bookmark-8}
 
@@ -176,15 +172,14 @@ is also necessary to perform an effective risk assessment. The
 architecture is a high level technical description of the product and
 should include:
 
--   The connective capabilites of the PwDE ( WAN, Bluetooth, WLAN, \...
-    )
+- The connective capabilites of the PwDE ( WAN, Bluetooth, WLAN or other )
 
--   The (potential) relation and communication of the PwDE with its
+- The (potential) relation and communication of the PwDE with its
     remote data processing solutions
 
--   The (potential) relation and communication to other PwDE
+- The (potential) relation and communication to other PwDE
 
--   The boundaries of the PwDE
+- The boundaries of the PwDE
 
 Generally the risk context also includes the boundaries of the assessed
 PwDE as the risk assessment and especially the risk treatment can often
@@ -196,53 +191,23 @@ required to be designed, developed and produced in such a way that they
 ensure an appropriate level of cybersecurity based on the risks for the
 intended purpose.
 
-For the use of this guideline the following generic architecture of a
-PwDE is used. In the center of the architecture is the hardware and/or
-software components of the PwDE put on the market and given under the
-control of a user not part of the manufacturer. This generally entails
-hardware products/devices as well as software products intended to be
-used on the infrastructure under the control a user as well as their components.
-This only includes components integrated by the manufacturer, additional components
-integrated by the user are not part of the PwDE and have to be handled seperately 
-by the respective manufacturer.
+For the use of this guideline the following generic architecture of a PwDE is used. The architecture contains the hardware and/or software components of the PwDE put on the market. These "placed components" are given under the control of a user diffrent from the manufacturer. This generally entails hardware products/devices as well as software products intended to be used on the infrastructure under the control a user as well as their components. This only includes components integrated by the manufacturer, additional components integrated by the user are not part of the PwDE and have to be handled seperately by the respective manufacturer.
 
-Additional companion Apps / Software can be handled as part of the PwDE or as a
-separate PwDE, as the companion software might be distributed
-independent of the PwDE. Software which is a pure service offer
-independent of infrastructure of the user, i.e. I/P/SaaS without a local
-client, is not in scope of the CRA.
+Additional Software not directly included in the PwDE but still related to the PwDE can be handled as component of the PwDE or as a separate PwDE, as this "companion" software might be distributed independent of the PwDE.
 
-Besides the central software and hardware components, the PwDE also
-includes remote data processing solutions (RPDS) designed and developed
-by the manufacturer, or under the responsibility of the manufacturer,
-and the absence of which would prevent the product with digital elements
-from performing one of its functions.
+Note: The seperation of components into diffrent PwDEs does not have an impact on the appropriate security measures but might have an heavy impact on the applicability of standards and the catagorization into the product categories default, important 1/2 or critical. This topic will not be handled in this technical guideline and is currently unsolved.
 
-According to CRA Article 26 additional guidance on the RDPS will be
-provided by the Commission. For the meantime this technical guideline
-will assume that all remote services or part of remote services under the responsibility of the
-manufacturer providing a function used by the central components are
-part of the PwDE. This includes services under the responsibility of the
-manufacturer required for essential functionalities of the product as
-well as services for other product functionalities without importance
-for the user, like telemetry or advertisement, as these non-essential
-functions might also pose a risk to the product.
+Software which is a pure service offer independent of infrastructure of the user, i.e. I/P/SaaS without a local client, is not in scope of the CRA.
 
-The infrastructure of the RDPS is generally not part of the PwDE as this
-is not necessarily software under the responsibility of the
-manufacturer. If the manufacturer is responsible for the infrastructure
-of the RDPS, it might be easier to include the infrastructure as a part
-of PwDE instead of handling it as a third-party component, as the
-manufacturer can use his infrastructure to handle risks associated with
-the software.
+Besides the central software and hardware components, the PwDE also includes remote data processing solutions (RPDS) designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions (CRA Article 2).
 
-Also other services of the manufacturer not directly associated with the
-PwDE may be included as an RDPS in order to handle the risks
-appropriately. This also includes edge cases like a manufacturers
-website providing software updates for manual installation by the user,
-as the website is not directly providing a function for the central
-components of the PwDE. The update section of the website can be
-included in the PwDE to establish the security function of secure updates.
+According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission.  For the meantime this technical guideline will assume that all software used for remote services or part of remote services under the responsibility of the manufacturer providing a function used by the "placed components" are "RDPS component" of the PwDE. This includes software under the responsibility of the manufacturer required for essential functionalities of the product as well as services for other product functionalities without importance for the user, like telemetry or advertisement, as these non-essential functions might also pose a risk to the product.
+
+Placed components and RPDS components are both components of the PwDE, but will be handled sperately on occassion as not all obligations of the CRA are feasible to be implemented for RPDS components.
+
+The infrastructure of an RDPS component is generally not part of the PwDE as this is not necessarily software under the responsibility of the manufacturer. Nevertheless the manufacturer is responsible for the RPDS component and has to ensure secure operations by providing the necessary infrastructure.
+
+Also other services of the manufacturer not directly associated with the PwDE may be included as an RDPS in order to handle the risks appropriately. This also includes edge cases like a manufacturers website providing software updates for manual installation by the user, as the website is not directly providing a function for the placed components of the PwDE. The update section of the website can be included in the PwDE to establish the security function of secure updates.
 
 The PwDEs can depend on other third-party components not integrated by
 the manufacturer itself, i.e. products and services integrated by the
@@ -252,13 +217,9 @@ responsible for these components and other external dependencies, the
 associated risks still have to be taken into account when performing the
 risk assessment.
 
-The manufacturer is generally responsible for third-party components
-integrated by the manufacturer itself and has to exercise due diligence
-according to CRA Article 13 Part 5. How to handle risks relating
-third-party components integrated by the manufacturer will be discussed
-in risk treatment (TODO_REF).
+The manufacturer is generally responsible for third-party components integrated by the manufacturer itself and has to exercise due diligence according to CRA Article 13 Part 5. How to handle risks relating third-party components integrated by the manufacturer will be discussed in risk treatment (TODO_REF).
 
-![image](images/plugins/servlet/confluence/placeholder/unknown-macro-name-scroll-docbook-drawio-locale-en_us-version-2.png)
+![image](images/RiskHandlingOverview.drawio)
 
 ### Decision Criteria {#scroll-bookmark-9}
 

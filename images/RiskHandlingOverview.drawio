@@ -1,0 +1,149 @@
+<mxfile host="confluence.bsi.de" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0" version="26.1.3">
+  <diagram id="7P8J30LHhpuTb74NZrn1" name="Seite-1">
+    <mxGraphModel dx="2234" dy="1153" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Sp5pjM_-tNhkpVl6pJ9f-8" value="Cybersecurity Risk Based Appoach" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="-600" y="-260" width="1040" height="920" as="geometry" />
+        </mxCell>
+        <mxCell id="Sp5pjM_-tNhkpVl6pJ9f-1" value="Risk Assessment" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="-250" y="-200" width="670" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="-SR_9V1iCHtZk2Xk7D66-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" parent="1" source="Sp5pjM_-tNhkpVl6pJ9f-2" target="-SR_9V1iCHtZk2Xk7D66-16" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Sp5pjM_-tNhkpVl6pJ9f-2" value="Risk Treatment " style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" parent="1" vertex="1">
+          <mxGeometry x="-510" y="277" width="737.5" height="255" as="geometry" />
+        </mxCell>
+        <mxCell id="vGHQdWaNYBJnFuo7uwz6-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="Sp5pjM_-tNhkpVl6pJ9f-4" target="Sp5pjM_-tNhkpVl6pJ9f-6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Sp5pjM_-tNhkpVl6pJ9f-4" value="&lt;div&gt;Risk Analysis&lt;/div&gt;(Likelihood and Impact (Consequences.)" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-25" y="7" width="240" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="2-NFSYqmQAanTHjt-2-P-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" parent="1" source="Sp5pjM_-tNhkpVl6pJ9f-5" target="Sp5pjM_-tNhkpVl6pJ9f-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Sp5pjM_-tNhkpVl6pJ9f-5" value="&lt;div&gt;Risk Identification&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-25" y="-133" width="240" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="Uv_IosrbNwXwbqAqy8xQ-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="Sp5pjM_-tNhkpVl6pJ9f-6" target="Uv_IosrbNwXwbqAqy8xQ-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Sp5pjM_-tNhkpVl6pJ9f-6" value="Risk Evaluation" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-25" y="120" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Sp5pjM_-tNhkpVl6pJ9f-9" value="&lt;div&gt;Context&lt;/div&gt;&lt;div&gt;Cybersecurity relating to products&lt;br&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="-510" y="-200" width="260" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="Sp5pjM_-tNhkpVl6pJ9f-13" value="Accept risk" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="250" y="285" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Sp5pjM_-tNhkpVl6pJ9f-15" value="Share Risk" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-10" y="367" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="vGHQdWaNYBJnFuo7uwz6-1" value="SeIection and implementation of security controls" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-340" y="452" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="-SR_9V1iCHtZk2Xk7D66-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" parent="1" source="vGHQdWaNYBJnFuo7uwz6-2" target="vGHQdWaNYBJnFuo7uwz6-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vGHQdWaNYBJnFuo7uwz6-2" value="Selection of essential (sub-)requirements" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-340" y="367" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="2-NFSYqmQAanTHjt-2-P-1" value="Product architecture" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-490" y="-95" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-NFSYqmQAanTHjt-2-P-2" value="Intended purpose &amp;amp; reasonable foreseeable use" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-490" y="-134" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-NFSYqmQAanTHjt-2-P-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" parent="1" source="2-NFSYqmQAanTHjt-2-P-5" target="Sp5pjM_-tNhkpVl6pJ9f-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-NFSYqmQAanTHjt-2-P-5" value="Impact Criteria" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-490" y="-9" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="IvuBG8hi_ksD-b1DUqln-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="2-NFSYqmQAanTHjt-2-P-8" target="Sp5pjM_-tNhkpVl6pJ9f-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="2-NFSYqmQAanTHjt-2-P-8" value="&lt;div&gt;Acceptance Criteria&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-489" y="135" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-NFSYqmQAanTHjt-2-P-10" value="Assets" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="35" y="-90" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="2-NFSYqmQAanTHjt-2-P-11" value="Threats to Assets" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="35" y="-60" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="2-NFSYqmQAanTHjt-2-P-13" value="Analysed Risks" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="35" y="82" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="-SR_9V1iCHtZk2Xk7D66-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="-SR_9V1iCHtZk2Xk7D66-1" target="Sp5pjM_-tNhkpVl6pJ9f-5" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-147" y="-35" />
+              <mxPoint x="-147" y="-118" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-SR_9V1iCHtZk2Xk7D66-1" value="Threat Catalogue" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-490" y="-50" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="-SR_9V1iCHtZk2Xk7D66-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="-SR_9V1iCHtZk2Xk7D66-10" target="vGHQdWaNYBJnFuo7uwz6-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="-SR_9V1iCHtZk2Xk7D66-14" value="Yes" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="-SR_9V1iCHtZk2Xk7D66-12" vertex="1" connectable="0">
+          <mxGeometry x="0.2903" y="2" relative="1" as="geometry">
+            <mxPoint x="15" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-SR_9V1iCHtZk2Xk7D66-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="-SR_9V1iCHtZk2Xk7D66-10" target="Sp5pjM_-tNhkpVl6pJ9f-15" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pt1JAXg7TjkSecbUon_E-1" value="No" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="-SR_9V1iCHtZk2Xk7D66-13" vertex="1" connectable="0">
+          <mxGeometry x="-0.3161" y="-3" relative="1" as="geometry">
+            <mxPoint x="7" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="-SR_9V1iCHtZk2Xk7D66-10" value="Can the risk be treated by the manufacturer?" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-170" y="315" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="-SR_9V1iCHtZk2Xk7D66-16" value="Accept tolerable residual risk " style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-251.25" y="572" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sO8-UoCnkqzH-i0Csky6-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" parent="1" source="rXU40xDAsBa1RxsxJdym-2" target="Sp5pjM_-tNhkpVl6pJ9f-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rXU40xDAsBa1RxsxJdym-2" value="&lt;div&gt;Existing Controls&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="-490" y="58" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sO8-UoCnkqzH-i0Csky6-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="Uv_IosrbNwXwbqAqy8xQ-2" target="-SR_9V1iCHtZk2Xk7D66-10" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sO8-UoCnkqzH-i0Csky6-5" value="&lt;div&gt;No&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="sO8-UoCnkqzH-i0Csky6-2" vertex="1" connectable="0">
+          <mxGeometry x="-0.2779" y="2" relative="1" as="geometry">
+            <mxPoint x="5" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sO8-UoCnkqzH-i0Csky6-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="Uv_IosrbNwXwbqAqy8xQ-2" target="Sp5pjM_-tNhkpVl6pJ9f-13" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sO8-UoCnkqzH-i0Csky6-4" value="Yes" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="sO8-UoCnkqzH-i0Csky6-3" vertex="1" connectable="0">
+          <mxGeometry x="-0.3333" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Uv_IosrbNwXwbqAqy8xQ-2" value="Risk acceptable?" style="rhombus;whiteSpace=wrap;html=1;verticalAlign=top;labelPosition=center;verticalLabelPosition=bottom;align=center;" parent="1" vertex="1">
+          <mxGeometry x="77.5" y="195.5" width="35" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="IvuBG8hi_ksD-b1DUqln-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="IvuBG8hi_ksD-b1DUqln-1" target="Sp5pjM_-tNhkpVl6pJ9f-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="IvuBG8hi_ksD-b1DUqln-1" value="Likelyhood Criteria" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-490" y="24" width="220" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
