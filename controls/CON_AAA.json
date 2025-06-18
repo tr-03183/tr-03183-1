@@ -1,0 +1,55 @@
+{
+    "$schema": "./schema/ARC_0.9.9.schema.json",
+    "catalogue": {
+        "id": "CON_AAA",
+        "title": "Access Control",
+        "controls": [
+            {
+                "id": "CON_AAA-001",
+                "title": "User Authentication",
+                "scenarios": [
+                    {
+                        "id": "SCE_AAA-001",
+                        "title": "User Authentication Scenario"
+                    }
+                ],
+                "text": "Implement strong user authentication mechanisms to ensure that only authorized users can access the system.",
+                "guidance": "Use multi-factor authentication and enforce strong password policies.",
+                "assessment": "Verify that all user accounts require strong authentication methods.",
+                "references": [
+                    "NIST SP 800-63B",
+                    "ISO/IEC 27001:2013 A.9.2"
+                ]
+            },
+            {
+                "id": "CON_AAA-002",
+                "title": "Access Control Policies",
+                "scenarios": [
+                    {
+                        "id": "SCE_AAA-002",
+                        "title": "Access Control Policy Scenario",
+                        "text": "Access control policies define how users can access and interact with the system.",
+                        "parameters": {
+                            "communicative_restriction": [
+                                "adjacent-network"
+                            ],
+                            "physical_restriction": [
+                                "non-restricted"
+                            ],
+                            "user-capabilities": [
+                                "instructed"
+                            ]
+                        }
+                    }
+                ],
+                "text": "Establish and maintain access control policies that define user roles and permissions.",
+                "guidance": "Regularly review and update access control policies to reflect changes in the organization.",
+                "assessment": "Check that access control policies are documented and communicated to all users.",
+                "references": [
+                    "NIST SP 800-53 AC-1",
+                    "ISO/IEC 27001:2013 A.9.1"
+                ]
+            }
+        ]
+    }
+}

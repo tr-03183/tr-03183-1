@@ -1,0 +1,54 @@
+== Introduction
+
+The tense situation with respect to cybersecurity vulnerabilities has multiple reasons. The main reasons include firstly the low maturity regarding cybersecurity of products with digital elements as well as secondly insufficient and incoherent provision of security updates to address them. Additionally the users’ lack of access to information that enable them to select and securely use products with an adequate level of cybersecurity. Users can find it difficult to assess whether the software they use has known exploitable vulnerabilities. For example, many cybersecurity managers had no information about whether their deployed products were affected by the Log4shell vulnerability, or they sometimes had to wait a long time to receive the desired information from the manufacturers. Increasing resilience to cyberattacks and technical disruptions is therefore a key task to mitigate the negative consequences of the cybersecurity threat situation for administrations, businesses and society. Therefore, all products should meet at least basic cybersecurity requirements. This includes not only the cybersecurity level and updates as mentioned above, but also the education of users as to which products have an appropriate level of cybersecurity.
+The Cyber Resilience Act (CRA)  creates a horizontal legal cybersecurity framework for the entire European Union (EU) internal market. It establishes cybersecurity requirements for the placing of products with digital elements on the Union market. This includes minimum requirements for the level of cybersecurity that all products with digital elements will have to comply with.
+This Technical Guideline (TR) is intended to help manufacturers of products with digital elements in preparing for the CRA in form of requirements, recommendations, test actions and assessment criteria based on the (security) objectives stated in or derived from CRA Annex I (Essential Requirements) and Annex II (Information and Instructions to the User).
+Feedback to this Technical Guideline can serve as input for the current and future work in the context of the draft standardisation request in support of Union policy on cybersecurity requirements for products with digital elements. This request asks amongst others for the development of standardisation deliverables that aim to become harmonised standards. Conformity with those harmonised standards would provide presumption of conformity within their scope.
+
+This Technical Guideline will be:
+- further adapted as a living document and requirements may be further concretised in the course of European standardisation efforts for the CRA and
+- be superseded in the current form as soon as its content is covered by the corresponding standardisation deliverables under the standardisation request mentioned above.
+
+
+== 	Important: State of this Document
+
+As the technical and legal details of the CRA are still in development this document will be further developed in parallel with the European standardisation, legal clarification and further feedback on this guideline. For this purpose this technical guideline will be handled as a “living document” and will be updated in regular intervals
+
+This document can be used as
+
+- A collection of necessary information for manufacturers about the CRA
+- A platform for feedback for the CRA standardisation
+- A entry into the CRA and a guideline to prepare for manufacturers without a sufficent structured security-by-design and vulnerability handling processes
+
+This document does not
+
+- Establish any obligations on manufacturers
+- Grant presumption of conformity for the CRA based on a self-declaration
+- Always reflect the current state of standardization contents
+- Describe the only true way to be CRA-compliant, as there is no single specific way to cybersecurity
+
+
+== Requirements Language
+The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “NOT RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in BCP  14  (RFC 2119 , RFC  8174 ) when, and only when, they appear in all capitals, as shown here.
+
+1. MUST   This word, or the terms "REQUIRED" or "SHALL", mean that the
+   definition is an absolute requirement of the specification.
+
+2. MUST NOT   This phrase, or the phrase "SHALL NOT", mean that the
+   definition is an absolute prohibition of the specification.
+
+3. SHOULD   This word, or the adjective "RECOMMENDED", mean that there
+   may exist valid reasons in particular circumstances to ignore a
+   particular item, but the full implications must be understood and
+   carefully weighed before choosing a different course.
+
+4. SHOULD NOT   This phrase, or the phrase "NOT RECOMMENDED" mean that
+   there may exist valid reasons in particular circumstances when the
+   particular behavior is acceptable or even useful, but the full
+   implications should be understood and the case carefully weighed
+   before implementing any behavior described with this label.
+
+5. MAY   This word, or the adjective "OPTIONAL", mean that an item is
+   truly optional.
+
+

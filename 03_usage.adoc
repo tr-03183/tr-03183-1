@@ -1,19 +1,19 @@
+== Usage
+
 This Technical Guideline is intended to be used for a self-assessment by
 the manufacturer or by a third party on behalf of the manufacturer. The
 following explanations and assessment procedures have to be taken into
 account when performing the assessment.
 
-# PwDE {#scroll-bookmark-2}
+=== Target of Evaluation (TOE)
 
 The conformity assessment is performed on a single instance of the
 product (with digital elements), the Target of Evaluation (TOE). The TOE
 includes all parts of the product and their remote data processing
 solutions, which are part of the product at the time of assessment.
 
-# Time of assessment {#scroll-bookmark-3}
 
-All requirements set out in this Technical Guideline have to be met by
-the TOE for its whole intended lifetime.
+=== Time of assessment
 
 As it cannot be avoided that the TOE is modified to an insecure state by
 the user, only the state after the initial configuration following the
@@ -30,7 +30,7 @@ achieved by executing the following steps:
 -   Preforming an update to the newest software version, if not
     performed during the initial setup.
 
-# Requirement structure {#scroll-bookmark-4}
+=== Requirement structure
 
 Each requirement consists of the following parts:
 
@@ -52,7 +52,7 @@ Each requirement consists of the following parts:
     Depending on the associated risks several assessment criteria might
     be provided.
 
-# Assessment Procedure {#scroll-bookmark-5}
+=== Assessment Procedure
 
 This section specifies an assessment procedure on how to assess that the
 security requirements and recommendations stated in this Technical
@@ -60,9 +60,8 @@ Guideline are met. For reproducibility and consistency every has to be
 documented by the evaluator according to section TODO_REF. The evaluator
 applies the following order for each requirement and recommendation:
 
-1.  Check the risk scenario, to see if the requirement or recommendation
-    is applicable. If that is the case or no condition is given, move on
-    to the next assessment step. If the risk scenario does not apply,
+1.  Check the risk scenario, to see if the risk applies to the PwDE and has to be mitigated.
+    is applicable. If that is the case or no condition is given, move on  to the next assessment step. If the risk scenario does not apply,
     mark the requirement as "N/A", document the decision and move on to
     the next requirement/recommendation.
 
@@ -126,3 +125,4 @@ requirements are marked as "PASS" and all applicable recommendations
 -   "PASS" or
 
 .
+
