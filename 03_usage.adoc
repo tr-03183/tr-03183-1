@@ -54,9 +54,9 @@ achieved by executing the following steps:
 -   Preforming an update to the newest software version, if not
     performed during the initial setup.
 
-=== Requirement structure
+=== Control structure
 
-Each requirement consists of the following parts:
+Each control consists of the following parts:
 
 -   **Input (Activity only):** Expected input for manufacturer
     activities
@@ -78,17 +78,17 @@ Each requirement consists of the following parts:
 
 === Assessment Procedure
 
-This section specifies an assessment procedure on how to assess that the security requirements and recommendations stated in this Technical Guideline are met. For reproducibility and consistency every requirement has to be documented by the evaluator according to section TODO_REF. 
+This section specifies an assessment procedure on how to assess that the security controls stated in this Technical Guideline are met. For reproducibility and consistency every requirement has to be documented by the evaluator according to section TODO_REF. 
 
-The evaluator has to differentiate between these types of requirements:
+The evaluator has to differentiate between these types of controls:
 
-**Activities**: Activities consists of an activity requirement as well as input and an output. Activities are fullfilled (PASS) if the action stated in the requirement is performed by the manufacturer and the required output is produced.
+**Process Control** consists of an requirement as well as input and an output. Activities are fullfilled (PASS) if the activity stated in the requirement is performed by the manufacturer and the required output is produced.
 
-**(Technical) Controls:**  Controls are fullfilled (PASS) if the requirement is met by the PwDE. Generally the requirement should be clear enough for evaluation, if not the requirement will be supplemented by additional assessment crtieria which have to be used for assessing the requirement.
+**Technical Control:**  Controls are fullfilled (PASS) if the requirement is met by the PwDE. Generally the requirement should be clear enough for evaluation, if not the requirement will be supplemented by additional assessment crtieria which have to be used for assessing the requirement.
 
-**Risk-based (Technical) Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optiona assessment criterias. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fullfilled (PASS) if the requirement is met by the PwDE or part thereof affected by the risk (see TODO_REF). Generally the requirement should be clear enough for evaluation, if not the requirement will be supplemented by additional assessment crtieria which have to be used for assessing the requirement.
+**Documentation Controls:**  Artifacts are the result of processes in the context of the PwDE but not direct part of the PwDE, mostly documentation. The artifact requirement is fulfilled (PASS) if the manufacturer provides the described artifact in the described manner for internal, external or public consumption. The assessment of artifacts does not include the assessment of the underlying process.
 
-**(Documentation) Artifacts:**  Artifacts are the result of processes in the context of the PwDE but not direct part of the PwDE, mostly documentation. The artifact requirement is fulfilled (PASS) if the manufacturer provides the described artifact in the described manner for internal, external or public consumption. The assessment of artifacts does not include the assessment of the underlying process.  
+**Risk-based (Technical or Process) Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optiona assessment criterias. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fullfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk (see TODO_REF). 
 
 The assessment is preferably integrated into the development processes and continuous quality assurance processes, if possible in an automated matter.
 
