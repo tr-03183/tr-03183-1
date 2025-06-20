@@ -83,18 +83,18 @@ document if encouraged.
 
 It is generally advisable to use well known standards and frameworks for the tailoring of the risk based approach to incorporate existing sectorial knowledge about existing product specific risks and their appropriate treatment.
 
-This guideline can be used standalone or in conjunction with other sector specific standards using the general activities laid out in [Risk Handling](=risk-handling) and a specific approach to select controls using a [Scopeable Control Set](=working-with-scopable-control-sets)
+This guideline can be used standalone or in conjunction with other sector specific standards using the general activities laid out in <<risk-handling>> and a specific approach to select controls using a <<working-with-scopable-control-sets, risk-based controls>>
 
 === Risk Handling
 
 The minimal risk handling activities as shown in figure TODO_REF consists of the risk assessment consisting of identification, analysis and evaluation of potential risks and the risk treatment to reduce risks to an acceptable level. Both activities are based on a risk context which describes the PwDE as well as criteria for the analysis and evaluation of risks.
 
-The ISO 31000 uses the term risk management which also includes the activities \"communication and consultation\" for communicating and
-coordination risks with stakeholders, \"review and monitoring\" for reviewing the existing risks assessment and reacting to new risks as
-well as \"recording and reporting\" for the documentation of risks. Those activities are also partially included in the manufacturers
+The ISO 31000 uses the term risk management which also includes the activities "communication and consultation" for communicating and
+coordination risks with stakeholders, "review and monitoring" for reviewing the existing risks assessment and reacting to new risks as
+well as "recording and reporting" for the documentation of risks. Those activities are also partially included in the manufacturers
 obligations of updating the risk assessment and reporting risks and will be described separately, if needed.
 
-![image](images/GenericArchitecture.png)
+image::images/RiskHandlingOverview.png[]
 
 === Risk Handling as a Process
 
@@ -180,39 +180,13 @@ should include:
 
 - The boundaries of the PwDE
 
-Generally the risk context also includes the boundaries of the assessed
-PwDE as the risk assessment and especially the risk treatment can often
-only be sufficiently performed for products or components under the
-responsibility of the manufacturer. Risks associated with components
-outside of the PwDE might have to be handle by other entities. This is
-generally no problem for components in scope of the CRA as they are
-required to be designed, developed and produced in such a way that they
-ensure an appropriate level of cybersecurity based on the risks for the
+Generally the risk context also includes the boundaries of the assessed PwDE as the risk assessment and especially the risk treatment can often
+only be sufficiently performed for products or components under the responsibility of the manufacturer. Risks associated with components
+outside of the PwDE might have to be handle by other entities. This is generally no problem for components in scope of the CRA as they are
+required to be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks for the
 intended purpose.
 
-For the use of this guideline the following generic architecture of a PwDE is used. The architecture contains the hardware and/or software components of the PwDE put on the market. These "placed components" are given under the control of a user diffrent from the manufacturer. This generally entails hardware products/devices as well as software products intended to be used on the infrastructure under the control a user as well as their components. This only includes components integrated by the manufacturer, additional components integrated by the user are not part of the PwDE and have to be handled seperately by the respective manufacturer.
-
-Additional Software not directly included in the PwDE but still related to the PwDE can be handled as component of the PwDE or as a separate PwDE, as this "companion" software might be distributed independent of the PwDE.
-
-Note: The seperation of components into different PwDEs does not have an impact on the appropriate security measures but might have an heavy impact on the applicability of standards and the catagorization into the product categories default, important 1/2 or critical. This topic is out of scope of this technical guideline.
-
-Software which is a pure service offer independent of infrastructure of the user, i.e. I/P/SaaS without a local client, is not in scope of the CRA.
-
-Besides the central software and hardware components, the PwDE also includes remote data processing solutions (RPDS) designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions (CRA Article 2).
-
-According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission.  For the meantime this technical guideline will assume that all software used for remote services or part of remote services under the responsibility of the manufacturer providing a function used by the "placed components" are "RDPS component" of the PwDE. This includes software under the responsibility of the manufacturer required for essential functionalities of the product as well as services for other product functionalities without importance for the user, like telemetry or advertisement, as these non-essential functions might also pose a risk to the product.
-
-Placed components and RPDS components are both components of the PwDE, but will be handled sperately on occassion as not all obligations of the CRA might be feasible to be implemented for RPDS components.
-
-The infrastructure of an RDPS component is generally not part of the PwDE as this is not necessarily software under the responsibility of the manufacturer. Nevertheless the manufacturer is responsible for the RPDS component and has to ensure secure operations by providing the necessary infrastructure.
-
-Also other services of the manufacturer not directly associated with the PwDE may be included as an RDPS in order to handle the risks appropriately. This also includes edge cases like a manufacturers website providing software updates for manual installation by the user, as the website is not directly providing a function for the placed components of the PwDE. In this case the update section of the website can be included in the PwDE to establish the security function of secure updates, otherwise the security of updates has to be handled by the PwDE alone.
-
-The PwDEs can depend on other third-party components integrated by the user or an infrastructure provided by the user. Although the manufacturer is not responsible for these components and infrastructure, the associated risks still have to be taken into account when performing the risk assessment if they are within intended prupose or foreseeable use.
-
 The manufacturer is generally responsible for third-party components integrated by the manufacturer itself and has to exercise due diligence according to CRA Article 13 Part 5. How to handle risks relating third-party components integrated by the manufacturer will be discussed in risk treatment (TODO_REF).
-
-![image](images/RiskHandlingOverview.png)
 
 ==== Decision Criteria
 
@@ -600,49 +574,12 @@ The manufacturer MUST update the risk assessment (TODO REF) when the risk contex
 
 - Updated risk assessment
 
-=== Working with Adaptable Risk-based Controls
-
-This technical guideline will use an approach called "Adaptable Risk-based Controls" (ARC) for selecting appropriate controls based on the associated risks. Following these steps:
-
-1. Separate the PwDE into different environments. Following the [likelihood criteria](=likelihood-criteria) the environment is a tuple of access restriction, user capability and interface restriction. Note the tuple describing the environment This can be started on a component basis and refined on a interface and functions basis later on. For RDPS under its responsibility the manufacturer is able to choose the environment it is willing to provide for the operation of the RDPS.
-2. Categorize the assets identified in [asset identification](=req_ra-111-asset-identification) according to the [impact criteria](=impact-criteria) and the environment the component of the PwDe handling the asset in is. This will result in a mapping from asset to base impact in confidentially, integrity and availability and corresponding environment.
-3. Select the controls in [controls](=controls) based on the assets, impact and environment parameters 
-
-*Example:* A PwDE handling generic PIIs for the consumer market and indoor use with a RDPS operated by the manufacturer. The RDPS stores a huge amount of  PII data sets. 
-
-1\. Environment 
-
-A placed component with a layman consumer, restricted indoor access and connected to a remote network, resulting in (Layman, Restricted, Network) environment.
-   
-A RPDS component with a professional it operation, in a restricted data center and connected to a remote network, resulting in (Skilled, Restricted, Network) environment.
-
-2\. Impact categorisation
-
-The placed component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2.
-
-The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2. As many data set might be affected a amplifier of 1 will be used resulting in C(onfidentiality):4/I(ntegrity):3/A(vailability):3.
-
-3\. Selection of controls
-
-Based on the parameters the following controls can be selected for different environments:
-
-"CON_TRE_1.2.2 - Automatic Updates by Default" does apply to PwDE handling assets with an impact of at least 3 over a network or unrestricted local interface. Consequently it applies in general to the example PwDE handling generic PII and using a remote network access. 
-
-As the control also expects a layman user it only applies to the placed component of the product and not the RDPS component as it is operated in a skilled environment. This applies to many security by default controls.
 
 
-
-==== Rationale on ARCs
-
-ARCs are an approach to select controls applicable to security appropriate to the use case of the PwDE. 
-
-image::images/Environment.png[]
+=== Decision Criteria
 
 
-
-
-
-=== Impact Criteria
+==== Impact Criteria
 
 The impact of an incident is primarily dependent on the adversely affected assets. To estimate the potential impact of an incident the following
 scale will be used:
@@ -662,9 +599,11 @@ scale will be used:
 The impact is estimated by selecting the base impact from the impact criteria in the following tables based on the affected assets and the type of loss in confidentiality, integrity and availability. The criteria can be tailored if needed.
 
 
- The base impact might not be representative based on the amount of affected Assets, in case of long time impact or other additional factors. In case an amplifier will be used in the context of this guideline a scenario/use case specific justification will be given.
+The base impact might not be representative based on the amount of affected Assets, in case of long time impact or other additional factors. In case an amplifier will be used in the context of this guideline a scenario/use case specific justification will be given.
 
+----
 Impact = BaseImpact + Amplifier
+----
 
 This guideline differentiates between assets to be protected and security assets required to protect the assets. The impact of security assets is equal to the assets they protect, this will be implied by the impact "*". 
 
@@ -769,7 +708,7 @@ This guideline differentiates between assets to be protected and security assets
 | Security relevant logs contain information which might disclose security relevant data in case of an incident or might be manipulated to hide an incident. A short term loss of availability is of minor concern. If the long term loss of availability of security relevant log data is a major concern, an amplifier can be used.
 |===
 
-=== Likelihood Criteria 
+==== Likelihood Criteria 
 
 To estimate the likelihood of an incident the following scale will be
 used:
@@ -790,62 +729,91 @@ Generally, likelihood is highly dependent on the specific risk and
 should be supported with sector specific knowledge and threat
 intelligence. 
 
-This guideline will use the a "environment" indicator for the likelihood of an incident representing the protection given by the expected operational environment of the PwDE or its components, lessening the likelihood of an incident.
+This guideline will use the a "environment" indicator for the likelihood of an incident based on the protection given by the expected operational environment of the PwDE or its components, lessening the likelihood of an incident.
 
 This approach can be used independent of a likelihood specific attacker profile, as this information is already included in the impact in so far that the a higher impact results in a higher likelihood of attacks with higher motivation and capability.
 
+[cols="1,1"] 
+|===
+| Indicator             
+| Rationale
 
- | Indicator             | Rationale                                                                                                                                                                                                    |
- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
- | Interface Restriction | Restriction on interfaces decrease the likelihood for an attack. This indicator shows the maximal assumed accessibility of the PwDE.                                       |
- | Access Restriction    | Access restrictions have an impact on the number of potential attackers and the possible attack windows, lessening the likelihood of a successful attack.                                                    |
- | User capabilities     | Unskilled users have a higher likelihood to handle the product incorrectly or are more vulnerable too social engineering attacks. This indicator is only used, if the treatment of a risk depends on a user. |
+ | Interface Restriction 
+ | Restriction on interfaces decrease the likelihood for an attack. This indicator shows the maximal assumed accessibility of the PwDE.
  
- Additional expectations for the operational environment can be included in this indicator for more specific scenarios including redundancy, proactive data encryption, data retention or other.
+ | Access Restriction    
+ | Access restrictions have an impact on the number of potential attackers and the possible attack windows, lessening the likelihood of a successful attack.
 
+ | User capabilities     
+ | Unskilled users have a higher likelihood to handle the product incorrectly or are more vulnerable too social engineering attacks. This indicator is only used, if the treatment of a risk depends on a user.
+
+|===
+ 
+Additional expectations for the operational environment can be included in this indicator for more specific scenarios.
 
 
 The environment indicator is estimated using the following formula:
 
-$$ environment = round(1 +  interface restrictions * access
-restriction * user capability) * 4) $$
+----
+environment = round(1 +  interface restrictions * access restriction * user capability) * 4)]
+----
 
 using the interface restriction, access restriction and user
 capability factors as defined below.
 
 **Interface Restriction**
 
-  | Value            | Rationale                                                                                                                   | Base | Factor |
-  | ---------------- | --------------------------------------------------------------------------------------------------------------------------- | ---- | ------ |
-  | Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software products this entails a manipulation of the software | 10%  | 38%    |
-  | Local            | The PwDE communicates via local interfaces or by using local software interfaces, e.g inter process communication        | 20%  | 55%    |
-  | Adjacent network | The PwDE communicates with an adjacent network, e.g. bluetooth, nfc, wifi or a local IP subnet.     | 50%  | 80%    |
-  | Network          | The PwDE communicates with a remote network one or more network hoops away.                                                     | 100% | 100%   |
+[cols="1,1,1,1"]
+|===
+| Value            | Rationale                                                                                                                   | Base | Factor 
 
+| Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software products this entails a manipulation of the software | 10%  | 38%
+
+| Local            | The PwDE communicates via local interfaces or by using local software interfaces, e.g inter process communication        | 20%  | 55%  
+  
+| Adjacent network | The PwDE communicates with an adjacent network, e.g. bluetooth, nfc, wifi or a local IP subnet.     | 50%  | 80%  
+  
+| Network          | The PwDE communicates with a remote network one or more network hoops away.                                                     | 100% | 100%   |
+|===
 **Access Restrictions**
 
-  | Value             | Rationale                                                                                                                                                                                                                                              | Base | Factor |
-  | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- | ------ |
-  | Restricted        | The access to the PwDE is restricted, only a group of known people have access to the PwDE.                                                                                                                                                            | 10%  | 42%    |
-  | Public Restricted | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The window for an attack is generally limited.                                                                                                  | 20%  | 58%    |
-  | Movable           | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The PwDE is movable and can be removed by an attacker. The window for an attack is generally limited, but can be extended by moving the object. | 50%  | 81%    |
-  | Non Restricted    | No particular access restriction, there is no limitation on potential attacker and attack window. This also applies if the local access is restricted, but the attack can be executed without local access.                                            | 100% | 100%   |
+[cols="1,1,1,1"]
+|===
+| Value             | Rationale                                                                               | Base | Factor 
+
+| Restricted        | The access to the PwDE is restricted, only a group of known people have access to the PwDE.     | 10%  | 42%    
+
+| Public Restricted | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The window for an attack is generally limited.  | 20%  | 58%   
+
+| Movable           | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The PwDE is movable and can be removed by an attacker. The window for an attack is generally limited, but can be extended by moving the object. | 50%  | 81%   
+
+| Non Restricted    | No particular access restriction, there is no limitation on potential attacker and attack window. This also applies if the local access is restricted, but the attack can be executed without local access.                                            | 100% | 100%  
+|===
 
 **User Capability**
 
-| Value            | Rationale                                                                                                                                                                                                           | Base | Factor |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ------ |
-| Non-user-related | User Capabilities have no impact on the likelihood of an incident                                                                                                                                                   | 100% | 100%   |
-| Skilled          | A skilled user, e.g. an IT professional, is not likely to exposed the product unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise | 20%  | 58%    |
-| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is is not likely to exposed the product unnecessarily through insufficient handling and configuration                           | 50%  | 81%    |
-| Layman           | A not particular skilled user, is likely to expose the product unnecessarily through insufficient handling and configuration                                                                                       | 100% | 100%   |
+[cols="1,1,1,1"]
+|====
+| Value
+| Rationale 
+| Base 
+| Factor 
+
+| Non-user-related 
+| User Capabilities have no impact on the likelihood of an incident                                                                                           | 100% 
+| 100% 
+
+| Skilled   
+| A skilled user, e.g. an IT professional, is not likely to exposed the product unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise | 20%  | 58%    
+
+| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is is not likely to exposed the product unnecessarily through insufficient handling and configuration                           | 50%  | 81%   
+| Layman           | A not particular skilled user, is likely to expose the product unnecessarily through insufficient handling and configuration                                                                                       | 100% | 100%   
+|====
 
 **Note on mathematical interpretation:**
 
 As stated before the mathematical precise calculation of impact and
-especially likelihood is not particular feasible. The \"calculated\"
-likelihood in form of environment is just an indicator used to simplify risk the analysis and is not perfect. It is always possible to deviate from the calculated
-likelihood using a rationale based on experience and threat
+especially likelihood is not particular feasible. The "calculated" likelihood in form of environment is just an indicator used to simplify risk the analysis and is not perfect. It is always possible to deviate from the calculated likelihood using a rationale based on experience and threat
 intelligence.
 
 Instead of the formula the environment indicator can also be expressed
@@ -858,18 +826,19 @@ The factors used for the formula are derived the following approach:
 -   The fixed factors 1 and 4 are based on the number of the target
     scale 1 to 5.
 
--   For every indicator a factor is estimated using a value
-    x\>=0 and x\<=1. The factor is calculated based on estimated base
-    percentages b and f =(number of factors)\^2 following thew formula
-    factor = Log_f( (b\*(f-1))+1). This is done in order to compensate
+-   For every indicator a base is estimated using a value x>=0 and x<=1. The estimation is based on the experience and evaluation of risk scenarios. 
+    
+-   The factor is calculated based on estimated base
+    percentages b and f =(number of factors)^2 following thew formula
+    factor = Log_f( (b*(f-1))+1). This is done in order to compensate
     the multiplication used in the calculation of the risk indicator.
 
 -   The factor 1 has no effect on the calculation and can also be used
     if a value has no impact on the calculation, e.g. Value
-    \"Non-user-related\" for User Capabilities. Every lower factor has a
-    beneficial on the likelihood.
+    "Non-user-related" for User Capabilities. Every lower factor has a
+    beneficial impact on the likelihood.
 
-=== Acceptance Criteria 
+==== Acceptance Criteria 
 
 A risk can be classified based on its likelihood and potential impact.
 The following scale will be used:
@@ -887,11 +856,16 @@ The following scale will be used:
 Every Low and Very Low Risk can be accepted, every other risk has to be
 treated.
 
-  | Environment \ Impact | 1   | 2   | 3   | 4   | 5   |
-  | --------------------- | --- | --- | --- | --- | --- |
-  | 5                     | 1   | 1   | 1   | 2   | 3   |
-  | 4                     | 1   | 1   | 2   | 3   | 3   |
-  | 3                     | 2   | 2   | 3   | 3   | 4   |
-  | 2                     | 2   | 3   | 4   | 4   | 5   |
-  | 1                     | 2   | 4   | 5   | 5   | 5   |
+----
+Note:  The acceptance criteria is a tool for quick decision making, but not a substitute rationalized decision making process. Generally when accepting a risk the decision must be comprehensible justified and documented. Generally risks classified as moderate have to be treated during the course of developement, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining product lifetime. High and very high risks are generally not acceptable and have to be treated.
+----
 
+[cols="1,1,1,1,1,1"]
+|===
+| | Impact 1   | Impact 2   | Impact 3   | Impact 4   | Impact 5    
+| Environment 5         | 1   | 1   | 1   | 2   | 3   
+| Environment 4         | 1   | 1   | 2   | 3   | 3   
+| Environment 3         | 2   | 2   | 3   | 4   | 4   
+| Environment 2         | 2   | 3   | 4   | 4   | 5   
+| Environment 1         | 2   | 3   | 4   | 5   | 5   
+|===

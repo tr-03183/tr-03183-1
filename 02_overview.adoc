@@ -447,3 +447,4 @@ The CSIRT designated as coordinator may prioritise the processing of mandatory n
 LikeBe the first to like this
 
  
+Software which is a pure service offer independent of infrastructure of the user, i.e. I/P/SaaS without a local client, is not in scope of the CRA.

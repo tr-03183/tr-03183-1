@@ -2,9 +2,16 @@
 :doctype: book
 :toc: auto
 :sectnums:
+:stem:
 
 include::01_general.adoc[]
+
 include::02_overview.adoc[]
+
 include::03_usage.adoc[]
-include::04_riskhandling.adoc[]
-include::05_controls.adoc[]
+
+include::04_risk_handling.adoc[]
+
+include::05_product_controls.adoc[]
+
+include::06_vulnerability_handling.adoc[]

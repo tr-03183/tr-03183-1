@@ -7,10 +7,35 @@ account when performing the assessment.
 
 === Target of Evaluation (TOE)
 
-The conformity assessment is performed on a single instance of the
-product (with digital elements), the Target of Evaluation (TOE). The TOE
-includes all parts of the product and their remote data processing
-solutions, which are part of the product at the time of assessment.
+The conformity assessment is performed on a single instance of the product (with digital elements), the Target of Evaluation (TOE). The TOE
+includes all parts of the product and their remote data processing solutions, which are part of the product at the time of assessment.
+
+For the use of this guideline the following generic architecture of a PwDE is used. The architecture contains the hardware and/or software components of the PwDE placed on the market according to article 2 number 1 CRA. These "placed components" are distributed and given under the control of a user different from the manufacturer. This generally entails hardware products/devices as well as software products intended to be used on the infrastructure under the control a user as well as their components. This only includes components integrated by the manufacturer, additional components integrated by the user are not part of the PwDE and have to be handled separately by the respective manufacturer.
+
+image::images/GenericArchitecture.png[]
+
+The PwDe also includes "software or hardware components being placed on the market separately". This way additional Software for the PwDE not directly included in the PwDE can be handled as component of the PwDE or as a separate PwDE, as this "companion" software might be distributed independent of the PwDE.
+	
+
+‘remote data processing’ means data processing at a distance for which the software is designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions;
+
+----
+Note: The separation of components into different PwDEs does not have an impact on the appropriate security measures but might have an heavy impact on the applicability of standards and the categorization into the product categories default, important 1/2 or critical. This topic is out of scope of this technical guideline.
+----
+
+Besides the central software and hardware components, the PwDE also includes remote data processing solutions (RPDS) designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions (CRA Article 2 Number 1 + 2 ).
+
+According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission.  For the meantime this technical guideline will assume that every software designed and developed by or on behalf of the manufacturer, which is not placed on the market but provides a function used by the "placed components" are "RDPS component" of the PwDE. Development also includes the customization of third-party software and implementation of new features used by the PwDE. The act of configurating a third-party software is not regarded as development.
+
+This includes software designed and developed by the manufacturer required for essential functionalities of the PwDE as well as services for other PwDE functionalities without importance for the user, like telemetry or advertisement, as these non-essential functions might also pose a risk to the PwDE. 
+
+Placed components and RPDS components are both regarded as components of the PwDE, but will be handled separately on occasion as not all obligations of the CRA can be feasible implemented for RPDS components.
+
+The infrastructure of an RDPS component, i.e. the hardware, third-party software and organisational measures required to operate the RDPS component, are not part of the PwDE. Nevertheless the manufacturer is responsible for the RPDS component and has to ensure secure operations by providing the necessary infrastructure.
+
+Also other services of the manufacturer not directly associated with the PwDE may be included as an RDPS in order to handle the risks appropriately. This also includes edge cases like a manufacturers website providing software updates for manual installation by the user, as the website is not directly providing a function for the placed components of the PwDE. In this case the update section of the website can be included in the PwDE to establish the security function of secure updates, otherwise the security of updates has to be handled by the PwDE alone.
+
+The PwDEs can depend on other third-party components integrated by the user or an infrastructure provided by the user. Although these dependencies are not part of the PwDE, the associated risks still have to be taken into account when performing the risk assessment if they integration by the user is within intended purpose or foreseeable use of the PwDE.
 
 
 === Time of assessment
@@ -40,7 +65,7 @@ Each requirement consists of the following parts:
 -   **Risk scenario (Optional):** Risk-based scenario under which the
     requirement is applicable
 
--   **Requirement/Recommendation:** has to be met by the TOE. Those
+-   **Requirement:** has to be met by the TOE. Those
     statements can be recommended or mandatory, as indicated by the
     corresponding modal verbs MUST and SHOULD.
 
@@ -54,75 +79,33 @@ Each requirement consists of the following parts:
 
 === Assessment Procedure
 
-This section specifies an assessment procedure on how to assess that the
-security requirements and recommendations stated in this Technical
-Guideline are met. For reproducibility and consistency every has to be
-documented by the evaluator according to section TODO_REF. The evaluator
-applies the following order for each requirement and recommendation:
+This section specifies an assessment procedure on how to assess that the security requirements and recommendations stated in this Technical Guideline are met. For reproducibility and consistency every requirement has to be documented by the evaluator according to section TODO_REF. 
 
-1.  Check the risk scenario, to see if the risk applies to the PwDE and has to be mitigated.
-    is applicable. If that is the case or no condition is given, move on  to the next assessment step. If the risk scenario does not apply,
-    mark the requirement as "N/A", document the decision and move on to
-    the next requirement/recommendation.
+The evaluator has to differentiate between these types of requirements:
 
-2.  If no assessment criteria are given, the fulfillment of the
-    requirement as well as the the correctness of a potential output has
-    to be evaluated at least on a conceptual level, e.g. by checking
-    public or internal product documentation. Conceptual assessments may
-    also include the inspection of configuration files or source code,
-    if no separate documentation is available.
+**Activities**: Activities consists of an activity requirement as well as input and an output. Activities are fullfilled (PASS) if the action stated in the requirement is performed by the manufacturer and the required output is produced.
 
-3.  If no assessment criteria are given, Perform each step of the
-    assessment criteria, evaluate the result and mark the requirement or
-    recommendation as \"PASS\" or "FAIL". A requirement or
-    recommendation is marked as "PASS" if all assessment steps are
-    performed successfully, otherwise FAIL. The execution of an
-    assessment step often includes an evaluation indicated by "assess
-    that/if/whether". Only if this evaluation is positive, the
-    assessment step can be completed successfully. Generally, it is
-    assumed that the assessment is at least performed on a conceptual
-    level. If explicitly required by the assessment criteria, a
-    functional assessment has to be performed, i.e. an assessment of the
-    TOE's real behavior, an audit or retrospective inspection of an
-    implemented process.
+**(Technical) Controls:**  Controls are fullfilled (PASS) if the requirement is met by the PwDE. Generally the requirement should be clear enough for evaluation, if not the requirement will be supplemented by additional assessment crtieria which have to be used for assessing the requirement.
 
-The assessment is preferably integrated into the development processes
-and continuous quality assurance processes, if possible in an automated
-matter.
+**Risk-based (Technical) Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optiona assessment criterias. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fullfilled (PASS) if the requirement is met by the PwDE or part thereof affected by the risk (see TODO_REF). Generally the requirement should be clear enough for evaluation, if not the requirement will be supplemented by additional assessment crtieria which have to be used for assessing the requirement.
 
-The assessment step might include one of the following terms, which have
-to be interpreted by the evaluator:
+**(Documentation) Artifacts:**  Artifacts are the result of processes in the context of the PwDE but not direct part of the PwDE, mostly documentation. The artifact requirement is fulfilled (PASS) if the manufacturer provides the described artifact in the described manner for internal, external or public consumption. The assessment of artifacts does not include the assessment of the underlying process.  
 
-**Check:** Generate a result by a simple comparison
+The assessment is preferably integrated into the development processes and continuous quality assurance processes, if possible in an automated matter.
 
-**Assess:** Generate a result by analysis using evaluator expertise
+The overall verdict "PASS" is given if all mandatory (MUST) requirements are marked as "PASS" or "N/A", otherwise "FAIL".
 
-**Best practice:** The requirement has to be implemented according to
-what is considered state of the art for a specific use case. This
-expression is mostly used in conjunction with cryptography. For best
-practice cryptography common and well-known cryptography recommendations
-MUST be used, e.g. BSI TR-02102, SOG-IS Agreed Cryptographic Mechanisms
-or comparable standards.
 
--   **Without undue delay:** The action required has to be performed as
-    soon as possible. The evaluator MUST assess whether the requested
-    action was performed in a time not substantially longer than
-    necessary for the specific scenario. For comparison, other similar
-    real-life scenarios MAY be used. When in doubt the evaluator MAY
-    request additional information from the manufacturer, to justify any
-    delays and ascertain that the manufacturer acted as soon as
-    possible.
+The assessment step might include one of the following terms, which have to be interpreted by the evaluator:
 
--   **Document and publish**: If a requirement states that something
-    must be documented, this means that the manufacturer possesses a
-    record which is not necessarily available for public access. Publish
-    means that something is documented and available for public access.
 
-The overall verdict "PASS" is given if all applicable mandatory (MUST)
-requirements are marked as "PASS" and all applicable recommendations
-(SHOULD) are either marked as:
+-   **(Generally acknowledged) state of the art** refers to the current and generally acknowledged best practices within a specific field for a specific use case. This does 
+    generally not require the usage of the latest technology, but rather the usage of well-known and established technologies, methods and processes appropirate for a specific use case. If necessary examples or criteria for state of the art will be given. 
 
--   "PASS" or
+-   **State of the art cryptography** follows common and well-known cryptographic recommendations e.g. BSI TR-02102, SOG-IS Agreed Cryptographic Mechanisms or comparable
+      standards meeting the requirements of ISO 18033-1 Annex A. A cryptographic mechanism can be considered state of the art if it is suitable for the corresponding use case and no feasible attack with current readily available technology is known.
 
-.
+-   **Provide and publish**: If something must be documented, this means that the manufacturer possesses a record which is not necessarily available for third-parties. Providing
+    means granting access to a document for a specific third-party, e.g. the user of the PwDE. Publish means that something is documented and available for free and public access.
+
 
