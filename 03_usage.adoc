@@ -7,8 +7,7 @@ account when performing the assessment.
 
 === Target of Evaluation (TOE)
 
-The conformity assessment is performed on a single instance of the product (with digital elements), the Target of Evaluation (TOE). The TOE
-includes all parts of the product and their remote data processing solutions, which are part of the product at the time of assessment.
+The conformity assessment is performed on a single instance of the product (with digital elements), the Target of Evaluation (TOE). The TOE includes all parts of the product and their remote data processing solutions, which are part of the product at the time of assessment.
 
 For the use of this guideline the following generic architecture of a PwDE is used. The architecture contains the hardware and/or software components of the PwDE placed on the market according to article 2 number 1 CRA. These "placed components" are distributed and given under the control of a user different from the manufacturer. This generally entails hardware products/devices as well as software products intended to be used on the infrastructure under the control a user as well as their components. This only includes components integrated by the manufacturer, additional components integrated by the user are not part of the PwDE and have to be handled separately by the respective manufacturer.
 
