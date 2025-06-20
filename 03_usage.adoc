@@ -107,4 +107,4 @@ The assessment step might include one of the following terms, which have to be i
 -   **Provide and publish**: If something must be documented, this means that the manufacturer possesses a record which is not necessarily available for third-parties. Providing
     means granting access to a document for a specific third-party, e.g. the user of the PwDE. Publish means that something is documented and available for free and public access.
 
-
+Test
