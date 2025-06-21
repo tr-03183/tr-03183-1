@@ -69,7 +69,7 @@ Each requirement consists of the following parts:
     statements can be recommended or mandatory, as indicated by the
     corresponding modal verbs MUST and SHOULD.
 
--   **Output (Activity only):** Expected output for manufacturer
+-   **Output (Activity only):** Expected output of manufacturer
     activities
 
 -   **Assessment criteria (Optional):** Units and criteria that need to

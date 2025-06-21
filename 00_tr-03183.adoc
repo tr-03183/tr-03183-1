@@ -1,5 +1,7 @@
-:title: TR-03183: Cyber Resilience Requirements for Manufacturers
+= TR-03183: Cyber Resilience Requirements for Manufacturers
 :doctype: book
+:author: Federal Office for Information Security (BSI)
+:revnumber: 0.10.0
 :toc: auto
 :sectnums:
 :stem:
@@ -15,3 +17,9 @@ include::04_risk_handling.adoc[]
 include::05_product_controls.adoc[]
 
 include::06_vulnerability_handling.adoc[]
+
+include::07_documentation.adoc[]
+
+include::A1_glossary.adoc[]
+
+include::A2_example.adoc[]

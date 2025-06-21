@@ -1,4 +1,4 @@
-<mxfile host="Electron" modified="2025-05-26T21:08:47.165Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.5.1 Chrome/124.0.6367.207 Electron/30.0.6 Safari/537.36" etag="qppbV9QzU4MgyK7mVVc3" version="24.5.1" type="device">
+<mxfile host="Electron" modified="2025-05-26T21:09:13.494Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.5.1 Chrome/124.0.6367.207 Electron/30.0.6 Safari/537.36" etag="gm4or6jX166hQV9sPiZT" version="24.5.1" type="device">
   <diagram name="Seite-1" id="x_Nvn5gQzsQ2GyO0Uin5">
     <mxGraphModel dx="794" dy="511" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
@@ -14,13 +14,13 @@
           <mxGeometry x="40" y="170" width="620" height="60" as="geometry" />
         </mxCell>
         <mxCell id="UnC5skNxMcKEXOvLycgZ-4" value="Security appropriate to impact on Assets influenced by component" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;" vertex="1" parent="1">
-          <mxGeometry x="420" y="240" width="225" height="130" as="geometry" />
+          <mxGeometry x="420" y="245" width="225" height="130" as="geometry" />
         </mxCell>
         <mxCell id="UnC5skNxMcKEXOvLycgZ-5" value="PwDE" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="457.5" y="303.68" width="150" height="55.26" as="geometry" />
+          <mxGeometry x="457.5" y="308.68" width="150" height="55.26" as="geometry" />
         </mxCell>
         <mxCell id="UnC5skNxMcKEXOvLycgZ-6" value="Environment" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="457.5" y="280" width="150" height="23.68" as="geometry" />
+          <mxGeometry x="457.5" y="285" width="150" height="23.68" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

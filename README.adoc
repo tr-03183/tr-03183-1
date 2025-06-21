@@ -1,0 +1,17 @@
+= TR-03183 : Cyber Resilience Requirements for Manufacturers
+
+== About
+
+This repository includes the working draft of the TR-03183: Cyber Resilience Requirements for Manufacturers. 
+
+Link to Dokument: link:src/docs/asciidoc/00_tr-03183.adoc[]
+
+== How to build
+
+This project uses gradle for processing and generation of document artifact.
+
+For the inital setup run: gradlew install
+
+To build the OSCAL controls and the document run: build.ps1
+
+

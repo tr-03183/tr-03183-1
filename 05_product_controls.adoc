@@ -7,33 +7,33 @@ This technical guideline will use an approach called "Adaptable Risk-based Contr
 
 1. Perform the risk assessment as described in <<risk handling>>.
 
-1. Separate the PwDE into different environments. Following the likelihood criterias the environment is a tuple of access restriction, user capability and interface restriction. Note the tuple describing the environment This can be started on a component basis and refined on a interface and functions basis later on. For RDPS under its responsibility the manufacturer is able to choose the environment it is willing to provide for the operation of the RDPS.
+2. Separate the PwDE into different environments. Following the likelihood criterias the environment is a tuple of access restriction, user capability and interface restriction. Note the tuple describing the environment This can be started on a component basis and refined on a interface and functions basis later on. For RDPS under its responsibility the manufacturer is able to choose the environment it is willing to provide for the operation of the RDPS.
 
-2. Categorize the assets identified in <<asset identification>> according to the <<impact criteria>> and the environment the component of the PwDe handling the asset in is. This will result in a mapping from asset to base impact in confidentially, integrity and availability and corresponding environment.
+3. Categorize the assets identified in <<asset identification>> according to the <<impact criteria>> and the environment the component of the PwDe handling the asset in is. This will result in a mapping from asset to base impact in confidentially, integrity and availability and corresponding environment.
 
-3. Select the controls based on the assets, impact and environment parameters 
+4. Select the controls based on the assets, impact and environment parameters 
 
 *Example:* A PwDE handling generic PIIs for the consumer market and indoor use with a RDPS operated by the manufacturer. The RDPS stores a huge amount of  PII data sets. 
 
 1. Environment 
 
-A placed component with a layman consumer, restricted indoor access and connected to a remote network, resulting in (Layman, Restricted, Network) environment.
+    A placed component with a layman consumer, restricted indoor access and connected to a remote network, resulting in (Layman, Restricted, Network) environment.
    
-A RPDS component with a professional it operation, in a restricted data center and connected to a remote network, resulting in (Skilled, Restricted, Network) environment.
+    A RPDS component with a professional it operation, in a restricted data center and connected to a remote network, resulting in (Skilled, Restricted, Network) environment.
 
 2. Impact categorisation
 
-The placed component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2.
+    The placed component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2.
 
-The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2. As many data set might be affected a amplifier of 1 will be used resulting in C(onfidentiality):4/I(ntegrity):3/A(vailability):3.
+    The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2. As many data set might be affected a amplifier of 1 will be used resulting in C(onfidentiality):4/I(ntegrity):3/A(vailability):3.
 
 3. Selection of controls
 
-Based on the parameters the following controls can be selected for different environments:
+    Based on the parameters the following controls can be selected for different environments:
 
-"CON_TRE_1.2.2 - Automatic Updates by Default" does apply to PwDE handling assets with an impact of at least 3 over a network or unrestricted local interface. Consequently it applies in general to the example PwDE handling generic PII and using a remote network access. 
+    "CON_TRE_1.2.2 - Automatic Updates by Default" does apply to PwDE handling assets with an impact of at least 3 over a network or unrestricted local interface. Consequently it applies in general to the example PwDE handling generic PII and using a remote network access. 
 
-As the control also expects a layman user it only applies to the placed component of the product and not the RDPS component as it is operated in a skilled environment. This applies to many security by default controls.
+    As the control also expects a layman user it only applies to the placed component of the product and not the RDPS component as it is operated in a skilled environment. This applies to many security by default controls.
 
 
 

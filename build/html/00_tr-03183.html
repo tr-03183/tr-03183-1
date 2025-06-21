@@ -1,0 +1,2994 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<meta name="author" content="Federal Office for Information Security (BSI)">
+<title>TR-03183: Cyber Resilience Requirements for Manufacturers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
+<style>
+/*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Uncomment the following line when using as a custom stylesheet */
+/* @import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700"; */
+html{font-family:sans-serif;-webkit-text-size-adjust:100%}
+a{background:none}
+a:focus{outline:thin dotted}
+a:active,a:hover{outline:0}
+h1{font-size:2em;margin:.67em 0}
+b,strong{font-weight:bold}
+abbr{font-size:.9em}
+abbr[title]{cursor:help;border-bottom:1px dotted #dddddf;text-decoration:none}
+dfn{font-style:italic}
+hr{height:0}
+mark{background:#ff0;color:#000}
+code,kbd,pre,samp{font-family:monospace;font-size:1em}
+pre{white-space:pre-wrap}
+q{quotes:"\201C" "\201D" "\2018" "\2019"}
+small{font-size:80%}
+sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.5em}
+sub{bottom:-.25em}
+img{border:0}
+svg:not(:root){overflow:hidden}
+figure{margin:0}
+audio,video{display:inline-block}
+audio:not([controls]){display:none;height:0}
+fieldset{border:1px solid silver;margin:0 2px;padding:.35em .625em .75em}
+legend{border:0;padding:0}
+button,input,select,textarea{font-family:inherit;font-size:100%;margin:0}
+button,input{line-height:normal}
+button,select{text-transform:none}
+button,html input[type=button],input[type=reset],input[type=submit]{-webkit-appearance:button;cursor:pointer}
+button[disabled],html input[disabled]{cursor:default}
+input[type=checkbox],input[type=radio]{padding:0}
+button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0}
+textarea{overflow:auto;vertical-align:top}
+table{border-collapse:collapse;border-spacing:0}
+*,::before,::after{box-sizing:border-box}
+html,body{font-size:100%}
+body{background:#fff;color:rgba(0,0,0,.8);padding:0;margin:0;font-family:"Noto Serif","DejaVu Serif",serif;line-height:1;position:relative;cursor:auto;-moz-tab-size:4;-o-tab-size:4;tab-size:4;word-wrap:anywhere;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased}
+a:hover{cursor:pointer}
+img,object,embed{max-width:100%;height:auto}
+object,embed{height:100%}
+img{-ms-interpolation-mode:bicubic}
+.left{float:left!important}
+.right{float:right!important}
+.text-left{text-align:left!important}
+.text-right{text-align:right!important}
+.text-center{text-align:center!important}
+.text-justify{text-align:justify!important}
+.hide{display:none}
+img,object,svg{display:inline-block;vertical-align:middle}
+textarea{height:auto;min-height:50px}
+select{width:100%}
+.subheader,.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{line-height:1.45;color:#7a2518;font-weight:400;margin-top:0;margin-bottom:.25em}
+div,dl,dt,dd,ul,ol,li,h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6,pre,form,p,blockquote,th,td{margin:0;padding:0}
+a{color:#2156a5;text-decoration:underline;line-height:inherit}
+a:hover,a:focus{color:#1d4b8f}
+a img{border:0}
+p{line-height:1.6;margin-bottom:1.25em;text-rendering:optimizeLegibility}
+p aside{font-size:.875em;line-height:1.35;font-style:italic}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{font-family:"Open Sans","DejaVu Sans",sans-serif;font-weight:300;font-style:normal;color:#ba3925;text-rendering:optimizeLegibility;margin-top:1em;margin-bottom:.5em;line-height:1.0125em}
+h1 small,h2 small,h3 small,#toctitle small,.sidebarblock>.content>.title small,h4 small,h5 small,h6 small{font-size:60%;color:#e99b8f;line-height:0}
+h1{font-size:2.125em}
+h2{font-size:1.6875em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.375em}
+h4,h5{font-size:1.125em}
+h6{font-size:1em}
+hr{border:solid #dddddf;border-width:1px 0 0;clear:both;margin:1.25em 0 1.1875em}
+em,i{font-style:italic;line-height:inherit}
+strong,b{font-weight:bold;line-height:inherit}
+small{font-size:60%;line-height:inherit}
+code{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;color:rgba(0,0,0,.9)}
+ul,ol,dl{line-height:1.6;margin-bottom:1.25em;list-style-position:outside;font-family:inherit}
+ul,ol{margin-left:1.5em}
+ul li ul,ul li ol{margin-left:1.25em;margin-bottom:0}
+ul.circle{list-style-type:circle}
+ul.disc{list-style-type:disc}
+ul.square{list-style-type:square}
+ul.circle ul:not([class]),ul.disc ul:not([class]),ul.square ul:not([class]){list-style:inherit}
+ol li ul,ol li ol{margin-left:1.25em;margin-bottom:0}
+dl dt{margin-bottom:.3125em;font-weight:bold}
+dl dd{margin-bottom:1.25em}
+blockquote{margin:0 0 1.25em;padding:.5625em 1.25em 0 1.1875em;border-left:1px solid #ddd}
+blockquote,blockquote p{line-height:1.6;color:rgba(0,0,0,.85)}
+@media screen and (min-width:768px){h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2}
+h1{font-size:2.75em}
+h2{font-size:2.3125em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.6875em}
+h4{font-size:1.4375em}}
+table{background:#fff;margin-bottom:1.25em;border:1px solid #dedede;word-wrap:normal}
+table thead,table tfoot{background:#f7f8f7}
+table thead tr th,table thead tr td,table tfoot tr th,table tfoot tr td{padding:.5em .625em .625em;font-size:inherit;color:rgba(0,0,0,.8);text-align:left}
+table tr th,table tr td{padding:.5625em .625em;font-size:inherit;color:rgba(0,0,0,.8)}
+table tr.even,table tr.alt{background:#f8f8f7}
+table thead tr th,table tfoot tr th,table tbody tr td,table tr td,table tfoot tr td{line-height:1.6}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2;word-spacing:-.05em}
+h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title strong,h4 strong,h5 strong,h6 strong{font-weight:400}
+.center{margin-left:auto;margin-right:auto}
+.stretch{width:100%}
+.clearfix::before,.clearfix::after,.float-group::before,.float-group::after{content:" ";display:table}
+.clearfix::after,.float-group::after{clear:both}
+:not(pre).nobreak{word-wrap:normal}
+:not(pre).nowrap{white-space:nowrap}
+:not(pre).pre-wrap{white-space:pre-wrap}
+:not(pre):not([class^=L])>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background:#f7f7f8;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed}
+pre{color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;line-height:1.45;text-rendering:optimizeSpeed}
+pre code,pre pre{color:inherit;font-size:inherit;line-height:inherit}
+pre>code{display:block}
+pre.nowrap,pre.nowrap pre{white-space:pre;word-wrap:normal}
+em em{font-style:normal}
+strong strong{font-weight:400}
+.keyseq{color:rgba(51,51,51,.8)}
+kbd{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;display:inline-block;color:rgba(0,0,0,.8);font-size:.65em;line-height:1.45;background:#f7f7f7;border:1px solid #ccc;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.2),inset 0 0 0 .1em #fff;margin:0 .15em;padding:.2em .5em;vertical-align:middle;position:relative;top:-.1em;white-space:nowrap}
+.keyseq kbd:first-child{margin-left:0}
+.keyseq kbd:last-child{margin-right:0}
+.menuseq,.menuref{color:#000}
+.menuseq b:not(.caret),.menuref{font-weight:inherit}
+.menuseq{word-spacing:-.02em}
+.menuseq b.caret{font-size:1.25em;line-height:.8}
+.menuseq i.caret{font-weight:bold;text-align:center;width:.45em}
+b.button::before,b.button::after{position:relative;top:-1px;font-weight:400}
+b.button::before{content:"[";padding:0 3px 0 2px}
+b.button::after{content:"]";padding:0 2px 0 3px}
+p a>code:hover{color:rgba(0,0,0,.9)}
+#header,#content,#footnotes,#footer{width:100%;margin:0 auto;max-width:62.5em;*zoom:1;position:relative;padding-left:.9375em;padding-right:.9375em}
+#header::before,#header::after,#content::before,#content::after,#footnotes::before,#footnotes::after,#footer::before,#footer::after{content:" ";display:table}
+#header::after,#content::after,#footnotes::after,#footer::after{clear:both}
+#content{margin-top:1.25em}
+#content::before{content:none}
+#header>h1:first-child{color:rgba(0,0,0,.85);margin-top:2.25rem;margin-bottom:0}
+#header>h1:first-child+#toc{margin-top:8px;border-top:1px solid #dddddf}
+#header>h1:only-child,body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
+#header .details{border-bottom:1px solid #dddddf;line-height:1.45;padding-top:.25em;padding-bottom:.25em;padding-left:.25em;color:rgba(0,0,0,.6);display:flex;flex-flow:row wrap}
+#header .details span:first-child{margin-left:-.125em}
+#header .details span.email a{color:rgba(0,0,0,.85)}
+#header .details br{display:none}
+#header .details br+span::before{content:"\00a0\2013\00a0"}
+#header .details br+span.author::before{content:"\00a0\22c5\00a0";color:rgba(0,0,0,.85)}
+#header .details br+span#revremark::before{content:"\00a0|\00a0"}
+#header #revnumber{text-transform:capitalize}
+#header #revnumber::after{content:"\00a0"}
+#content>h1:first-child:not([class]){color:rgba(0,0,0,.85);border-bottom:1px solid #dddddf;padding-bottom:8px;margin-top:0;padding-top:1rem;margin-bottom:1.25rem}
+#toc{border-bottom:1px solid #e7e7e9;padding-bottom:.5em}
+#toc>ul{margin-left:.125em}
+#toc ul.sectlevel0>li>a{font-style:italic}
+#toc ul.sectlevel0 ul.sectlevel1{margin:.5em 0}
+#toc ul{font-family:"Open Sans","DejaVu Sans",sans-serif;list-style-type:none}
+#toc li{line-height:1.3334;margin-top:.3334em}
+#toc a{text-decoration:none}
+#toc a:active{text-decoration:underline}
+#toctitle{color:#7a2518;font-size:1.2em}
+@media screen and (min-width:768px){#toctitle{font-size:1.375em}
+body.toc2{padding-left:15em;padding-right:0}
+#toc.toc2{margin-top:0!important;background:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #e7e7e9;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
+#toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
+#toc.toc2>ul{font-size:.9em;margin-bottom:0}
+#toc.toc2 ul ul{margin-left:0;padding-left:1em}
+#toc.toc2 ul.sectlevel0 ul.sectlevel1{padding-left:0;margin-top:.5em;margin-bottom:.5em}
+body.toc2.toc-right{padding-left:0;padding-right:15em}
+body.toc2.toc-right #toc.toc2{border-right-width:0;border-left:1px solid #e7e7e9;left:auto;right:0}}
+@media screen and (min-width:1280px){body.toc2{padding-left:20em;padding-right:0}
+#toc.toc2{width:20em}
+#toc.toc2 #toctitle{font-size:1.375em}
+#toc.toc2>ul{font-size:.95em}
+#toc.toc2 ul ul{padding-left:1.25em}
+body.toc2.toc-right{padding-left:0;padding-right:20em}}
+#content #toc{border:1px solid #e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;border-radius:4px}
+#content #toc>:first-child{margin-top:0}
+#content #toc>:last-child{margin-bottom:0}
+#footer{max-width:none;background:rgba(0,0,0,.8);padding:1.25em}
+#footer-text{color:hsla(0,0%,100%,.8);line-height:1.44}
+#content{margin-bottom:.625em}
+.sect1{padding-bottom:.625em}
+@media screen and (min-width:768px){#content{margin-bottom:1.25em}
+.sect1{padding-bottom:1.25em}}
+.sect1:last-child{padding-bottom:0}
+.sect1+.sect1{border-top:1px solid #e7e7e9}
+#content h1>a.anchor,h2>a.anchor,h3>a.anchor,#toctitle>a.anchor,.sidebarblock>.content>.title>a.anchor,h4>a.anchor,h5>a.anchor,h6>a.anchor{position:absolute;z-index:1001;width:1.5ex;margin-left:-1.5ex;display:block;text-decoration:none!important;visibility:hidden;text-align:center;font-weight:400}
+#content h1>a.anchor::before,h2>a.anchor::before,h3>a.anchor::before,#toctitle>a.anchor::before,.sidebarblock>.content>.title>a.anchor::before,h4>a.anchor::before,h5>a.anchor::before,h6>a.anchor::before{content:"\00A7";font-size:.85em;display:block;padding-top:.1em}
+#content h1:hover>a.anchor,#content h1>a.anchor:hover,h2:hover>a.anchor,h2>a.anchor:hover,h3:hover>a.anchor,#toctitle:hover>a.anchor,.sidebarblock>.content>.title:hover>a.anchor,h3>a.anchor:hover,#toctitle>a.anchor:hover,.sidebarblock>.content>.title>a.anchor:hover,h4:hover>a.anchor,h4>a.anchor:hover,h5:hover>a.anchor,h5>a.anchor:hover,h6:hover>a.anchor,h6>a.anchor:hover{visibility:visible}
+#content h1>a.link,h2>a.link,h3>a.link,#toctitle>a.link,.sidebarblock>.content>.title>a.link,h4>a.link,h5>a.link,h6>a.link{color:#ba3925;text-decoration:none}
+#content h1>a.link:hover,h2>a.link:hover,h3>a.link:hover,#toctitle>a.link:hover,.sidebarblock>.content>.title>a.link:hover,h4>a.link:hover,h5>a.link:hover,h6>a.link:hover{color:#a53221}
+details,.audioblock,.imageblock,.literalblock,.listingblock,.stemblock,.videoblock{margin-bottom:1.25em}
+details{margin-left:1.25rem}
+details>summary{cursor:pointer;display:block;position:relative;line-height:1.6;margin-bottom:.625rem;outline:none;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";border:solid transparent;border-left:solid;border-width:.3em 0 .3em .5em;position:absolute;top:.5em;left:-1.25rem;transform:translateX(15%)}
+details[open]>summary::before{border:solid transparent;border-top:solid;border-width:.5em .3em 0;transform:translateY(15%)}
+details>summary::after{content:"";width:1.25rem;height:1em;position:absolute;top:.3em;left:-1.25rem}
+.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{text-rendering:optimizeLegibility;text-align:left;font-family:"Noto Serif","DejaVu Serif",serif;font-size:1rem;font-style:italic}
+table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
+.paragraph.lead>p,#preamble>.sectionbody>[class=paragraph]:first-of-type p{font-size:1.21875em;line-height:1.6;color:rgba(0,0,0,.85)}
+.admonitionblock>table{border-collapse:separate;border:0;background:none;width:100%}
+.admonitionblock>table td.icon{text-align:center;width:80px}
+.admonitionblock>table td.icon img{max-width:none}
+.admonitionblock>table td.icon .title{font-weight:bold;font-family:"Open Sans","DejaVu Sans",sans-serif;text-transform:uppercase}
+.admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #dddddf;color:rgba(0,0,0,.6);word-wrap:anywhere}
+.admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
+.exampleblock>.content{border:1px solid #e6e6e6;margin-bottom:1.25em;padding:1.25em;background:#fff;border-radius:4px}
+.exampleblock>.content>:first-child{margin-top:0}
+.exampleblock>.content>:last-child{margin-bottom:0}
+.sidebarblock{border:1px solid #dbdbd6;margin-bottom:1.25em;padding:1.25em;background:#f3f3f2;border-radius:4px}
+.sidebarblock>:first-child{margin-top:0}
+.sidebarblock>:last-child{margin-bottom:0}
+.sidebarblock>.content>.title{color:#7a2518;margin-top:0;text-align:center}
+.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
+.literalblock pre,.listingblock>.content>pre{border-radius:4px;overflow-x:auto;padding:1em;font-size:.8125em}
+@media screen and (min-width:768px){.literalblock pre,.listingblock>.content>pre{font-size:.90625em}}
+@media screen and (min-width:1280px){.literalblock pre,.listingblock>.content>pre{font-size:1em}}
+.literalblock pre,.listingblock>.content>pre:not(.highlight),.listingblock>.content>pre[class=highlight],.listingblock>.content>pre[class^="highlight "]{background:#f7f7f8}
+.literalblock.output pre{color:#f7f7f8;background:rgba(0,0,0,.9)}
+.listingblock>.content{position:relative}
+.listingblock code[data-lang]::before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:inherit;opacity:.5}
+.listingblock:hover code[data-lang]::before{display:block}
+.listingblock.terminal pre .command::before{content:attr(data-prompt);padding-right:.5em;color:inherit;opacity:.5}
+.listingblock.terminal pre .command:not([data-prompt])::before{content:"$"}
+.listingblock pre.highlightjs{padding:0}
+.listingblock pre.highlightjs>code{padding:1em;border-radius:4px}
+.listingblock pre.prettyprint{border-width:0}
+.prettyprint{background:#f7f7f8}
+pre.prettyprint .linenums{line-height:1.45;margin-left:2em}
+pre.prettyprint li{background:none;list-style-type:inherit;padding-left:0}
+pre.prettyprint li code[data-lang]::before{opacity:1}
+pre.prettyprint li:not(:first-child) code[data-lang]::before{display:none}
+table.linenotable{border-collapse:separate;border:0;margin-bottom:0;background:none}
+table.linenotable td[class]{color:inherit;vertical-align:top;padding:0;line-height:inherit;white-space:normal}
+table.linenotable td.code{padding-left:.75em}
+table.linenotable td.linenos,pre.pygments .linenos{border-right:1px solid;opacity:.35;padding-right:.5em;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+pre.pygments span.linenos{display:inline-block;margin-right:.75em}
+.quoteblock{margin:0 1em 1.25em 1.5em;display:table}
+.quoteblock:not(.excerpt)>.title{margin-left:-1.5em;margin-bottom:.75em}
+.quoteblock blockquote,.quoteblock p{color:rgba(0,0,0,.85);font-size:1.15rem;line-height:1.75;word-spacing:.1em;letter-spacing:0;font-style:italic;text-align:justify}
+.quoteblock blockquote{margin:0;padding:0;border:0}
+.quoteblock blockquote::before{content:"\201c";float:left;font-size:2.75em;font-weight:bold;line-height:.6em;margin-left:-.6em;color:#7a2518;text-shadow:0 1px 2px rgba(0,0,0,.1)}
+.quoteblock blockquote>.paragraph:last-child p{margin-bottom:0}
+.quoteblock .attribution{margin-top:.75em;margin-right:.5ex;text-align:right}
+.verseblock{margin:0 1em 1.25em}
+.verseblock pre{font-family:"Open Sans","DejaVu Sans",sans-serif;font-size:1.15rem;color:rgba(0,0,0,.85);font-weight:300;text-rendering:optimizeLegibility}
+.verseblock pre strong{font-weight:400}
+.verseblock .attribution{margin-top:1.25rem;margin-left:.5ex}
+.quoteblock .attribution,.verseblock .attribution{font-size:.9375em;line-height:1.45;font-style:italic}
+.quoteblock .attribution br,.verseblock .attribution br{display:none}
+.quoteblock .attribution cite,.verseblock .attribution cite{display:block;letter-spacing:-.025em;color:rgba(0,0,0,.6)}
+.quoteblock.abstract blockquote::before,.quoteblock.excerpt blockquote::before,.quoteblock .quoteblock blockquote::before{display:none}
+.quoteblock.abstract blockquote,.quoteblock.abstract p,.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{line-height:1.6;word-spacing:0}
+.quoteblock.abstract{margin:0 1em 1.25em;display:block}
+.quoteblock.abstract>.title{margin:0 0 .375em;font-size:1.15em;text-align:center}
+.quoteblock.excerpt>blockquote,.quoteblock .quoteblock{padding:0 0 .25em 1em;border-left:.25em solid #dddddf}
+.quoteblock.excerpt,.quoteblock .quoteblock{margin-left:0}
+.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{color:inherit;font-size:1.0625rem}
+.quoteblock.excerpt .attribution,.quoteblock .quoteblock .attribution{color:inherit;font-size:.85rem;text-align:left;margin-right:0}
+p.tableblock:last-child{margin-bottom:0}
+td.tableblock>.content{margin-bottom:1.25em;word-wrap:anywhere}
+td.tableblock>.content>:last-child{margin-bottom:-1.25em}
+table.tableblock,th.tableblock,td.tableblock{border:0 solid #dedede}
+table.grid-all>*>tr>*{border-width:1px}
+table.grid-cols>*>tr>*{border-width:0 1px}
+table.grid-rows>*>tr>*{border-width:1px 0}
+table.frame-all{border-width:1px}
+table.frame-ends{border-width:1px 0}
+table.frame-sides{border-width:0 1px}
+table.frame-none>colgroup+*>:first-child>*,table.frame-sides>colgroup+*>:first-child>*{border-top-width:0}
+table.frame-none>:last-child>:last-child>*,table.frame-sides>:last-child>:last-child>*{border-bottom-width:0}
+table.frame-none>*>tr>:first-child,table.frame-ends>*>tr>:first-child{border-left-width:0}
+table.frame-none>*>tr>:last-child,table.frame-ends>*>tr>:last-child{border-right-width:0}
+table.stripes-all>*>tr,table.stripes-odd>*>tr:nth-of-type(odd),table.stripes-even>*>tr:nth-of-type(even),table.stripes-hover>*>tr:hover{background:#f8f8f7}
+th.halign-left,td.halign-left{text-align:left}
+th.halign-right,td.halign-right{text-align:right}
+th.halign-center,td.halign-center{text-align:center}
+th.valign-top,td.valign-top{vertical-align:top}
+th.valign-bottom,td.valign-bottom{vertical-align:bottom}
+th.valign-middle,td.valign-middle{vertical-align:middle}
+table thead th,table tfoot th{font-weight:bold}
+tbody tr th{background:#f7f8f7}
+tbody tr th,tbody tr th p,tfoot tr th,tfoot tr th p{color:rgba(0,0,0,.8);font-weight:bold}
+p.tableblock>code:only-child{background:none;padding:0}
+p.tableblock{font-size:1em}
+ol{margin-left:1.75em}
+ul li ol{margin-left:1.5em}
+dl dd{margin-left:1.125em}
+dl dd:last-child,dl dd:last-child>:last-child{margin-bottom:0}
+li p,ul dd,ol dd,.olist .olist,.ulist .ulist,.ulist .olist,.olist .ulist{margin-bottom:.625em}
+ul.checklist,ul.none,ol.none,ul.no-bullet,ol.no-bullet,ol.unnumbered,ul.unstyled,ol.unstyled{list-style-type:none}
+ul.no-bullet,ol.no-bullet,ol.unnumbered{margin-left:.625em}
+ul.unstyled,ol.unstyled{margin-left:0}
+li>p:empty:only-child::before{content:"";display:inline-block}
+ul.checklist>li>p:first-child{margin-left:-1em}
+ul.checklist>li>p:first-child>.fa-square-o:first-child,ul.checklist>li>p:first-child>.fa-check-square-o:first-child{width:1.25em;font-size:.8em;position:relative;bottom:.125em}
+ul.checklist>li>p:first-child>input[type=checkbox]:first-child{margin-right:.25em}
+ul.inline{display:flex;flex-flow:row wrap;list-style:none;margin:0 0 .625em -1.25em}
+ul.inline>li{margin-left:1.25em}
+.unstyled dl dt{font-weight:400;font-style:normal}
+ol.arabic{list-style-type:decimal}
+ol.decimal{list-style-type:decimal-leading-zero}
+ol.loweralpha{list-style-type:lower-alpha}
+ol.upperalpha{list-style-type:upper-alpha}
+ol.lowerroman{list-style-type:lower-roman}
+ol.upperroman{list-style-type:upper-roman}
+ol.lowergreek{list-style-type:lower-greek}
+.hdlist>table,.colist>table{border:0;background:none}
+.hdlist>table>tbody>tr,.colist>table>tbody>tr{background:none}
+td.hdlist1,td.hdlist2{vertical-align:top;padding:0 .625em}
+td.hdlist1{font-weight:bold;padding-bottom:1.25em}
+td.hdlist2{word-wrap:anywhere}
+.literalblock+.colist,.listingblock+.colist{margin-top:-.5em}
+.colist td:not([class]):first-child{padding:.4em .75em 0;line-height:1;vertical-align:top}
+.colist td:not([class]):first-child img{max-width:none}
+.colist td:not([class]):last-child{padding:.25em 0}
+.thumb,.th{line-height:0;display:inline-block;border:4px solid #fff;box-shadow:0 0 0 1px #ddd}
+.imageblock.left{margin:.25em .625em 1.25em 0}
+.imageblock.right{margin:.25em 0 1.25em .625em}
+.imageblock>.title{margin-bottom:0}
+.imageblock.thumb,.imageblock.th{border-width:6px}
+.imageblock.thumb>.title,.imageblock.th>.title{padding:0 .125em}
+.image.left,.image.right{margin-top:.25em;margin-bottom:.25em;display:inline-block;line-height:0}
+.image.left{margin-right:.625em}
+.image.right{margin-left:.625em}
+a.image{text-decoration:none;display:inline-block}
+a.image object{pointer-events:none}
+sup.footnote,sup.footnoteref{font-size:.875em;position:static;vertical-align:super}
+sup.footnote a,sup.footnoteref a{text-decoration:none}
+sup.footnote a:active,sup.footnoteref a:active{text-decoration:underline}
+#footnotes{padding-top:.75em;padding-bottom:.75em;margin-bottom:.625em}
+#footnotes hr{width:20%;min-width:6.25em;margin:-.25em 0 .75em;border-width:1px 0 0}
+#footnotes .footnote{padding:0 .375em 0 .225em;line-height:1.3334;font-size:.875em;margin-left:1.2em;margin-bottom:.2em}
+#footnotes .footnote a:first-of-type{font-weight:bold;text-decoration:none;margin-left:-1.05em}
+#footnotes .footnote:last-of-type{margin-bottom:0}
+#content #footnotes{margin-top:-.625em;margin-bottom:0;padding:.75em 0}
+div.unbreakable{page-break-inside:avoid}
+.big{font-size:larger}
+.small{font-size:smaller}
+.underline{text-decoration:underline}
+.overline{text-decoration:overline}
+.line-through{text-decoration:line-through}
+.aqua{color:#00bfbf}
+.aqua-background{background:#00fafa}
+.black{color:#000}
+.black-background{background:#000}
+.blue{color:#0000bf}
+.blue-background{background:#0000fa}
+.fuchsia{color:#bf00bf}
+.fuchsia-background{background:#fa00fa}
+.gray{color:#606060}
+.gray-background{background:#7d7d7d}
+.green{color:#006000}
+.green-background{background:#007d00}
+.lime{color:#00bf00}
+.lime-background{background:#00fa00}
+.maroon{color:#600000}
+.maroon-background{background:#7d0000}
+.navy{color:#000060}
+.navy-background{background:#00007d}
+.olive{color:#606000}
+.olive-background{background:#7d7d00}
+.purple{color:#600060}
+.purple-background{background:#7d007d}
+.red{color:#bf0000}
+.red-background{background:#fa0000}
+.silver{color:#909090}
+.silver-background{background:#bcbcbc}
+.teal{color:#006060}
+.teal-background{background:#007d7d}
+.white{color:#bfbfbf}
+.white-background{background:#fafafa}
+.yellow{color:#bfbf00}
+.yellow-background{background:#fafa00}
+span.icon>.fa{cursor:default}
+a span.icon>.fa{cursor:inherit}
+.admonitionblock td.icon [class^="fa icon-"]{font-size:2.5em;text-shadow:1px 1px 2px rgba(0,0,0,.5);cursor:default}
+.admonitionblock td.icon .icon-note::before{content:"\f05a";color:#19407c}
+.admonitionblock td.icon .icon-tip::before{content:"\f0eb";text-shadow:1px 1px 2px rgba(155,155,0,.8);color:#111}
+.admonitionblock td.icon .icon-warning::before{content:"\f071";color:#bf6900}
+.admonitionblock td.icon .icon-caution::before{content:"\f06d";color:#bf3400}
+.admonitionblock td.icon .icon-important::before{content:"\f06a";color:#bf0000}
+.conum[data-value]{display:inline-block;color:#fff!important;background:rgba(0,0,0,.8);border-radius:50%;text-align:center;font-size:.75em;width:1.67em;height:1.67em;line-height:1.67em;font-family:"Open Sans","DejaVu Sans",sans-serif;font-style:normal;font-weight:bold}
+.conum[data-value] *{color:#fff!important}
+.conum[data-value]+b{display:none}
+.conum[data-value]::after{content:attr(data-value)}
+pre .conum[data-value]{position:relative;top:-.125em}
+b.conum *{color:inherit!important}
+.conum:not([data-value]):empty{display:none}
+dt,th.tableblock,td.content,div.footnote{text-rendering:optimizeLegibility}
+h1,h2,p,td.content,span.alt,summary{letter-spacing:-.01em}
+p strong,td.content strong,div.footnote strong{letter-spacing:-.005em}
+p,blockquote,dt,td.content,span.alt,summary{font-size:1.0625rem}
+p{margin-bottom:1.25rem}
+.sidebarblock p,.sidebarblock dt,.sidebarblock td.content,p.tableblock{font-size:1em}
+.exampleblock>.content{background:#fffef7;border-color:#e0e0dc;box-shadow:0 1px 4px #e0e0dc}
+.print-only{display:none!important}
+@page{margin:1.25cm .75cm}
+@media print{*{box-shadow:none!important;text-shadow:none!important}
+html{font-size:80%}
+a{color:inherit!important;text-decoration:underline!important}
+a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
+a[href^="http:"]:not(.bare)::after,a[href^="https:"]:not(.bare)::after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+abbr[title]{border-bottom:1px dotted}
+abbr[title]::after{content:" (" attr(title) ")"}
+pre,blockquote,tr,img,object,svg{page-break-inside:avoid}
+thead{display:table-header-group}
+svg{max-width:100%}
+p,blockquote,dt,td.content{font-size:1em;orphans:3;widows:3}
+h2,h3,#toctitle,.sidebarblock>.content>.title{page-break-after:avoid}
+#header,#content,#footnotes,#footer{max-width:none}
+#toc,.sidebarblock,.exampleblock>.content{background:none!important}
+#toc{border-bottom:1px solid #dddddf!important;padding-bottom:0!important}
+body.book #header{text-align:center}
+body.book #header>h1:first-child{border:0!important;margin:2.5em 0 1em}
+body.book #header .details{border:0!important;display:block;padding:0!important}
+body.book #header .details span:first-child{margin-left:0!important}
+body.book #header .details br{display:block}
+body.book #header .details br+span::before{content:none!important}
+body.book #toc{border:0!important;text-align:left!important;padding:0!important;margin:0!important}
+body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-break-before:always}
+.listingblock code[data-lang]::before{display:block}
+#footer{padding:0 .9375em}
+.hide-on-print{display:none!important}
+.print-only{display:block!important}
+.hide-for-print{display:none!important}
+.show-for-print{display:inherit!important}}
+@media amzn-kf8,print{#header>h1:first-child{margin-top:1.25rem}
+.sect1{padding:0!important}
+.sect1+.sect1{border:0}
+#footer{background:none}
+#footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
+@media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
+</style>
+</head>
+<body class="book">
+<div id="header">
+<h1>TR-03183: Cyber Resilience Requirements for Manufacturers</h1>
+<div class="details">
+<span id="author" class="author">Federal Office for Information Security (BSI)</span><br>
+<span id="revnumber">version 0.10.0</span>
+</div>
+<div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_introduction">1. Introduction</a></li>
+<li><a href="#_important_state_of_this_document">2. Important: State of this Document</a></li>
+<li><a href="#_requirements_language">3. Requirements Language</a></li>
+<li><a href="#_usage">4. Usage</a>
+<ul class="sectlevel2">
+<li><a href="#_target_of_evaluation_toe">4.1. Target of Evaluation (TOE)</a></li>
+<li><a href="#_time_of_assessment">4.2. Time of assessment</a></li>
+<li><a href="#_requirement_structure">4.3. Requirement structure</a></li>
+<li><a href="#_assessment_procedure">4.4. Assessment Procedure</a></li>
+</ul>
+</li>
+<li><a href="#_risk_based_approach">5. Risk-based Approach</a>
+<ul class="sectlevel2">
+<li><a href="#_relevance_of_cybersecurity_risks">5.1. Relevance of (Cybersecurity) Risks</a></li>
+<li><a href="#_explanation_on_risk_terms">5.2. Explanation on Risk-Terms</a></li>
+<li><a href="#_tailoring_of_the_risk_based_approach">5.3. Tailoring of the risk-based approach</a></li>
+<li><a href="#_risk_handling">5.4. Risk Handling</a></li>
+<li><a href="#_risk_handling_as_a_process">5.5. Risk Handling as a Process</a></li>
+<li><a href="#_risk_context">5.6. Risk Context</a></li>
+<li><a href="#_req_ra_1_risk_assessment">5.7. REQ_RA 1 Risk Assessment</a></li>
+<li><a href="#_req_ra_2_risk_treatment">5.8. REQ_RA 2 Risk Treatment</a></li>
+<li><a href="#_req_ra_3_documentation_of_the_risk_assessment">5.9. REQ_RA 3 Documentation of the risk assessment</a></li>
+<li><a href="#_req_ra_4_update_risk_assessment">5.10. REQ_RA 4 Update Risk Assessment</a></li>
+<li><a href="#_decision_criteria_2">5.11. Decision Criteria</a></li>
+</ul>
+</li>
+<li><a href="#_product_controls">6. Product Controls</a>
+<ul class="sectlevel2">
+<li><a href="#_working_with_adaptable_risk_based_controls">6.1. Working with Adaptable Risk-based Controls</a></li>
+</ul>
+</li>
+<li><a href="#_vulnerability_handling">7. Vulnerability Handling</a></li>
+<li><a href="#_glossary">8. Glossary</a></li>
+<li><a href="#_glossary_2">9. Glossary</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_introduction">1. Introduction</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The tense situation with respect to cybersecurity vulnerabilities has multiple reasons. The main reasons include firstly the low maturity regarding cybersecurity of products with digital elements as well as secondly insufficient and incoherent provision of security updates to address them. Additionally the users’ lack of access to information that enable them to select and securely use products with an adequate level of cybersecurity. Users can find it difficult to assess whether the software they use has known exploitable vulnerabilities. For example, many cybersecurity managers had no information about whether their deployed products were affected by the Log4shell vulnerability, or they sometimes had to wait a long time to receive the desired information from the manufacturers. Increasing resilience to cyberattacks and technical disruptions is therefore a key task to mitigate the negative consequences of the cybersecurity threat situation for administrations, businesses and society. Therefore, all products should meet at least basic cybersecurity requirements. This includes not only the cybersecurity level and updates as mentioned above, but also the education of users as to which products have an appropriate level of cybersecurity.
+The Cyber Resilience Act (CRA)  creates a horizontal legal cybersecurity framework for the entire European Union (EU) internal market. It establishes cybersecurity requirements for the placing of products with digital elements on the Union market. This includes minimum requirements for the level of cybersecurity that all products with digital elements will have to comply with.
+This Technical Guideline (TR) is intended to help manufacturers of products with digital elements in preparing for the CRA in form of requirements, recommendations, test actions and assessment criteria based on the (security) objectives stated in or derived from CRA Annex I (Essential Requirements) and Annex II (Information and Instructions to the User).
+Feedback to this Technical Guideline can serve as input for the current and future work in the context of the draft standardisation request in support of Union policy on cybersecurity requirements for products with digital elements. This request asks amongst others for the development of standardisation deliverables that aim to become harmonised standards. Conformity with those harmonised standards would provide presumption of conformity within their scope.</p>
+</div>
+<div class="paragraph">
+<p>This Technical Guideline will be:
+- further adapted as a living document and requirements may be further concretised in the course of European standardisation efforts for the CRA and
+- be superseded in the current form as soon as its content is covered by the corresponding standardisation deliverables under the standardisation request mentioned above.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_important_state_of_this_document">2. Important: State of this Document</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>As the technical and legal details of the CRA are still in development this document will be further developed in parallel with the European standardisation, legal clarification and further feedback on this guideline. For this purpose this technical guideline will be handled as a “living document” and will be updated in regular intervals</p>
+</div>
+<div class="paragraph">
+<p>This document can be used as</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A collection of necessary information for manufacturers about the CRA</p>
+</li>
+<li>
+<p>A platform for feedback for the CRA standardisation</p>
+</li>
+<li>
+<p>A entry into the CRA and a guideline to prepare for manufacturers without a sufficent structured security-by-design and vulnerability handling processes</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This document does not</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Establish any obligations on manufacturers</p>
+</li>
+<li>
+<p>Grant presumption of conformity for the CRA based on a self-declaration</p>
+</li>
+<li>
+<p>Always reflect the current state of standardization contents</p>
+</li>
+<li>
+<p>Describe the only true way to be CRA-compliant, as there is no single specific way to cybersecurity</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_requirements_language">3. Requirements Language</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “NOT RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in BCP  14  (RFC 2119 , RFC  8174 ) when, and only when, they appear in all capitals, as shown here.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>MUST   This word, or the terms "REQUIRED" or "SHALL", mean that the
+definition is an absolute requirement of the specification.</p>
+</li>
+<li>
+<p>MUST NOT   This phrase, or the phrase "SHALL NOT", mean that the
+definition is an absolute prohibition of the specification.</p>
+</li>
+<li>
+<p>SHOULD   This word, or the adjective "RECOMMENDED", mean that there
+may exist valid reasons in particular circumstances to ignore a
+particular item, but the full implications must be understood and
+carefully weighed before choosing a different course.</p>
+</li>
+<li>
+<p>SHOULD NOT   This phrase, or the phrase "NOT RECOMMENDED" mean that
+there may exist valid reasons in particular circumstances when the
+particular behavior is acceptable or even useful, but the full
+implications should be understood and the case carefully weighed
+before implementing any behavior described with this label.</p>
+</li>
+<li>
+<p>MAY   This word, or the adjective "OPTIONAL", mean that an item is
+truly optional.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Betreff:
+Overview CRA
+Von:
+"Zimpel, Martin" &lt;<a href="mailto:martin.zimpel@bsi.bund.de">martin.zimpel@bsi.bund.de</a>&gt;
+Datum:
+18.06.2025, 22:14
+An:
+"<a href="mailto:mzimpel@gmx.net">mzimpel@gmx.net</a>" &lt;<a href="mailto:mzimpel@gmx.net">mzimpel@gmx.net</a>&gt;</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>What is the Cyber Ressilience Act</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The Cyber Resilience Act (CRA) is the first European regulation to set a minimum level of cyber security for connected products available on the EU market. The aim is to increase cyber security within the European Union so that products, which are placed on the European market  have fewer vulnerabilities. It applies to both hardware and software products that can connect directly or indirectly to a device or network, such as smartphones, laptops, smart home devices, IoT products, software applications, and even components like microprocessors and firewalls. Manufacturers need to take responsibility for cybersecurity during the entire support period of the product. Users on the other hand are to be enabled to select and use secure products. The new regulation applies in all EU member states and will be implemented gradually.</p>
+</div>
+<div class="paragraph">
+<p>Key Features and Objectives</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Coverage: The CRA covers all products with digital elements sold in the EU, including consumer products, B2B software, and complex industrial systems. Non-commercial open source software is exempt from the regulation.
+Security Requirements: Manufacturers and retailers must ensure cybersecurity throughout the product’s lifecycle—from design and development to maintenance and disposal.
+Responsibility: The CRA shifts responsibility toward manufacturers, requiring them to provide timely security updates and address vulnerabilities during the product’s expected lifetime.
+Conformity Assessment: The conformity of products with digital elements to the CRA will be indicated by the CE mark, as is already the case for safety.
+Implementation: The CRA entered into force in December 2024, with the main obligations for newly placed products taking effect from December 2027.
+Penalties: Non-compliance can result in significant fines (up to €15 million or 2.5% of global annual turnover), market restrictions, or product recalls.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Purpose and Motivation</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Consumer and Business Protection: The CRA aims to protect consumers and businesses from security flaws and vulnerabilities in digital products.
+Supply Chain Security: It addresses risks across the supply chain, ensuring that products are secure by design and by default, and that users have the necessary information to use products securely.
+Market Coherence: The CRA seeks to harmonize cybersecurity standards across the EU, replacing a fragmented regulatory landscape with a unified approach.</pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>New Legislative Framework</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The CRA is part of the New Legislative Framework (NLF) that is a set of European Union (EU) regulations and decisions adopted in 2008, which came into full effect in 2010, designed to improve the functioning of the internal market for goods and to strengthen product safety and now security and regulatory coherence across the EU. It aims to facilitate the free movement of goods within the EU by harmonizing product legislation and reducing technical barriers to trade. It reinforces market surveillance rules to better protect consumers and professionals from unsafe and now unsecure products, including those imported from outside the EU. The framework sets clear rules for conformity assessments, ensuring products meet EU legislation and standards before being placed on the market. The NLF provides a common legal framework for industrial products, clarifying terms like “manufacturer,” “placing on the market,” and “CE marking,” and standardizing obligations for economic operators. Manufacturers are primarily responsible for ensuring their products are safe and compliant. By affixing the CE marking, they declare conformity with essential safety requirements. Market surveillance authorities then carry out checks, mostly through random sampling, rather than requiring pre-market approval for most products. The NLF sets only essential requirements for products, with technical details provided by harmonized standards. Manufacturers can choose any technical solution that meets these requirements.
+3. Scope</p>
+</div>
+<div class="paragraph">
+<p>The CRA will apply to products with digital elements (PwDE) made available on the market, the intended purpose or reasonably foreseeable use of which includes a direct or indirect logical or physical data connection to a device or network</p>
+</div>
+<div class="paragraph">
+<p>A PwDE consists of a software or hardware product and its remote data processing solutions (RDPS) being placed on the market separately, including its software or hardware components. RDPS includes ever data processing at a distance for which the software is designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions.</p>
+</div>
+<div class="paragraph">
+<p>A PwDE is placed on the market by suppling it for distribution or use on the Union market in the course of a commercial activity, whether in return for payment or free of charge.</p>
+</div>
+<div class="paragraph">
+<p>This entails that besides digital hardware, which was already mostly required to meet the requirements of the CE mark, every commercially distributed software on the European Market will require a CE mark. This also includes “free software” which is used to access a commercial service, e.g. a mobile app for a online storage service with a for-profit service model.</p>
+</div>
+<div class="paragraph">
+<p>The CRA excludes some product categories which are already subject to other regulations:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>medical devices that fall into the scope of Regulation (EU) 2017/745 or under the Regulation (EU) 2017/746;
+ motor vehicles and their trailers that fall into the scope of Regulation (EU) 2019/2144;
+products with digital elements that are certified in accordance with the common rules in the field of civil aviation, Regulation (EU) 2018/1139;
+marine equipment that falls into the scope of Directive 2014/90/EU of the European Parliament and of the Council;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The CRA does also not apply to:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>spare parts that are made available on the market to replace identical components;
+products with digital elements developed or modified exclusively for national security;
+products specifically designed to process classified information;
+Software without commercial intent, like free open-source software (FOSS);
+Cloud services.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The CRA classifies products with digital elements into three main product categories, each with varying levels of risk and corresponding compliance requirements. Additionally, the “important” category is further divided into two classes: Class I and Class II.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Default Category
+    Description: Includes all products with digital elements that are not explicitly listed as important or critical.
+    Examples: Smart home devices, printers, Bluetooth speakers, media player software applications.
+    Compliance: Self-assessment by the manufacturer is sufficient to demonstrate compliance with CRA requirements.
+    Estimated Coverage: Represents about 90% of all products with digital elements.
+Important Products
+    Class I
+        Description: Essential functionalities, but less critical than Class II.
+        Examples: Identity management systems, privileged access management software/hardware, standalone/embedded browsers, password managers, anti-malware software, VPN products, network management systems, operating systems, routers, modems, switches, microprocessors/microcontrollers with security-related functions, smart home products with security features, internet-connected toys with interactive or tracking features, personal wearable health monitoring devices.
+        Compliance: Generally, self-assessment is allowed if the manufacturer can use a harmonized standard, (common specification, or European cybersecurity certification). Otherwise, third-party assessment is required.
+    Class II
+        Description: Higher criticality than Class I.
+        Examples: Hypervisors and container runtime systems, industrial firewalls, intrusion detection/prevention systems, tamper-resistant microprocessors, and microcontrollers.
+        Compliance: Requires third-party conformity assessment, even if harmonized standards or common specifications are used.
+    Description: Products that present a higher cybersecurity risk due to their function and potential for significant adverse effects.
+    Subcategories: Divided into two classes based on criticality.
+Critical Products
+    Description: Products with cybersecurity-related functionalities that pose a significant risk of widespread disruption or damage.
+    Examples: Hardware devices with security boxes, smart meter gateways, smartcards or secure elements, devices for advanced secure cryptoprocessing.
+    Compliance: Mandatory European Common Criteria-based cybersecurity certification (EUCC) by a conformity assessment body</pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Timeline</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The Cyber Resilience Act entered into force on 10 December 2024 but is not yet mandatory for products with digital elements placed on the European Market, as there are various transitional periods for implementing the requirements.</p>
+</div>
+<div class="paragraph">
+<p>The reporting obligations (Articel 14) for manufacturers to report actively exploited vulnerabilities and severe incidents will start on 11 September 2026.</p>
+</div>
+<div class="paragraph">
+<p>From 11 December 2027, all CRA requirements for products with digital elements that are made available on the European market must be adhered to.
+5. Concepts</p>
+</div>
+<div class="paragraph">
+<p>The CRA is based on several foundational concepts that collectively aim to strengthen cybersecurity across the European Union’s digital product landscape. These concepts include:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Security by Design and by Default
+    The CRA mandates that manufacturers integrate cybersecurity into the planning, design, development, and maintenance of products with digital elements from the outset. This "security by design" principle ensures that security is not an afterthought but a fundamental aspect of product development.
+    It also requires products to be secure by default, meaning users should not need to take extra steps to ensure basic security.
+Lifecycle Responsibility
+    Manufacturers are responsible for cybersecurity throughout the entire lifecycle of their products, not just at the point of sale.
+    This includes providing timely security updates, managing vulnerabilities, and supporting products for a defined period after market launch (minimum five years in many cases).
+Transparency and Information for Users
+    The Act emphasizes transparency, requiring manufacturers to provide clear and comprehensible information about the security features and update policies of their products.
+    This enables consumers and businesses to make informed decisions about the products they purchase and use.</pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Obligations of the manufacturer</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Article 13 of the CRA sets out comprehensive obligations for manufacturers of products with digital elements. These obligations cover the entire product lifecycle, from design and development to post-market support. Below is a summary of the key requirements, directly supported by the provided sources.</p>
+</div>
+<div class="paragraph">
+<p>Pre-Market Obligations</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Ensure that products meet the essential cybersecurity requirements outlined in Annex I, which includes designing, developing, and producing products to achieve an appropriate level of cybersecurity based on risk.
+Conduct a thorough cybersecurity risk assessment for each product, considering the intended purpose, foreseeable use, operational environment, and expected period of use.
+Document the cybersecurity risk assessment and include it in the technical documentation provided with the product.
+Carry out conformity assessment procedures to demonstrate compliance with the essential cybersecurity requirements.
+Provide clear information and instructions to users, including the minimum content specified in Annex II, such as manufacturer identification, contact details, and a single point of contact for vulnerability reporting.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Product Monitoring and Post-Market Obligations</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Systematically document cybersecurity aspects of the product, including vulnerabilities and relevant information from third parties, and update the risk assessment as needed.
+Monitor the product for security vulnerabilities and risks throughout its lifecycle, with proactive post-market obligations lasting at least 5 years after market launch or the determined support period.
+Promptly address and remediate vulnerabilities, providing security updates as soon as possible. Security updates must be provided separately from functionality updates where feasible.
+Ensure that security updates are available for at least 10 years after the product is marketed or for the full support period, whichever is longer.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Vulnerability Handling and Reporting</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Notify the Computer Security Incident Response Team (CSIRT) and the European Union Agency for Cybersecurity (ENISA) of any actively exploited vulnerabilities.
+Maintain a policy for coordinated vulnerability disclosure and facilitate the sharing of information about potential vulnerabilities, including providing a contact address for vulnerability reporting.
+Share and publicly disclose information about fixed vulnerabilities, including descriptions, impacts, severity, and remediation guidance, unless a justified delay is necessary for security reasons.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Additional Obligations</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Regularly test and review the security of products with digital elements.
+Apply due diligence when integrating third-party components, including open source software, and report and address vulnerabilities in these components.
+Ensure that users can securely remove all data and settings from the product and that data transfer, if applicable, is secure.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>These obligations are designed to ensure that manufacturers take a proactive, risk-based approach to cybersecurity throughout the lifecycle of their products, thereby enhancing the overall security of digital products in the EU market.
+7. Reporting obligations</p>
+</div>
+<div class="paragraph">
+<p>Article 14 of the CRA establishes mandatory reporting obligations for manufacturers regarding cybersecurity vulnerabilities and incidents affecting products with digital elements. The core obligations are as follows:</p>
+</div>
+<div class="paragraph">
+<p>Mandatory Notification of Actively Exploited Vulnerabilities</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Manufacturers must notify any actively exploited vulnerability in their product with digital elements as soon as they become aware of it.
+Notification must be made simultaneously to:
+    The CSIRT (Computer Security Incident Response Team) designated as coordinator.
+    ENISA (European Union Agency for Cybersecurity).
+Notifications must be submitted via the single reporting platform established under Article 16.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Notification Timelines and Content</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Early Warning Notification:
+    Must be submitted without undue delay and in any case within 24 hours of becoming aware of the vulnerability.
+    Should indicate, where applicable, the Member States where the product has been made available.
+Vulnerability Notification:
+    If not already provided, a more detailed notification must be submitted within 72 hours of awareness.
+    This should include general information about the product, the nature of the exploit and vulnerability, corrective or mitigating actions taken, and guidance for users. It should also indicate the sensitivity of the information, if relevant.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Voluntary Notifications</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Manufacturers (and other parties) may voluntarily notify:
+    Any vulnerability or cyber threat that could affect the risk profile of the product.
+    Any incident or near-miss impacting the product’s security.
+These voluntary notifications can be made to the CSIRT or ENISA.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Confidentiality and Information Handling</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>CSIRTs and ENISA must ensure confidentiality and appropriate protection of the information provided.
+Voluntary reporting does not impose additional obligations on the notifier beyond what would exist without notification.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Notification by Third Parties</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>If a party other than the manufacturer notifies a vulnerability or severe incident, the CSIRT must inform the manufacturer without undue delay.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Processing of Notifications</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>The CSIRT may prioritize mandatory notifications over voluntary ones and will process all notifications according to the procedures in Article 16.</pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>"Placing on the market" and "Making available on the market"
+8.1. Placing a Product on the Market for the First Time</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Definition:
+“Placing on the market” means the moment when a product is made available for the first time on the EU market. This is done by a manufacturer or an importer, and it refers to each individual product, not to a type or model.</p>
+</div>
+<div class="paragraph">
+<p>Key Points:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>It is an act of first making a product available for distribution, consumption, or use on the EU market.
+This act is carried out by the manufacturer or importer (if the manufacturer is outside the EU).
+It applies to each individual product, not to a product type or series.
+Once a product has been placed on the market, it can be resold or transferred further down the supply chain without being considered as “placed on the market” again.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example:
+A manufacturer in Germany produces a batch of smart thermostats. When these thermostats are sold for the first time to a distributor in France, they are “placed on the market.”
+8.2. Making Available on the Market</p>
+</div>
+<div class="paragraph">
+<p>Definition:
+“Making available on the market” means any supply of a product for distribution, consumption, or use on the EU market in the course of a commercial activity, whether in return for payment or free of charge.</p>
+</div>
+<div class="paragraph">
+<p>Key Points:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>It refers to each individual supply of a product for distribution, consumption, or use on the EU market.
+It covers every transfer of a product, including sales, leasing, renting, or giving away for free.
+It applies throughout the supply chain, after the product has been placed on the market.
+Both “placing on the market” and “making available” require the product to comply with relevant EU legislation at the moment of supply.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example:
+If a distributor in France sells the smart thermostat to a retailer, and the retailer sells it to an end user, each of these transactions is “making available on the market.”</p>
+</div>
+<div class="paragraph">
+<p>In Summary</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Placing on the market: The first time a product is supplied for distribution, consumption, or use on the EU market.
+Making available on the market: Any subsequent supply (sale, transfer, etc.) of the product on the EU market, after it has been placed on the market.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Reference:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Blue Guide 2022, Sections 2.2 and 2.3 External Link</pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Complying with the CRA</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>When placing a product with digital elements on the market, manufacturers shall ensure that it has been designed, developed and produced in accordance with the essential cybersecurity requirements set out in Part I of Annex I.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>For the purpose of complying with paragraph 1, manufacturers shall undertake an assessment of the cybersecurity risks associated with a product with digital elements and take the outcome of that assessment into account during the planning, design, development, production, delivery and maintenance phases of the product with digital elements with a view to minimising cybersecurity risks, preventing incidents and minimising their impact, including in relation to the health and safety of users.</p>
+</li>
+<li>
+<p>The cybersecurity risk assessment shall be documented and updated as appropriate during a support period to be determined in accordance with paragraph 8 of this Article. That cybersecurity risk assessment shall comprise at least an analysis of cybersecurity risks based on the intended purpose and reasonably foreseeable use, as well as the conditions of use, of the product with digital elements, such as the operational environment or the assets to be protected, taking into account the length of time the product is expected to be in use. The cybersecurity risk assessment shall indicate whether and, if so in what manner, the security requirements set out in Part I, point (2), of Annex I are applicable to the relevant product with digital elements and how those requirements are implemented as informed by the cybersecurity risk assessment. It shall also indicate how the manufacturer is to apply Part I, point (1), of Annex I and the vulnerability handling requirements set out in Part II of Annex I.</p>
+</li>
+<li>
+<p>When placing a product with digital elements on the market, the manufacturer shall include the cybersecurity risk assessment referred to in paragraph 3 of this Article in the technical documentation required pursuant to Article 31 and Annex VII. For products with digital elements as referred to in Article 12, which are also subject to other Union legal acts, the cybersecurity risk assessment may be part of the risk assessment required by those Union legal acts. Where certain essential cybersecurity requirements are not applicable to the product with digital elements, the manufacturer shall include a clear justification to that effect in that technical documentation.</p>
+</li>
+<li>
+<p>For the purpose of complying with paragraph 1, manufacturers shall exercise due diligence when integrating components sourced from third parties so that those components do not compromise the cybersecurity of the product with digital elements, including when integrating components of free and open-source software that have not been made available on the market in the course of a commercial activity.</p>
+</li>
+<li>
+<p>Manufacturers shall, upon identifying a vulnerability in a component, including in an open source-component, which is integrated in the product with digital elements report the vulnerability to the person or entity manufacturing or maintaining the component, and address and remediate the vulnerability in accordance with the vulnerability handling requirements set out in Part II of Annex I. Where manufacturers have developed a software or hardware modification to address the vulnerability in that component, they shall share the relevant code or documentation with the person or entity manufacturing or maintaining the component, where appropriate in a machine-readable format.</p>
+</li>
+<li>
+<p>The manufacturers shall systematically document, in a manner that is proportionate to the nature and the cybersecurity risks, relevant cybersecurity aspects concerning the products with digital elements, including vulnerabilities of which they become aware and any relevant information provided by third parties, and shall, where applicable, update the cybersecurity risk assessment of the products.</p>
+</li>
+<li>
+<p>Manufacturers shall ensure, when placing a product with digital elements on the market, and for the support period, that vulnerabilities of that product, including its components, are handled effectively and in accordance with the essential cybersecurity requirements set out in Part II of Annex I.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Manufacturers shall determine the support period so that it reflects the length of time during which the product is expected to be in use, taking into account, in particular, reasonable user expectations, the nature of the product, including its intended purpose, as well as relevant Union law determining the lifetime of products with digital elements. When determining the support period, manufacturers may also take into account the support periods of products with digital elements offering a similar functionality placed on the market by other manufacturers, the availability of the operating environment, the support periods of integrated components that provide core functions and are sourced from third parties as well as relevant guidance provided by the dedicated administrative cooperation group (ADCO) established pursuant to Article 52(15) and the Commission. The matters to be taken into account in order to determine the support period shall be considered in a manner that ensures proportionality.</p>
+</div>
+<div class="paragraph">
+<p>Without prejudice to the second subparagraph, the support period shall be at least five years. Where the product with digital elements is expected to be in use for less than five years, the support period shall correspond to the expected use time.</p>
+</div>
+<div class="paragraph">
+<p>Taking into account ADCO recommendations as referred to in Article 52(16), the Commission may adopt delegated acts in accordance with Article 61 to supplement this Regulation by specifying the minimum support period for specific product categories where the market surveillance data suggests inadequate support periods.</p>
+</div>
+<div class="paragraph">
+<p>Manufacturers shall include the information that was taken into account to determine the support period of a product with digital elements in the technical documentation as set out in Annex VII.</p>
+</div>
+<div class="paragraph">
+<p>Manufacturers shall have appropriate policies and procedures, including coordinated vulnerability disclosure policies, referred to in Part II, point (5), of Annex I to process and remediate potential vulnerabilities in the product with digital elements reported from internal or external sources.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Manufacturers shall ensure that each security update, as referred to in Part II, point (8), of Annex I, which has been made available to users during the support period, remains available after it has been issued for a minimum of 10 years or for the remainder of the support period, whichever is longer.</p>
+</li>
+<li>
+<p>Where a manufacturer has placed subsequent substantially modified versions of a software product on the market, that manufacturer may ensure compliance with the essential cybersecurity requirement set out in Part II, point (2), of Annex I only for the version that it has last placed on the market, provided that the users of the versions that were previously placed on the market have access to the version last placed on the market free of charge and do not incur additional costs to adjust the hardware and software environment in which they use the original version of that product.</p>
+</li>
+<li>
+<p>Manufacturers may maintain public software archives enhancing user access to historical versions. In those cases, users shall be clearly informed in an easily accessible manner about risks associated with using unsupported software.</p>
+</li>
+<li>
+<p>Before placing a product with digital elements on the market, manufacturers shall draw up the technical documentation referred to in Article 31.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>They shall carry out the chosen conformity assessment procedures as referred to in Article 32 or have them carried out.</p>
+</div>
+<div class="paragraph">
+<p>Where compliance of the product with digital elements with the essential cybersecurity requirements set out in Part I of Annex I and of the processes put in place by the manufacturer with the essential cybersecurity requirements set out in Part II of Annex I has been demonstrated by that conformity assessment procedure, manufacturers shall draw up the EU declaration of conformity in accordance with Article 28 and affix the CE marking in accordance with Article 30.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Manufacturers shall keep the technical documentation and the EU declaration of conformity at the disposal of the market surveillance authorities for at least 10 years after the product with digital elements has been placed on the market or for the support period, whichever is longer.</p>
+</li>
+<li>
+<p>Manufacturers shall ensure that procedures are in place for products with digital elements that are part of a series of production to remain in conformity with this Regulation. Manufacturers shall adequately take into account changes in the development and production process or in the design or characteristics of the product with digital elements and changes in the harmonised standards, European cybersecurity certification schemes or common specifications as referred to in Article 27 by reference to which the conformity of the product with digital elements is declared or by application of which its conformity is verified.</p>
+</li>
+<li>
+<p>Manufacturers shall ensure that their products with digital elements bear a type, batch or serial number or other element allowing their identification, or, where that is not possible, that that information is provided on their packaging or in a document accompanying the product with digital elements.</p>
+</li>
+<li>
+<p>Manufacturers shall indicate the name, registered trade name or registered trademark of the manufacturer, and the postal address, email address or other digital contact details, as well as, where applicable, the website where the manufacturer can be contacted, on the product with digital elements, on its packaging or in a document accompanying the product with digital elements. That information shall also be included in the information and instructions to the user set out in Annex II. The contact details shall be in a language which can be easily understood by users and market surveillance authorities.</p>
+</li>
+<li>
+<p>For the purposes of this Regulation, manufacturers shall designate a single point of contact to enable users to communicate directly and rapidly with them, including in order to facilitate reporting on vulnerabilities of the product with digital elements.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Manufacturers shall ensure that the single point of contact is easily identifiable by the users. They shall also include the single point of contact in the information and instructions to the user set out in Annex II.</p>
+</div>
+<div class="paragraph">
+<p>The single point of contact shall allow users to choose their preferred means of communication and shall not limit such means to automated tools.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Manufacturers shall ensure that products with digital elements are accompanied by the information and instructions to the user set out in Annex II, in paper or electronic form. Such information and instructions shall be provided in a language which can be easily understood by users and market surveillance authorities. They shall be clear, understandable, intelligible and legible. They shall allow for the secure installation, operation and use of products with digital elements. Manufacturers shall keep the information and instructions to the user set out in Annex II at the disposal of users and market surveillance authorities for at least 10 years after the product with digital elements has been placed on the market or for the support period, whichever is longer. Where such information and instructions are provided online, manufacturers shall ensure that they are accessible, user-friendly and available online for at least 10 years after the product with digital elements has been placed on the market or for the support period, whichever is longer.</p>
+</li>
+<li>
+<p>Manufacturers shall ensure that the end date of the support period referred to in paragraph 8, including at least the month and the year, is clearly and understandably specified at the time of purchase in an easily accessible manner and, where applicable, on the product with digital elements, its packaging or by digital means.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Where technically feasible in light of the nature of the product with digital elements, manufacturers shall display a notification to users informing them that their product with digital elements has reached the end of its support period.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Manufacturers shall either provide a copy of the EU declaration of conformity or a simplified EU declaration of conformity with the product with digital elements. Where a simplified EU declaration of conformity is provided, it shall contain the exact internet address at which the full EU declaration of conformity can be accessed.</p>
+</li>
+<li>
+<p>From the placing on the market and for the support period, manufacturers who know or have reason to believe that the product with digital elements or the processes put in place by the manufacturer are not in conformity with the essential cybersecurity requirements set out in Annex I shall immediately take the corrective measures necessary to bring that product with digital elements or the manufacturer’s processes into conformity, or to withdraw or recall the product, as appropriate.</p>
+</li>
+<li>
+<p>Manufacturers shall, upon a reasoned request from a market surveillance authority, provide that authority, in a language which can be easily understood by that authority, with all the information and documentation, in paper or electronic form, necessary to demonstrate the conformity of the product with digital elements and of the processes put in place by the manufacturer with the essential cybersecurity requirements set out in Annex I. Manufacturers shall cooperate with that authority, at its request, on any measures taken to eliminate the cybersecurity risks posed by the product with digital elements which they have placed on the market.</p>
+</li>
+<li>
+<p>A manufacturer that ceases its operations and, as a result, is not able to comply with this Regulation shall inform, before the cessation of operations takes effect, the relevant market surveillance authorities as well as, by any means available and to the extent possible, the users of the relevant products with digital elements placed on the market, of the impending cessation of operations.</p>
+</li>
+<li>
+<p>The Commission may, by means of implementing acts taking into account European or international standards and best practices, specify the format and elements of the software bill of materials referred to in Part II, point (1), of Annex I. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 62(2).</p>
+</li>
+<li>
+<p>In order to assess the dependence of Member States and of the Union as a whole on software components and in particular on components qualifying as free and open-source software, ADCO may decide to conduct a Union wide dependency assessment for specific categories of products with digital elements. For that purpose, market surveillance authorities may request manufacturers of such categories of products with digital elements to provide the relevant software bills of materials as referred to in Part II, point (1), of Annex I. On the basis of such information, the market surveillance authorities may provide ADCO with anonymised and aggregated information about software dependencies. ADCO shall submit a report on the results of the dependency assessment to the Cooperation Group established pursuant to Article 14 of Directive (EU) 2022/2555.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Article 14</p>
+</div>
+<div class="paragraph">
+<p>Reporting obligations of manufacturers</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>A manufacturer shall notify any actively exploited vulnerability contained in the product with digital elements that it becomes aware of simultaneously to the CSIRT designated as coordinator, in accordance with paragraph 7 of this Article, and to ENISA. The manufacturer shall notify that actively exploited vulnerability via the single reporting platform established pursuant to Article 16.</p>
+</li>
+<li>
+<p>For the purposes of the notification referred to in paragraph 1, the manufacturer shall submit:</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>(a)</p>
+</div>
+<div class="paragraph">
+<p>an early warning notification of an actively exploited vulnerability, without undue delay and in any event within 24 hours of the manufacturer becoming aware of it, indicating, where applicable, the Member States on the territory of which the manufacturer is aware that their product with digital elements has been made available;</p>
+</div>
+<div class="paragraph">
+<p>(b)</p>
+</div>
+<div class="paragraph">
+<p>unless the relevant information has already been provided, a vulnerability notification, without undue delay and in any event within 72 hours of the manufacturer becoming aware of the actively exploited vulnerability, which shall provide general information, as available, about the product with digital elements concerned, the general nature of the exploit and of the vulnerability concerned as well as any corrective or mitigating measures taken, and corrective or mitigating measures that users can take, and which shall also indicate, where applicable, how sensitive the manufacturer considers the notified information to be;</p>
+</div>
+<div class="paragraph">
+<p>(c)</p>
+</div>
+<div class="paragraph">
+<p>unless the relevant information has already been provided, a final report, no later than 14 days after a corrective or mitigating measure is available, including at least the following:</p>
+</div>
+<div class="paragraph">
+<p>(i)</p>
+</div>
+<div class="paragraph">
+<p>a description of the vulnerability, including its severity and impact;</p>
+</div>
+<div class="paragraph">
+<p>(ii)</p>
+</div>
+<div class="paragraph">
+<p>where available, information concerning any malicious actor that has exploited or that is exploiting the vulnerability;</p>
+</div>
+<div class="paragraph">
+<p>(iii)</p>
+</div>
+<div class="paragraph">
+<p>details about the security update or other corrective measures that have been made available to remedy the vulnerability.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>A manufacturer shall notify any severe incident having an impact on the security of the product with digital elements that it becomes aware of simultaneously to the CSIRT designated as coordinator, in accordance with paragraph 7 of this Article, and to ENISA. The manufacturer shall notify that incident via the single reporting platform established pursuant to Article 16.</p>
+</li>
+<li>
+<p>For the purposes of the notification referred to in paragraph 3, the manufacturer shall submit:</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>(a)</p>
+</div>
+<div class="paragraph">
+<p>an early warning notification of a severe incident having an impact on the security of the product with digital elements, without undue delay and in any event within 24 hours of the manufacturer becoming aware of it, including at least whether the incident is suspected of being caused by unlawful or malicious acts, which shall also indicate, where applicable, the Member States on the territory of which the manufacturer is aware that their product with digital elements has been made available;</p>
+</div>
+<div class="paragraph">
+<p>(b)</p>
+</div>
+<div class="paragraph">
+<p>unless the relevant information has already been provided, an incident notification, without undue delay and in any event within 72 hours of the manufacturer becoming aware of the incident, which shall provide general information, where available, about the nature of the incident, an initial assessment of the incident, as well as any corrective or mitigating measures taken, and corrective or mitigating measures that users can take, and which shall also indicate, where applicable, how sensitive the manufacturer considers the notified information to be;</p>
+</div>
+<div class="paragraph">
+<p>(c)</p>
+</div>
+<div class="paragraph">
+<p>unless the relevant information has already been provided, a final report, within one month after the submission of the incident notification under point (b), including at least the following:</p>
+</div>
+<div class="paragraph">
+<p>(i)</p>
+</div>
+<div class="paragraph">
+<p>a detailed description of the incident, including its severity and impact;</p>
+</div>
+<div class="paragraph">
+<p>(ii)</p>
+</div>
+<div class="paragraph">
+<p>the type of threat or root cause that is likely to have triggered the incident;</p>
+</div>
+<div class="paragraph">
+<p>(iii)</p>
+</div>
+<div class="paragraph">
+<p>applied and ongoing mitigation measures.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>For the purposes of paragraph 3, an incident having an impact on the security of the product with digital elements shall be considered to be severe where:</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>(a)</p>
+</div>
+<div class="paragraph">
+<p>it negatively affects or is capable of negatively affecting the ability of a product with digital elements to protect the availability, authenticity, integrity or confidentiality of sensitive or important data or functions; or</p>
+</div>
+<div class="paragraph">
+<p>(b)</p>
+</div>
+<div class="paragraph">
+<p>it has led or is capable of leading to the introduction or execution of malicious code in a product with digital elements or in the network and information systems of a user of the product with digital elements.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Where necessary, the CSIRT designated as coordinator initially receiving the notification may request manufacturers to provide an intermediate report on relevant status updates about the actively exploited vulnerability or severe incident having an impact on the security of the product with digital elements.</p>
+</li>
+<li>
+<p>The notifications referred to in paragraphs 1 and 3 of this Article shall be submitted via the single reporting platform referred to in Article 16 using one of the electronic notification end-points referred to in Article 16(1). The notification shall be submitted using the electronic notification end-point of the CSIRT designated as coordinator of the Member State where the manufacturers have their main establishment in the Union and shall be simultaneously accessible to ENISA.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>For the purposes of this Regulation, a manufacturer shall be considered to have its main establishment in the Union in the Member State where the decisions related to the cybersecurity of its products with digital elements are predominantly taken. If such a Member State cannot be determined, the main establishment shall be considered to be in the Member State where the manufacturer concerned has the establishment with the highest number of employees in the Union.</p>
+</div>
+<div class="paragraph">
+<p>Where a manufacturer has no main establishment in the Union, it shall submit the notifications referred to in paragraphs 1 and 3 using the electronic notification end-point of the CSIRT designated as coordinator in the Member State determined pursuant to the following order and based on the information available to the manufacturer:</p>
+</div>
+<div class="paragraph">
+<p>(a)</p>
+</div>
+<div class="paragraph">
+<p>the Member State in which the authorised representative acting on behalf of the manufacturer for the highest number of products with digital elements of that manufacturer is established;</p>
+</div>
+<div class="paragraph">
+<p>(b)</p>
+</div>
+<div class="paragraph">
+<p>the Member State in which the importer placing on the market the highest number of products with digital elements of that manufacturer is established;</p>
+</div>
+<div class="paragraph">
+<p>(c)</p>
+</div>
+<div class="paragraph">
+<p>the Member State in which the distributor making available on the market the highest number of products with digital elements of that manufacturer is established;</p>
+</div>
+<div class="paragraph">
+<p>(d)</p>
+</div>
+<div class="paragraph">
+<p>the Member State in which the highest number of users of products with digital elements of that manufacturer are located.</p>
+</div>
+<div class="paragraph">
+<p>In relation to the third subparagraph, point (d), a manufacturer may submit notifications related to any subsequent actively exploited vulnerability or severe incident having an impact on the security of the product with digital elements to the same CSIRT designated as coordinator to which it first reported.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>After becoming aware of an actively exploited vulnerability or a severe incident having an impact on the security of the product with digital elements, the manufacturer shall inform the impacted users of the product with digital elements, and where appropriate all users, of that vulnerability or incident and, where necessary, of any risk mitigation and corrective measures that the users can deploy to mitigate the impact of that vulnerability or incident, where appropriate in a structured, machine-readable format that is easily automatically processable. Where the manufacturer fails to inform the users of the product with digital elements in a timely manner, the notified CSIRTs designated as coordinators may provide such information to the users when considered to be proportionate and necessary for preventing or mitigating the impact of that vulnerability or incident.</p>
+</li>
+<li>
+<p>By 11 December 2025, the Commission shall adopt delegated acts in accordance with Article 61 of this Regulation to supplement this Regulation by specifying the terms and conditions for applying the cybersecurity-related grounds in relation to delaying the dissemination of notifications as referred to in Article 16(2) of this Regulation. The Commission shall cooperate with the CSIRTs network established pursuant to Article 15 of Directive (EU) 2022/2555 and ENISA in preparing the draft delegated acts.</p>
+</li>
+<li>
+<p>The Commission may, by means of implementing acts, specify further the format and procedures of the notifications referred to in this Article as well as in Articles 15 and 16. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 62(2). The Commission shall cooperate with the CSIRTs network and ENISA in preparing those draft implementing acts.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Article 15</p>
+</div>
+<div class="paragraph">
+<p>Voluntary reporting</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Manufacturers as well as other natural or legal persons may notify any vulnerability contained in a product with digital elements as well as cyber threats that could affect the risk profile of a product with digital elements on a voluntary basis to a CSIRT designated as coordinator or ENISA.</p>
+</li>
+<li>
+<p>Manufacturers as well as other natural or legal persons may notify any incident having an impact on the security of the product with digital elements as well as near misses that could have resulted in such an incident on a voluntary basis to a CSIRT designated as coordinator or ENISA.</p>
+</li>
+<li>
+<p>The CSIRT designated as coordinator or ENISA shall process the notifications referred to in paragraphs 1 and 2 of this Article in accordance with the procedure laid down in Article 16.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The CSIRT designated as coordinator may prioritise the processing of mandatory notifications over voluntary notifications.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Where a natural or legal person other than the manufacturer notifies an actively exploited vulnerability or a severe incident having an impact on the security of a product with digital elements in accordance with paragraph 1 or 2, the CSIRT designated as coordinator shall without undue delay inform the manufacturer.</p>
+</li>
+<li>
+<p>The CSIRTs designated as coordinators as well as ENISA shall ensure the confidentiality and appropriate protection of the information provided by a notifying natural or legal person. Without prejudice to the prevention, investigation, detection and prosecution of criminal offences, voluntary reporting shall not result in the imposition of any additional obligations upon a notifying natural or legal person to which it would not have been subject had it not submitted the notification.
+9.1.1. 1.2.2               Market Surveillance</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>9.1.2. 1.2.3               Thoughts on Composition and Dependencies</p>
+</div>
+<div class="paragraph">
+<p>LikeBe the first to like this</p>
+</div>
+<div class="paragraph">
+<p>Software which is a pure service offer independent of infrastructure of the user, i.e. I/P/SaaS without a local client, is not in scope of the CRA.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_usage">4. Usage</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This Technical Guideline is intended to be used for a self-assessment by
+the manufacturer or by a third party on behalf of the manufacturer. The
+following explanations and assessment procedures have to be taken into
+account when performing the assessment.</p>
+</div>
+<div class="sect2">
+<h3 id="_target_of_evaluation_toe">4.1. Target of Evaluation (TOE)</h3>
+<div class="paragraph">
+<p>The conformity assessment is performed on a single instance of the product (with digital elements), the Target of Evaluation (TOE). The TOE
+includes all parts of the product and their remote data processing solutions, which are part of the product at the time of assessment.</p>
+</div>
+<div class="paragraph">
+<p>For the use of this guideline the following generic architecture of a PwDE is used. The architecture contains the hardware and/or software components of the PwDE placed on the market according to article 2 number 1 CRA. These "placed components" are distributed and given under the control of a user different from the manufacturer. This generally entails hardware products/devices as well as software products intended to be used on the infrastructure under the control a user as well as their components. This only includes components integrated by the manufacturer, additional components integrated by the user are not part of the PwDE and have to be handled separately by the respective manufacturer.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/GenericArchitecture.png" alt="GenericArchitecture">
+</div>
+</div>
+<div class="paragraph">
+<p>The PwDe also includes "software or hardware components being placed on the market separately". This way additional Software for the PwDE not directly included in the PwDE can be handled as component of the PwDE or as a separate PwDE, as this "companion" software might be distributed independent of the PwDE.</p>
+</div>
+<div class="paragraph">
+<p>‘remote data processing’ means data processing at a distance for which the software is designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions;</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Note: The separation of components into different PwDEs does not have an impact on the appropriate security measures but might have an heavy impact on the applicability of standards and the categorization into the product categories default, important 1/2 or critical. This topic is out of scope of this technical guideline.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Besides the central software and hardware components, the PwDE also includes remote data processing solutions (RPDS) designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions (CRA Article 2 Number 1 + 2 ).</p>
+</div>
+<div class="paragraph">
+<p>According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission.  For the meantime this technical guideline will assume that every software designed and developed by or on behalf of the manufacturer, which is not placed on the market but provides a function used by the "placed components" are "RDPS component" of the PwDE. Development also includes the customization of third-party software and implementation of new features used by the PwDE. The act of configurating a third-party software is not regarded as development.</p>
+</div>
+<div class="paragraph">
+<p>This includes software designed and developed by the manufacturer required for essential functionalities of the PwDE as well as services for other PwDE functionalities without importance for the user, like telemetry or advertisement, as these non-essential functions might also pose a risk to the PwDE.</p>
+</div>
+<div class="paragraph">
+<p>Placed components and RPDS components are both regarded as components of the PwDE, but will be handled separately on occasion as not all obligations of the CRA can be feasible implemented for RPDS components.</p>
+</div>
+<div class="paragraph">
+<p>The infrastructure of an RDPS component, i.e. the hardware, third-party software and organisational measures required to operate the RDPS component, are not part of the PwDE. Nevertheless the manufacturer is responsible for the RPDS component and has to ensure secure operations by providing the necessary infrastructure.</p>
+</div>
+<div class="paragraph">
+<p>Also other services of the manufacturer not directly associated with the PwDE may be included as an RDPS in order to handle the risks appropriately. This also includes edge cases like a manufacturers website providing software updates for manual installation by the user, as the website is not directly providing a function for the placed components of the PwDE. In this case the update section of the website can be included in the PwDE to establish the security function of secure updates, otherwise the security of updates has to be handled by the PwDE alone.</p>
+</div>
+<div class="paragraph">
+<p>The PwDEs can depend on other third-party components integrated by the user or an infrastructure provided by the user. Although these dependencies are not part of the PwDE, the associated risks still have to be taken into account when performing the risk assessment if they integration by the user is within intended purpose or foreseeable use of the PwDE.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_time_of_assessment">4.2. Time of assessment</h3>
+<div class="paragraph">
+<p>As it cannot be avoided that the TOE is modified to an insecure state by
+the user, only the state after the initial configuration following the
+recommendations in the user&#8217;s manual and (potentially) update to the
+newest version are relevant for the assessment. This state can be
+achieved by executing the following steps:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Obtaining a new product or resetting the product to its original
+state, e.g. factory reset or new installation.</p>
+</li>
+<li>
+<p>Start up of the product and initial setup following the
+recommendations in the user&#8217;s manual.</p>
+</li>
+<li>
+<p>Preforming an update to the newest software version, if not
+performed during the initial setup.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_requirement_structure">4.3. Requirement structure</h3>
+<div class="paragraph">
+<p>Each requirement consists of the following parts:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Input (Activity only):</strong> Expected input for manufacturer
+activities</p>
+</li>
+<li>
+<p><strong>Risk scenario (Optional):</strong> Risk-based scenario under which the
+requirement is applicable</p>
+</li>
+<li>
+<p><strong>Requirement:</strong> has to be met by the TOE. Those
+statements can be recommended or mandatory, as indicated by the
+corresponding modal verbs MUST and SHOULD.</p>
+</li>
+<li>
+<p><strong>Output (Activity only):</strong> Expected output for manufacturer
+activities</p>
+</li>
+<li>
+<p><strong>Assessment criteria (Optional):</strong> Units and criteria that need to
+be applied to perform the assessment for this Technical Guideline.
+Depending on the associated risks several assessment criteria might
+be provided.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_assessment_procedure">4.4. Assessment Procedure</h3>
+<div class="paragraph">
+<p>This section specifies an assessment procedure on how to assess that the security requirements and recommendations stated in this Technical Guideline are met. For reproducibility and consistency every requirement has to be documented by the evaluator according to section TODO_REF.</p>
+</div>
+<div class="paragraph">
+<p>The evaluator has to differentiate between these types of requirements:</p>
+</div>
+<div class="paragraph">
+<p><strong>Activities</strong>: Activities consists of an activity requirement as well as input and an output. Activities are fullfilled (PASS) if the action stated in the requirement is performed by the manufacturer and the required output is produced.</p>
+</div>
+<div class="paragraph">
+<p><strong>(Technical) Controls:</strong>  Controls are fullfilled (PASS) if the requirement is met by the PwDE. Generally the requirement should be clear enough for evaluation, if not the requirement will be supplemented by additional assessment crtieria which have to be used for assessing the requirement.</p>
+</div>
+<div class="paragraph">
+<p><strong>Risk-based (Technical) Controls:</strong> Risk-based controls consists of one or more risk-scenarios, a requirement and optiona assessment criterias. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fullfilled (PASS) if the requirement is met by the PwDE or part thereof affected by the risk (see TODO_REF). Generally the requirement should be clear enough for evaluation, if not the requirement will be supplemented by additional assessment crtieria which have to be used for assessing the requirement.</p>
+</div>
+<div class="paragraph">
+<p><strong>(Documentation) Artifacts:</strong>  Artifacts are the result of processes in the context of the PwDE but not direct part of the PwDE, mostly documentation. The artifact requirement is fulfilled (PASS) if the manufacturer provides the described artifact in the described manner for internal, external or public consumption. The assessment of artifacts does not include the assessment of the underlying process.</p>
+</div>
+<div class="paragraph">
+<p>The assessment is preferably integrated into the development processes and continuous quality assurance processes, if possible in an automated matter.</p>
+</div>
+<div class="paragraph">
+<p>The overall verdict "PASS" is given if all mandatory (MUST) requirements are marked as "PASS" or "N/A", otherwise "FAIL".</p>
+</div>
+<div class="paragraph">
+<p>The assessment step might include one of the following terms, which have to be interpreted by the evaluator:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>(Generally acknowledged) state of the art</strong> refers to the current and generally acknowledged best practices within a specific field for a specific use case. This does
+generally not require the usage of the latest technology, but rather the usage of well-known and established technologies, methods and processes appropirate for a specific use case. If necessary examples or criteria for state of the art will be given.</p>
+</li>
+<li>
+<p><strong>State of the art cryptography</strong> follows common and well-known cryptographic recommendations e.g. BSI TR-02102, SOG-IS Agreed Cryptographic Mechanisms or comparable
+standards meeting the requirements of ISO 18033-1 Annex A. A cryptographic mechanism can be considered state of the art if it is suitable for the corresponding use case and no feasible attack with current readily available technology is known.</p>
+</li>
+<li>
+<p><strong>Provide and publish</strong>: If something must be documented, this means that the manufacturer possesses a record which is not necessarily available for third-parties. Providing
+means granting access to a document for a specific third-party, e.g. the user of the PwDE. Publish means that something is documented and available for free and public access.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_risk_based_approach">5. Risk-based Approach</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_relevance_of_cybersecurity_risks">5.1. Relevance of (Cybersecurity) Risks</h3>
+<div class="paragraph">
+<p>According to Article 13 and Annex I Part 1 manufacturers shall ensure
+that their products are designed, developed and produced according to
+the essential cybersecurity requirements set out in Part I of Annex I in
+such a way that they ensure an appropriate level of cybersecurity based
+on the risks. For this manufacturers shall undertake an assessment of
+the (cybersecurity) risks associated with a PwDE and take the outcome of
+that assessment into account during the planning, design, development,
+production, delivery and maintenance phases of the product with digital
+elements with a view to minimising cybersecurity risks by preventing
+incidents and minimising (cybersecurity) their impact.</p>
+</div>
+<div class="paragraph">
+<p>This approach is necessary to establish a appropriate level of cyber
+security for the broad spectrum of products covered by the CRA and to
+enable the manufacturer to exercise due diligence during the complete
+product lifecycles with the actions and processes fitting for its
+specific use case.</p>
+</div>
+<div class="paragraph">
+<p>Risk Assessment is widely used in different use cases as every decision
+has an inherent risk. For the sope of this document the term \"risk\" is
+always used in the context of cybersecurity with the goal to reduce the
+risk to the PwDE, the user and the environment/network of the PwDE to an
+acceptable level. The term \"minimising\" as stated in the legislation
+will not be used, as it is generally not the goal to reduce the
+associated risk to a minimum as that is generally not feasible and not
+necessary to handle risks in an appropriate manner.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_explanation_on_risk_terms">5.2. Explanation on Risk-Terms</h3>
+<div class="paragraph">
+<p>For the risk assessment the terms asset, (cybersecurity) threat,
+(cybersecurity) risk and (cybersecurity) incident will be used.</p>
+</div>
+<div class="paragraph">
+<p>Asset: An assets is everything with value that is protected, created,
+processed, stored or otherwise influenced by the PwDE. This can be data,
+network, <strong>physical or other assets</strong> as well as the PwDE itself.</p>
+</div>
+<div class="paragraph">
+<p>(Cybersecurity) Incident: According to Article 3 an 'incident' \"is any
+event having an actual adverse effect on the security of network and
+information systems\". Following this a (cybersecurity) incident is a
+single cybersecurity related event with an adverse affect on the
+security of assets of the PwDE.</p>
+</div>
+<div class="paragraph">
+<p>(Cybersecurity) Threat: According to Article 3 a threat is \"Any
+potential circumstance, event or action that could damage, disrupt or
+otherwise adversely impact network and information systems, the users of
+such systems and other person\". A threat does only conclude that there
+is a potential for an incident and does not include the likelihood and
+potential impact of the threat. This abstraction is necessary as an
+incident can only be handled after it occurred, in contrast a threat can
+be used for evaluating potential cybersecurity measures to prevent,
+detect and correct incidents.</p>
+</div>
+<div class="paragraph">
+<p>(Cybersecurity) Risk: According to Article 3 a cybersecurity risk \"is
+the potential for loss or disruption caused by an incident and is to be
+expressed as a combination of the magnitude of such loss or disruption
+and the likelihood of occurrence of the incident\". Adding the
+statements of likelihood and impact (magnitude of such loss or
+disruption) to a threat, makes it possible to plan appropriate security
+measures to prevent, detect and correct incidents and to prioritize
+their implementation.</p>
+</div>
+<div class="paragraph">
+<p>As this technical guideline will only handle risks related to
+cybersecurity, the term cybersecurity will not be explicitly stated
+anymore in conjunction with incident, threat and risk.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_tailoring_of_the_risk_based_approach">5.3. Tailoring of the risk-based approach</h3>
+<div class="paragraph">
+<p>The appropriate handling of risks is highly specific to the type of PwDE
+and its <strong>intended purpose and foreseeable use</strong>. The risk handling in
+this technical guideline is based on the ISO 31000 and constitute a
+general set of activities common to risk-based approaches, which can be
+used for every kind of PwDE. To simplify the risk handling for a
+specific use case and to ease the implementation into existing processes
+the activities as well as the input and output can generally be
+customized, as long as it meets the general aspects and requirements set
+out in this document. The practice of customization to a specific use
+case is called \"tailoring\" and will be indicated throughout this
+document if encouraged.</p>
+</div>
+<div class="paragraph">
+<p>It is generally advisable to use well known standards and frameworks for the tailoring of the risk based approach to incorporate existing sectorial knowledge about existing product specific risks and their appropriate treatment.</p>
+</div>
+<div class="paragraph">
+<p>This guideline can be used standalone or in conjunction with other sector specific standards using the general activities laid out in <a href="#risk-handling">[risk-handling]</a> and a specific approach to select controls using a <a href="#working-with-scopable-control-sets">risk-based controls</a></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_risk_handling">5.4. Risk Handling</h3>
+<div class="paragraph">
+<p>The minimal risk handling activities as shown in figure TODO_REF consists of the risk assessment consisting of identification, analysis and evaluation of potential risks and the risk treatment to reduce risks to an acceptable level. Both activities are based on a risk context which describes the PwDE as well as criteria for the analysis and evaluation of risks.</p>
+</div>
+<div class="paragraph">
+<p>The ISO 31000 uses the term risk management which also includes the activities "communication and consultation" for communicating and
+coordination risks with stakeholders, "review and monitoring" for reviewing the existing risks assessment and reacting to new risks as
+well as "recording and reporting" for the documentation of risks. Those activities are also partially included in the manufacturers
+obligations of updating the risk assessment and reporting risks and will be described separately, if needed.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/RiskHandlingOverview.png" alt="RiskHandlingOverview">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_risk_handling_as_a_process">5.5. Risk Handling as a Process</h3>
+<div class="paragraph">
+<p>Risk handling processes are individual based on the specific organisational needs. Generally there are some aspect to consider:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Risk handling is iterative: It is not possible to handle all relevant risks in one go, as even with the most rigorous risk assessment there will still be risks not evaluated before as reality is complex and external factors can often change. Thus it is more important to stay flexible than to be perfect by implementing usable and structured processes able to react to change and uncertainty.</p>
+</li>
+<li>
+<p>Risk handling is multilayered: Risk handling is part of the every part of a PwDEs lifecycle with different layers of granularity, based on the relevant stakeholders from governance, design, development, production and operations. This multilayered approach will ensure an appropriate stakeholder engagement as well as multiple viewpoints necessary to get a good result. This guideline will stay on a level of granularity fit for product design as it is intended to be a help technical experts preparing for the CRA while simultaneously giving them the freedom for specific implementations.</p>
+</li>
+<li>
+<p>Risk handling is communication: The key to successful risk handling is communication as everyone involved in the PwDE is able to contribute with valuable insights and information necessary to handle risks appropriately. Thus it is important to be transparent on risks and communicate them with the relevant stakeholders within an organisation.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_risk_context">5.6. Risk Context</h3>
+<div class="paragraph">
+<p>The risk context contains all information necessary to perform the risk
+assessment. The risk context is highly individual for the specific
+product with digital elements and consists of the following components:</p>
+</div>
+<div class="sect3">
+<h4 id="_intended_purpose_and_foreseeable_use">5.6.1. Intended purpose and foreseeable use</h4>
+<div class="paragraph">
+<p>Risks which only impact the manufacturer, i.e. costs of necessary
+cybersecurity measures or the impact of cybersecurity measures on
+potential business opportunities, are generally not considered and are
+up to the manufacturer.</p>
+</div>
+<div class="paragraph">
+<p>To assess the scope of the risk assessment it's necessary to define
+the context of the PwDE in regards to cybersecurity. Based on Article 6
+Products with digital elements shall be made available on the market
+only where they meet the essential cybersecurity requirements set out in
+Part I of Annex I, provided that they are properly installed,
+maintained, used for their intended purpose or under conditions which
+can reasonably be foreseen, and, where applicable, the necessary
+security updates have been installed; and the processes put in place by
+the manufacturer comply with the essential cybersecurity requirements
+set out in Part I of Annex I.</p>
+</div>
+<div class="paragraph">
+<p>This means that the manufacturer can assume that their products are used
+for their intended purpose or other use cases that can be reasonably
+foreseen. 'reasonably foreseeable use' means use that is not necessarily
+the intended purpose supplied by the manufacturer, but which is likely
+to result from reasonably foreseeable human behaviour or technical
+operations or interactions.</p>
+</div>
+<div class="paragraph">
+<p>The CRA also addresses reasonable foreseeable misuse, which is in
+general not part of the risk assessment but has to be documented
+according to REQ_UD TODO REF if it pose a significant security risk.
+'reasonably foreseeable misuse' means the use of a product with digital
+elements in a way that is not in accordance with its intended purpose,
+but which may result from reasonably foreseeable human behaviour or
+interaction with other systems. Intentionally malicious or detrimental
+actions by the users, which deliberately endanger the security of the
+PwDE or other systems, e.g. jailbreaking of a device or intentionally
+configuring a product to be insecure are generally not part of intended
+purpose or foreseeable use.</p>
+</div>
+<div class="paragraph">
+<p>Based on this assumption the manufacturer can establish his risk
+assessment based on the intended purpose of the product as well as the
+reasonable foreseeable use. Following article 13 number 3 this includes
+among other things</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The functionality of the product required to serve the intended purpose</p>
+</li>
+<li>
+<p>The potential degrees of freedom which will enable the use for
+a reasonable forseeable use not included in the intended purpose</p>
+</li>
+<li>
+<p>The (operational) environment in which the product will be used  (indoor or outside, private or office environment or other)</p>
+</li>
+<li>
+<p>The intended target user and usage scenarios ( layman or professional users, single or multi user or other)</p>
+</li>
+<li>
+<p>Length of time the product is expected to be in use</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_product_architecture">5.6.2. Product architecture</h4>
+<div class="paragraph">
+<p>Besides the intended purpose and foreseeable use a product architecture
+is also necessary to perform an effective risk assessment. The
+architecture is a high level technical description of the product and
+should include:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The connective capabilites of the PwDE ( WAN, Bluetooth, WLAN or other )</p>
+</li>
+<li>
+<p>The (potential) relation and communication of the PwDE with its remote data processing solutions</p>
+</li>
+<li>
+<p>The (potential) relation and communication to other PwDE</p>
+</li>
+<li>
+<p>The boundaries of the PwDE</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Generally the risk context also includes the boundaries of the assessed PwDE as the risk assessment and especially the risk treatment can often
+only be sufficiently performed for products or components under the responsibility of the manufacturer. Risks associated with components
+outside of the PwDE might have to be handle by other entities. This is generally no problem for components in scope of the CRA as they are
+required to be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks for the
+intended purpose.</p>
+</div>
+<div class="paragraph">
+<p>The manufacturer is generally responsible for third-party components integrated by the manufacturer itself and has to exercise due diligence according to CRA Article 13 Part 5. How to handle risks relating third-party components integrated by the manufacturer will be discussed in risk treatment (TODO_REF).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_decision_criteria">5.6.3. Decision Criteria</h4>
+<div class="paragraph">
+<p>The risk assessment aims to identify risks which have to be treated. The decision if a risk has to be treated depends on the potential impact of
+the risk and other factors. To establish a comprehensible and consistent assessment the factors and criteria used for decision making have to be
+established as part of the risk context.</p>
+</div>
+<div class="paragraph">
+<p>It is generally advisable to use existing specific standards based on existing sectorial knowledge and best practices.</p>
+</div>
+<div class="paragraph">
+<p>For the risk assessment described in this document three types of criteria will be used:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Impact criteria contain information on types of assets and the expected base impact of an incident, based on the type of affected asset and the loss of confidentiality, integrity and availability. The base impact can be raised depending the duration of the incident, the affected number of assets or on other factors.</p>
+</li>
+<li>
+<p>Likelihood criteria contain information on the estimated likelihood of an incident, based on existing compensation provided by the context of the product.</p>
+</li>
+<li>
+<p>Acceptance criteria define which risks are acceptable, based on the potential impact and likelihood of the risk.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A strategy on using these decision criteria as well as an initial set will be provided in TODO_REF and can be tailored by the manufacturer for his specific use case based on its specific processes.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_req_ra_1_risk_assessment">5.7. REQ_RA 1 Risk Assessment</h3>
+<div class="paragraph">
+<p>Based on the context of the PwDE it is possible to identify and analyse potential cyber security risks to the PwDE. The following requirements
+are a general approach based on the ISO 31000 scoped for the purpose of assessing the cyber security risk of a PwDE in general manner. Risk
+assessment consists of risk identification, risk analysis and risk evaluation.</p>
+</div>
+<div class="sect3">
+<h4 id="_req_ra_1_1_risk_identification">5.7.1. REQ_RA 1.1 Risk Identification</h4>
+<div class="sect4">
+<h5 id="_req_ra_1_1_1_asset_identification">REQ_RA 1.1.1 Asset identification</h5>
+<div class="sect5">
+<h6 id="_general">General</h6>
+<div class="paragraph">
+<p>To identify potential risks to a product is is necessary to identify the
+assets of the PwDE potentially affected by the realization of a risk.
+Assets are everything worth protecting.</p>
+</div>
+<div class="paragraph">
+<p>This includes among others:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The PwDE, its components and its functions</p>
+</li>
+<li>
+<p>Data assets collected, stored or otherwise processed by the PwDE</p>
+</li>
+<li>
+<p>Assets protected or influenced by the PwDE, including other PwDEs, financial or physical assets as well as health and safety.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To keep the list of identified assets manageable it is advisable to group assets into categories based on the usecase and general type of
+asset based on an asset catalogue. The list of assets in the impact criteria (TODO_REF) may be used as a base for the asset management.</p>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_input">Input</h6>
+<div class="ulist">
+<ul>
+<li>
+<p>Functionality of the product with digital elemnts based on the intended purpose and reasonable forseeable use</p>
+</li>
+<li>
+<p>Recommended: Catalogue of common assets and asset categories</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_requirement">Requirement</h6>
+<div class="paragraph">
+<p>The manufacturer MUST identify the assets collected, stored, processed,
+protected or otherwise influenced by the PwDE.</p>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_output">Output</h6>
+<div class="paragraph">
+<p>(Categorized) List of Assets of the PwDE</p>
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_req_ra_1_1_2_threat_modelling">REQ_RA 1.1.2 Threat Modelling</h5>
+<div class="sect5">
+<h6 id="_general_2">General</h6>
+<div class="paragraph">
+<p>It is possible to identify the potential risks to the PwDE resulting
+from cyber threats to the previously identified assets.</p>
+</div>
+<div class="paragraph">
+<p>This includes all threats with potential adverse impact to the assets of
+the PwDE. This is independent of the likeliness or impact of an incident
+resulting from the cyber threat as this will be considered when the to
+be identified cyber risk are analysed and evaluated. Generally cyber
+threats are dependent on the intended purpose and reasonable foreseeable
+use of the PwDE without regards to a specific threat actor.</p>
+</div>
+<div class="paragraph">
+<p>It is generally advisable to use a structured approach for threat
+identification based on an existing threat catalogue.</p>
+</div>
+<div class="paragraph">
+<p>As threats can affect different components of PwDE and there relations
+the threat identification can be supplemented by a data flow model for
+easier location of the affected components of the PwDE.</p>
+</div>
+<div class="paragraph">
+<p>If components or RDPS of the PwDE are reused for other PwDEs, e.g. a companion app used for multiple IoT devices or a RDPS of the
+manufacturer used for multiple PwDE it is generally advisable to split threat modelling and the consequent risk assessment into components for
+easier reuse. This way the risk handling for a common component can be done in one place and only has to be updated for each new related
+product if necessary.</p>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_input_2">Input</h6>
+<div class="ulist">
+<ul>
+<li>
+<p>Intended purpose and reasonable foreseeable use</p>
+</li>
+<li>
+<p>Product architecture</p>
+</li>
+<li>
+<p>List of assets</p>
+</li>
+<li>
+<p>(Optional: Threat catalogue)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_requirement_2">Requirement</h6>
+<div class="ulist">
+<ul>
+<li>
+<p>The manufacturer MUST identify the threats to the assets and the potentially affected components of the PwDE.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_output_2">Output</h6>
+<div class="ulist">
+<ul>
+<li>
+<p>List of identified risks resulting from threats and potentially affected assets and components of the PwDE</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_req_ra_1_2">REQ_RA 1.2</h5>
+<div class="sect5">
+<h6 id="_general_3">General</h6>
+<div class="paragraph">
+<p>The Analysis of an identified risks is necessary for the evaluation of the risk and includes the magnitude of the loss or disruption caused by
+an incident (impact) and the likelihood of occurrence of the incident.</p>
+</div>
+<div class="paragraph">
+<p>The impact is primarily defined through the value of the affected assets as an incident with a negative influence on an important asset
+has a higher impact than a incident affecting assets of lower importance. The impact can be determined based on impact criteria
+for the affected assets and additional amplifying factors, which can include the amount of affected assets and the duration of the
+adverse effect. Generally the value and consequently the potential impact on an assets is dependent on the usage of the product and the
+interests of the involved stakeholders, as businesses might have other priorities as a consumer.</p>
+</div>
+<div class="paragraph">
+<p>The likelihood of an incident is influenced by several factors, which can include</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Attacker Motivation (Valueable assets raise the likelihood of an incident as there is a higher motivation for more qualified attackers)</p>
+</li>
+<li>
+<p>Communicative capabilities and communicative relations of the PwDE ( Depending on the communicative capabilities and functionality
+communication which can be accessed by external actors, the products
+might be more likely to experience an incident)</p>
+</li>
+<li>
+<p>Potential exposure of the PwDE through existing vulnerabilities</p>
+</li>
+<li>
+<p>Potential exposure of the PwDE through the operational environment</p>
+</li>
+<li>
+<p>Implemented or designed security controls</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Generally, determining the likelihood of risks requires existing specific experience as well as applicable statistics and threat intelligence. To keep the estimation of likelihood comprehensible appropriate likelihood criteria have to be established.</p>
+</div>
+<div class="paragraph">
+<p>If the impact or likelihood of an identified risk can not be assessed, because it depends on additional parameters, e.g. attacker potential,
+duration of the incident, number of affected products, the identified risk should be split into multiple risks depending on the parameters.
+This will result in additional identified risks extending the list generated in REQ_RA 1.1.2.*</p>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_rationale_on_impact_and_likelihood">Rationale on impact and likelihood</h6>
+<div class="paragraph">
+<p>The assessment of likelihood and impact can be performed using quantitative or qualitative methods or a mix of both. It is generally advisable to use sectorial appropriate methods for the risk analysis, fitting for the specific use case.</p>
+</div>
+<div class="paragraph">
+<p>Generally, the analysis of risks is subjective and based on the experience of the person performing the risk analysis. Additional
+information to qualify or quantify the impact or likelihood of a risk enhance the reliability of the risk analysis, but rise the complexity
+and effort required for the risk analysis. As it's generally not possible to completely, precisely and objectively assess the likelihood
+and impact of risks, the effort used for the risk analysis should be put into perspective to the effort of treating a potential risk.</p>
+</div>
+<div class="paragraph">
+<p>The result of the risk analysis is the decision, if a risk has to be treated - Yes or No. Consequently it might be more reliable and easier
+to handle a potential risk, instead of taking the effort to precisely assess the impact and likelihood.</p>
+</div>
+<div class="paragraph">
+<p>To support this statement and not give a false sense of numerical accuracy, this Technical does not use a quantitative approach. Instead a
+qualitative approach using parametrized risk scenarios will be used based on asset categories and environmental compensation (TODO_REF).</p>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_input_3">Input</h6>
+<div class="ulist">
+<ul>
+<li>
+<p>List of identified risks</p>
+</li>
+<li>
+<p>Likelihood of an incident based on likelihood criteria</p>
+</li>
+<li>
+<p>Impact of a potential incident based on impact criteria</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_requirement_3">Requirement</h6>
+<div class="paragraph">
+<p>The manufacturer MUST analyse the risks of the PwDE in regard to their
+likelihood and potential impact.</p>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_output_3">Output</h6>
+<div class="paragraph">
+<p>List of (analysed) risks including impact and likelihood</p>
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_req_ra_1_3">REQ_RA 1.3</h5>
+<div class="sect5">
+<h6 id="_general_4">General</h6>
+<div class="paragraph">
+<p>After the risk have been analysed, the manufacturer needs to evaluate if the analysed risks have to be treated or can be accepted. This activity relies on acceptance criteria containing rules for the acceptance of a risk. As with other decision criteria these can be general, sector, organisation or product specific.</p>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_rationale_on_acceptance">Rationale on Acceptance</h6>
+<div class="paragraph">
+<p>It is generally possible to include additional parameters in the acceptance criteria and to define risk acceptance levels for different use cases. It might be useful to establish risk acceptance levels for separate usage scenarios, e.g. consumer, business, government to handle multiple scenarios with one set of identified risk and for easier communication of the intended use of the product.</p>
+</div>
+<div class="paragraph">
+<p>This approach is not used in this guideline in order to keep the risk assessment flexible and generally applicable. Conceptually there is no difference as every additional parameter used to evaluate the risk acceptance can be reduced to impact and likelihood.</p>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_input_4">Input</h6>
+<div class="ulist">
+<ul>
+<li>
+<p>List of analysed risks</p>
+</li>
+<li>
+<p>Acceptance criteria</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_requirement_4">Requirement</h6>
+<div class="ulist">
+<ul>
+<li>
+<p>The manufacturer MUST evaluate the analysed risks of the PwDE
+against the acceptance criteria.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_output_4">Output</h6>
+<div class="ulist">
+<ul>
+<li>
+<p>List of (evaluated risk), which have to be treated or have been accepted</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_req_ra_2_risk_treatment">5.8. REQ_RA 2 Risk Treatment</h3>
+<div class="paragraph">
+<p>Risks which a not accepted have to be treated. Treatment does not entail
+the complete eradication of a risk, as that is generally not possible.
+The goal of the treatment is to reduce the impact or likelihood of a
+risk to an acceptable level by implementing appropriate security
+measures based on the essential requirements of Annex I Part I.</p>
+</div>
+<div class="paragraph">
+<p>The first essential requirement Part I Number 1 of Annex I states that
+\"products with digital elements shall be designed, developed and
+produced in such a way that they ensure an appropriate level of
+cybersecurity based on the risks\". This entails that an appropriate
+risk treatment based on the risk is a required part of the product
+design. If the product design is properly implemented it will result in
+a secure development and production.</p>
+</div>
+<div class="paragraph">
+<p>The treatment of risks is in the responsibility of the manufacturer and
+up to the process and used standard of the manufacturer. This document
+will define a strategy for selecting requirements and appropriate
+controls later on, which can be combined with existing standards and
+processes.</p>
+</div>
+<div class="sect3">
+<h4 id="_req_ra_2_1">5.8.1. REQ_RA 2.1</h4>
+<div class="sect4">
+<h5 id="_general_5">General</h5>
+<div class="paragraph">
+<p>The manufacturer has to meet the applicable requirements of Annex I Part I 2 on the basis of the cybersecurity risk assessment. This requires an initial selection of the corresponding requirements based on the risks to be treated. If a risk can not be effectively treated by the manufacturer on his one, risk sharing can be used.</p>
+</div>
+<div class="paragraph">
+<p>Generally, the risk treatment can initially be performed independent of the essential cybersecurity requirements set out in Annex I Part I 2 as a product has to ensure an appropriate level of cybersecurity based on the risks according to Annex I Part I 1. Nevertheless the PwDE has to fulfil the applicable essential requirements to be compliant with the CRA.</p>
+</div>
+<div class="paragraph">
+<p>A specific way to select the appropriate controls used in this guideline will be discussed in [Working with scopable control sets](=working-with-scopeable-control-sets)</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_input_5">Input</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>List of evaluated risk, which have to be treated</p>
+</li>
+<li>
+<p>Essential cybersecurity requirements of Annex I Part I</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_requirement_5">Requirement</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>The manufacturer MUST select applicable essential cybersecurity requirements of Annex I Part I and corresponding appropriate controls to treat the evaluated risks and to reduce them to an acceptable risk and include the selected controls in the design of the product.</p>
+</li>
+<li>
+<p>If the manufacturer is not able to effectively lower a risk on his own he MAY also share selected risks with the manufacturer of an integrated component, the provider of a third-party RDPS or the user to reduce the risk to a acceptable level</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_output_5">Output</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>List of selected controls and associated risks to be included in the design of the product</p>
+</li>
+<li>
+<p>List of selected risks to share</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_req_ra_2_2">5.8.2. REQ_RA 2.2</h4>
+<div class="sect4">
+<h5 id="_general_6">General</h5>
+<div class="paragraph">
+<p>If the manufacturer is not able to effectively lower the risk on his own he can use risk sharing to reduce the risk to a acceptable level. The term risk transfer can be used synonymously, but will be avoided as it is generally not possible to transfer a risk completely to a third-party.</p>
+</div>
+<div class="paragraph">
+<p>At a minimum the manufacturer is required to exercise and demonstrate due diligence when integrating third party software or hardware components into the PwDE according to CRA Article 13 Part 5. Due diligence includes ensuring that the integrated product is fit for purpose as well as integrating the component with regard to the intended purpose and foreseeable use of the PwDE.</p>
+</div>
+<div class="paragraph">
+<p>Generally there a several way to share risk, depending on the other party:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Sharing through compliance (with CRA): If the third-party component is subject to the CRA, the manufacturer can share risks if the intended purpose and foreseeable use as well as the associated handled risks of the component are sufficient for the integration in the PwDE. Other legislation with regard to cyber security, may also be suitable for risk sharing.</p>
+</li>
+<li>
+<p>Sharing through contract: If no regulation ensures that the shared risk are handled by the other party, the manufacturer can enforce the appropriate handling of risks by establishing a contract with the third-party manufacturer of the component or provider of the RDPS to meet the requirements of the CRA. This approach can be combined with existing contractual frameworks like service level agreements, underpinning contracts or data processing agreements.</p>
+</li>
+<li>
+<p>Sharing through guidance: Risks can also be shared with the user by providing sufficient guidance for setting up and maintaining the product. In this case the manufacturer has to take into account the capabilities of the user and the infrastructure of the user. This can only be done if the shared risk meets the foreseeable expectations of the user, as the user is neither legally nor contractually obliged to share the risk. A common expectation for the end consumer context is that the PwDE is secure by default and the secure configuration and operation of the PwDE needs minimal user interaction. For other cases assuming a professional integrator or administrator more risks might be transferred if within the expectation of the user. This also includes providing PwDEs for integration in other PwDEs*</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>It is also be possible to extend risk sharing through several steps of the supply chain, e.g. if the product integrates a third-party software using a third party RDPS which has to be explicitly enabled and agreed upon by the user in the third-party software, the manufacturer of the third-party application is able to perform risk-sharing directly with the user independent of the integrating manufacturer. This way the integrating manufacturer has to exercise due diligence when integrating the third-party software, but the usage of the third-party RDPS is purely between the user and the provider of the third-party application.</p>
+</div>
+<div class="paragraph">
+<p>Financial risk sharing in the context of an insurance for cyber security related incident can also be additionally applied, but is generally not a valid approach to meet cyber security requirements.</p>
+</div>
+<div class="paragraph">
+<p>Note: The sharing of risks with free open source software (FOSS) is uncommon, as these software projects often neither have the capacity,
+resources and legal obligations to meet the requirements of the CRA. If the manufacturer is not able to treat the risk in relation to a FOSS
+component appropriately, he may rely on a third party acting as an open-source software steward providing (payed) support for the
+component. This will benefit the development of FOSS and can be a way to make FOSS viable for commercial usage*</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_input_6">Input</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>List of selected risks to share</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_requirement_6">Requirement</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>If sharing risks with a third-party component, the manufacturer MUST exercise due diligence by ensuring that the manufacturer of the integrated component is legally obliged, contractually required or otherwise able and willing to treat the risk accordingly.</p>
+</li>
+<li>
+<p>If sharing the risk with the user, the manufacturer MUST provide appropriate guidance documenting the obligations of the user. See user documentation TODO_REF</p>
+</li>
+<li>
+<p>If sharing the risk with the user, the manufacturer MUST NOT share risks with the user which not meet the foreseeable expectations of the user.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_output_6">Output</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>List of shared risks including the actions taken by the manufacturer to exercise due diligence</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_req_ra_2_3">5.8.3. REQ_RA 2.3</h4>
+<div class="sect4">
+<h5 id="_general_7">General</h5>
+<div class="paragraph">
+<p>The selected controls which were incorporated into the product design have to be implemented accordingly to be effective. This includes all
+measures necessary to perform the development and production according to the design of the product as well as the verification that the design
+is effective against the assessed risks and the implementation correct according to specification. The verification is part of the conformity
+assessment required for the CRA and depends on the used module (TODO_REF) and the associated risk of the implemented control.</p>
+</div>
+<div class="paragraph">
+<p>The verification of effectiveness should at least be done on a
+conceptual level supported by a development process showing that the
+manufacturer develops and produces the PwDE correctly following the
+design. Generally higher risks might require additional or in depth
+verification.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_input_7">Input</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>List of selected controls and associated risks to be included in the design of the PwDE</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_requirement_7">Requirement</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>The manufacturer MUST implement the selected controls and verify their effectiveness and correctness, in accordance with the associated risk.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_output_7">Output</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>List of implemented controls and performed verification</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_req_ra_3_documentation_of_the_risk_assessment">5.9. REQ_RA 3 Documentation of the risk assessment</h3>
+<div class="sect3">
+<h4 id="_general_8">5.9.1. General</h4>
+<div class="paragraph">
+<p>Following Article 13 Number 3 &amp; 4 the cybersecurity risk assessment
+shall be documented and included in the technical documentation required
+pursuant to Article 31 and Annex VII.</p>
+</div>
+<div class="paragraph">
+<p>Besides that, the documentation of the risk assessment is in the
+interest of the manufacturer as a well structured and comprehensive
+documentation can be reused as basis for an update of the risk
+assessment. The usage of tools or templates for the documentation of the
+risk assessment is advisable.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_input_8">5.9.2. Input</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Risk context</p>
+</li>
+<li>
+<p>Evaluated risks</p>
+</li>
+<li>
+<p>Shared risks</p>
+</li>
+<li>
+<p>Implemented controls</p>
+</li>
+<li>
+<p>Applicable essential requirements</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_requirement_8">5.9.3. Requirement</h4>
+<div class="paragraph">
+<p>The manufacturer MUST document the results of the risk assessment in a
+comprehensive manner. This includes the risk context, the evaluated
+risks including the corresponding implemented controls and shared risks
+as well as the applicable essential requirements.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_output_8">5.9.4. Output</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Documentation of the risk assessment</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_req_ra_4_update_risk_assessment">5.10. REQ_RA 4 Update Risk Assessment</h3>
+<div class="sect3">
+<h4 id="_general_9">5.10.1. General</h4>
+<div class="paragraph">
+<p>The cybersecurity risk assessment has to be updated as appropriate
+during a defined support period according to Article 13 Number 3. An
+update is appropriate every time the existing risk assessment gets
+deprecated by an external or internal change in the threat context. This
+is at least the case in the following events:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Update to the product with security implications</p>
+</li>
+<li>
+<p>New vulnerability becomes known</p>
+</li>
+<li>
+<p>New threat become known, e.g. new attack methods with potential
+impact on the product</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Additionally, as not all relevant events can be monitored in all cases
+it is generally advisable to update the risk assessment in regular
+intervals.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_input_9">5.10.2. Input</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Risk Assessment</p>
+</li>
+<li>
+<p>Optional: Event influencing the risk context</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_requirement_9">5.10.3. Requirement</h4>
+<div class="paragraph">
+<p>The manufacturer MUST update the risk assessment (TODO REF) when the risk context of the PwDE changes and treat new unaccepted risks accordingly.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_output_9">5.10.4. Output</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Updated risk assessment</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_decision_criteria_2">5.11. Decision Criteria</h3>
+<div class="sect3">
+<h4 id="_impact_criteria">5.11.1. Impact Criteria</h4>
+<div class="paragraph">
+<p>The impact of an incident is primarily dependent on the adversely affected assets. To estimate the potential impact of an incident the following
+scale will be used:</p>
+</div>
+<div class="paragraph">
+<p><strong>Impact:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>1 - Negligible consequences</p>
+</li>
+<li>
+<p>2 - Minor consequences</p>
+</li>
+<li>
+<p>3 - Moderate consequences</p>
+</li>
+<li>
+<p>4 - Major consequences</p>
+</li>
+<li>
+<p>5 - Catastrophic consequences</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The impact is estimated by selecting the base impact from the impact criteria in the following tables based on the affected assets and the type of loss in confidentiality, integrity and availability. The criteria can be tailored if needed.</p>
+</div>
+<div class="paragraph">
+<p>The base impact might not be representative based on the amount of affected Assets, in case of long time impact or other additional factors. In case an amplifier will be used in the context of this guideline a scenario/use case specific justification will be given.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Impact = BaseImpact + Amplifier</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This guideline differentiates between assets to be protected and security assets required to protect the assets. The impact of security assets is equal to the assets they protect, this will be implied by the impact "*".</p>
+</div>
+<div class="paragraph">
+<p><strong>Assets</strong></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Asset</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Confidentiality</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integrity</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Availability</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rationale</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PII.TechnicalNecessary</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Technical necessary PII is data necessary for network communication and authentication related to a person with minor impact on confidentiality, which can not be protected without loss of function. This includes IP addresses and other technical identifiers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PII.Generic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generic PII with moderate impact in confidentiality, e.g. names, addresses, pictures or other</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PII.Important</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PII with a major impact on the associated person in case of information disclosure. This includes financial and health data. Note: This does not entail data, which is mixed with generic PII and can not be identified as important.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Other.Telemetrics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Telemetrics containing no PII and no security relevant data have no relevant impact</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Other.Configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration containing no PII and no security relevant data might disturb the function of the PwDE if integrity is lost</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Functions.Essential</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Functions of the product which are required for its intended purpose and foreseeable use and whose availability has a moderate impact for the user</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Functions.NonEssential</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Functions of the product which might be part of the intended purpose and foreseeable use but whose availability have a negligible  impact for the user, e.g. advertisement, additional information on a video stream, AI generated hints or other</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Functions.Safety</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Functions of the product in relation to safety whose availability have a major impact on the user</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Functions.Network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Functions of the product in relation to the network might be tampered with and used to affect adjacent networks. The base impact is estimated as moderate but can be amplified if needed.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Security Assets</strong></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Asset</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Confidentiality</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integrity</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Availability</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rationale</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Security.Secrets</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Secrets (api-keys, passwords or other) are used for ensuring confidentiality and integrity of many security mechanisms and their impact is in direct relation to the protected assets. This also applies to availability as without secrets functionalities or access to assets can not be performed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Security.PrivateConfiguration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Security relevant configurations are used to ensure confidentiality and integrity and their impact is in direct relation to the protected assets. This also applies to availability as the security mechanisms might exhibit unwanted behaviour without configuration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Security.PublicConfiguration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Security relevant configuration, whose loss of confidentiality has no impact on the protected assets still needs to be protected in regard to integrity and availability. This includes e.g. server certificates or cypher suites for cryptographic negotiation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Security.Logs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Security relevant logs contain information which might disclose security relevant data in case of an incident or might be manipulated to hide an incident. A short term loss of availability is of minor concern. If the long term loss of availability of security relevant log data is a major concern, an amplifier can be used.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_likelihood_criteria">5.11.2. Likelihood Criteria</h4>
+<div class="paragraph">
+<p>To estimate the likelihood of an incident the following scale will be
+used:</p>
+</div>
+<div class="paragraph">
+<p><strong>Legend Likelihood:</strong></p>
+</div>
+<div class="paragraph">
+<p>1 - Risk scenario is highly unlikely to occur</p>
+</div>
+<div class="paragraph">
+<p>2 - Risk scenario is unlikely to occur</p>
+</div>
+<div class="paragraph">
+<p>3 - Risk scenario is somewhat likely to occur</p>
+</div>
+<div class="paragraph">
+<p>4 - Risk scenario is highly likely to occur</p>
+</div>
+<div class="paragraph">
+<p>5 - Risk scenario is almost certain to occur</p>
+</div>
+<div class="paragraph">
+<p>Generally, likelihood is highly dependent on the specific risk and
+should be supported with sector specific knowledge and threat
+intelligence.</p>
+</div>
+<div class="paragraph">
+<p>This guideline will use the a "environment" indicator for the likelihood of an incident based on the protection given by the expected operational environment of the PwDE or its components, lessening the likelihood of an incident.</p>
+</div>
+<div class="paragraph">
+<p>This approach can be used independent of a likelihood specific attacker profile, as this information is already included in the impact in so far that the a higher impact results in a higher likelihood of attacks with higher motivation and capability.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indicator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rationale</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Interface Restriction</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Restriction on interfaces decrease the likelihood for an attack. This indicator shows the maximal assumed accessibility of the PwDE.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Access Restriction</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Access restrictions have an impact on the number of potential attackers and the possible attack windows, lessening the likelihood of a successful attack.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User capabilities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unskilled users have a higher likelihood to handle the product incorrectly or are more vulnerable too social engineering attacks. This indicator is only used, if the treatment of a risk depends on a user.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Additional expectations for the operational environment can be included in this indicator for more specific scenarios.</p>
+</div>
+<div class="paragraph">
+<p>The environment indicator is estimated using the following formula:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>environment = round(1 +  interface restrictions * access restriction * user capability) * 4)]</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>using the interface restriction, access restriction and user
+capability factors as defined below.</p>
+</div>
+<div class="paragraph">
+<p><strong>Interface Restriction</strong></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Value</th>
+<th class="tableblock halign-left valign-top">Rationale</th>
+<th class="tableblock halign-left valign-top">Base</th>
+<th class="tableblock halign-left valign-top">Factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Physical</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The PwDE communicates internally and can be accessed by physical manipulation. In case of software products this entails a manipulation of the software</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Local</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The PwDE communicates via local interfaces or by using local software interfaces, e.g inter process communication</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">55%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Adjacent network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The PwDE communicates with an adjacent network, e.g. bluetooth, nfc, wifi or a local IP subnet.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">80%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The PwDE communicates with a remote network one or more network hoops away.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100%</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Access Restrictions</strong></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Value</th>
+<th class="tableblock halign-left valign-top">Rationale</th>
+<th class="tableblock halign-left valign-top">Base</th>
+<th class="tableblock halign-left valign-top">Factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Restricted</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The access to the PwDE is restricted, only a group of known people have access to the PwDE.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">42%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Public Restricted</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The window for an attack is generally limited.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">58%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Movable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The PwDE is movable and can be removed by an attacker. The window for an attack is generally limited, but can be extended by moving the object.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">81%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Non Restricted</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No particular access restriction, there is no limitation on potential attacker and attack window. This also applies if the local access is restricted, but the attack can be executed without local access.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100%</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>User Capability</strong></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rationale</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Base</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Factor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Non-user-related</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User Capabilities have no impact on the likelihood of an incident</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Skilled</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A skilled user, e.g. an IT professional, is not likely to exposed the product unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">58%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Instructed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is is not likely to exposed the product unnecessarily through insufficient handling and configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">81%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Layman</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A not particular skilled user, is likely to expose the product unnecessarily through insufficient handling and configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100%</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Note on mathematical interpretation:</strong></p>
+</div>
+<div class="paragraph">
+<p>As stated before the mathematical precise calculation of impact and
+especially likelihood is not particular feasible. The "calculated" likelihood in form of environment is just an indicator used to simplify risk the analysis and is not perfect. It is always possible to deviate from the calculated likelihood using a rationale based on experience and threat
+intelligence.</p>
+</div>
+<div class="paragraph">
+<p>Instead of the formula the environment indicator can also be expressed
+with a lookup table. This
+approach was not used as it will get increasingly confusing with
+additional parameters.</p>
+</div>
+<div class="paragraph">
+<p>The factors used for the formula are derived the following approach:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The fixed factors 1 and 4 are based on the number of the target
+scale 1 to 5.</p>
+</li>
+<li>
+<p>For every indicator a base is estimated using a value x&gt;=0 and x&#8656;1. The estimation is based on the experience and evaluation of risk scenarios.</p>
+</li>
+<li>
+<p>The factor is calculated based on estimated base
+percentages b and f =(number of factors)^2 following thew formula
+factor = Log_f( (b*(f-1))+1). This is done in order to compensate
+the multiplication used in the calculation of the risk indicator.</p>
+</li>
+<li>
+<p>The factor 1 has no effect on the calculation and can also be used
+if a value has no impact on the calculation, e.g. Value
+"Non-user-related" for User Capabilities. Every lower factor has a
+beneficial impact on the likelihood.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_acceptance_criteria">5.11.3. Acceptance Criteria</h4>
+<div class="paragraph">
+<p>A risk can be classified based on its likelihood and potential impact.
+The following scale will be used:</p>
+</div>
+<div class="paragraph">
+<p><strong>Risk Classification:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>1 - Very Low</p>
+</li>
+<li>
+<p>2 - Low</p>
+</li>
+<li>
+<p>3 - Moderate</p>
+</li>
+<li>
+<p>4 - High</p>
+</li>
+<li>
+<p>5 - Very high</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Acceptance Rule:</strong></p>
+</div>
+<div class="paragraph">
+<p>Every Low and Very Low Risk can be accepted, every other risk has to be
+treated.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Note:  The acceptance criteria is a tool for quick decision making, but not a substitute rationalized decision making process. Generally when accepting a risk the decision must be comprehensible justified and documented. Generally risks classified as moderate have to be treated during the course of developement, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining product lifetime. High and very high risks are generally not acceptable and have to be treated.</pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Impact 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Impact 2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Impact 3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Impact 4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Impact 5</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Environment 5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Environment 4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Environment 3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Environment 2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Environment 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_product_controls">6. Product Controls</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_working_with_adaptable_risk_based_controls">6.1. Working with Adaptable Risk-based Controls</h3>
+<div class="paragraph">
+<p>This technical guideline will use an approach called "Adaptable Risk-based Controls" (ARC) for selecting appropriate controls based on the associated risks. Following these steps:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Perform the risk assessment as described in <a href="#risk handling">[risk handling]</a>.</p>
+</li>
+<li>
+<p>Separate the PwDE into different environments. Following the likelihood criterias the environment is a tuple of access restriction, user capability and interface restriction. Note the tuple describing the environment This can be started on a component basis and refined on a interface and functions basis later on. For RDPS under its responsibility the manufacturer is able to choose the environment it is willing to provide for the operation of the RDPS.</p>
+</li>
+<li>
+<p>Categorize the assets identified in <a href="#asset identification">[asset identification]</a> according to the <a href="#impact criteria">[impact criteria]</a> and the environment the component of the PwDe handling the asset in is. This will result in a mapping from asset to base impact in confidentially, integrity and availability and corresponding environment.</p>
+</li>
+<li>
+<p>Select the controls based on the assets, impact and environment parameters</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Example:</strong> A PwDE handling generic PIIs for the consumer market and indoor use with a RDPS operated by the manufacturer. The RDPS stores a huge amount of  PII data sets.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Environment</p>
+<div class="literalblock">
+<div class="content">
+<pre>A placed component with a layman consumer, restricted indoor access and connected to a remote network, resulting in (Layman, Restricted, Network) environment.</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>A RPDS component with a professional it operation, in a restricted data center and connected to a remote network, resulting in (Skilled, Restricted, Network) environment.</pre>
+</div>
+</div>
+</li>
+<li>
+<p>Impact categorisation</p>
+<div class="literalblock">
+<div class="content">
+<pre>The placed component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2.</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2. As many data set might be affected a amplifier of 1 will be used resulting in C(onfidentiality):4/I(ntegrity):3/A(vailability):3.</pre>
+</div>
+</div>
+</li>
+<li>
+<p>Selection of controls</p>
+<div class="literalblock">
+<div class="content">
+<pre>Based on the parameters the following controls can be selected for different environments:</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>"CON_TRE_1.2.2 - Automatic Updates by Default" does apply to PwDE handling assets with an impact of at least 3 over a network or unrestricted local interface. Consequently it applies in general to the example PwDE handling generic PII and using a remote network access.</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>As the control also expects a layman user it only applies to the placed component of the product and not the RDPS component as it is operated in a skilled environment. This applies to many security by default controls.</pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="sect3">
+<h4 id="_rationale_on_arcs">6.1.1. Rationale on ARCs</h4>
+<div class="paragraph">
+<p>ARCs are an approach to select controls applicable to security appropriate to the use case of the PwDE.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/Environment.png" alt="Environment">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_vulnerability_handling">7. Vulnerability Handling</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Unresolved directive in 07_documentation.adoc - include::CON_AAA.adoc[]
+Unresolved directive in 07_documentation.adoc - include::CON_AAB.adoc[]</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_glossary">8. Glossary</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<div class="sect1">
+<h2 id="_glossary_2">9. Glossary</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 0.10.0<br>
+Last updated 2025-06-21 15:34:08 +0200
+</div>
+</div>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+})
+MathJax.Hub.Register.StartupHook("AsciiMath Jax Ready", function () {
+  MathJax.InputJax.AsciiMath.postfilterHooks.Add(function (data, node) {
+    if ((node = data.script.parentNode) && (node = node.parentNode) && node.classList.contains("stemblock")) {
+      data.math.root.display = "block"
+    }
+    return data
+  })
+})
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+</body>
+</html>

@@ -1,4 +1,3 @@
-# Set-PSDebug -Debug 1
 $doc = "tr-03183"
 
 rm -Recurse ./build -ErrorAction SilentlyContinue
@@ -13,4 +12,4 @@ gci controls/*.json | % {
 }
 
 npx asciidoctor --require @asciidoctor/docbook-converter -b docbook -D build .\00_$doc.adoc 
-npx asciidoctor -b html5 -D build .\00_$doc.adoc 
+npx asciidoctor -b html5 -D build .\00_$doc.adoc

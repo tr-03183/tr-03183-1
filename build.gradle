@@ -1,0 +1,36 @@
+plugins {   
+ id 'org.asciidoctor.jvm.convert' version '4.0.2'
+ id 'org.asciidoctor.jvm.pdf' version '4.0.2'
+
+}
+
+
+repositories {
+    mavenCentral()
+}
+
+asciidoctor {
+
+ baseDirFollowsSourceFile()
+  sourceDir  file('.')
+  sources {
+    include '00_tr-03183.adoc'
+  }
+  outputDir  file('build/html')
+
+}
+
+asciidoctorPdf {
+
+ baseDirFollowsSourceFile()
+  sourceDir  file('.')
+  sources {
+    include '00_tr-03183.adoc'
+  }
+  outputDir  file('build/pdf')
+
+}
+
+
+build.dependsOn asciidoctor
+build.dependsOn asciidoctorPdf
