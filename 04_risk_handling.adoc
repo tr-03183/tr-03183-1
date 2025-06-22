@@ -6,7 +6,8 @@ According to Article 13 and Annex I Part 1 manufacturers shall ensure
 that their products are designed, developed and produced according to
 the essential cybersecurity requirements set out in Part I of Annex I in
 such a way that they ensure an appropriate level of cybersecurity based
-on the risks. For this manufacturers shall undertake an assessment of
+on the risks. 
+For this manufacturers shall undertake an assessment of
 the (cybersecurity) risks associated with a PwDE and take the outcome of
 that assessment into account during the planning, design, development,
 production, delivery and maintenance phases of the product with digital

@@ -7,9 +7,9 @@ This technical guideline will use an approach called "Adaptable Risk-based Contr
 
 1. Perform the risk assessment as described in <<risk handling>>.
 
-2. Separate the PwDE into different environments. Following the likelihood criterias the environment is a tuple of access restriction, user capability and interface restriction. Note the tuple describing the environment This can be started on a component basis and refined on a interface and functions basis later on. For RDPS under its responsibility the manufacturer is able to choose the environment it is willing to provide for the operation of the RDPS.
+2. Categorize the assets identified in <<asset identification>> according to the <<impact criteria>> and the environment the component of the PwDe handling the asset in is. This will result in a mapping from asset to base impact in confidentially, integrity and availability and corresponding environment.
 
-3. Categorize the assets identified in <<asset identification>> according to the <<impact criteria>> and the environment the component of the PwDe handling the asset in is. This will result in a mapping from asset to base impact in confidentially, integrity and availability and corresponding environment.
+3. Separate the PwDE into different environments. Following the likelihood criterias the environment is a tuple of access restriction, user capability and interface restriction. Note the tuple describing the environment This can be started on a component basis and refined on a interface and functions basis later on. For RDPS under its responsibility the manufacturer is able to choose the environment it is willing to provide for the operation of the RDPS.
 
 4. Select the controls based on the assets, impact and environment parameters 
 
@@ -39,6 +39,13 @@ This technical guideline will use an approach called "Adaptable Risk-based Contr
 
 ==== Rationale on ARCs
 
-ARCs are an approach to select controls applicable to security appropriate to the use case of the PwDE. 
+ARCs are an approach to select controls applicable to cyber security appropriate to the use case of the PwDE. There are two aspects affecting the appropriateness of cyber security:
+
+ - What must be protected? This is defined by the assets identified in <<asset identification>> and their potential impact. Following the impact categorization described step 2, an indicator for the amount of protection for confidentiality, integrity and availability can be derived. 
+ - What must be protected against? This is defined by the threats identified in <<threat analysis>> and the likelihood of their occurrence. The categorization of assets into different impact classes also generates three generic threats, i.e. loss of confidentiality, loss of integrity and loss of availability. This also includes the likelihood of occurrence of these threats as the impact has a direct relation to the motivation and consequently the potential capability of a malicious actors. If nothing else is known about the product the worst case can be assumed, i.e. that all three threats apply and are likely relative to their potential impact. Generally this is not the case as based on the environment the PwDE already some level of protection and thus a reduced likelihood of an incident based on existing access restrictions, communicative restrictions or other security controls already realized and expected by the environment. A special environmental factor is the user capability, as a high user capability indicates an environment with mature administrative controls in place and the expected capability to set up certain restrictions or other technical/physical controls. Although not malicious an unskilled user will require additional support for the secure operation of the PwDE.
+
+Environments can be used for composition of components of the PwDE. A component of the PwDE can expect an environment the manufacturer has provide when integrating the component. The manufacturer has to provide the expected expected environment in full or can delegate the expectation to the next user in the supplycahin. If this is done, the manufacturer has to enable the next user to meet the expectations. This does at least include a transparent description of the delegated expectations as well as the means to meet the expectations, e.g. a configuration interface if some additional configuration is expected.
 
 image::images/Environment.png[]
+
+In regards to the assessment of this technical guideline the composite property can be used for a top-down-approach, if the evaluator assumes that a control is not necessary or even detrementious for a part of the PwDE, e.g. an interface, an application or a function of the PwDE the evaluator can scope the used environment and assets specifically to that part of the PwDE and reevaluate the control.  

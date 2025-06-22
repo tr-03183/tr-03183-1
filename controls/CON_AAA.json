@@ -1,15 +1,14 @@
 {
-    "$schema": "./schema/ARC_0.9.9.schema.json",
+    "$schema": "./schema/ARC_0.10.0.schema.json",
     "catalogue": {
         "id": "CON_AAA",
         "title": "Access Control",
         "controls": [
             {
-                "id": "CON_AAA-001",
+                "isd": "CON_AAA-001",
                 "title": "User Authentication",
                 "scenarios": [
                     {
-                        "id": "SCE_AAA-001",
                         "title": "User Authentication Scenario"
                     }
                 ],
@@ -26,17 +25,17 @@
                 "title": "Access Control Policies",
                 "scenarios": [
                     {
-                        "id": "SCE_AAA-002",
                         "title": "Access Control Policy Scenario",
                         "text": "Access control policies define how users can access and interact with the system.",
                         "parameters": {
-                            "communicative_restriction": [
+                            "communicative_restrictions": [
                                 "adjacent-network"
                             ],
-                            "physical_restriction": [
+                            "access_restrictions": [
                                 "non-restricted"
                             ],
-                            "user-capabilities": [
+
+                            "user_capabilities": [
                                 "instructed"
                             ]
                         }

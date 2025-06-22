@@ -1,9 +1,16 @@
 == Usage
 
-This Technical Guideline is intended to be used for a self-assessment by
-the manufacturer or by a third party on behalf of the manufacturer. The
-following explanations and assessment procedures have to be taken into
-account when performing the assessment.
+This Technical Guideline is intended to be used for a self-assessment by the manufacturer or by a third party on behalf of the manufacturer. The following explanations and assessment procedures have to be taken into account when performing the assessment.
+
+=== Evaluator
+
+The assessment is performed by an evaluator, which can be part of the manufaturer organisation or a third party. The following aspects have to be taken into account when selecting an evaluator:
+
+- The evaluator needs suffienct technical knowledge as well as knowledge in assessment methods to perform the assessment in a qualified manner.
+- The evaluator requires access to or be provided with all informations required to perform the assessment
+- The evaluator has to be be impartial and should not be involved in the developement of the PwDE, to facilitate an independent assessment.
+
+As technical skilled personnel is rare the last requirement might not be feasible for SMEs or manufacturers without a strong focus on IT. Thus the evaluation can also be performed by the developement team. In this case it is important to perform the assessment with a appropriately critical mindset and to stay objective.
 
 === Target of Evaluation (TOE)
 
@@ -82,11 +89,11 @@ This section specifies an assessment procedure on how to assess that the securit
 
 The evaluator has to differentiate between these types of controls:
 
-**Process Control** consists of an requirement as well as input and an output. Activities are fullfilled (PASS) if the activity stated in the requirement is performed by the manufacturer and the required output is produced.
+**Process Control** consists of an activity as well as input and an output. Process controls are fullfilled (PASS) if the activity stated in the requirement is performed by the manufacturer and the required output is produced.
 
-**Technical Control:**  Controls are fullfilled (PASS) if the requirement is met by the PwDE. Generally the requirement should be clear enough for evaluation, if not the requirement will be supplemented by additional assessment crtieria which have to be used for assessing the requirement.
+**Technical Control:**  Controls are fullfilled (PASS) if the requirement is met by the PwDE. Generally the requirement should be clear enough for evaluation, if not the requirement will be supplemented by additional assessment crtieria which have to be used for assessing the requirement. Technical controls have to be at least assessed on a conceptional level based on the documentation of the PwDE. A functional assessment based on the behaviour of the PwDE is recommended for additional assurance if possible, but not required. 
 
-**Documentation Controls:**  Artifacts are the result of processes in the context of the PwDE but not direct part of the PwDE, mostly documentation. The artifact requirement is fulfilled (PASS) if the manufacturer provides the described artifact in the described manner for internal, external or public consumption. The assessment of artifacts does not include the assessment of the underlying process.
+**Documentation Controls:**  Documentation is generated in the context of the PwDE but not direct part of the PwDE. Documentation control are fulfilled (PASS) if the manufacturer provides the described documentation in the described manner for internal, external or public consumption. The assessment of documentation does not include the assessment of the underlying processes.
 
 **Risk-based (Technical or Process) Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optiona assessment criterias. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fullfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk (see TODO_REF). 
 
@@ -107,4 +114,4 @@ The assessment step might include one of the following terms, which have to be i
 -   **Provide and publish**: If something must be documented, this means that the manufacturer possesses a record which is not necessarily available for third-parties. Providing
     means granting access to a document for a specific third-party, e.g. the user of the PwDE. Publish means that something is documented and available for free and public access.
 
-Test
+

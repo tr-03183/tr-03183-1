@@ -1,58 +1,50 @@
-Betreff:
-Overview CRA
-Von:
-"Zimpel, Martin" <martin.zimpel@bsi.bund.de>
-Datum:
-18.06.2025, 22:14
-An:
-"mzimpel@gmx.net" <mzimpel@gmx.net>
+== Overview Cyber Resilience
 
-1. What is the Cyber Ressilience Act
+The Cyber Resilience Act (CRA) is the first horizontal European regulation to set a mandatory level of cyber security for connected products available on the EU market.  It applies to both hardware and software products that can connect directly or indirectly to a device or network, such as smartphones, laptops, smart home devices, IoT products, software applications, and even components like microprocessors and firewalls. Manufacturers need to take responsibility for cybersecurity during the entire support period of the product. Users on the other hand are to be enabled to select and use secure products. The new regulation applies in all EU member states and will be implemented gradually.
 
-The Cyber Resilience Act (CRA) is the first European regulation to set a minimum level of cyber security for connected products available on the EU market. The aim is to increase cyber security within the European Union so that products, which are placed on the European market  have fewer vulnerabilities. It applies to both hardware and software products that can connect directly or indirectly to a device or network, such as smartphones, laptops, smart home devices, IoT products, software applications, and even components like microprocessors and firewalls. Manufacturers need to take responsibility for cybersecurity during the entire support period of the product. Users on the other hand are to be enabled to select and use secure products. The new regulation applies in all EU member states and will be implemented gradually.
+The CRA aims to 
+
+- increase cyber security within the European Union to:
+- protect consumers and businesses from security flaws and vulnerabilities in digital products.
+- addresses risks across the supply chain, ensuring that products are secure by design and by default, and that users have the necessary information to use products securely.
+- to harmonize cybersecurity standards across the EU, replacing a fragmented regulatory landscape with a unified approach.
+
+=== New Legislative Framework
+
+The CRA is part of the New Legislative Framework (NLF) that is a set of European Union (EU) regulations and decisions adopted in 2008, which came into full effect in 2010, designed to improve the functioning of the internal market for goods and to strengthen product safety and now security and regulatory coherence across the EU. It aims to facilitate the free movement of goods within the EU by harmonizing product legislation and reducing technical barriers to trade. It reinforces market surveillance rules to better protect consumers and professionals from unsafe and now unsecure products, including those imported from outside the EU. The framework sets clear rules for conformity assessments, ensuring products meet EU legislation and standards before being placed on the market. The NLF provides a common legal framework for industrial products, clarifying terms like “manufacturer,” “placing on the market,” and “CE marking,” and standardizing obligations for economic operators. Manufacturers are primarily responsible for ensuring their products are safe/secure and compliant. By affixing the CE marking, they declare conformity with essential requirements. Market surveillance authorities then carry out checks, mostly through random sampling, rather than requiring pre-market approval for most products. The NLF sets only essential requirements for products, with technical details provided by harmonized standards. Manufacturers can choose any technical solution that meets these requirements.
+
+
+
+=== Scope
 
 Key Features and Objectives
 
-    Coverage: The CRA covers all products with digital elements sold in the EU, including consumer products, B2B software, and complex industrial systems. Non-commercial open source software is exempt from the regulation.
     Security Requirements: Manufacturers and retailers must ensure cybersecurity throughout the product’s lifecycle—from design and development to maintenance and disposal.
     Responsibility: The CRA shifts responsibility toward manufacturers, requiring them to provide timely security updates and address vulnerabilities during the product’s expected lifetime.
     Conformity Assessment: The conformity of products with digital elements to the CRA will be indicated by the CE mark, as is already the case for safety.
     Implementation: The CRA entered into force in December 2024, with the main obligations for newly placed products taking effect from December 2027.
     Penalties: Non-compliance can result in significant fines (up to €15 million or 2.5% of global annual turnover), market restrictions, or product recalls.
 
-Purpose and Motivation
-
-    Consumer and Business Protection: The CRA aims to protect consumers and businesses from security flaws and vulnerabilities in digital products.
-    Supply Chain Security: It addresses risks across the supply chain, ensuring that products are secure by design and by default, and that users have the necessary information to use products securely.
-    Market Coherence: The CRA seeks to harmonize cybersecurity standards across the EU, replacing a fragmented regulatory landscape with a unified approach.
-
-2. New Legislative Framework
-
-The CRA is part of the New Legislative Framework (NLF) that is a set of European Union (EU) regulations and decisions adopted in 2008, which came into full effect in 2010, designed to improve the functioning of the internal market for goods and to strengthen product safety and now security and regulatory coherence across the EU. It aims to facilitate the free movement of goods within the EU by harmonizing product legislation and reducing technical barriers to trade. It reinforces market surveillance rules to better protect consumers and professionals from unsafe and now unsecure products, including those imported from outside the EU. The framework sets clear rules for conformity assessments, ensuring products meet EU legislation and standards before being placed on the market. The NLF provides a common legal framework for industrial products, clarifying terms like “manufacturer,” “placing on the market,” and “CE marking,” and standardizing obligations for economic operators. Manufacturers are primarily responsible for ensuring their products are safe and compliant. By affixing the CE marking, they declare conformity with essential safety requirements. Market surveillance authorities then carry out checks, mostly through random sampling, rather than requiring pre-market approval for most products. The NLF sets only essential requirements for products, with technical details provided by harmonized standards. Manufacturers can choose any technical solution that meets these requirements.
-3. Scope
-
-The CRA will apply to products with digital elements (PwDE) made available on the market, the intended purpose or reasonably foreseeable use of which includes a direct or indirect logical or physical data connection to a device or network
+The CRA will apply to products with digital elements (PwDE) made available on the market, the intended purpose or reasonably foreseeable use of which includes a direct or indirect data connection to a device or network. (Article 2 Number 1 CRA) This includes logical connections through a software interface as well  physical connection between electronic information systems or components implemented using physical means, including through electrical, optical or mechanical interfaces, wires or radio waves;
 
 A PwDE consists of a software or hardware product and its remote data processing solutions (RDPS) being placed on the market separately, including its software or hardware components. RDPS includes ever data processing at a distance for which the software is designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions.
 
-A PwDE is placed on the market by suppling it for distribution or use on the Union market in the course of a commercial activity, whether in return for payment or free of charge.
-
-This entails that besides digital hardware, which was already mostly required to meet the requirements of the CE mark, every commercially distributed software on the European Market will require a CE mark. This also includes “free software” which is used to access a commercial service, e.g. a mobile app for a online storage service with a for-profit service model.
+Besides digital hardware, which was already mostly required to meet the requirements of the CE mark, software commercially distributed on the European Market will now be subject to the CE mark. This also includes “free software” which is used to access a commercial service, e.g. a mobile app for a online storage service with a for-profit service model.
 
 The CRA excludes some product categories which are already subject to other regulations:
 
-    medical devices that fall into the scope of Regulation (EU) 2017/745 or under the Regulation (EU) 2017/746;
-     motor vehicles and their trailers that fall into the scope of Regulation (EU) 2019/2144;
-    products with digital elements that are certified in accordance with the common rules in the field of civil aviation, Regulation (EU) 2018/1139;
-    marine equipment that falls into the scope of Directive 2014/90/EU of the European Parliament and of the Council;
+    - medical devices that fall into the scope of Regulation (EU) 2017/745 or under the Regulation (EU) 2017/746;
+    - motor vehicles and their trailers that fall into the scope of Regulation (EU) 2019/2144;
+    - products with digital elements that are certified in accordance with the common rules in the field of civil aviation, Regulation (EU) 2018/1139;
+    - marine equipment that falls into the scope of Directive 2014/90/EU of the European Parliament and of the Council;
 
 The CRA does also not apply to:
 
-    spare parts that are made available on the market to replace identical components;
-    products with digital elements developed or modified exclusively for national security;
-    products specifically designed to process classified information;
-    Software without commercial intent, like free open-source software (FOSS);
-    Cloud services.
+    - spare parts that are made available on the market to replace identical components;
+    - products with digital elements developed or modified exclusively for national security;
+    - products specifically designed to process classified information;
+    - software without commercial intent, like free open-source software (FOSS);
+    - cloud services offers independent of infrastructure of the user, i.e. I/P/SaaS without a local client;
 
 The CRA classifies products with digital elements into three main product categories, each with varying levels of risk and corresponding compliance requirements. Additionally, the “important” category is further divided into two classes: Class I and Class II.
 
@@ -77,14 +69,15 @@ The CRA classifies products with digital elements into three main product catego
         Examples: Hardware devices with security boxes, smart meter gateways, smartcards or secure elements, devices for advanced secure cryptoprocessing.
         Compliance: Mandatory European Common Criteria-based cybersecurity certification (EUCC) by a conformity assessment body
 
-4. Timeline
+=== Timeline
 
 The Cyber Resilience Act entered into force on 10 December 2024 but is not yet mandatory for products with digital elements placed on the European Market, as there are various transitional periods for implementing the requirements.
 
 The reporting obligations (Articel 14) for manufacturers to report actively exploited vulnerabilities and severe incidents will start on 11 September 2026.
 
 From 11 December 2027, all CRA requirements for products with digital elements that are made available on the European market must be adhered to.
-5. Concepts
+
+=== Concepts
 
 The CRA is based on several foundational concepts that collectively aim to strengthen cybersecurity across the European Union’s digital product landscape. These concepts include:
 
@@ -98,7 +91,7 @@ The CRA is based on several foundational concepts that collectively aim to stren
         The Act emphasizes transparency, requiring manufacturers to provide clear and comprehensible information about the security features and update policies of their products.
         This enables consumers and businesses to make informed decisions about the products they purchase and use.
 
-6. Obligations of the manufacturer
+=== Obligations of the manufacturer
 
 Article 13 of the CRA sets out comprehensive obligations for manufacturers of products with digital elements. These obligations cover the entire product lifecycle, from design and development to post-market support. Below is a summary of the key requirements, directly supported by the provided sources.
 
@@ -171,9 +164,10 @@ Processing of Notifications
 
     The CSIRT may prioritize mandatory notifications over voluntary ones and will process all notifications according to the procedures in Article 16.
 
-8. "Placing on the market" and "Making available on the market"
+=== "Placing on the market" and "Making available on the market"
 8.1. Placing a Product on the Market for the First Time
 
+A PwDE is placed on the market by suppling it for distribution or use on the Union market in the course of a commercial activity, whether in return for payment or free of charge.
 Definition:
 “Placing on the market” means the moment when a product is made available for the first time on the EU market. This is done by a manufacturer or an importer, and it refers to each individual product, not to a type or model.
 
@@ -213,238 +207,6 @@ Reference:
     Blue Guide 2022, Sections 2.2 and 2.3 External Link
 
  
-9. Complying with the CRA
 
-When placing a product with digital elements on the market, manufacturers shall ensure that it has been designed, developed and produced in accordance with the essential cybersecurity requirements set out in Part I of Annex I.
-
-2.   For the purpose of complying with paragraph 1, manufacturers shall undertake an assessment of the cybersecurity risks associated with a product with digital elements and take the outcome of that assessment into account during the planning, design, development, production, delivery and maintenance phases of the product with digital elements with a view to minimising cybersecurity risks, preventing incidents and minimising their impact, including in relation to the health and safety of users.
-
-3.   The cybersecurity risk assessment shall be documented and updated as appropriate during a support period to be determined in accordance with paragraph 8 of this Article. That cybersecurity risk assessment shall comprise at least an analysis of cybersecurity risks based on the intended purpose and reasonably foreseeable use, as well as the conditions of use, of the product with digital elements, such as the operational environment or the assets to be protected, taking into account the length of time the product is expected to be in use. The cybersecurity risk assessment shall indicate whether and, if so in what manner, the security requirements set out in Part I, point (2), of Annex I are applicable to the relevant product with digital elements and how those requirements are implemented as informed by the cybersecurity risk assessment. It shall also indicate how the manufacturer is to apply Part I, point (1), of Annex I and the vulnerability handling requirements set out in Part II of Annex I.
-
-4.   When placing a product with digital elements on the market, the manufacturer shall include the cybersecurity risk assessment referred to in paragraph 3 of this Article in the technical documentation required pursuant to Article 31 and Annex VII. For products with digital elements as referred to in Article 12, which are also subject to other Union legal acts, the cybersecurity risk assessment may be part of the risk assessment required by those Union legal acts. Where certain essential cybersecurity requirements are not applicable to the product with digital elements, the manufacturer shall include a clear justification to that effect in that technical documentation.
-
-5.   For the purpose of complying with paragraph 1, manufacturers shall exercise due diligence when integrating components sourced from third parties so that those components do not compromise the cybersecurity of the product with digital elements, including when integrating components of free and open-source software that have not been made available on the market in the course of a commercial activity.
-
-6.   Manufacturers shall, upon identifying a vulnerability in a component, including in an open source-component, which is integrated in the product with digital elements report the vulnerability to the person or entity manufacturing or maintaining the component, and address and remediate the vulnerability in accordance with the vulnerability handling requirements set out in Part II of Annex I. Where manufacturers have developed a software or hardware modification to address the vulnerability in that component, they shall share the relevant code or documentation with the person or entity manufacturing or maintaining the component, where appropriate in a machine-readable format.
-
-7.   The manufacturers shall systematically document, in a manner that is proportionate to the nature and the cybersecurity risks, relevant cybersecurity aspects concerning the products with digital elements, including vulnerabilities of which they become aware and any relevant information provided by third parties, and shall, where applicable, update the cybersecurity risk assessment of the products.
-
-8.   Manufacturers shall ensure, when placing a product with digital elements on the market, and for the support period, that vulnerabilities of that product, including its components, are handled effectively and in accordance with the essential cybersecurity requirements set out in Part II of Annex I.
-
-Manufacturers shall determine the support period so that it reflects the length of time during which the product is expected to be in use, taking into account, in particular, reasonable user expectations, the nature of the product, including its intended purpose, as well as relevant Union law determining the lifetime of products with digital elements. When determining the support period, manufacturers may also take into account the support periods of products with digital elements offering a similar functionality placed on the market by other manufacturers, the availability of the operating environment, the support periods of integrated components that provide core functions and are sourced from third parties as well as relevant guidance provided by the dedicated administrative cooperation group (ADCO) established pursuant to Article 52(15) and the Commission. The matters to be taken into account in order to determine the support period shall be considered in a manner that ensures proportionality.
-
-Without prejudice to the second subparagraph, the support period shall be at least five years. Where the product with digital elements is expected to be in use for less than five years, the support period shall correspond to the expected use time.
-
-Taking into account ADCO recommendations as referred to in Article 52(16), the Commission may adopt delegated acts in accordance with Article 61 to supplement this Regulation by specifying the minimum support period for specific product categories where the market surveillance data suggests inadequate support periods.
-
-Manufacturers shall include the information that was taken into account to determine the support period of a product with digital elements in the technical documentation as set out in Annex VII.
-
-Manufacturers shall have appropriate policies and procedures, including coordinated vulnerability disclosure policies, referred to in Part II, point (5), of Annex I to process and remediate potential vulnerabilities in the product with digital elements reported from internal or external sources.
-
-9.   Manufacturers shall ensure that each security update, as referred to in Part II, point (8), of Annex I, which has been made available to users during the support period, remains available after it has been issued for a minimum of 10 years or for the remainder of the support period, whichever is longer.
-
-10.   Where a manufacturer has placed subsequent substantially modified versions of a software product on the market, that manufacturer may ensure compliance with the essential cybersecurity requirement set out in Part II, point (2), of Annex I only for the version that it has last placed on the market, provided that the users of the versions that were previously placed on the market have access to the version last placed on the market free of charge and do not incur additional costs to adjust the hardware and software environment in which they use the original version of that product.
-
-11.   Manufacturers may maintain public software archives enhancing user access to historical versions. In those cases, users shall be clearly informed in an easily accessible manner about risks associated with using unsupported software.
-
-12.   Before placing a product with digital elements on the market, manufacturers shall draw up the technical documentation referred to in Article 31.
-
-They shall carry out the chosen conformity assessment procedures as referred to in Article 32 or have them carried out.
-
-Where compliance of the product with digital elements with the essential cybersecurity requirements set out in Part I of Annex I and of the processes put in place by the manufacturer with the essential cybersecurity requirements set out in Part II of Annex I has been demonstrated by that conformity assessment procedure, manufacturers shall draw up the EU declaration of conformity in accordance with Article 28 and affix the CE marking in accordance with Article 30.
-
-13.   Manufacturers shall keep the technical documentation and the EU declaration of conformity at the disposal of the market surveillance authorities for at least 10 years after the product with digital elements has been placed on the market or for the support period, whichever is longer.
-
-14.   Manufacturers shall ensure that procedures are in place for products with digital elements that are part of a series of production to remain in conformity with this Regulation. Manufacturers shall adequately take into account changes in the development and production process or in the design or characteristics of the product with digital elements and changes in the harmonised standards, European cybersecurity certification schemes or common specifications as referred to in Article 27 by reference to which the conformity of the product with digital elements is declared or by application of which its conformity is verified.
-
-15.   Manufacturers shall ensure that their products with digital elements bear a type, batch or serial number or other element allowing their identification, or, where that is not possible, that that information is provided on their packaging or in a document accompanying the product with digital elements.
-
-16.   Manufacturers shall indicate the name, registered trade name or registered trademark of the manufacturer, and the postal address, email address or other digital contact details, as well as, where applicable, the website where the manufacturer can be contacted, on the product with digital elements, on its packaging or in a document accompanying the product with digital elements. That information shall also be included in the information and instructions to the user set out in Annex II. The contact details shall be in a language which can be easily understood by users and market surveillance authorities.
-
-17.   For the purposes of this Regulation, manufacturers shall designate a single point of contact to enable users to communicate directly and rapidly with them, including in order to facilitate reporting on vulnerabilities of the product with digital elements.
-
-Manufacturers shall ensure that the single point of contact is easily identifiable by the users. They shall also include the single point of contact in the information and instructions to the user set out in Annex II.
-
-The single point of contact shall allow users to choose their preferred means of communication and shall not limit such means to automated tools.
-
-18.   Manufacturers shall ensure that products with digital elements are accompanied by the information and instructions to the user set out in Annex II, in paper or electronic form. Such information and instructions shall be provided in a language which can be easily understood by users and market surveillance authorities. They shall be clear, understandable, intelligible and legible. They shall allow for the secure installation, operation and use of products with digital elements. Manufacturers shall keep the information and instructions to the user set out in Annex II at the disposal of users and market surveillance authorities for at least 10 years after the product with digital elements has been placed on the market or for the support period, whichever is longer. Where such information and instructions are provided online, manufacturers shall ensure that they are accessible, user-friendly and available online for at least 10 years after the product with digital elements has been placed on the market or for the support period, whichever is longer.
-
-19.   Manufacturers shall ensure that the end date of the support period referred to in paragraph 8, including at least the month and the year, is clearly and understandably specified at the time of purchase in an easily accessible manner and, where applicable, on the product with digital elements, its packaging or by digital means.
-
-Where technically feasible in light of the nature of the product with digital elements, manufacturers shall display a notification to users informing them that their product with digital elements has reached the end of its support period.
-
-20.   Manufacturers shall either provide a copy of the EU declaration of conformity or a simplified EU declaration of conformity with the product with digital elements. Where a simplified EU declaration of conformity is provided, it shall contain the exact internet address at which the full EU declaration of conformity can be accessed.
-
-21.   From the placing on the market and for the support period, manufacturers who know or have reason to believe that the product with digital elements or the processes put in place by the manufacturer are not in conformity with the essential cybersecurity requirements set out in Annex I shall immediately take the corrective measures necessary to bring that product with digital elements or the manufacturer’s processes into conformity, or to withdraw or recall the product, as appropriate.
-
-22.   Manufacturers shall, upon a reasoned request from a market surveillance authority, provide that authority, in a language which can be easily understood by that authority, with all the information and documentation, in paper or electronic form, necessary to demonstrate the conformity of the product with digital elements and of the processes put in place by the manufacturer with the essential cybersecurity requirements set out in Annex I. Manufacturers shall cooperate with that authority, at its request, on any measures taken to eliminate the cybersecurity risks posed by the product with digital elements which they have placed on the market.
-
-23.   A manufacturer that ceases its operations and, as a result, is not able to comply with this Regulation shall inform, before the cessation of operations takes effect, the relevant market surveillance authorities as well as, by any means available and to the extent possible, the users of the relevant products with digital elements placed on the market, of the impending cessation of operations.
-
-24.   The Commission may, by means of implementing acts taking into account European or international standards and best practices, specify the format and elements of the software bill of materials referred to in Part II, point (1), of Annex I. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 62(2).
-
-25.   In order to assess the dependence of Member States and of the Union as a whole on software components and in particular on components qualifying as free and open-source software, ADCO may decide to conduct a Union wide dependency assessment for specific categories of products with digital elements. For that purpose, market surveillance authorities may request manufacturers of such categories of products with digital elements to provide the relevant software bills of materials as referred to in Part II, point (1), of Annex I. On the basis of such information, the market surveillance authorities may provide ADCO with anonymised and aggregated information about software dependencies. ADCO shall submit a report on the results of the dependency assessment to the Cooperation Group established pursuant to Article 14 of Directive (EU) 2022/2555.
-
-Article 14
-
-Reporting obligations of manufacturers
-
-1.   A manufacturer shall notify any actively exploited vulnerability contained in the product with digital elements that it becomes aware of simultaneously to the CSIRT designated as coordinator, in accordance with paragraph 7 of this Article, and to ENISA. The manufacturer shall notify that actively exploited vulnerability via the single reporting platform established pursuant to Article 16.
-
-2.   For the purposes of the notification referred to in paragraph 1, the manufacturer shall submit:
-
-(a)
-	
-
-an early warning notification of an actively exploited vulnerability, without undue delay and in any event within 24 hours of the manufacturer becoming aware of it, indicating, where applicable, the Member States on the territory of which the manufacturer is aware that their product with digital elements has been made available;
-
-(b)
-	
-
-unless the relevant information has already been provided, a vulnerability notification, without undue delay and in any event within 72 hours of the manufacturer becoming aware of the actively exploited vulnerability, which shall provide general information, as available, about the product with digital elements concerned, the general nature of the exploit and of the vulnerability concerned as well as any corrective or mitigating measures taken, and corrective or mitigating measures that users can take, and which shall also indicate, where applicable, how sensitive the manufacturer considers the notified information to be;
-		
 
  
-
-(c)
-	
-
-unless the relevant information has already been provided, a final report, no later than 14 days after a corrective or mitigating measure is available, including at least the following:
-
-(i)
-	
-
-a description of the vulnerability, including its severity and impact;
-
-(ii)
-	
-
-where available, information concerning any malicious actor that has exploited or that is exploiting the vulnerability;
-			
-
- 
-
-(iii)
-	
-
-details about the security update or other corrective measures that have been made available to remedy the vulnerability.
-
-3.   A manufacturer shall notify any severe incident having an impact on the security of the product with digital elements that it becomes aware of simultaneously to the CSIRT designated as coordinator, in accordance with paragraph 7 of this Article, and to ENISA. The manufacturer shall notify that incident via the single reporting platform established pursuant to Article 16.
-
-4.   For the purposes of the notification referred to in paragraph 3, the manufacturer shall submit:
-
-(a)
-	
-
-an early warning notification of a severe incident having an impact on the security of the product with digital elements, without undue delay and in any event within 24 hours of the manufacturer becoming aware of it, including at least whether the incident is suspected of being caused by unlawful or malicious acts, which shall also indicate, where applicable, the Member States on the territory of which the manufacturer is aware that their product with digital elements has been made available;
-
-(b)
-	
-
-unless the relevant information has already been provided, an incident notification, without undue delay and in any event within 72 hours of the manufacturer becoming aware of the incident, which shall provide general information, where available, about the nature of the incident, an initial assessment of the incident, as well as any corrective or mitigating measures taken, and corrective or mitigating measures that users can take, and which shall also indicate, where applicable, how sensitive the manufacturer considers the notified information to be;
-		
-
- 
-
-(c)
-	
-
-unless the relevant information has already been provided, a final report, within one month after the submission of the incident notification under point (b), including at least the following:
-
-(i)
-	
-
-a detailed description of the incident, including its severity and impact;
-
-(ii)
-	
-
-the type of threat or root cause that is likely to have triggered the incident;
-			
-
- 
-
-(iii)
-	
-
-applied and ongoing mitigation measures.
-
-5.   For the purposes of paragraph 3, an incident having an impact on the security of the product with digital elements shall be considered to be severe where:
-
-(a)
-	
-
-it negatively affects or is capable of negatively affecting the ability of a product with digital elements to protect the availability, authenticity, integrity or confidentiality of sensitive or important data or functions; or
-
-(b)
-	
-
-it has led or is capable of leading to the introduction or execution of malicious code in a product with digital elements or in the network and information systems of a user of the product with digital elements.
-		
-
-6.   Where necessary, the CSIRT designated as coordinator initially receiving the notification may request manufacturers to provide an intermediate report on relevant status updates about the actively exploited vulnerability or severe incident having an impact on the security of the product with digital elements.
-
-7.   The notifications referred to in paragraphs 1 and 3 of this Article shall be submitted via the single reporting platform referred to in Article 16 using one of the electronic notification end-points referred to in Article 16(1). The notification shall be submitted using the electronic notification end-point of the CSIRT designated as coordinator of the Member State where the manufacturers have their main establishment in the Union and shall be simultaneously accessible to ENISA.
-
-For the purposes of this Regulation, a manufacturer shall be considered to have its main establishment in the Union in the Member State where the decisions related to the cybersecurity of its products with digital elements are predominantly taken. If such a Member State cannot be determined, the main establishment shall be considered to be in the Member State where the manufacturer concerned has the establishment with the highest number of employees in the Union.
-
-Where a manufacturer has no main establishment in the Union, it shall submit the notifications referred to in paragraphs 1 and 3 using the electronic notification end-point of the CSIRT designated as coordinator in the Member State determined pursuant to the following order and based on the information available to the manufacturer:
-
-(a)
-	
-
-the Member State in which the authorised representative acting on behalf of the manufacturer for the highest number of products with digital elements of that manufacturer is established;
-
-(b)
-	
-
-the Member State in which the importer placing on the market the highest number of products with digital elements of that manufacturer is established;
-		
-
- 
-
-(c)
-	
-
-the Member State in which the distributor making available on the market the highest number of products with digital elements of that manufacturer is established;
-
-(d)
-	
-
-the Member State in which the highest number of users of products with digital elements of that manufacturer are located.
-		
-
-In relation to the third subparagraph, point (d), a manufacturer may submit notifications related to any subsequent actively exploited vulnerability or severe incident having an impact on the security of the product with digital elements to the same CSIRT designated as coordinator to which it first reported.
-
-8.   After becoming aware of an actively exploited vulnerability or a severe incident having an impact on the security of the product with digital elements, the manufacturer shall inform the impacted users of the product with digital elements, and where appropriate all users, of that vulnerability or incident and, where necessary, of any risk mitigation and corrective measures that the users can deploy to mitigate the impact of that vulnerability or incident, where appropriate in a structured, machine-readable format that is easily automatically processable. Where the manufacturer fails to inform the users of the product with digital elements in a timely manner, the notified CSIRTs designated as coordinators may provide such information to the users when considered to be proportionate and necessary for preventing or mitigating the impact of that vulnerability or incident.
-
-9.   By 11 December 2025, the Commission shall adopt delegated acts in accordance with Article 61 of this Regulation to supplement this Regulation by specifying the terms and conditions for applying the cybersecurity-related grounds in relation to delaying the dissemination of notifications as referred to in Article 16(2) of this Regulation. The Commission shall cooperate with the CSIRTs network established pursuant to Article 15 of Directive (EU) 2022/2555 and ENISA in preparing the draft delegated acts.
-
-10.   The Commission may, by means of implementing acts, specify further the format and procedures of the notifications referred to in this Article as well as in Articles 15 and 16. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 62(2). The Commission shall cooperate with the CSIRTs network and ENISA in preparing those draft implementing acts.
-
-Article 15
-
-Voluntary reporting
-
-1.   Manufacturers as well as other natural or legal persons may notify any vulnerability contained in a product with digital elements as well as cyber threats that could affect the risk profile of a product with digital elements on a voluntary basis to a CSIRT designated as coordinator or ENISA.
-
-2.   Manufacturers as well as other natural or legal persons may notify any incident having an impact on the security of the product with digital elements as well as near misses that could have resulted in such an incident on a voluntary basis to a CSIRT designated as coordinator or ENISA.
-
-3.   The CSIRT designated as coordinator or ENISA shall process the notifications referred to in paragraphs 1 and 2 of this Article in accordance with the procedure laid down in Article 16.
-
-The CSIRT designated as coordinator may prioritise the processing of mandatory notifications over voluntary notifications.
-
-4.   Where a natural or legal person other than the manufacturer notifies an actively exploited vulnerability or a severe incident having an impact on the security of a product with digital elements in accordance with paragraph 1 or 2, the CSIRT designated as coordinator shall without undue delay inform the manufacturer.
-
-5.   The CSIRTs designated as coordinators as well as ENISA shall ensure the confidentiality and appropriate protection of the information provided by a notifying natural or legal person. Without prejudice to the prevention, investigation, detection and prosecution of criminal offences, voluntary reporting shall not result in the imposition of any additional obligations upon a notifying natural or legal person to which it would not have been subject had it not submitted the notification.
-9.1.1. 1.2.2               Market Surveillance
-
- 
-9.1.2. 1.2.3               Thoughts on Composition and Dependencies
-
- 
-
-LikeBe the first to like this
-
- 
-Software which is a pure service offer independent of infrastructure of the user, i.e. I/P/SaaS without a local client, is not in scope of the CRA.
