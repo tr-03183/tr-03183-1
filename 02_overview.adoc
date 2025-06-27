@@ -17,19 +17,13 @@ The CRA is part of the New Legislative Framework (NLF) that is a set of European
 
 === Scope
 
-Key Features and Objectives
-
-    Security Requirements: Manufacturers and retailers must ensure cybersecurity throughout the product’s lifecycle—from design and development to maintenance and disposal.
-    Responsibility: The CRA shifts responsibility toward manufacturers, requiring them to provide timely security updates and address vulnerabilities during the product’s expected lifetime.
-    Conformity Assessment: The conformity of products with digital elements to the CRA will be indicated by the CE mark, as is already the case for safety.
-    Implementation: The CRA entered into force in December 2024, with the main obligations for newly placed products taking effect from December 2027.
-    Penalties: Non-compliance can result in significant fines (up to €15 million or 2.5% of global annual turnover), market restrictions, or product recalls.
-
-The CRA will apply to products with digital elements (PwDE) made available on the market, the intended purpose or reasonably foreseeable use of which includes a direct or indirect data connection to a device or network. (Article 2 Number 1 CRA) This includes logical connections through a software interface as well  physical connection between electronic information systems or components implemented using physical means, including through electrical, optical or mechanical interfaces, wires or radio waves;
+The CRA will apply to products with digital elements (PwDE) made available on the market, the intended purpose or reasonably foreseeable use of which includes a direct or indirect data connection to a device or network. (Article 2 Number 1 CRA) This includes logical connections through a software interface as well  physical connection between electronic information systems or components implemented using physical means, including through electrical, optical or mechanical interfaces, wires or radio waves.
 
 A PwDE consists of a software or hardware product and its remote data processing solutions (RDPS) being placed on the market separately, including its software or hardware components. RDPS includes ever data processing at a distance for which the software is designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions.
 
 Besides digital hardware, which was already mostly required to meet the requirements of the CE mark, software commercially distributed on the European Market will now be subject to the CE mark. This also includes “free software” which is used to access a commercial service, e.g. a mobile app for a online storage service with a for-profit service model.
+
+==== Exclusions
 
 The CRA excludes some product categories which are already subject to other regulations:
 
@@ -46,28 +40,38 @@ The CRA does also not apply to:
     - software without commercial intent, like free open-source software (FOSS);
     - cloud services offers independent of infrastructure of the user, i.e. I/P/SaaS without a local client;
 
-The CRA classifies products with digital elements into three main product categories, each with varying levels of risk and corresponding compliance requirements. Additionally, the “important” category is further divided into two classes: Class I and Class II.
+==== "Placing on the market" and "Making available on the market"
 
-    Default Category
-        Description: Includes all products with digital elements that are not explicitly listed as important or critical.
-        Examples: Smart home devices, printers, Bluetooth speakers, media player software applications.
-        Compliance: Self-assessment by the manufacturer is sufficient to demonstrate compliance with CRA requirements.
-        Estimated Coverage: Represents about 90% of all products with digital elements.
-    Important Products
-        Class I
-            Description: Essential functionalities, but less critical than Class II.
-            Examples: Identity management systems, privileged access management software/hardware, standalone/embedded browsers, password managers, anti-malware software, VPN products, network management systems, operating systems, routers, modems, switches, microprocessors/microcontrollers with security-related functions, smart home products with security features, internet-connected toys with interactive or tracking features, personal wearable health monitoring devices.
-            Compliance: Generally, self-assessment is allowed if the manufacturer can use a harmonized standard, (common specification, or European cybersecurity certification). Otherwise, third-party assessment is required.
-        Class II
-            Description: Higher criticality than Class I.
-            Examples: Hypervisors and container runtime systems, industrial firewalls, intrusion detection/prevention systems, tamper-resistant microprocessors, and microcontrollers.
-            Compliance: Requires third-party conformity assessment, even if harmonized standards or common specifications are used.
-        Description: Products that present a higher cybersecurity risk due to their function and potential for significant adverse effects.
-        Subcategories: Divided into two classes based on criticality.
-    Critical Products
-        Description: Products with cybersecurity-related functionalities that pose a significant risk of widespread disruption or damage.
-        Examples: Hardware devices with security boxes, smart meter gateways, smartcards or secure elements, devices for advanced secure cryptoprocessing.
-        Compliance: Mandatory European Common Criteria-based cybersecurity certification (EUCC) by a conformity assessment body
+The CRA applies to all PwDE that are “placed on the market” in the European Union. Understanding these term is crucial for compliance with the CRA.
+
+*Definition:* “Placing on the market” means the moment when a product is made available for the first time on the EU market. This is done by a manufacturer or an importer, and it refers to each individual product, not to a type or model.
+
+Key Points:
+
+    - It is an act of first making a product available for distribution, consumption, or use on the EU market.
+    - This act is carried out by the manufacturer or importer (if the manufacturer is outside the EU).
+    - It applies to each individual product, not to a product type or series.
+    - Once a product has been placed on the market, it can be resold or transferred further down the supply chain without being considered as “placed on the market” again.
+
+Example:
+A manufacturer in Germany produces a batch of smart thermostats. When these thermostats are sold for the first time to a distributor in France, they are “placed on the market.”
+
+Some requirements of the CRA also apply for products made available on the market after they have been placed on the market. This is referred to as “making available on the market.”
+
+*Definition:* “Making available on the market” means any supply of a product for distribution, consumption, or use on the EU market in the course of a commercial activity, whether in return for payment or free of charge.
+
+Key Points:
+
+    - It refers to each individual supply of a product for distribution, consumption, or use on the EU market.
+    - It covers every transfer of a product, including sales, leasing, renting, or giving away for free.
+    - It applies throughout the supply chain, after the product has been placed on the market.
+    - Both “placing on the market” and “making available” require the product to comply with relevant EU legislation at the moment of supply.
+
+Example:
+If a distributor in France sells the smart thermostat to a retailer, and the retailer sells it to an end user, each of these transactions is “making available on the market.”
+ 
+In Summary placing on the market is the first time a product is supplied for distribution, consumption, or use on the EU market and making available on the market is any subsequent supply (sale, transfer, etc.) of the product on the EU market, after it has been placed on the market.
+
 
 === Timeline
 
@@ -76,6 +80,7 @@ The Cyber Resilience Act entered into force on 10 December 2024 but is not yet m
 The reporting obligations (Articel 14) for manufacturers to report actively exploited vulnerabilities and severe incidents will start on 11 September 2026.
 
 From 11 December 2027, all CRA requirements for products with digital elements that are made available on the European market must be adhered to.
+
 
 === Concepts
 
@@ -90,6 +95,14 @@ The CRA is based on several foundational concepts that collectively aim to stren
     Transparency and Information for Users
         The Act emphasizes transparency, requiring manufacturers to provide clear and comprehensible information about the security features and update policies of their products.
         This enables consumers and businesses to make informed decisions about the products they purchase and use.
+
+
+        
+    Security Requirements: Manufacturers and retailers must ensure cybersecurity throughout the product’s lifecycle—from design and development to maintenance and disposal.
+    Responsibility: The CRA shifts responsibility toward manufacturers, requiring them to provide timely security updates and address vulnerabilities during the product’s expected lifetime.
+    Conformity Assessment: The conformity of products with digital elements to the CRA will be indicated by the CE mark, as is already the case for safety.
+    Implementation: The CRA entered into force in December 2024, with the main obligations for newly placed products taking effect from December 2027.
+    Penalties: Non-compliance can result in significant fines (up to €15 million or 2.5% of global annual turnover), market restrictions, or product recalls.
 
 === Obligations of the manufacturer
 
@@ -164,47 +177,44 @@ Processing of Notifications
 
     The CSIRT may prioritize mandatory notifications over voluntary ones and will process all notifications according to the procedures in Article 16.
 
-=== "Placing on the market" and "Making available on the market"
-8.1. Placing a Product on the Market for the First Time
+=== Product Categories
 
-A PwDE is placed on the market by suppling it for distribution or use on the Union market in the course of a commercial activity, whether in return for payment or free of charge.
-Definition:
-“Placing on the market” means the moment when a product is made available for the first time on the EU market. This is done by a manufacturer or an importer, and it refers to each individual product, not to a type or model.
+The CRA classifies products with digital elements into three main product categories, each with varying levels of risk and corresponding compliance and assessment requirements. Additionally, the “important” category is further divided into two classes: Class I and Class II.
 
-Key Points:
+image::images/ProductCategories.png[]
 
-    It is an act of first making a product available for distribution, consumption, or use on the EU market.
-    This act is carried out by the manufacturer or importer (if the manufacturer is outside the EU).
-    It applies to each individual product, not to a product type or series.
-    Once a product has been placed on the market, it can be resold or transferred further down the supply chain without being considered as “placed on the market” again.
 
-Example:
-A manufacturer in Germany produces a batch of smart thermostats. When these thermostats are sold for the first time to a distributor in France, they are “placed on the market.”
-8.2. Making Available on the Market
+==== Default Category
 
-Definition:
-“Making available on the market” means any supply of a product for distribution, consumption, or use on the EU market in the course of a commercial activity, whether in return for payment or free of charge.
+Includes all products with digital elements that are not explicitly listed as important or critical and contains for example smart home devices, printers, Bluetooth speakers, media player software applications. This class represents about 90% of all products with digital elements.
 
-Key Points:
+*How to comply?* Self-assessment by the manufacturer based on the essential requirements of Annex I CRA is sufficient to demonstrate compliance with CRA requirements for this category. This kind of conformity assessment based on internal control is under the sole responsibility of manufacturer and does not require a third party. This is in accordance with conformity assessment procedure "Module A" of the NLF. Alternatively a higher qualitiy conformity assessment method can be used on a voluntary basis.
 
-    It refers to each individual supply of a product for distribution, consumption, or use on the EU market.
-    It covers every transfer of a product, including sales, leasing, renting, or giving away for free.
-    It applies throughout the supply chain, after the product has been placed on the market.
-    Both “placing on the market” and “making available” require the product to comply with relevant EU legislation at the moment of supply.
 
-Example:
-If a distributor in France sells the smart thermostat to a retailer, and the retailer sells it to an end user, each of these transactions is “making available on the market.”
+==== Important Products Class I
 
- 
+Includes products with digital elements that pose a higher cybersecurity risk due to their function and potential for significant adverse effects. Examples include identity management systems, privileged access management software/hardware, standalone/embedded browsers, password managers, anti-malware software, VPN products, network management systems, operating systems, routers, modems, switches, microprocessors/microcontrollers with security-related functions, smart home products with security features, internet-connected toys, personal wearable devices. Annex III CRA contains the complete list of PwDE that are classified as important products.
+           
+*How to comply?* Generally, a self-assessment by the manufacturer using a harmonized standard is possible. Harmonized standard are developed on request of the European Commission published in the Journal of the European Union on approval for a product category. The standard development for the CRA is currently ongoing. +
+If no harmonized standards apply, a third-party assessment by a notified body is required. This is in accordance with the conformity assessment procedure "Module B" of the NLF. The notified body will assess the product against the essential requirements of Annex I CRA and issue a certificate of conformity. To use the certificate for producing compliant products, the manufacturer must then ensure that the production of the PwDE ensures conformity with the approved type described in the certificate. This internal production control is based "Module C" of the NLF and can only be used in combination with other assessment modules, in this case module B+C. +
+Otherwise compliance can be achieved using a certified quality management system (QMS) based on ISO 9001 or similar standards, which is in accordance with the conformity assessment procedure "Module H" of the NLF.
 
-In Summary
+==== Important Products Class II
 
-    Placing on the market: The first time a product is supplied for distribution, consumption, or use on the EU market.
-    Making available on the market: Any subsequent supply (sale, transfer, etc.) of the product on the EU market, after it has been placed on the market.
+Includes products with digital elements that pose a higher cybersecurity risk than class I. Examples include hypervisors, container runtime systems, industrial firewalls, intrusion detection/prevention systems, tamper-resistant microprocessors, and microcontrollers.
 
-Reference:
+*How to comply?* Class II does not allow self-assessment of the manufacturer. Thus only a third-party assessment based on module B+C or module H is possible.
 
-    Blue Guide 2022, Sections 2.2 and 2.3 External Link
+==== Critical Products
+
+Products with cybersecurity-related functionalities that pose a significant risk of widespread disruption or damage according to Annex IV. Examples include hardware security modules, smart meter gateways, smartcards or secure elements, devices for advanced secure cryptoprocessing.
+
+
+*How to comply?* A certification following an European cybersecurity certification scheme. This might include European Common Criteria-based cybersecurity certification (EUCC). The appropriate schemes will be approved for the cooresponding product category via a delegated act.
+
+
+
+
 
  
 

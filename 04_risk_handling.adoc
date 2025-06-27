@@ -666,11 +666,18 @@ This guideline differentiates between assets to be protected and security assets
 | 5            
 | Functions of the product in relation to safety whose availability have a major impact on the user                                                                                                                                                                
 
-| Functions.Network       
+| Functions.NetworkShared       
 | -               
 | 3         
 | -            
-| Functions of the product in relation to the network might be tampered with and used to affect adjacent networks. The base impact is estimated as moderate but can be amplified if needed.                                                                                                             
+| Functions of the product in relation to the network might be tampered with and used to affect adjacent shared networks. The base impact is estimated as moderate but can be amplified if needed.
+
+| Functions.NetworkPeer       
+| -               
+| 2         
+| -            
+| Functions of the product in relation to connections with a peer which might be tampered with and used to affect the connected. The base impact is estimated as low.  
+
 |===
 
  

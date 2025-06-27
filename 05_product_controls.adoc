@@ -1,7 +1,7 @@
 ﻿== Product Controls 
 
 
-=== Working with Adaptable Risk-based Controls
+=== Working with Adaptable Risk-based Controls ARC
 
 This technical guideline will use an approach called "Adaptable Risk-based Controls" (ARC) for selecting appropriate controls based on the associated risks. Following these steps:
 
@@ -15,19 +15,19 @@ This technical guideline will use an approach called "Adaptable Risk-based Contr
 
 *Example:* A PwDE handling generic PIIs for the consumer market and indoor use with a RDPS operated by the manufacturer. The RDPS stores a huge amount of  PII data sets. 
 
-1. Environment 
+*Environment* 
 
-    A placed component with a layman consumer, restricted indoor access and connected to a remote network, resulting in (Layman, Restricted, Network) environment.
+A placed component with a layman consumer, restricted indoor access and connected to a remote network, resulting in (Layman, Restricted, Network) environment.
    
-    A RPDS component with a professional it operation, in a restricted data center and connected to a remote network, resulting in (Skilled, Restricted, Network) environment.
+A RPDS component with a professional it operation, in a restricted data center and connected to a remote network, resulting in (Skilled, Restricted, Network) environment.
 
-2. Impact categorisation
+*Impact categorisation*
 
-    The placed component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2.
+The placed component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2.
 
-    The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2. As many data set might be affected a amplifier of 1 will be used resulting in C(onfidentiality):4/I(ntegrity):3/A(vailability):3.
+The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2. As many data set might be affected a amplifier of 1 will be used resulting in C(onfidentiality):4/I(ntegrity):3/A(vailability):3.
 
-3. Selection of controls
+* Selection of controls *
 
     Based on the parameters the following controls can be selected for different environments:
 
@@ -48,4 +48,118 @@ Environments can be used for composition of components of the PwDE. A component 
 
 image::images/Environment.png[]
 
-In regards to the assessment of this technical guideline the composite property can be used for a top-down-approach, if the evaluator assumes that a control is not necessary or even detrementious for a part of the PwDE, e.g. an interface, an application or a function of the PwDE the evaluator can scope the used environment and assets specifically to that part of the PwDE and reevaluate the control.  
+In regards to the assessment of this technical guideline the composite property can be used for a top-down-approach, if the evaluator assumes that a control is not necessary or even detrementious for a part of the PwDE, e.g. an interface, an application or a function of the PwDE the evaluator can scope the used environment and assets specifically to that part of the PwDE and reevaluate the control. 
+
+== Initial Controls for Consumer Products
+
+This guideline defines a set of common consumer controls that are expected to be implemented by the manufacturer in order to ensure the cyber resilience of the product. These controls are designed to be applicable for a wide range of products intended for consumer usage and thus generic.
+
+This controls are explicitly not handling important products, including network infrstructure components, smart toys, home assistants, wearables, smart toys as well as security products.
+
+Figure X shows a general usage enviroment for consumer products at home.  
+
+image::images/IoT_Environment.png[]
+
+These environments will be used to select the appropriate controls for the product.
+
+[cols="1,1"]
+|===
+| Environment | Parameters
+
+|Consumer.Indoor: Device for indoor consumer use in a local network with potential internet connectivity
+
+| User Capability: Layman
+
+Access Restriction: Restricted
+
+Communicative Restriction:  Physical, Local, Dedicated Network, Adjacent Network and Network
+
+| Consumer.Outdoor: Device for outdoor consumer use in a local network with potential internet connectivity
+
+| User Capability: Layman
+
+Access Restriction: Non-Restricted
+
+Communicative Restriction: Physical, Local, Dedicated Network, Adjacent Network and Network
+
+| Operator.DataCenter: Software deployed on the datacenter of the service operator
+
+| User Capability: Skilled
+
+Access Restriction: Restricted
+
+Communicative Restriction: Physical, Local, Dedicated Network, Adjacent Network and Network
+|===
+
+
+
+
+
+
+For the simple selection of controls the following usage scenarios will be used:
+
+[cols="1,1,1,1"]
+|===
+| Product Type |Characteristics | C/I/A Assets | C/I/A Security Assets
+
+| Simple Peripherie (Game Controller, Bluetooth/Wired Speaker) |  Strictly limited Functionality, No confidential PII data involved (transferred or long time stored), No Impact on a shared network and low impact on a direct network peer 
+
+| PII.TechnicalNecessary (2/1/1)
+Functions.NetworkPeer (-/2/-)
+
+|Security.Secrets  (2/2/1)
+Security.PrivateConfiguration  (2/2/1)
+Security.PublicConfiguration  (1/2/1)
+Security.Logs (2/2/1)
+
+| Generic Peripherie (Bluetooth/Wired Microphone, Camera) |  Strictly limited Functionality, Generic PII processed but not stored, No Impact on a shared network and low impact on a direct network peer 
+
+| PII.Generic (3/2/1)
+Functions.NetworkPeer (-/2/-)
+
+|Security.Secrets  (3/3/1)
+Security.PrivateConfiguration  (2/2/1)
+Security.PublicConfiguration  (1/2/1)
+Security.Logs (2/2/1)
+
+| Simple Network Devices ( Smart Bulbs, Smart Appliances (Washing machine, Fridge, food processor) additional features like social media or a camera ...)
+
+| Strictly limited functionality, No confidential PII data involved (transferred or long time stored), Impact on shared network
+| PII.TechnicalNecessary (2/1/1)
+Functions.NetworkShared (-/3/-)
+
+|Security.Secrets  (3/3/1)
+Security.PrivateConfiguration  (3/3/1)
+Security.PublicConfiguration  (1/3/1)
+Security.Logs (3/3/1)
+
+| Generic network connected devices (Smart TV, Smart Appliances (Washing machine, Fridge, food processor) with additional features affection PII, Vacuum and Lawn mower Robots)
+
+| Functionality limited to specific use case, confidential PII specific to the use case transfered and processed, impact on shared network
+
+| PII.Generic (3/2/2)
+Functions.NetworkShared (-/3/-)
+
+|Security.Secrets  (3/3/1)
+Security.PrivateConfiguration  (3/3/1)
+Security.PublicConfiguration  (1/3/1)
+Security.Logs (3/3/1)
+
+| Central network connected devices (Home Automation Control Center, Plattform Device)
+
+| Flexible Functionality, access to substantial amounts of confidential PII, stored on the device or other devices and their assets, security functions based on trust relationsship
+
+|PII.Generic (3+1/2/2+1) (Amplified because of amount of PII)
+|Functions.NetworkShared (-/3/-)
+
+|Security.Secrets  (4/4/1)
+Security.PrivateConfiguration  (4/3/1)
+Security.PublicConfiguration  (1/3/1)
+ Security.Logs (3/3/1)
+
+|===
+
+
+=== Controls
+
+include::build/controls/product_controls.adoc[] 
