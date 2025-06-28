@@ -775,14 +775,21 @@ capability factors as defined below.
 |===
 | Value            | Rationale                                                                                                                   | Base | Factor 
 
-| Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software products this entails a manipulation of the software | 10%  | 38%
+| Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software products this entails a manipulation of the software. Attackers need direct access to the PwDE and manipulate it internally | 10%  | 38%
 
-| Local            | The PwDE communicates via local interfaces or by using local software interfaces, e.g inter process communication        | 20%  | 55%  
+| Local known Network    | The PwDE communicates via local interfaces or by using local software interfaces, e.g inter process communication, nfc or wirebound connection. Attackers need direct local access to the PwDE. | 20%  | 55%  
   
-| Adjacent network | The PwDE communicates with an adjacent network, e.g. bluetooth, nfc, wifi or a local IP subnet.     | 50%  | 80%  
+| Isolated known Network | The PwDE communicates with an adjacent network of the user, without intended connection to an external network, e.g. local home bus system, peer-to-peer wifi or bluetooth connection. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended and is not expected | 30%  | 70% 
+
+| Known network | The PwDE communicates with an adjacent network of the user which is shared with other PwDE and expected to be connected to an external network via one or more additional hops, e.g. Bluetooth, WLAN or LAN. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended but can be expected    | 50%  | 80%  
   
-| Network          | The PwDE communicates with a remote network one or more network hoops away.                                                     | 100% | 100%   |
+| External Network          | The PwDE communicates with a network not under the control of the user or the organisation of the user, mobile network, WAN or unknown WLANs. Attacker can potentially access the PwDE from anywhere as the topology of the external network is not known.   | 100% | 100%   |
 |===
+
+NOTE: Interface restriction is about the intended and foreseeable communicative relations of a PwDE not about edge cases which might be possible. For example a webcam connected with the a computer will be handled as an local network although it might be possible for an user to connect the webcam to an external network via the computer, this is normally not the intended and foreseeable use of the wirebound webcam for a PC. A bluetooth device which is not intended to have connection to an external network will be handled as an isolated known network, even if it might be possible to connect the bluetooth device to an external network via a smartphone.
+
+
+
 **Access Restrictions**
 
 [cols="1,1,1,1"]

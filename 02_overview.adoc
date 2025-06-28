@@ -13,8 +13,6 @@ The CRA aims to
 
 The CRA is part of the New Legislative Framework (NLF) that is a set of European Union (EU) regulations and decisions adopted in 2008, which came into full effect in 2010, designed to improve the functioning of the internal market for goods and to strengthen product safety and now security and regulatory coherence across the EU. It aims to facilitate the free movement of goods within the EU by harmonizing product legislation and reducing technical barriers to trade. It reinforces market surveillance rules to better protect consumers and professionals from unsafe and now unsecure products, including those imported from outside the EU. The framework sets clear rules for conformity assessments, ensuring products meet EU legislation and standards before being placed on the market. The NLF provides a common legal framework for industrial products, clarifying terms like “manufacturer,” “placing on the market,” and “CE marking,” and standardizing obligations for economic operators. Manufacturers are primarily responsible for ensuring their products are safe/secure and compliant. By affixing the CE marking, they declare conformity with essential requirements. Market surveillance authorities then carry out checks, mostly through random sampling, rather than requiring pre-market approval for most products. The NLF sets only essential requirements for products, with technical details provided by harmonized standards. Manufacturers can choose any technical solution that meets these requirements.
 
-
-
 === Scope
 
 The CRA will apply to products with digital elements (PwDE) made available on the market, the intended purpose or reasonably foreseeable use of which includes a direct or indirect data connection to a device or network. (Article 2 Number 1 CRA) This includes logical connections through a software interface as well  physical connection between electronic information systems or components implemented using physical means, including through electrical, optical or mechanical interfaces, wires or radio waves.
@@ -86,96 +84,73 @@ From 11 December 2027, all CRA requirements for products with digital elements t
 
 The CRA is based on several foundational concepts that collectively aim to strengthen cybersecurity across the European Union’s digital product landscape. These concepts include:
 
-    Security by Design and by Default
-        The CRA mandates that manufacturers integrate cybersecurity into the planning, design, development, and maintenance of products with digital elements from the outset. This "security by design" principle ensures that security is not an afterthought but a fundamental aspect of product development.
-        It also requires products to be secure by default, meaning users should not need to take extra steps to ensure basic security.
-    Lifecycle Responsibility
-        Manufacturers are responsible for cybersecurity throughout the entire lifecycle of their products, not just at the point of sale.
-        This includes providing timely security updates, managing vulnerabilities, and supporting products for a defined period after market launch (minimum five years in many cases).
-    Transparency and Information for Users
-        The Act emphasizes transparency, requiring manufacturers to provide clear and comprehensible information about the security features and update policies of their products.
-        This enables consumers and businesses to make informed decisions about the products they purchase and use.
+*Security by Design and by Default*
 
+The CRA mandates that manufacturers integrate cybersecurity into the planning, design, development, and maintenance of products with digital elements from the outset. This "security by design" principle ensures that security is not an afterthought but a fundamental aspect of product development. It also requires products to be secure by default, meaning users should not need to take extra steps to ensure basic security.  
 
-        
-    Security Requirements: Manufacturers and retailers must ensure cybersecurity throughout the product’s lifecycle—from design and development to maintenance and disposal.
-    Responsibility: The CRA shifts responsibility toward manufacturers, requiring them to provide timely security updates and address vulnerabilities during the product’s expected lifetime.
-    Conformity Assessment: The conformity of products with digital elements to the CRA will be indicated by the CE mark, as is already the case for safety.
-    Implementation: The CRA entered into force in December 2024, with the main obligations for newly placed products taking effect from December 2027.
-    Penalties: Non-compliance can result in significant fines (up to €15 million or 2.5% of global annual turnover), market restrictions, or product recalls.
+*Lifecycle Responsibility*
+
+Manufacturers are responsible for cybersecurity throughout the entire lifecycle of their products, not just at the point of sale. This includes providing timely security updates, managing vulnerabilities, and supporting products for a defined period after market launch (minimum five years in many cases). 
+    
+*Transparency and Information for Users*
+
+The Act emphasizes transparency, requiring manufacturers to provide clear and comprehensible information about the security features and update policies of their products.  This enables consumers and businesses to make informed decisions about the products they purchase and use.
 
 === Obligations of the manufacturer
 
-Article 13 of the CRA sets out comprehensive obligations for manufacturers of products with digital elements. These obligations cover the entire product lifecycle, from design and development to post-market support. Below is a summary of the key requirements, directly supported by the provided sources.
+Article 13 and 14 of the CRA sets out comprehensive obligations for manufacturers of products with digital elements. These obligations cover the entire product lifecycle, from design and development to post-market support. Below is a summary of the key requirements.
 
-Pre-Market Obligations
+*Pre-Market Obligations*
 
-    Ensure that products meet the essential cybersecurity requirements outlined in Annex I, which includes designing, developing, and producing products to achieve an appropriate level of cybersecurity based on risk.
-    Conduct a thorough cybersecurity risk assessment for each product, considering the intended purpose, foreseeable use, operational environment, and expected period of use.
-    Document the cybersecurity risk assessment and include it in the technical documentation provided with the product.
-    Carry out conformity assessment procedures to demonstrate compliance with the essential cybersecurity requirements.
-    Provide clear information and instructions to users, including the minimum content specified in Annex II, such as manufacturer identification, contact details, and a single point of contact for vulnerability reporting.
+The manufacturer has the several obligations before placing a product with digital elements (PwDE) on the market:
 
-Product Monitoring and Post-Market Obligations
+- Ensure that products meet the essential cybersecurity requirements outlined in Annex I, which includes designing, developing, and producing products to achieve an appropriate level of cybersecurity based on a cybersecurity risk assessment for each product as well as an appropriate treatment of necessary risks to a acceptable level, considering the intended purpose, foreseeable use, operational environment, and expected period of use.
 
-    Systematically document cybersecurity aspects of the product, including vulnerabilities and relevant information from third parties, and update the risk assessment as needed.
-    Monitor the product for security vulnerabilities and risks throughout its lifecycle, with proactive post-market obligations lasting at least 5 years after market launch or the determined support period.
-    Promptly address and remediate vulnerabilities, providing security updates as soon as possible. Security updates must be provided separately from functionality updates where feasible.
-    Ensure that security updates are available for at least 10 years after the product is marketed or for the full support period, whichever is longer.
+- Apply due diligence when integrating third-party components, including open source software, and address and remediate vulnerabilities in these components. The manufacturer should report found vulnerabilities found in third-party components to the person or entity manufacturing or maintaining the component.
 
-Vulnerability Handling and Reporting
+- Draw up the technical documentation set out in Annex VII that demonstrates compliance with the essential requirements. This documentation includes information about the product, its intended purpose, its design and development. It must also include a cybersecurity risk assessment that identifies potential threats and vulnerabilities, assesses their impact, and outlines the measures taken to mitigate these risks.
 
-    Notify the Computer Security Incident Response Team (CSIRT) and the European Union Agency for Cybersecurity (ENISA) of any actively exploited vulnerabilities.
-    Maintain a policy for coordinated vulnerability disclosure and facilitate the sharing of information about potential vulnerabilities, including providing a contact address for vulnerability reporting.
-    Share and publicly disclose information about fixed vulnerabilities, including descriptions, impacts, severity, and remediation guidance, unless a justified delay is necessary for security reasons.
+- Provide clear information and instructions to users set out in Annex, including the minimum content specified in Annex II, such as manufacturer identification, contact details, and a single point of contact for vulnerability reporting. The PwDE has to be accompanied by the user information set out Annex II, in paper or electronic form. 
 
-Additional Obligations
+- Carry out conformity assessment procedures to demonstrate compliance with the essential cybersecurity requirements. The conformity assessment can be done through self-assessment or by a third-party notified body, depending on the type of PwDE. 
 
-    Regularly test and review the security of products with digital elements.
-    Apply due diligence when integrating third-party components, including open source software, and report and address vulnerabilities in these components.
-    Ensure that users can securely remove all data and settings from the product and that data transfer, if applicable, is secure.
+- Where compliance with the essential requirements was demonstrated draw up a EU declaration of conformity and affix the CE marking to the product.
 
 These obligations are designed to ensure that manufacturers take a proactive, risk-based approach to cybersecurity throughout the lifecycle of their products, thereby enhancing the overall security of digital products in the EU market.
-7. Reporting obligations
 
-Article 14 of the CRA establishes mandatory reporting obligations for manufacturers regarding cybersecurity vulnerabilities and incidents affecting products with digital elements. The core obligations are as follows:
+*Product Monitoring and Post-Market Obligations*
 
-Mandatory Notification of Actively Exploited Vulnerabilities
+After the PwDE was placed on the manufacturer has to systematically document and regularly review cybersecurity aspects of the product and update the risk assessment as needed and address and remediate new risks appropriatly as well as monitor the product for security vulnerabilities throughout its lifecycle. Vulnerabilities have to be addressed and remediated without delay, including by providing security updates free of charge. 
 
-    Manufacturers must notify any actively exploited vulnerability in their product with digital elements as soon as they become aware of it.
-    Notification must be made simultaneously to:
-        The CSIRT (Computer Security Incident Response Team) designated as coordinator.
-        ENISA (European Union Agency for Cybersecurity).
-    Notifications must be submitted via the single reporting platform established under Article 16.
+These post-market obligations have to be upheld during the support period of the product determined by the manufacturer according to the expected duration of use of the PwDE. Generally, the support period lasts at least five years from the date the product was placed on the market, unless not appropriate for the type of product and its foreseeable duration of use.
 
-Notification Timelines and Content
+I addition to that the manufacturer has to ensure that security updates as well as the technical documentation are available for at least 10 years after the product is placed on the market or for the full support period, whichever is longer.
 
-    Early Warning Notification:
-        Must be submitted without undue delay and in any case within 24 hours of becoming aware of the vulnerability.
-        Should indicate, where applicable, the Member States where the product has been made available.
-    Vulnerability Notification:
-        If not already provided, a more detailed notification must be submitted within 72 hours of awareness.
-        This should include general information about the product, the nature of the exploit and vulnerability, corrective or mitigating actions taken, and guidance for users. It should also indicate the sensitivity of the information, if relevant.
+*Reporting obligations*
 
-Voluntary Notifications
+Article 14 of the CRA establishes mandatory reporting obligations for PwDE. Manufacturers have to report cybersecurity vulnerabilities of the PwDE as well as severe cyber security incidents negatively affecting the security of products with digital elements upon becoming aware of them.Notification must be made simultaneously to the CSIRT (Computer Security Incident Response Team) designated as coordinator and ENISA (European Union Agency for Cybersecurity) via the single reporting platform to be established under CRA Article 16.
 
-    Manufacturers (and other parties) may voluntarily notify:
-        Any vulnerability or cyber threat that could affect the risk profile of the product.
-        Any incident or near-miss impacting the product’s security.
-    These voluntary notifications can be made to the CSIRT or ENISA.
+The following notification timelines and content are given for vulnerabilities:
 
-Confidentiality and Information Handling
+- Early Warning Notification: Must be submitted without undue delay and in any case within 24 hours of becoming aware of the vulnerability and should indicate, where applicable, the Member States where the product has been made available of which the manufacturer is aware of.
+- Vulnerability Notification: If not already provided, a more detailed notification must be submitted within 72 hours of awareness. This should include general information about the product, the nature of the exploit and vulnerability, corrective or mitigating actions taken, and guidance for users. It should also indicate the sensitivity of the information, if relevant. 
+- Final Report: If not already provided, a final report must be submitted within 14 days after a corrective or mitigating measure for the vulnerability is available, including a description of the vulnerability, including its severity and impact, and the details about the corrective measure made available to remedy the vulnerability. If available, this report also includes information concerning any malicious actor that has exploited or that is exploiting the vulnerability
 
-    CSIRTs and ENISA must ensure confidentiality and appropriate protection of the information provided.
-    Voluntary reporting does not impose additional obligations on the notifier beyond what would exist without notification.
+For severe incidents:
 
-Notification by Third Parties
+- Early Warning Notification: Must be submitted without undue delay and in any case within 24 hours of becoming aware of the vulnerability. Includes at least whether the incident is suspected of being caused by unlawful or malicious acts and should indicate, where applicable, the Member States on the territory of which the manufacturer is aware that their product with digital elements has been made available;
+- Incident Notification: If not already provided, a more detailed notification must be submitted within 72 hours of awareness. This should include general information about the product, the nature of the exploit and vulnerability, corrective or mitigating actions taken, and guidance for users. It should also indicate the sensitivity of the information, if relevant. 
+- Final Report: If not already provided, a final report must be submitted within one month after incident report, including a detailed description of the incident, including its severity, impact and potential root cause, as well as the details about the mitigation measurses taken.
 
-    If a party other than the manufacturer notifies a vulnerability or severe incident, the CSIRT must inform the manufacturer without undue delay.
+Besides the mandatory reports Manufacturers and other parties may voluntarily report any vulnerability or cyber threat that could affect the risk profile of the product as well as any incident or near-miss impacting the product’s security. These voluntary notifications can be made to the CSIRT or ENISA. Voluntary reporting does not impose additional obligations on the notifier beyond what would exist without notification.
 
-Processing of Notifications
+CSIRTs and ENISA must ensure confidentiality and appropriate protection of the information provided. If a party other than the manufacturer notifies a vulnerability or severe incident, the CSIRT must inform the manufacturer without undue delay. The CSIRT may prioritize mandatory notifications over voluntary ones and will process all notifications according to the procedures in Article 16 of the CRA.
 
-    The CSIRT may prioritize mandatory notifications over voluntary ones and will process all notifications according to the procedures in Article 16.
+=== Obligations of the importer
+
+If the manufacturer is not direclty placing the PwDE on the European market, the importer has to ensure that the product complies with the essential requirements of the CRA. The importer must verify that the manufacturer has carried out the necessary conformity assessment procedures and that the product is accompanied by the required documentation, including the EU declaration of conformity and user information. The importer must also ensure that the CE marking is affixed to the product. 
+
+The obligations of the importer are described in CRA Article 19 and will not be handled in detail here.
 
 === Product Categories
 
@@ -195,8 +170,10 @@ Includes all products with digital elements that are not explicitly listed as im
 
 Includes products with digital elements that pose a higher cybersecurity risk due to their function and potential for significant adverse effects. Examples include identity management systems, privileged access management software/hardware, standalone/embedded browsers, password managers, anti-malware software, VPN products, network management systems, operating systems, routers, modems, switches, microprocessors/microcontrollers with security-related functions, smart home products with security features, internet-connected toys, personal wearable devices. Annex III CRA contains the complete list of PwDE that are classified as important products.
            
-*How to comply?* Generally, a self-assessment by the manufacturer using a harmonized standard is possible. Harmonized standard are developed on request of the European Commission published in the Journal of the European Union on approval for a product category. The standard development for the CRA is currently ongoing. +
-If no harmonized standards apply, a third-party assessment by a notified body is required. This is in accordance with the conformity assessment procedure "Module B" of the NLF. The notified body will assess the product against the essential requirements of Annex I CRA and issue a certificate of conformity. To use the certificate for producing compliant products, the manufacturer must then ensure that the production of the PwDE ensures conformity with the approved type described in the certificate. This internal production control is based "Module C" of the NLF and can only be used in combination with other assessment modules, in this case module B+C. +
+*How to comply?* Generally, a self-assessment by the manufacturer using a harmonized standard is possible. Harmonized standard are developed on request of the European Commission published in the Journal of the European Union on approval for a product category. The standard development for the CRA is currently ongoing.
+
+If no harmonized standards apply, a third-party assessment by a notified body is required. This is in accordance with the conformity assessment procedure "Module B" of the NLF. The notified body will assess the product against the essential requirements of Annex I CRA and issue a certificate of conformity. To use the certificate for producing compliant products, the manufacturer must then ensure that the production of the PwDE ensures conformity with the approved type described in the certificate. This internal production control is based "Module C" of the NLF and can only be used in combination with other assessment modules, in this case module B+C.
+
 Otherwise compliance can be achieved using a certified quality management system (QMS) based on ISO 9001 or similar standards, which is in accordance with the conformity assessment procedure "Module H" of the NLF.
 
 ==== Important Products Class II
@@ -213,6 +190,11 @@ Products with cybersecurity-related functionalities that pose a significant risk
 *How to comply?* A certification following an European cybersecurity certification scheme. This might include European Common Criteria-based cybersecurity certification (EUCC). The appropriate schemes will be approved for the cooresponding product category via a delegated act.
 
 
+=== Consequences of Non-Compliance  
+        
+PwDE placed on the market are subject to the corresponding market surveillance authorities. Manufacturers shall, upon a reasoned request from a market surveillance authority, with all the information and documentation, in paper or electronic form, necessary to demonstrate the conformity of the product with digital elements and of the processes put in place by the manufacturer with the essential cybersecurity requirements. Manufacturers are required to cooperate with the market surveillance authorities on any measures taken to eliminate the cybersecurity risks posed by the product with digital elements which they have placed on the market.
+
+Non-compliance with the obligations of the CRA can result in significant fines (up to €15 million or 2.5% of global annual turnover), market restrictions, or product recalls.
 
 
 
