@@ -1,0 +1,444 @@
+ecurity requirements
+To minimise the cybersecurity risks throughout the TOE’s lifecycle (planning, design, development, manufacturing, delivery, maintenance and decommission by the user), including when using third-party components, as well as during the support period, the manufacturer has to ensure the conformity of their product, at least with the essential requirements set out in section 5.3. These are intended to ensure an appropriate baseline level of cybersecurity according to best practices.
+This Technical Guideline raises no claim of completeness and no claim of providing a tailor-made solution as this is highly dependent on the specific product and the associated risk determined by the manufacturer.
+7.1	Important Note
+7.2	Application Guidance
+To provide some guidance on when each requirement has to be applied, even independent of a specific risk assessment, the following indicators will be used.
+It must be considered what kind of data assets are stored or processed by the TOE, e.g. system data, personal data or critical security data.
+System data:
+General non-critical and non-sensitive (security) data with no relation to a specific person and no relevant impact to the security of the TOE and the safety and security of the user in case the availability, integrity and confidentiality of the data is endangered.
+Sensitive system data:
+Data with no relation to a specific person and no relevant impact to the security of the TOE, but with a significant potential for damage, financial or otherwise, or impact to the safety or security of the user in case the availability, integrity and confidentiality of the data is endangered. This includes e.g. confidential business information or surveillance camera recordings.
+Personal data:
+General data concerning a specific person with no significant potential damage to the user in case the availability, integrity and confidentiality of the data is endangered. This includes e.g. names and public photos.
+Sensitive personal data:
+Data concerning a specific person with a significant potential damage to the user in case the availability, integrity and confidentiality of the data is endangered. This includes health data, private messages and personal financial information.
+Security data:
+Security-relevant data with no relation to a specific person, but with significant impact on the security of the TOE in case the availability, integrity and confidentiality of the data is endangered. This includes e.g. passwords, security critical configuration.
+Critical security data:
+Security-relevant data with no relation to a specific person, but with significant impact on the security of the TOE and other products in case the integrity and confidentiality of the data is endangered. This includes e.g. master keys.
+Another criterion is the potential attack surface and opportunity. This correlates on how the TOE communicates with other products with digital elements and how it can be physically accessed. A TOE which only communicates via local interfaces may pose a lower risk regarding security, than a TOE which is permanently connected to a public network.
+Public network:
+The TOE communicates via a Wide Area Network (WAN).
+Local network:
+The TOE communicates via a local network (WLAN, Bluetooth, etc.) but has no capabilities to access the WAN.
+Local (Public):
+The TOE uses local interfaces without network access (e.g. USB, NFC and local Application Programming Interfaces (API)). The TOE is foreseeably used in a public space and can be locally interacted with by anyone in a substantial time frame, e.g. an automated kiosk.
+Local (Restricted Public):
+The TOE uses local interfaces without network access (e.g. USB, NFC and local Application Programming Interfaces (API)). The TOE is foreseeably used in a public space and can be locally interacted with by anyone without supervision for a short period of time, e.g. temporarily unsupervised private notebook.
+Local (Restricted):
+The TOE uses local interfaces without network access (USB, NFC and local Application Programming Interfaces (API)). The TOE is foreseeably used in a physically restricted environment, which can only be accessed by selected individuals, e.g. Smart TV for Home Entertainment or Office Printer.
+Security requirements stated in this Technical Guideline may depend on the data assets or communicative capabilities of the TOE. This is indicated by a corresponding condition.
+If a TOE does not meet a requirement based on the communicative capabilities, it is possible to transfer the risk associated with the communication by delegating the requirements to a separate proxy product. This is only possible if the TOE ensures that the relevant communication is only possible via the proxy product, e.g. by establishing a trust relationship with the proxy for remote network communication.
+The condition represents guidance to facilitate the decision if a requirement applies.
+7.3	Essential requirements related to product properties
+7.3.1	REQ_ER 1 - Security by design
+Requirement stated in the current draft of the CRA Annex I Part 1: Products with digital elements shall be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks.
+7.3.1.1	REQ_ER 1.1
+Requirement
+•	The manufacturer MUST document and implement a process which ensures that the TOE is designed, developed and produced with an appropriate level of cybersecurity, based on the risk assessment in section 4.2.
+Assessment criteria
+•	The evaluator MUST assess that the process is based on the risk assessment and contains appropriate mitigation strategies for the documented risks.
+7.3.1.2	REQ_ER 1.2
+Requirement
+•	The manufacturer MUST follow best practices for the secure (software-) development lifecycle e.g. OWASP SAMM, BSI TR-03185, ISO 27034.
+Assessment criteria
+•	The evaluator MUST assess that the documented process contains best practices for secure governance, design, implementation and testing of the product before set on the market and afterwards following e.g. OWASP SAMM, BSI TR-03185 and ISO 27034.
+7.3.2	REQ_ER 2 - No known vulnerabilities
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall be made available on the market without known exploitable vulnerabilities.
+7.3.2.1	REQ_ER 2.1
+Requirement
+•	The manufacturer MUST ensure that the TOE is updated to the newest available software/firmware version during or before the initial setup.
+Assessment criteria
+•	The evaluator MUST assess that the newest security update is installed on the TOE before the first usage by the user.
+7.3.2.2	REQ_ER 2.2
+Requirement
+•	The manufacturer MUST test, if the security properties of the TOE are working correctly following section 5.4.3.1 before making the TOE available.
+•	The manufacturer MUST document the result of the test.
+•	The manufacturer MUST fix all known actively exploited vulnerabilities before making the TOE available.
+Assessment criteria
+•	The evaluator MUST assess that the TOE is tested following section 5.4.3.1 before being made available.
+•	The evaluator MUST assess that the results of the test are documented.
+•	The evaluator MUST check that actively exploited vulnerabilities of the TOE known to the manufacturer are fixed before being made available.
+7.3.2.3	REC_ER 2.3
+Recommendation
+•	The manufacturer SHOULD fix all known exploitable vulnerabilities before making the TOE available.
+Assessment criteria
+•	The evaluator SHOULD check that exploitable vulnerabilities of the TOE known to the manufacturer are fixed before being made available.
+7.3.3	REQ_ER 3 – Secure default configuration
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall be made available on the market with a secure by default configuration, unless otherwise agreed between manufacturer and business user in relation to a tailor-made product with digital elements, including the possibility to reset the product to its original state.
+7.3.3.1	REQ_ER 3.1
+Requirement
+•	The TOE MUST be able to be reset to its original state. The original state consists of the deletion of all local user data, resetting the software to the initial or newest version and resetting the default configuration.
+Condition
+•	The TOE can be configured.
+Assessment criteria
+•	The evaluator MUST assess that the TOE can be reset to its original state through a factory reset or reinstallation.
+7.3.3.2	REQ_ER 3.2
+Requirement
+•	The software of the TOE MUST NOT contain hard coded security data and critical security data.
+Condition
+•	The TOE stores security data or critical security data specific to the TOE.
+Assessment criteria
+•	The evaluator MUST assess that security data and critical security data are not hard coded in the software of the TOE.
+7.3.4	REQ_ER 4 - Security updates
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall ensure that vulnerabilities can be addressed through security updates, including, where applicable, through automatic security updates that are installed within an appropriate timeframe enabled as a default setting, with a clear and easy-to-use opt-out mechanism, through the notification of available updates to users, and the option to temporarily postpone them.
+7.3.4.1	REQ_ER 4.1
+Requirement
+•	The manufacturer MUST ensure that the TOE and its components are updateable. This MAY exclude all components which cannot be updated, because of the security architecture or technical limitations.
+Assessment criteria
+•	The evaluator MUST assess that all relevant components of the TOE can be updated.
+•	For non-updatable components, the evaluator MUST assess that the absence of an update functionality for the component is otherwise justified, because of the security architecture or technical limitations.
+7.3.4.2	REQ_ER 4.2
+Requirement
+•	The TOE MUST have a mechanism for the secure installation of updates. This includes verifying the integrity and authenticity of the update package using best practices.
+Condition
+•	The TOE can be updated.
+Assessment criteria
+•	The evaluator MUST assess that the design and cryptographic methods used for the update mechanism prevent misuse by an attacker (e.g. forging of malicious update packages). This includes verifying the integrity and authenticity of the update package using best practice cryptography.
+7.3.4.3	REQ_ER 4.3
+Requirement
+•	The TOE MUST have an automatic update mechanism, which is activated as the default setting.
+Condition
+•	The TOE has an at least temporary connection to an update source.
+Assessment criteria
+•	The evaluator MUST check that the automatic update mechanism is activated as the default setting.
+•	The evaluator MUST assess that the TOE checks for updates in an appropriate regular interval.
+•	The evaluator MUST assess that the TOE is updated automatically to the latest version.
+7.3.4.4	REQ_ER 4.4
+Requirement
+•	The TOE MUST have an easy-to-use opt-out mechanism for the automatic update.
+•	The TOE MUST notify the user that updates are available.
+Assessment criteria
+•	The evaluator MUST assess that the automatic update mechanism can be disabled easily.
+•	The evaluator MUST assess that the user is notified that updates are available, but the update is not installed without the user consent if the automatic update is disabled.
+ 
+7.3.4.5	REQ_ER 4.5
+Requirement
+•	The user MUST be able to postpone automatic updates. The TOE MUST repeatedly remind the user to install the update after an appropriate timeframe.
+•	Security updates and bugfixes without new functionalities or impact on the usage of the product MAY be installed without the option to postpone.
+Condition
+•	The TOE has an at least temporary connection to an update source.
+•	The automatic update mechanism is enabled.
+•	The installation of the update temporarily disrupts the core functionality of the TOE.
+Assessment criteria
+•	The evaluator MUST assess that the user can postpone functional updates or updates interrupting the functionality of the TOE, e.g. restart of the TOE.
+•	The evaluator MUST assess that the user is reminded repeatedly to install the postponed update within an appropriate timeframe.
+7.3.4.6	REQ_ER 4.6
+Requirement
+•	The TOE MUST notify the user with sufficient information if an update cannot be installed. This MUST also containing the reason, why the update cannot be installed.
+Condition
+•	The TOE can be updated.
+Assessment criteria
+•	The evaluator MUST assess that the user is notified if an update cannot be installed, e.g. temporarily insufficient storage or failed connection.
+7.3.5	REQ_ER 5 - Access control
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall ensure protection from unauthorised access by appropriate control mechanisms, including but not limited to authentication, identity or access management systems, and report on possible unauthorised access.
+7.3.5.1	REQ_ER 5.1
+Requirement
+•	The TOE MUST implement mechanisms for access control with regard to different types of users, possible capabilities and access scenarios.
+Assessment criteria
+•	The evaluator MUST assess that the described access control mechanisms handle all relevant user roles, product functions and access scenarios.
+•	The evaluator MUST assess that the described mechanisms are sufficient to protect the TOE against unauthorised access.
+7.3.5.2	REQ_ER 5.2
+Requirement
+•	The TOE MUST NOT use default passwords, i.e. passwords common to multiple instances of the product, after the initial setup.
+Condition
+•	The TOE uses passwords for authentication.
+Assessment criteria
+•	The evaluator MUST assess that the product does not use default passwords, i.e. preconfigured password that are equal for several instances of the TOE, in any other state than before the initial setup.
+•	If a default password is used before the initial setup, the evaluator MUST assess that the user is required to set an individual password during the initial setup of the TOE.
+7.3.5.3	REQ_ER 5.3
+Requirement
+•	The TOE MUST ensure that generated passwords, API keys and other secrets used for authentication are generated with a mechanism that reduces the risk of automated attacks against a class or type of product. This includes pre-installed secrets only used in the factory state as well as secrets generated during runtime.
+Condition
+•	The TOE uses generated secrets for authentication.
+Assessment criteria
+•	The evaluator MUST assess that the generation mechanism does not induce obvious regularities in the resulting passwords, e.g. incremental counters (such as "password1", "password2" and so on) can be obvious regularities.
+•	 The evaluator MUST assess that the generation mechanism does not induce common strings or other common patterns in the resulting passwords.
+•	The evaluator MUST assess that the generation mechanism induces passwords, which are related in an obvious way to public information, e.g. MAC addresses, WLAN SSIDs, name, type and description of a device.
+•	The evaluator MUST assess that the generation mechanism induces passwords, which are considered appropriate in terms of complexity.
+7.3.5.4	REQ_ER 5.4
+Requirement
+•	The TOE MUST use best practice cryptography to authenticate users, appropriate to the properties of the technology, risk and usage.
+Condition
+•	The TOE uses authentication.
+Assessment criteria
+•	The evaluator MUST assess that authentication data is not sent in clear text over an unencrypted channel.
+•	The evaluator MUST assess that authentication data is protected using best practice cryptography.
+7.3.5.5	REQ_ER 5.5
+Requirement
+•	The TOE MUST provide a simple mechanism to change the authentication data used by the authenticated user or an authenticated administrator.
+Condition
+•	The TOE uses authentication.
+Assessment criteria
+•	The evaluator MUST assess that the authenticated user or the authenticated administrator is able to change their authentication data, e.g. password or key.
+7.3.5.6	REQ_ER 5.6
+Requirement
+•	The TOE MUST implement a mechanism to make brute force attacks on the authentication mechanisms over network interfaces impracticable.
+•	Condition
+•	The TOE uses authentication.
+Assessment criteria
+•	The evaluator MUST assess that the TOE does not allow unlimited and unhindered failed authentication attempts and reacts after a certain number of attempts in an appropriate manner to make brute force attack impractical, e.g. by time delay after X failed attempts, by locking the access, by requiring a second factor.
+•	The evaluator MUST assess that passwords or other secrets used for authentication, are complex enough to avoid brute force attacks, e.g. long enough, multiple types of characters, checked against dictionaries or enhanced by other authentication features or factors.
+7.3.5.7	REQ_ER 5.7
+Requirement
+•	The TOE MUST NOT give information about what authentication data was incorrect for a failed authentication attempt.
+Assessment criteria
+•	The evaluator MUST assess that the TOE does not provide information about the correct authentication data during a failed authentication attempt.
+7.3.5.8	REQ_ER 5.8
+Requirement
+•	The TOE MUST implement means to report and identify possible unauthorised access attempts.
+Assessment criteria
+•	The evaluator MUST assess that the TOE is able to identify and report failed authentication attempts, i.e. authentication attempts with invalid credentials.
+•	The evaluator MUST assess that the failed login attempts can be reviewed by the user.
+7.3.6	REQ_ER 6 - Confidentiality protection
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall protect the confidentiality of stored, transmitted or otherwise processed data, personal or other, such as by encrypting relevant data at rest or in transit by state of the art mechanisms, and by using other technical means.
+7.3.6.1	REQ_ER 6.1
+Requirement
+•	The TOE MUST use best practice cryptography to communicate securely, suitable for the corresponding use case.
+Condition
+•	The TOE communicates over a local or public network and transmits personal data, sensitive personal data, sensitive system data or security data.
+Assessment criteria
+•	The evaluator MUST assess that the TOE uses best practice cryptography. This includes cryptographic primitives and algorithms as well as protection against brute force and replay attacks.
+7.3.6.2	REC_ER 6.2
+Recommendation
+•	The TOE SHOULD use reviewed or evaluated implementations to deliver network and security functionalities which are actively maintained, particularly in the field of cryptography.
+Condition
+•	The TOE uses cryptography for transmitting personal data, sensitive personal data, sensitive system data or security data over a local or public network.
+Assessment criteria
+•	The evaluator MUST assess that the TOE uses reviewed or evaluated cryptographic implementations.
+•	The evaluator MUST assess that the cryptographic implementations are actively maintained.
+7.3.6.3	REC_ER 6.3
+Recommendation
+•	The TOE SHOULD NOT transmit long term security data .
+•	Instead of long term security data, the TOE SHOULD use temporary security data with limited validity for communication, e.g. message digest keys, session keys and nonces.
+Assessment criteria
+•	The evaluator MUST assess that the TOE avoids transmitting long term security data in a reconstructable way wherever possible.
+•	If long term security data is transmitted in a reconstructable way, the evaluator MUST assess that the reason for transmission is appropriate to the properties of the technology, risk and usage.
+7.3.6.4	REQ_ER 6.4
+Requirement
+•	The confidentiality of security data and critical security data stored by the TOE must be protected. Encryption and other cryptographic mechanisms MUST follow best practices.
+Condition
+•	The TOE stores security data and critical security data.
+Assessment criteria
+•	If the TOE uses cryptography to protect the confidentiality of stored security data and critical security data the evaluator MUST assess that the TOE uses cryptography following best practices.
+•	If the TOE uses other or additional mechanisms to secure stored security data and critical security data, e.g. a permission system or a specially secured storage with cryptographic functions, the evaluator MUST assess that these mechanisms are appropriate to secure security data and critical security data.
+7.3.6.5	REQ_ER 6.5
+Requirement
+•	The manufacturer MUST follow secure management processes for security data that relate to the TOE or associated services.
+Condition
+•	The TOE uses security data generated by the manufacturer.
+Assessment criteria
+•	The evaluator MUST assess that the secure management of critical security data covers the whole life cycle of a critical security parameter by considering all of the following aspects of its life cycle:
+o	Generation, and
+o	Provisioning, and
+o	Storage, and
+o	Updates, and
+o	Decommissioning, archival, and destruction processes to handle the expiration and compromise.
+7.3.7	REQ_ER 7 - Integrity protection
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall protect the integrity of stored, transmitted or otherwise processed data, personal or other, commands, programs and configuration against any manipulation or modification not authorised by the user, and report on corruptions.
+7.3.7.1	REC_ER 7.1
+Recommendation
+•	The TOE SHOULD be able to verify its own integrity, to prevent tampering with security properties of the TOE. If the verification fails, the TOE MUST give the user the option to restore the integrity of the TOE. There is typically an external or internal component required for the verification which cannot be verified itself and has to be otherwise protected against unwanted tampering, e.g. boat loader or external verification service.
+Condition
+•	The TOE stores sensitive user or system data.
+Assessment criteria
+•	The evaluator MUST assess that the TOE verifies its own integrity before usage in a manner sufficient to prevent tampering with security data.
+•	The evaluator MUST assess that the user is warned and given restoration options, if the validation fails.
+•	If the TOE uses cryptography to ensure its integrity, e.g. via hash values and/or signatures, the evaluator MUST assess that the TOE uses cryptography following best practices.
+7.3.7.2	REQ_ER 7.2
+Requirement
+•	The TOE MUST perform the installation of additional software in an atomic manner, e.g. reset the TOE to the state before the installation of the new software in case of an error or cancelation during the installation process.
+Condition
+•	The TOE allows installation of additional software, e.g. apps or plugins.
+Assessment criteria
+•	The evaluator MUST assess that a failed or cancelled installation is reverted in such a way, that the possible remains of the installation have no impact on the TOE or user and the installation can be retried.
+7.3.7.3	REQ_ER 7.3
+Requirement
+•	A user MUST be able to uninstall software installed by the user her/himself.
+Condition
+•	The TOE allows installation of additional software, e.g. apps or plugins.
+Assessment criteria
+•	The evaluator MUST assess that a user can uninstall software installed by the user her/himself.
+7.3.7.4	REQ_ER 7.4
+Requirement
+•	The TOE MUST preserve its own integrity during normal operation by handling security relevant system resources in an ordered manner to prevent unwanted system states e.g. by using transactions/exclusive access when writing security relevant data, only using allocated program memory, releasing resources when unused.
+Assessment criteria
+•	The evaluator MUST assess that the TOE handles its own resources in an ordered manner, this includes amongst other access to the file system, usage of network connections, used/allocated memory and handling of other shared resources.
+7.3.8	REQ_ER 8 – Data minimisation
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall process only data, personal or other, that are adequate, relevant and limited to what is necessary in relation to the intended purpose of the product with digital elements (minimisation of data).
+7.3.8.1	REQ_ER 8.1
+Requirement 
+•	The TOE MUST only collect and process data which is necessary to fulfil its intended purpose and reasonably foreseeable use.
+Assessment criteria 
+•	The evaluator MUST assess that the process of the specified data is necessary for the intended purpose and reasonably foreseeable use of the TOE.
+•	The evaluator MUST check that only the specified data is collected and processed by the TOE.
+7.3.9	REQ_ER 9 – Availability of essential and basic functions
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall protect the availability of essential and basic functions, also after an incident, including through resilience and mitigation measures against denial-of-service attacks.
+7.3.9.1	REQ_ER 9.1
+Requirement
+•	It MUST be possible to operate the TOE with a default configuration. In this configuration only the interfaces necessary for the core function of the TOE are activated.
+Assessment criteria
+•	The evaluator MUST check that the TOE can be operated with a default configuration.
+•	The evaluator MUST check that all unnecessary interfaces are deactivated.
+7.3.9.2	REQ_ER 9.2
+Requirement
+•	The TOE MUST be able to resume secure operation after a temporary interruption.
+Assessment criteria
+•	The evaluator MUST assess that the TOE is able to resume secure operation after a temporary interruption. This includes common interruptions like power loss, network loss or network traffic overload, not available services.
+7.3.9.3	REQ_ER 9.3
+Requirement
+•	The TOE MUST maintain local safety functions even during a loss of network.
+Condition
+•	The TOE serves a basic safety function, e.g. smart locks, smoke detector, etc.
+Assessment criteria
+•	The evaluator MUST assess that local safety functions are maintained during a loss of network.
+7.3.9.4	REQ_ER 9.4
+Requirement
+•	The TOE MUST maintain its core functionality even without available remote data processing solutions.
+Condition
+•	The TOE does not require remote data processing solutions for its intended purpose, e.g. telemetry data processing, digital rights management, etc.
+Assessment criteria
+•	The evaluator MUST assess that the TOE maintains its core functionality even without available remote data processing solutions.
+7.3.10	REQ_ER 10 - Minimising negative impact
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall minimise the negative impact by the products themselves or connected devices on the availability of services provided by other devices or networks.
+7.3.10.1	REQ_ER 10.1
+Requirement
+•	The TOE MUST handle network resources in an ordered manner during normal operation.
+Assessment criteria
+•	The evaluator MUST assess that the TOE handles network resources in an ordered manner during normal operation, i.e. in such a manner that network resources are only used appropriately to the TOEs intended purpose and reasonably foreseeable use and that they are released if not needed anymore.
+7.3.10.2	REQ_ER 10.2
+Requirement
+•	The TOE MUST communicate with other products in an orderly fashion and enables the other products to react to errors.
+Assessment criteria
+•	The evaluator MUST assess that the TOE provides services following well-defined protocols and enables external products to react appropriately to errors in the provided services.
+•	The evaluator MUST assess that the used protocols and interfaces intended for external use are sufficiently documented for the use by external products. This documentation is not necessarily free of charge.
+7.3.11	REQ_ER 11 - Limit attack surfaces
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall be designed, developed and produced to limit attack surfaces, including external interfaces.
+7.3.11.1	REQ_ER 11.1
+Requirement
+•	The TOE MUST deactivate interfaces and services not required for usage by default.
+Assessment criteria
+•	The evaluator MUST assess that only interfaces and services needed for the initial setup are enabled before the first usage by the user.
+•	The evaluator MUST assess, which interfaces and services are required for the usage of the TOE.
+•	The evaluator MUST assess that only these interfaces and services are enabled by default.
+7.3.11.2	REQ_ER 11.2
+Requirement
+•	The TOE MUST deactivate debug interfaces and functions, which can be used to bypass the security functions of the TOE by default. Debug interfaces of the TOE MAY be retrospectively be reactivated by an authorized user or administrator.
+Condition
+•	The TOE has debug interfaces with a local (public), local (public restricted), local network or public network access.
+Assessment criteria
+•	The evaluator MUST assess that all debug interfaces are disabled by default.
+•	If the TOE contains debug interfaces or services which can be reenabled, the evaluator MUST assess that those interfaces can only be willingfully enabled by an authorized user.
+•	The evaluator MUST assess that the user is sufficiently warned, when a debug interface is activated.
+7.3.12	REQ_ER 12 - Mitigation of incidents
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall be designed, developed and produced to reduce the impact of an incident using appropriate exploitation mitigation mechanisms and techniques.
+Note: The requirements listed in sections 5.3.3, 5.3.4, 5.3.6, 5.3.7, 5.3.9, 5.3.10 already consider exploitation mitigation mechanisms and techniques, therefore they are not considered again here.
+7.3.12.1	REQ_ER 12.1
+Requirement
+•	The TOE MUST be operated with the least necessary privileges by default.
+Assessment criteria
+•	The evaluator MUST assess that the TOE only uses the least necessary privileges required to fulfil its current function by default.
+7.3.12.2	REQ_ER 12.2
+Requirement
+•	The TOE MUST enforce a permission system for interfaces provided for other products. The permission system MUST be granular enough to control the usage of the interface.
+Condition
+•	The TOE provides interfaces to communicate with other products.
+Assessment criteria
+•	The evaluator MUST assess that the TOE has a permission system for interfaces provided to other products.
+•	The evaluator MUST assess that the permission system of the TOE is granular enough to control access over the interface and enables a product communicating with the interface to operate with the least necessary privileges.
+•	The evaluator MUST assess that the permission system is enforced by the TOE and other products are not able to obtain additional privileges not granted by the TOE, i.e. no unintended privilege escalation.
+7.3.13	REQ_ER 13 - Recording and monitoring
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall provide security related information by recording and monitoring relevant internal activity, including the access to or modification of data, services or functions, with an opt-out mechanism for the user.
+7.3.13.1	REQ_ER 13.1
+Requirement
+•	The TOE MUST have implemented a mechanism to record and monitor all security relevant setting modifications.
+•	The TOE MUST record all setting modifications by default.
+Assessment criteria
+•	The evaluator MUST assess that there is a mechanism implemented on the TOE to record and monitor all setting modifications.
+•	The evaluator MUST assess that the recorded data contains enough information to analyse anomalies in security relevant setting modifications. This includes at least the initiator, the time and the content/type of the change in the settings.
+•	The evaluator MUST check that the setting modifications are recorded by default.
+7.3.13.2	REQ_ER 13.2
+Requirement
+•	The TOE MUST have implemented a mechanism to record and monitor all user authentications.
+•	The TOE MUST record all user authentications by default.
+Assessment criteria
+•	The evaluator MUST assess that there is a mechanism implemented on the TOE to record and monitor all user authentications.
+•	The evaluator MUST assess that the recorded data contains enough information to analyse anomalies in user authentications. This includes at least the time of authentication, the accessed interface or function, the source of the authentication if available and the result of the authentication attempt.
+•	The evaluator MUST check that the user authentications are recorded by default.
+7.3.13.3	REQ_ER 13.3
+Requirement
+•	The TOE MUST have implemented a mechanism to record and monitor the status of all services belonging to the TOE.
+•	The TOE MUST record the status of all services belonging to the TOE by default.
+Assessment criteria
+•	The evaluator MUST assess that there is a mechanism implemented on the TOE to record and monitor the status of all services belonging to the TOE.
+•	The evaluator MUST assess that the recorded information contains enough information to analyse anomalies in service activities. This includes at least the start up time of a service and a regular status update.
+•	The evaluator MUST check that the status of all services belonging to the TOE are recorded by default.
+7.3.13.4	REQ_ER 13.4
+Requirement
+•	It MUST be possible to deactivate the recording and monitoring activities by an authorized user.
+Assessment criteria
+•	The evaluator MUST check that it is possible, for an authorized user, to deactivate and reactivate the recording and monitoring.
+•	The evaluator MUST check that the activation and deactivation of the recording and monitoring activities are recorded.
+7.3.13.5	REQ_ER 13.5
+Requirement
+•	The TOE MUST be able to record and monitor network data to detect possible security anomalies in the network communication.
+Condition
+•	The TOE communicates with a local or public network.
+Assessment criteria
+•	The evaluator MUST assess that the TOE records and monitors network data suitable to detect anomalies in the network connections. The recorded data MUST include at least the time, source/target and details of relevant network events.
+7.3.13.6	REQ_ER 13.6
+Requirement
+•	The TOE MUST be able to provide recorded data for a sufficient timeframe to facilitate a retrospective analysis.
+Assessment criteria
+•	The evaluator MUST assess that the collected recorded data can be analysed to detect possible security anomalies retrospectively e.g. by storing the recorded data long enough (locally or remotely) to enable an analysis.
+7.3.13.7	REQ_ER 13.7
+Requirement
+•	The TOE MUST ensure that recorded data cannot be used to facilitate a security incident.
+Assessment criteria
+•	The evaluator MUST assess that the recorded data exposing a security risk can only be accessed by authorized entities.
+•	The evaluator MUST assess that the recorded data does not contain unnecessary data exposing more risk than necessary by default, e.g. do not log personal data or secrets on the default log level.
+•	Additional information MAY be recorded on a case by case basis for debugging purposes.
+7.3.13.8	REQ_ER 13.8
+Requirement
+•	The TOE MUST ensure that recoding and monitoring is resilient against common disruptions and that problems during the recording and monitoring of security relevant data have no impact on the functionality of the TOE.
+Assessment criteria
+•	The evaluator MUST assess that the recoding and monitoring mechanism is resilient against common disruption, e.g. loss of power, low storage or network outages.
+•	The evaluator MUST assess, those problems with the recording and monitoring mechanism have no impact on the basic functionality of the TOE.
+7.3.14	REQ_ER 14 - Deletion of data and settings
+Requirement stated in the current draft of the CRA Annex I Part 1: On the basis of the cybersecurity risk assessment referred to in Article 13 (2) and where applicable, products with digital elements shall provide the possibility for users to securely and easily remove on a permanent basis all data and settings and, where such data can be transferred to other products or systems, ensure that this is done in a secure manner.
+7.3.14.1	REQ_ER 14.1
+Requirement
+•	The TOE MUST have implemented an easy-to-use mechanism to delete all personal data on the TOE.
+Assessment criteria
+•	The evaluator MUST assess that there is an easy-to-use mechanism implemented on the TOE to delete all personal data stored on the TOE.
+•	The evaluator MUST check that all personal data is deleted on the TOE.
+7.3.14.2	REQ_ER 14.2
+Requirement
+•	The TOE MUST have implemented an easy-to-use mechanism to delete all system data and to revert all modified settings back to their default values on the TOE.
+Assessment criteria
+•	The evaluator MUST assess that there is implemented an easy-to-use mechanism on the TOE to delete all system data and settings stored on the TOE.
+•	The evaluator MUST check that all system data and settings are deleted on the TOE.
+•	The evaluator MUST check that modified settings are reverted to their default values on the TOE.
+7.3.14.3	REQ_ER 14.3
+Requirement
+•	The TOE MUST have implemented an easy-to-use mechanism to delete all data, belonging to the user, stored on the remote data processing solutions of the TOE, e.g. cloud services.
+Assessment criteria
+•	The evaluator MUST assess that there is implemented an easy-to-use mechanism on the TOE to delete all data, belonging to the user, stored remote data processing solutions belonging to the TOE.
+•	The evaluator MUST check that all data, belonging to the user, is deleted on the remote data processing solutions of the TOE.
+7.3.14.4	REQ_ER 14.4
+Requirement
+•	The TOE MUST have implemented an easy-to-use mechanism to revert all data and modified settings back to the factory default.
+Assessment criteria
+•	The evaluator MUST assess that there is implemented an easy-to-use mechanism on the TOE to revert all data back to their factory default.
+•	The evaluator MUST check that all personal data is deleted on the TOE.
+•	The evaluator MUST check that all system data and modified settings are deleted on the TOE.
+•	The evaluator MUST check that modified settings are reverted to their default values on the TOE.
+•	The evaluator MUST check that all personal data is deleted on services belonging to the TOE.
+•	The evaluator MUST check that all modified system data is deleted on services belonging to the TOE.
+•	The evaluator MUST check that all settings are reverted back to their default value for the usage of the remote data processing solutions of the TOE.
+7.3.14.5	REQ_ER 14.5
+Requirement
+•	The TOE MUST transfer personal and system data in a secure way following the requirements in sections 5.3.6 and 5.3.7.
+Assessment criteria
+•	The evaluator MUST check that all requirements in sections 5.3.6 and 5.3.7 are passed.

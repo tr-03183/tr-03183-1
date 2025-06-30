@@ -15,5 +15,6 @@
 
 # Build Tools
 build/*
-.gradle/*
+node_modules/*
+
 

@@ -5,6 +5,8 @@
 :toc: auto
 :sectnums:
 :stem:
+:xrefstyle: short
+
 
 include::01_general.adoc[]
 

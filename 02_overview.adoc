@@ -1,6 +1,5 @@
-:figure-caption: Figure
-
 == Overview Cyber Resilience
+:xrefstyle: short
 
 The Cyber Resilience Act (CRA) is the first horizontal European regulation to set a mandatory level of cyber security for connected products available on the EU market.  It applies to both hardware and software products that can connect directly or indirectly to a device or network, such as smartphones, laptops, smart home devices, IoT products, software applications, and even components like microprocessors and firewalls. Manufacturers need to take responsibility for cybersecurity during the entire support period of the product. Users on the other hand are to be enabled to select and use secure products. The new regulation applies in all EU member states and will be implemented gradually.
 
@@ -72,6 +71,13 @@ If a distributor in France sells the smart thermostat to a retailer, and the ret
  
 In Summary placing on the market is the first time a product is supplied for distribution, consumption, or use on the EU market and making available on the market is any subsequent supply (sale, transfer, etc.) of the product on the EU market, after it has been placed on the market.
 
+=== Manufacturer 
+
+This Technical Guideline will focus on the manufacturer perspective of the CRA. “Manufacturer” is defined as a natural or legal person who develops or manufactures products with digital elements or has products with digital elements designed, developed or manufactured, and markets them under its name or trademark, whether for monetisation or free of charge.
+
+A “manufacturer” produces tangible goods, such as devices, or creates or provides intangible goods, such as software and software components. In the context of software the "manufacturer" is synonymous with the role of software author. 
+
+This Technical Guideline will not go in detail into “Distributor”, “Importer” or other kind of economic operators as defined by the CRA, as these parties are not directly involved to the technical requirements stated here.
 
 === Timeline
 
@@ -100,7 +106,7 @@ The Act emphasizes transparency, requiring manufacturers to provide clear and co
 
 === Obligations of the manufacturer
 
-Article 13 and 14 of the CRA sets out comprehensive obligations for manufacturers of products with digital elements. These obligations cover the entire product lifecycle, from design and development to post-market support. Below is a summary of the key requirements.
+Article 13 and 14 of the CRA set out comprehensive obligations for manufacturers of products with digital elements. These obligations cover the entire product lifecycle, from design and development to post-market support. Below is a summary of the key requirements.
 
 *Pre-Market Obligations*
 
@@ -124,7 +130,7 @@ These obligations are designed to ensure that manufacturers take a proactive, ri
 
 After the PwDE was placed on the manufacturer has to systematically document and regularly review cybersecurity aspects of the product and update the risk assessment as needed and address and remediate new risks appropriatly as well as monitor the product for security vulnerabilities throughout its lifecycle. Vulnerabilities have to be addressed and remediated without delay, including by providing security updates free of charge. 
 
-These post-market obligations have to be upheld during the support period of the product determined by the manufacturer according to the expected duration of use of the PwDE. Generally, the support period lasts at least five years from the date the product was placed on the market, unless not appropriate for the type of product and its foreseeable duration of use.
+These post-market obligations have to be upheld during the support period of the product determined by the manufacturer in accordance with the expected duration of use of the PwDE. Generally, the support period is at least five years from the date the product was placed on the market, unless not appropriate for the type of product and its foreseeable duration of use.
 
 I addition to that the manufacturer has to ensure that security updates as well as the technical documentation are available for at least 10 years after the product is placed on the market or for the full support period, whichever is longer.
 
@@ -174,7 +180,7 @@ Includes all products with digital elements that are not explicitly listed as im
 
 Includes products with digital elements that pose a higher cybersecurity risk due to their function and potential for significant adverse effects. Examples include identity management systems, privileged access management software/hardware, standalone/embedded browsers, password managers, anti-malware software, VPN products, network management systems, operating systems, routers, modems, switches, microprocessors/microcontrollers with security-related functions, smart home products with security features, internet-connected toys, personal wearable devices. Annex III CRA contains the complete list of PwDE that are classified as important products.
            
-*How to comply?* Generally, a self-assessment by the manufacturer using a harmonized standard is possible. Harmonized standard are developed on request of the European Commission published in the Journal of the European Union on approval for a product category. The standard development for the CRA is currently ongoing.
+*Conformity assessment* Generally, a self-assessment by the manufacturer using a harmonized standard is possible. Harmonized standard are developed on request of the European Commission published in the Journal of the European Union on approval for a product category. The standard development for the CRA is currently ongoing.
 
 If no harmonized standards apply, a third-party assessment by a notified body is required. This is in accordance with the conformity assessment procedure "Module B" of the NLF. The notified body will assess the product against the essential requirements of Annex I CRA and issue a certificate of conformity. To use the certificate for producing compliant products, the manufacturer must then ensure that the production of the PwDE ensures conformity with the approved type described in the certificate. This internal production control is based "Module C" of the NLF and can only be used in combination with other assessment modules, in this case module B+C.
 
@@ -184,14 +190,14 @@ Otherwise compliance can be achieved using a certified quality management system
 
 Includes products with digital elements that pose a higher cybersecurity risk than class I. Examples include hypervisors, container runtime systems, industrial firewalls, intrusion detection/prevention systems, tamper-resistant microprocessors, and microcontrollers.
 
-*How to comply?* Class II does not allow self-assessment of the manufacturer. Thus only a third-party assessment based on module B+C or module H is possible.
+*Conformity assessment* Class II does not allow self-assessment of the manufacturer. Thus only a third-party assessment based on module B+C or module H is possible.
 
 ==== Critical Products
 
 Products with cybersecurity-related functionalities that pose a significant risk of widespread disruption or damage according to Annex IV. Examples include hardware security modules, smart meter gateways, smartcards or secure elements, devices for advanced secure cryptoprocessing.
 
 
-*How to comply?* A certification following an European cybersecurity certification scheme. This might include European Common Criteria-based cybersecurity certification (EUCC). The appropriate schemes will be approved for the cooresponding product category via a delegated act.
+*Conformity assessment* A certification following an European cybersecurity certification scheme. This might include European Common Criteria-based cybersecurity certification (EUCC). The appropriate schemes will be approved for the cooresponding product category via a delegated act.
 
 
 === The Essential Requirements
@@ -248,9 +254,6 @@ The requirements are structured in a way that the Part I requirements are to be 
 Nevertheless both parts are not independent of each other as Part I 2 a requires the product to be free of known exploitable vulnerabilities and thus requires the manufacturer to have a vulnerability handling process in place to mitigate known exploitable vulnerabilities before placing a PwDE on the market. Part II requires the manufacturer to identify, address and remediate vulnerabilities, this might include an update of the risk assessment of the PwDE and changes to the implemenentation of the requirements of Part I.
 
 Part I Number 1 is the overarching requirement of the CRA and requires the manufacturer to ensure an appropriate level of cybersecurity of the PwDE based on a cybersecurity risk assessment. This includes identifying potential risks and implementing appropriate measures to mitigate these risks. Part I Number 2 supports the first requirement with high-level product requirements which have to be implemented into the PwDE based on the risk assessment and where applicable.
-
-
-
 
 === Consequences of Non-Compliance  
         

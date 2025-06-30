@@ -1,6 +1,8 @@
 == Usage
+:xrefstyle: short
 
-This Technical Guideline is intended to be used for a self-assessment by the manufacturer or by a third party on behalf of the manufacturer. The following explanations and assessment procedures have to be taken into account when performing the assessment.
+
+This Technical Guideline is intended to be used for a self-assessment by the manufacturer or by a third party on behalf of the manufacturer. The following clarifications and assessment procedures have to be taken into account when performing the assessment.
 
 === Evaluator
 
@@ -83,6 +85,8 @@ Each control consists of the following parts:
     Depending on the associated risks several assessment criteria might
     be provided.
 
+    **Reference CRA:** Essential requirement or other requirement of the CRA supported by the control. This reference can be used to identify the essential requirements implemented by the PwDE.
+
 === Assessment Procedure
 
 This section specifies an assessment procedure on how to assess that the security controls stated in this Technical Guideline are met. For reproducibility and consistency every requirement has to be documented by the evaluator according to section TODO_REF. 
@@ -95,11 +99,11 @@ The evaluator has to differentiate between these types of controls:
 
 **Documentation Controls:**  Documentation is generated in the context of the PwDE but not direct part of the PwDE. Documentation control are fulfilled (PASS) if the manufacturer provides the described documentation in the described manner for internal, external or public consumption. The assessment of documentation does not include the assessment of the underlying processes.
 
-**Risk-based (Technical or Process) Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optiona assessment criterias. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fullfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk (see TODO_REF). 
+**Risk-based (Technical or Process) Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optional assessment criteria. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fullfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk (see TODO_REF). 
 
 The assessment is preferably integrated into the development processes and continuous quality assurance processes, if possible in an automated matter.
 
-The overall verdict "PASS" is given if all mandatory (MUST) requirements are marked as "PASS" or "N/A", otherwise "FAIL".
+The overall verdict "PASS" is given if all mandatory (MUST) requirements are marked as "PASS" or "N/A", otherwise "FAIL". Recommended (SHOULD) requirements have no impact on the overall verdict, but should be implemented if possible as they often support mandatory requirements. 
 
 
 The assessment step might include one of the following terms, which have to be interpreted by the evaluator:
@@ -114,5 +118,16 @@ The assessment step might include one of the following terms, which have to be i
 -   **Provide and publish** indicates the required distribution of an information. By default the manufacturer is not required to make documentation or other records available for third-parties if not otherwise specified with provide or publish. Providing means granting access to a document for a specific third-party, e.g. the user of the PwDE. Publish means that something is documented and available for free, easy and public access.
     **support and implement** indicates if a functionality has to be implemented by the PwDE directly or only supported in the context of integration, e.g. the PwDE "implements a logging mechanism" indicated that the PwDE is able to create and store log files on its own, but the PwDE "supports a logging mechanism" means that the PwDE only provide the means, e.g. an API, to be logged.
     **by default and always** indicates the validity of a configuration/policy of the PwDE. "by default" means the PwDE behaves in a described manner if not configured otherwise by the user. "Always" means the behaviour is enforced and cannot be changed by the user.
+
+
+=== Interpretation of the overall verdict
+
+The overall verdict is as an indicator if a PwDE is compliant with the requirements of this Technical Guideline, but is no direct statement of compliance with the CRA.
+
+A "FAIL" does not necessarily mean the PwDE is not compliant with the CRA, as some requirements of this guideline might not be applicable for every product. Neither does a "PASS" mean that the PwDE is compliant with the CRA, as the PwDE might impose risks which are not covered by this Technical Guideline.
+
+This Guideline shall be used as a preparation for the CRA and to get involved with product security.
+
+
 
 
