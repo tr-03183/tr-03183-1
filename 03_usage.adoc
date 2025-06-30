@@ -6,13 +6,13 @@ This Technical Guideline is intended to be used for a self-assessment by the man
 
 === Evaluator
 
-The assessment is performed by an evaluator, which can be part of the manufaturer organisation or a third party. The following aspects have to be taken into account when selecting an evaluator:
+The assessment is performed by an evaluator, which can be part of the manufacturer organisation or a third party. The following aspects have to be taken into account when selecting an evaluator:
 
-- The evaluator needs suffienct technical knowledge as well as knowledge in assessment methods to perform the assessment in a qualified manner.
+- The evaluator needs sufficient technical knowledge as well as knowledge in assessment methods to perform the assessment in a qualified manner.
 - The evaluator requires access to or be provided with all informations required to perform the assessment
-- The evaluator has to be be impartial and should not be involved in the developement of the PwDE, to facilitate an independent assessment.
+- The evaluator has to be be impartial and should not be involved in the development of the PwDE, to facilitate an independent assessment.
 
-As technical skilled personnel is rare the last requirement might not be feasible for SMEs or manufacturers without a strong focus on IT. Thus the evaluation can also be performed by the developement team. In this case it is important to perform the assessment with a appropriately critical mindset and to stay objective.
+As technical skilled personnel is rare the last requirement might not be feasible for SMEs or manufacturers without a strong focus on IT. Thus the evaluation can also be performed by the development team. In this case it is important to perform the assessment with a appropriately critical mindset and to stay objective.
 
 === Target of Evaluation (TOE)
 
@@ -31,15 +31,15 @@ The PwDe also includes "software or hardware components being placed on the mark
 Note: The separation of components into different PwDEs does not have an impact on the appropriate security measures but might have an heavy impact on the applicability of standards and the categorization into the product categories default, important 1/2 or critical. This topic is out of scope of this technical guideline.
 ----
 
-Besides the central software and hardware components, the PwDE also includes remote data processing solutions (RPDS) designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions (CRA Article 2 Number 1 + 2 ).
+Besides the central software and hardware components, the PwDE also includes remote data processing solutions (RDPS) designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions (CRA Article 2 Number 1 + 2 ).
 
-According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission.  For the meantime this technical guideline will assume that every software designed and developed by or on behalf of the manufacturer, which is not placed on the market but provides a function used by the "placed components" are "RDPS component" of the PwDE. Development also includes the customization of third-party software and implementation of new features used by the PwDE. The act of configurating a third-party software is not regarded as development.
+According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission.  For the meantime this technical guideline will assume that every software designed and developed by or on behalf of the manufacturer, which is not placed on the market but provides a function used by the "placed components" are "RDPS component" of the PwDE. Development also includes the customization of third-party software and implementation of new features used by the PwDE. The act of configuring a third-party software is not regarded as development.
 
 This includes software designed and developed by the manufacturer required for essential functionalities of the PwDE as well as services for other PwDE functionalities without importance for the user, like telemetry or advertisement, as these non-essential functions might also pose a risk to the PwDE. 
 
-Placed components and RPDS components are both regarded as components of the PwDE, but will be handled separately on occasion as not all obligations of the CRA can be feasible implemented for RPDS components.
+Placed components and RDPS components are both regarded as components of the PwDE, but will be handled separately on occasion as not all obligations of the CRA can be feasible implemented for RDPS components.
 
-The infrastructure of an RDPS component, i.e. the hardware, third-party software and organisational measures required to operate the RDPS component, are not part of the PwDE. Nevertheless the manufacturer is responsible for the RPDS component and has to ensure secure operations by providing the necessary infrastructure.
+The infrastructure of an RDPS component, i.e. the hardware, third-party software and organisational measures required to operate the RDPS component, are not part of the PwDE. Nevertheless the manufacturer is responsible for the RDPS component and has to ensure secure operations by providing the necessary infrastructure.
 
 Also other services of the manufacturer not directly associated with the PwDE may be included as an RDPS in order to handle the risks appropriately. This also includes edge cases like a manufacturers website providing software updates for manual installation by the user, as the website is not directly providing a function for the placed components of the PwDE. In this case the update section of the website can be included in the PwDE to establish the security function of secure updates, otherwise the security of updates has to be handled by the PwDE alone.
 
@@ -93,13 +93,13 @@ This section specifies an assessment procedure on how to assess that the securit
 
 The evaluator has to differentiate between these types of controls:
 
-**Process Control** consists of an activity as well as input and an output. Process controls are fullfilled (PASS) if the activity stated in the requirement is performed by the manufacturer and the required output is produced.
+**Process Control** consists of an activity as well as input and an output. Process controls are fulfilled (PASS) if the activity stated in the requirement is performed by the manufacturer and the required output is produced.
 
-**Technical Control:**  Controls are fullfilled (PASS) if the requirement is met by the PwDE. Generally the requirement should be clear enough for evaluation, if not the requirement will be supplemented by additional assessment crtieria which have to be used for assessing the requirement. Technical controls have to be at least assessed on a conceptional level based on the documentation of the PwDE. A functional assessment based on the behaviour of the PwDE is recommended for additional assurance if possible, but not required. 
+**Technical Control:**  Controls are fulfilled (PASS) if the requirement is met by the PwDE. Generally the requirement should be clear enough for evaluation, if not the requirement will be supplemented by additional assessment criteria which have to be used for assessing the requirement. Technical controls have to be at least assessed on a conceptional level based on the documentation of the PwDE. A functional assessment based on the behaviour of the PwDE is recommended for additional assurance if possible, but not required. 
 
 **Documentation Controls:**  Documentation is generated in the context of the PwDE but not direct part of the PwDE. Documentation control are fulfilled (PASS) if the manufacturer provides the described documentation in the described manner for internal, external or public consumption. The assessment of documentation does not include the assessment of the underlying processes.
 
-**Risk-based (Technical or Process) Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optional assessment criteria. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fullfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk (see TODO_REF). 
+**Risk-based (Technical or Process) Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optional assessment criteria. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fulfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk (see TODO_REF). 
 
 The assessment is preferably integrated into the development processes and continuous quality assurance processes, if possible in an automated matter.
 
@@ -110,7 +110,7 @@ The assessment step might include one of the following terms, which have to be i
 
 
 -   **(Generally acknowledged) state of the art** refers to the current and generally acknowledged best practices within a specific field for a specific use case. This does 
-    generally not require the usage of the latest technology, but rather the usage of well-known and established technologies, methods and processes appropirate for a specific use case. If necessary examples or criteria for state of the art will be given. 
+    generally not require the usage of the latest technology, but rather the usage of well-known and established technologies, methods and processes appropriate for a specific use case. If necessary examples or criteria for state of the art will be given. 
 
 -   **State of the art cryptography** follows common and well-known cryptographic recommendations e.g. BSI TR-02102, SOG-IS Agreed Cryptographic Mechanisms or comparable
       standards meeting the requirements of ISO 18033-1 Annex A. A cryptographic mechanism can be considered state of the art if it is suitable for the corresponding use case and no feasible attack with current readily available technology is known.

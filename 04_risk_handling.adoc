@@ -22,9 +22,7 @@ enable the manufacturer to exercise due diligence during the complete
 product lifecycles with the actions and processes fitting for its
 specific use case.
 
-Risk Assessment is widely used in different use cases as every decision
-has an inherent risk. For the sope of this document the term "risk" is
-always used in the context of cybersecurity with the goal to reduce the
+Risk Assessment is widely used in different use cases as every decision has an inherent risk. For the scope of this document the term "risk" is always used in the context of cybersecurity with the goal to reduce the
 risk to the PwDE, the user, the environment and network of the PwDE to an
 acceptable level. The term "minimising" as stated in the legislation
 will not be used, as it is generally not the goal to reduce the
@@ -66,8 +64,7 @@ measures to prevent, detect and correct incidents and to prioritize
 their implementation.
 
 As this technical guideline will only handle risks related to
-cybersecurity, the term cybersecurity will not be explicitly stated
-anymore in conjunction with incident, threat and risk.
+cybersecurity, the term cybersecurity will not be explicitly stated in conjunction with incident, threat and risk.
 
 
 === Tailoring of the risk-based approach
@@ -86,8 +83,9 @@ document if encouraged.
 
 It is generally advisable to use well known standards and frameworks for the tailoring of the risk based approach to incorporate existing sectorial knowledge about existing product specific risks and their appropriate treatment.
 
-This guideline can be used standalone or in conjunction with other sector specific standards using the general activities laid out in <<risk-handling>> and a specific approach to select controls using a <<working-with-scopable-control-sets, risk-based controls>>
+This guideline can be used standalone or in conjunction with other sector specific standards using the general activities laid out in this chapter.
 
+[#Risk_Handling]
 === Risk Handling
 
 The minimal risk handling activities as shown in figure TODO_REF consists of the risk assessment consisting of identification, analysis and evaluation of potential risks and the risk treatment to reduce risks to an acceptable level. Both activities are based on a risk context which describes the PwDE as well as criteria for the analysis and evaluation of risks.
@@ -111,13 +109,13 @@ Risk handling processes are individual based on the specific organisational need
 
 === Perspective for risk handling
 
-Risk handling is based on the expertise of the people involved as well as their perspective. Risk handling has to find an appropriate balance between the diffrent perspectives. Common perspectives for risk handling are: 
+Risk handling is based on the expertise of the people involved as well as their perspective. Risk handling has to find an appropriate balance between the different perspectives. Common perspectives for risk handling are: 
 
 - Cyber Security perspective: The PwDE has to be protect the user or other stakeholders. Cyber security tries to assess what aspects of the PwDE are valuable and how to protect them. This perspective tries to represent the cyber security needs of the user or other entities affected by the PwDE and to reduce cyber security risks as much as possible.
 
 - Developer perspective: The PwDE has to provide a function for the user. A developer has primarily the function in mind and thus risks have to be assessed and treated in harmony with the intended purpose of the PwDE. This perspective is needed to ensure that the PwDE stays usable and functional for the user. 
 
-- Attacker perspective: The PwDE is subject to potential attackers. An attacker tries to assess if a PwDE is worth attacking and how to do so. This perspective is important for the balance as it actively works against the interests of the user. Normally there is no real attacker involved in product development, consequently this can be emulated by internal expertise in offensive security, e.g. pentesters or other cybersecurity experts.
+- Attacker perspective: The PwDE is subject to potential attackers. An attacker tries to assess if a PwDE is worth attacking and how to do so. This perspective is important for the balance as it actively works against the interests of the user. Normally there is no real attacker involved in product development, consequently this can be emulated by internal expertise in offensive security, e.g. penetration testers or other cybersecurity experts.
 
 
 
@@ -173,7 +171,7 @@ among other things
 - The functionality of the product required to serve the intended purpose
 
 - The potential degrees of freedom which will enable the use for
-    a reasonable forseeable use not included in the intended purpose
+    a reasonable foreseeable use not included in the intended purpose
 
 - The (operational) environment in which the product will be used  (indoor or outside, private or office environment or other)
 
@@ -188,7 +186,7 @@ is also necessary to perform an effective risk assessment. The
 architecture is a high level technical description of the product and
 should include:
 
-- The connective capabilites of the PwDE ( WAN, Bluetooth, WLAN or other )
+- The connective capabilities of the PwDE ( WAN, Bluetooth, WLAN or other )
 
 - The (potential) relation and communication of the PwDE with its remote data processing solutions
 
@@ -246,12 +244,12 @@ This includes among others:
 
 - Assets protected or influenced by the PwDE, including other PwDEs, financial or physical assets as well as health and safety.
 
-To keep the list of identified assets manageable it is advisable to group assets into categories based on the usecase and general type of
+To keep the list of identified assets manageable it is advisable to group assets into categories based on the use case and general type of
 asset based on an asset catalogue. The list of assets in the impact criteria (TODO_REF) may be used as a base for the asset management.
 
 ====== Input
 
-- Functionality of the product with digital elemnts based on the intended purpose and reasonable forseeable use
+- Functionality of the product with digital elements based on the intended purpose and reasonable foreseeable use
 
 - Recommended: Catalogue of common assets and asset categories
 
@@ -331,7 +329,7 @@ interests of the involved stakeholders, as businesses might have other prioritie
 
 The likelihood of an incident is influenced by several factors, which can include
 
-- Attacker Motivation (Valueable assets raise the likelihood of an incident as there is a higher motivation for more qualified attackers)
+- Attacker Motivation (Valuable assets raise the likelihood of an incident as there is a higher motivation for more qualified attackers)
 
 - Communicative capabilities and communicative relations of the PwDE ( Depending on the communicative capabilities and functionality
     communication which can be accessed by external actors, the products
@@ -446,7 +444,7 @@ The manufacturer has to meet the applicable requirements of Annex I Part I 2 on 
 
 Generally, the risk treatment can initially be performed independent of the essential cybersecurity requirements set out in Annex I Part I 2 as a product has to ensure an appropriate level of cybersecurity based on the risks according to Annex I Part I 1. Nevertheless the PwDE has to fulfil the applicable essential requirements to be compliant with the CRA.
 
-A specific way to select the appropriate controls used in this guideline will be discussed in [Working with scopable control sets](=working-with-scopeable-control-sets)
+A specific way to select the appropriate controls used in this guideline will be discussed in <<Product_Controls, chapter 5>>
 
 ===== Input
 
@@ -492,8 +490,7 @@ It is also be possible to extend risk sharing through several steps of the suppl
 Financial risk sharing in the context of an insurance for cyber security related incident can also be additionally applied, but is generally not a valid approach to meet cyber security requirements.
 
 Note: The sharing of risks with free open source software (FOSS) is uncommon, as these software projects often neither have the capacity,
-resources and legal obligations to meet the requirements of the CRA. If the manufacturer is not able to treat the risk in relation to a FOSS
-component appropriately, he may rely on a third party acting as an open-source software steward providing (payed) support for the
+resources and legal obligations to meet the requirements of the CRA. If the manufacturer is not able to treat the risk in relation to a FOSS component appropriately, he may rely on a third party acting as an open-source software steward providing support for the
 component. This will benefit the development of FOSS and can be a way to make FOSS viable for commercial usage*
 
 ===== Input
@@ -692,11 +689,11 @@ This guideline differentiates between assets to be protected and security assets
 | 2            
 | PII with a major impact on the associated person in case of information disclosure. This includes financial and health data. Note: This does not entail data, which is mixed with generic PII and can not be identified as important.                            
 
-| Other.Telemetrics      
+| Other.Telemetric      
 | 1               
 | 1         
 | 1            
-| Telemetrics containing no PII and no security relevant data have no relevant impact                                                                                                                                                                          
+| Telemetric data containing no PII and no security relevant data have no relevant impact                                                                                                                                                                          
 
 | Other.Configuration    
 | 1               
@@ -732,7 +729,7 @@ This guideline differentiates between assets to be protected and security assets
 | -               
 | 2         
 | -            
-| Functions of the product in relation to connections with only a peer in close proximity, generally this includes only one peer. The base impact is estimated as low.  
+| Functions of the product in relation to connections with a peer in close proximity, generally this includes only one peer. The base impact is estimated as low.  
 
 |===
 
@@ -824,7 +821,7 @@ using the interface restriction, access restriction and user capability factors 
 The environment indicator is not a precise mathematical calculation of the likelihood of an incident, but rather a simplified indicator to support the risk assessment. The factors used for the parameters are a based on a subjective estimation of protection provided by the environment using the following rationales:
 
 - Environments allowing an unregulated physical or logical access to the PwDE grant no protection from attackers have a factor of 100%, as they do not lessen the likelihood of an incident. Thus the likelihood of an incident can be directly based in the impact. Environments allowing only a limited physical or logical access to the PwDE grant some protection from attackers and have a factor less than 100%, as they lessen the likelihood of an incident. The factors are estimated based on potential number od entities known or unknown to the user with access to the environment.
-- Environments without skilled personel grant no protection against attacks facilitated by misconfiguration, social engineering attacks as well as attacks which can be avoided by manual monitoring of the PwDE and have a factor of 100%, as they do not lessen the likelihood of an incident. Environments with more skilled personel are expected to be more aware and less likely subject to misconfiguration or other human errors, and thus making risks based on human error less likely. 
+- Environments without skilled personnel grant no protection against attacks facilitated by misconfiguration, social engineering attacks as well as attacks which can be avoided by manual monitoring of the PwDE and have a factor of 100%, as they do not lessen the likelihood of an incident. Environments with more skilled personnel are expected to be more aware and less likely subject to misconfiguration or other human errors, and thus making risks based on human error less likely. 
 ====
 
 
@@ -836,16 +833,16 @@ The environment indicator is not a precise mathematical calculation of the likel
 
 | Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software products this entails a manipulation of the internal communication/processing of the software. Attackers need direct access to the PwDE and manipulate it internally | 10%  | 38%
 
-| Local |  The PwDE communicates a short distance via a local interface, e.g. embedded user interface, nfc or short distance wirebound connection. In the case of software this also includes interprocess communication with other software PwDEs on the same device. Attackers need direct local access to the PwDE. | 20%  | 55%  
+| Local |  The PwDE communicates a short distance via a local interface, e.g. embedded user interface, nfc or short distance wired connection. In the case of software this also includes interprocess communication with other software PwDEs on the same device. Attackers need direct local access to the PwDE. | 20%  | 55%  
   
-| Dedicated known Network | The PwDE communicates with an adjacent network known and trusted by the user without intended connection to an external network. The network is dedicated to a usecase and is as such expected to consists of limited number PwDE only using the network for the dedicated usecase, e.g. local home bus system, peer-to-peer wifi or bluetooth connection. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended | 40%  | 70% 
+| Dedicated known Network | The PwDE communicates with an adjacent network known and trusted by the user without intended connection to an external network. The network is dedicated to a use case and is as such expected to consists of limited number PwDE only using the network for the dedicated use case, e.g. local home bus system, peer-to-peer WLAN or bluetooth connection. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended | 40%  | 70% 
 
 | Known network | The PwDE communicates with an adjacent multi-purpose network known and trusted by the user which is shared with other PwDEs for multiple use cases, e.g. home or office network. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended    | 50%  | 80%  
   
 | External Network          | The PwDE communicates with a network not under the control of the user or the organisation of the user, e.g. mobile network, WAN or unknown WLANs. Attacker can potentially access the PwDE from anywhere as the topology of the external network is not known.   | 100% | 100%   |
 |===
 
-NOTE: Interface restriction is about the intended and foreseeable communicative relations of a PwDE not about edge cases which might be possible. For example a webcam connected with the a computer will be handled as an local network although it might be possible for an user to connect the webcam to an external network via the computer, this is normally not the intended and foreseeable use of the wirebound webcam for a PC. A bluetooth device which is not intended to have connection to an external network will be handled as an isolated known network, even if it might be possible to connect the bluetooth device to an external network via a smartphone.
+NOTE: Interface restriction is about the intended and foreseeable communicative relations of a PwDE not about edge cases which might be possible. For example a webcam connected with the a computer will be handled as an local network although it might be possible for an user to connect the webcam to an external network via the computer, this is normally not the intended and foreseeable use of the wired webcam for a PC. A bluetooth device which is not intended to have connection to an external network will be handled as an isolated known network, even if it might be possible to connect the bluetooth device to an external network via a smartphone.
 
 
 
@@ -898,7 +895,7 @@ The factors used for the formula are derived the following approach:
 -   For every indicator a base is estimated using a value x>=0 and x<=1. The estimation is based on the experience and evaluation of risk scenarios. 
     
 -   The factor is calculated based on estimated base
-    percentages b and f =(number of factors)^2 following thew formula
+    percentages b and f =(number of factors)^2 following the formula
     factor = Log_f( (b*(f-1))+1). This is done in order to compensate
     the multiplication used in the calculation of the risk indicator.
 
@@ -928,7 +925,7 @@ Every Low and Very Low Risk can be accepted, every other risk has to be
 treated.
 
 ----
-Note:  The acceptance criteria is a tool for quick decision making, but not a substitute rationalized decision making process. Generally when accepting a risk the decision must be comprehensible justified and documented. Generally risks classified as moderate have to be treated during the course of developement, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining product lifetime. High and very high risks are generally not acceptable and have to be treated.
+Note:  The acceptance criteria is a tool for quick decision making, but not a substitute rationalized decision making process. Generally when accepting a risk the decision must be comprehensible justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining product lifetime. High and very high risks are generally not acceptable and have to be treated.
 ----
 
 [cols="1,1,1,1,1,1"]
@@ -945,4 +942,4 @@ Note:  The acceptance criteria is a tool for quick decision making, but not a su
 
 Risk handling requires experience and is dependent on the product and the persons involved as such it not really feasible to describe risk handling in a way that detailed enough to be helpful but generic enough to be applicable to all products. 
 
-This guideline will show practical risk handling with an example in <<annex_A2, Annex 2>> which can be used as a template for manufacturers without existinct risk assessment. 
+This guideline will show practical risk handling with an example in <<annex_A2, Annex 2>> which can be used as a template for manufacturers without existing risk assessment. 

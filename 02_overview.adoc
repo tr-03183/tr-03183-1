@@ -83,7 +83,7 @@ This Technical Guideline will not go in detail into “Distributor”, “Import
 
 The Cyber Resilience Act entered into force on 10 December 2024 but is not yet mandatory for products with digital elements placed on the European Market, as there are various transitional periods for implementing the requirements.
 
-The reporting obligations (Articel 14) for manufacturers to report actively exploited vulnerabilities and severe incidents will start on 11 September 2026.
+The reporting obligations (Article 14) for manufacturers to report actively exploited vulnerabilities and severe incidents will start on 11 September 2026.
 
 From 11 December 2027, all CRA requirements for products with digital elements that are made available on the European market must be adhered to.
 
@@ -128,7 +128,7 @@ These obligations are designed to ensure that manufacturers take a proactive, ri
 
 *Product Monitoring and Post-Market Obligations*
 
-After the PwDE was placed on the manufacturer has to systematically document and regularly review cybersecurity aspects of the product and update the risk assessment as needed and address and remediate new risks appropriatly as well as monitor the product for security vulnerabilities throughout its lifecycle. Vulnerabilities have to be addressed and remediated without delay, including by providing security updates free of charge. 
+After the PwDE was placed on the manufacturer has to systematically document and regularly review cybersecurity aspects of the product and update the risk assessment as needed and address and remediate new risks appropriately as well as monitor the product for security vulnerabilities throughout its lifecycle. Vulnerabilities have to be addressed and remediated without delay, including by providing security updates free of charge. 
 
 These post-market obligations have to be upheld during the support period of the product determined by the manufacturer in accordance with the expected duration of use of the PwDE. Generally, the support period is at least five years from the date the product was placed on the market, unless not appropriate for the type of product and its foreseeable duration of use.
 
@@ -148,7 +148,7 @@ For severe incidents:
 
 - Early Warning Notification: Must be submitted without undue delay and in any case within 24 hours of becoming aware of the vulnerability. Includes at least whether the incident is suspected of being caused by unlawful or malicious acts and should indicate, where applicable, the Member States on the territory of which the manufacturer is aware that their product with digital elements has been made available;
 - Incident Notification: If not already provided, a more detailed notification must be submitted within 72 hours of awareness. This should include general information about the product, the nature of the exploit and vulnerability, corrective or mitigating actions taken, and guidance for users. It should also indicate the sensitivity of the information, if relevant. 
-- Final Report: If not already provided, a final report must be submitted within one month after incident report, including a detailed description of the incident, including its severity, impact and potential root cause, as well as the details about the mitigation measurses taken.
+- Final Report: If not already provided, a final report must be submitted within one month after incident report, including a detailed description of the incident, including its severity, impact and potential root cause, as well as the details about the mitigation measures taken.
 
 Besides the mandatory reports Manufacturers and other parties may voluntarily report any vulnerability or cyber threat that could affect the risk profile of the product as well as any incident or near-miss impacting the product’s security. These voluntary notifications can be made to the CSIRT or ENISA. Voluntary reporting does not impose additional obligations on the notifier beyond what would exist without notification.
 
@@ -156,7 +156,7 @@ CSIRTs and ENISA must ensure confidentiality and appropriate protection of the i
 
 === Obligations of the importer
 
-If the manufacturer is not direclty placing the PwDE on the European market, the importer has to ensure that the product complies with the essential requirements of the CRA. The importer must verify that the manufacturer has carried out the necessary conformity assessment procedures and that the product is accompanied by the required documentation, including the EU declaration of conformity and user information. The importer must also ensure that the CE marking is affixed to the product. 
+If the manufacturer is not directly placing the PwDE on the European market, the importer has to ensure that the product complies with the essential requirements of the CRA. The importer must verify that the manufacturer has carried out the necessary conformity assessment procedures and that the product is accompanied by the required documentation, including the EU declaration of conformity and user information. The importer must also ensure that the CE marking is affixed to the product. 
 
 The obligations of the importer are described in CRA Article 19 and will not be handled in detail here.
 
@@ -173,18 +173,18 @@ image::images/ProductCategories.png[]
 
 Includes all products with digital elements that are not explicitly listed as important or critical and contains for example smart home devices, printers, Bluetooth speakers, media player software applications. This class represents about 90% of all products with digital elements.
 
-*How to comply?* Self-assessment by the manufacturer based on the essential requirements of Annex I CRA is sufficient to demonstrate compliance with CRA requirements for this category. This kind of conformity assessment based on internal control is under the sole responsibility of manufacturer and does not require a third party. This is in accordance with conformity assessment procedure "Module A" of the NLF. Alternatively a higher qualitiy conformity assessment method can be used on a voluntary basis.
+*How to comply?* Self-assessment by the manufacturer based on the essential requirements of Annex I CRA is sufficient to demonstrate compliance with CRA requirements for this category. This kind of conformity assessment based on internal control is under the sole responsibility of manufacturer and does not require a third party. This is in accordance with conformity assessment procedure "Module A" of the NLF. Alternatively a higher quality conformity assessment method can be used on a voluntary basis.
 
 
 ==== Important Products Class I
 
 Includes products with digital elements that pose a higher cybersecurity risk due to their function and potential for significant adverse effects. Examples include identity management systems, privileged access management software/hardware, standalone/embedded browsers, password managers, anti-malware software, VPN products, network management systems, operating systems, routers, modems, switches, microprocessors/microcontrollers with security-related functions, smart home products with security features, internet-connected toys, personal wearable devices. Annex III CRA contains the complete list of PwDE that are classified as important products.
            
-*Conformity assessment* Generally, a self-assessment by the manufacturer using a harmonized standard is possible. Harmonized standard are developed on request of the European Commission published in the Journal of the European Union on approval for a product category. The standard development for the CRA is currently ongoing.
+*Conformity assessment* Generally, a self-assessment by the manufacturer using a harmonized standard is possible. Harmonized standards are developed on request of the European Commission published in the Journal of the European Union on approval for a product category. The standard development for the CRA is currently ongoing.
 
 If no harmonized standards apply, a third-party assessment by a notified body is required. This is in accordance with the conformity assessment procedure "Module B" of the NLF. The notified body will assess the product against the essential requirements of Annex I CRA and issue a certificate of conformity. To use the certificate for producing compliant products, the manufacturer must then ensure that the production of the PwDE ensures conformity with the approved type described in the certificate. This internal production control is based "Module C" of the NLF and can only be used in combination with other assessment modules, in this case module B+C.
 
-Otherwise compliance can be achieved using a certified quality management system (QMS) based on ISO 9001 or similar standards, which is in accordance with the conformity assessment procedure "Module H" of the NLF.
+Otherwise compliance can be achieved using a certified quality management system based on ISO 9001 or similar standards, which is in accordance with the conformity assessment procedure "Module H" of the NLF.
 
 ==== Important Products Class II
 
@@ -194,10 +194,10 @@ Includes products with digital elements that pose a higher cybersecurity risk th
 
 ==== Critical Products
 
-Products with cybersecurity-related functionalities that pose a significant risk of widespread disruption or damage according to Annex IV. Examples include hardware security modules, smart meter gateways, smartcards or secure elements, devices for advanced secure cryptoprocessing.
+Products with cybersecurity-related functionalities that pose a significant risk of widespread disruption or damage according to Annex IV. Examples include hardware security modules, smart meter gateways, smart cards or secure elements, devices for advanced secure crypto processing.
 
 
-*Conformity assessment* A certification following an European cybersecurity certification scheme. This might include European Common Criteria-based cybersecurity certification (EUCC). The appropriate schemes will be approved for the cooresponding product category via a delegated act.
+*Conformity assessment* A certification following an European cybersecurity certification scheme. This might include European Common Criteria-based cybersecurity certification (EUCC). The appropriate schemes will be approved for the corresponding product category via a delegated act.
 
 
 === The Essential Requirements
@@ -249,9 +249,9 @@ PwDE have to comply to the essential requirements of the CRA, either directly or
 [#img_02,caption='{figure-caption} {counter:figure-number}: ', .center]
 image::images/EssentialRequirements.png[align="center"]
 
-The requirements are structured in a way that the Part I requirements are to be fulfilled by the manufacturer before placing the product with digital elements on the market, while the Part II requirements are to be fulfilled during the support period of the product. The Part I requirements are focused on ensuring that products are secure by design and by default, while the Part II requirements focus on ongoing vulnerability hanlding response. 
+The requirements are structured in a way that the Part I requirements are to be fulfilled by the manufacturer before placing the product with digital elements on the market, while the Part II requirements are to be fulfilled during the support period of the product. The Part I requirements are focused on ensuring that products are secure by design and by default, while the Part II requirements focus on ongoing vulnerability handling response. 
 
-Nevertheless both parts are not independent of each other as Part I 2 a requires the product to be free of known exploitable vulnerabilities and thus requires the manufacturer to have a vulnerability handling process in place to mitigate known exploitable vulnerabilities before placing a PwDE on the market. Part II requires the manufacturer to identify, address and remediate vulnerabilities, this might include an update of the risk assessment of the PwDE and changes to the implemenentation of the requirements of Part I.
+Nevertheless both parts are not independent of each other as Part I 2 a requires the product to be free of known exploitable vulnerabilities and thus requires the manufacturer to have a vulnerability handling process in place to mitigate known exploitable vulnerabilities before placing a PwDE on the market. Part II requires the manufacturer to identify, address and remediate vulnerabilities, this might include an update of the risk assessment of the PwDE and changes to the implementation of the requirements of Part I.
 
 Part I Number 1 is the overarching requirement of the CRA and requires the manufacturer to ensure an appropriate level of cybersecurity of the PwDE based on a cybersecurity risk assessment. This includes identifying potential risks and implementing appropriate measures to mitigate these risks. Part I Number 2 supports the first requirement with high-level product requirements which have to be implemented into the PwDE based on the risk assessment and where applicable.
 

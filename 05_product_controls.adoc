@@ -1,4 +1,5 @@
-﻿== Product Controls 
+﻿[#Product_Controls]
+== Product Controls 
 :xrefstyle: short
 
 === Working with Adaptable Risk-based Controls (ARC)
@@ -17,7 +18,7 @@ If a risk applies to the PwDe can be evaluated following these steps:
 
 . Categorize the assets identified in according to the impact criteria (TODO_REF) and the environment the component of the PwDe handling the asset in is. This will result in a mapping from asset to base impact in confidentially, integrity and availability and corresponding environment.
 
-. Separate the PwDE into different environments. Following the likelihood criterias the environment is a tuple of access restriction, user capability and interface restriction. Note the tuple describing the environment This can be started on a component basis and refined on a interface and functions basis later on. For RDPS under its responsibility the manufacturer is able to choose the environment it is willing to provide for the operation of the RDPS.
+. Separate the PwDE into different environments. Following the likelihood criteria the environment is a tuple of access restriction, user capability and interface restriction. Note the tuple describing the environment This can be started on a component basis and refined on a interface and functions basis later on. For RDPS under its responsibility the manufacturer is able to choose the environment it is willing to provide for the operation of the RDPS.
 
 . Select the controls based on the assets, impact and environment parameters given in the risk scenario of the control. A risk applies to the PwDE or part thereof if
 
@@ -31,13 +32,13 @@ If a risk applies to the PwDe can be evaluated following these steps:
 
 A placed component with a layman consumer, restricted indoor access and connected to a remote network, resulting in (Layman, Restricted, Network) environment.
    
-A RPDS component with a professional it operation, in a restricted data center and connected to a remote network, resulting in (Skilled, Restricted, Network) environment.
+A RDPS component with a professional it operation, in a restricted data center and connected to a remote network, resulting in (Skilled, Restricted, Network) environment.
 
 *Impact categorisation*
 
-The placed component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2.
+The placed component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of Confidentiality:3/Integrity:2/Availability:2.
 
-The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of C(onfidentiality):3/I(ntegrity):2/A(vailability):2. As many data set might be affected a amplifier of 1 will be used resulting in C(onfidentiality):4/I(ntegrity):3/A(vailability):3.
+The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of Confidentiality:3/Integrity:2/Availability:2. As many data set might be affected a amplifier of 1 will be used resulting in Confidentiality:4/Integrity:3/Availability:3.
 
 * Selection of controls *
 
@@ -56,11 +57,11 @@ ARCs are an approach to select controls applicable to cyber security appropriate
  - What must be protected? This is defined by the assets identified in asset identification and their potential impact. Following the impact categorization described step 2, an indicator for the amount of protection for confidentiality, integrity and availability can be derived. 
  - What must be protected against? This is defined by the threats identified in threat analysis and the likelihood of their occurrence. The categorization of assets into different impact classes also generates three generic threats, i.e. loss of confidentiality, loss of integrity and loss of availability. This also includes the likelihood of occurrence of these threats as the impact has a direct relation to the motivation and consequently the potential capability of a malicious actors. If nothing else is known about the product the worst case can be assumed, i.e. that all three threats apply and are likely relative to their potential impact. Generally this is not the case as based on the environment the PwDE already some level of protection and thus a reduced likelihood of an incident based on existing access restrictions, communicative restrictions or other security controls already realized and expected by the environment. A special environmental factor is the user capability, as a high user capability indicates an environment with mature administrative controls in place and the expected capability to set up certain restrictions or other technical/physical controls. Although not malicious an unskilled user will require additional support for the secure operation of the PwDE.
 
-Environments can be used for composition of components of the PwDE. A component of the PwDE can expect an environment the manufacturer has provide when integrating the component. The manufacturer has to provide the expected expected environment in full or can delegate the expectation to the next user in the supplycahin. If this is done, the manufacturer has to enable the next user to meet the expectations. This does at least include a transparent description of the delegated expectations as well as the means to meet the expectations, e.g. a configuration interface if some additional configuration is expected.
+Environments can be used for composition of components of the PwDE. A component of the PwDE can expect an environment the manufacturer has provide when integrating the component. The manufacturer has to provide the expected expected environment in full or can delegate the expectation to the next user in the supply chain. If this is done, the manufacturer has to enable the next user to meet the expectations. This does at least include a transparent description of the delegated expectations as well as the means to meet the expectations, e.g. a configuration interface if some additional configuration is expected.
 
 image::images/Environment.png[]
 
-In regards to the assessment of this technical guideline the composite property can be used for a top-down-approach, if the evaluator assumes that a control is not necessary or even detrementious for a part of the PwDE, e.g. an interface, an application or a function of the PwDE the evaluator can scope the used environment and assets specifically to that part of the PwDE and reevaluate the control. 
+In regards to the assessment of this technical guideline the composite property can be used for a top-down-approach, if the evaluator assumes that a control is not necessary or even detrimental for a part of the PwDE, e.g. an interface, an application or a function of the PwDE the evaluator can scope the used environment and assets specifically to that part of the PwDE and reevaluate the control. 
 
 == Initial Controls for Consumer Products
 
@@ -68,14 +69,14 @@ This guideline defines a set of common consumer controls that are expected to be
 
 This controls are explicitly non.default products, including network infrastructure components, smart toys, home assistants, wearables, smart toys as well as security products.
 
-<<Fig_IoT-Env>> shows a general usage enviroment for consumer products at home.  
+<<Fig_IoT-Env>> shows a general usage environment for consumer products at home.  
 
 [#Fig_IoT-Env]
 .Consumer IoT Environment
 [caption='{figure-caption} {counter:figure-number} ', .center ]
 image::images/IoT_Environment.png[]
 
-These high level environments will be used to select the appropriate controls for the product. These envoriment can be split up, depending on the specific scope of the control, e.g. environment can be split up for controls relating to interfaces or functions. 
+These high level environments will be used to select the appropriate controls for the product. These environment can be split up, depending on the specific scope of the control, e.g. environment can be split up for controls relating to interfaces or functions. 
 
 [cols="1,1"]
 |===
@@ -117,20 +118,10 @@ For the simple selection of controls the following usage scenarios will be used.
 |===
 | Product Type |Characteristics | C/I/A Assets | C/I/A Security Assets
 
-| Local Peripherie (Wired Microphone, Speaker, Camera, Game Controller ...) |  Strictly limited Functionality, Generic PII processed, No Impact on a all-purpose network and low impact on a direct network peer in a dedicated network. 
-
-| PII.TechnicalNecessary (2/1/1)
-Functions.NetworkPeer (-/2/-)
-
-|Security.Secrets  (2/2/1)
-Security.PrivateConfiguration  (2/2/1)
-Security.PublicConfiguration  (1/2/1)
-Security.Logs (2/2/1)
-
-| Generic Peripherie (Bluetooth Microphone, Camera) |  Strictly limited Functionality, Generic PII processed, No Impact on an all-purpose network and low impact on a direct network peer in a dedicated network
+| Periphery ( Extension Microphone, Speaker, Camera, Game Controller for usage with a host device) |  Strictly limited Functionality, Generic PII processed, No Impact on a all-purpose network and low impact on a connected Peer (Host)
 
 | PII.Generic (3/2/1)
-Functions.NetworkPeer (-/2/-)
+Functions.CommunicationPeer (-/2/-)
 
 |Security.Secrets  (3/3/1)
 Security.PrivateConfiguration  (2/2/1)
@@ -150,7 +141,7 @@ Security.Logs (3/3/1)
 
 | Generic network connected devices (Smart TV, Smart Appliances (Washing machine, Fridge, food processor) with additional features affection PII, Vacuum and Lawn mower Robots)
 
-| Functionality limited to specific use case, confidential PII specific to the use case transfered and processed, impact on shared network
+| Functionality limited to specific use case, confidential PII specific to the use case transferred and processed, impact on shared network
 
 | PII.Generic (3/2/2)
 Functions.NetworkShared (-/3/-)
@@ -160,9 +151,9 @@ Security.PrivateConfiguration  (3/3/1)
 Security.PublicConfiguration  (1/3/1)
 Security.Logs (3/3/1)
 
-| Central network connected devices (Home Automation Control Center, Plattform Device)
+| Central network connected devices (Home automation control center, platform device)
 
-| Flexible Functionality, access to substantial amounts of confidential PII, stored on the device or other devices and their assets, security functions based on trust relationsship
+| Flexible functionality, access to substantial amounts of confidential PII, stored on the device or other devices and their assets, security functions based on trust relationship
 
 |PII.Generic (3+1/2/2+1) (Amplified because of amount of PII)
 |Functions.NetworkShared (-/3/-)
