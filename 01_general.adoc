@@ -18,7 +18,7 @@ This document can be used as
 
 - A collection of necessary information for manufacturers about the CRA
 - A platform for feedback for the CRA standardisation
-- A entry into the CRA and a guideline to prepare for manufacturers without a sufficent structured security-by-design and vulnerability handling processes
+- An entry into the CRA and a guideline to prepare for manufacturers without a sufficent structured security-by-design and vulnerability handling processes
 
 This document does not
 
