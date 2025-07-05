@@ -403,8 +403,7 @@ This approach is not used in this guideline in order to keep the risk assessment
 
 ====== Requirement
 
-- The manufacturer MUST evaluate the analysed risks of the PwDE
-    against the acceptance criteria.
+The manufacturer MUST evaluate whether the analysed risks of the PwDE can be accepted or not.
 
 ====== Output
 
