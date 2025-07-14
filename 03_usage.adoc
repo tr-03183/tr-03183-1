@@ -25,7 +25,7 @@ image::images/GenericArchitecture.png[]
 The PwDe also includes "software or hardware components being placed on the market separately". This way additional Software for the PwDE not directly included in the PwDE can be handled as component of the PwDE or as a separate PwDE, as this "companion" software might be distributed independent of the PwDE.
 	
 
-‘remote data processing’ means data processing at a distance for which the software is designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions;
+"remote data processing" means data processing at a distance for which the software is designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions;
 
 ----
 Note: The separation of components into different PwDEs does not have an impact on the appropriate security measures but might have an heavy impact on the applicability of standards and the categorization into the product categories default, important 1/2 or critical. This topic is out of scope of this technical guideline.
@@ -80,12 +80,9 @@ Each control consists of the following parts:
 -   **Output (Activity only):** Expected output of manufacturer
     activities
 
--   **Assessment criteria (Optional):** Units and criteria that need to
-    be applied to perform the assessment for this Technical Guideline.
-    Depending on the associated risks several assessment criteria might
-    be provided.
+-   **Assessment (Optional):** Additional information or expectations needed for the assessment of the control. Depending on the associated risks several assessment might be provided.
 
-    **Reference CRA:** Essential requirement or other requirement of the CRA supported by the control. This reference can be used to identify the essential requirements implemented by the PwDE.
+-   **Reference CRA:** Essential requirement or other requirement of the CRA supported by the control. This reference can be used to identify the essential requirements implemented by the PwDE.
 
 === Assessment Procedure
 

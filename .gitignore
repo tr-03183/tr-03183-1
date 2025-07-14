@@ -16,5 +16,6 @@
 # Build Tools
 build/*
 node_modules/*
+tex2pdf*
 
 

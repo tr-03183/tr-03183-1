@@ -1,0 +1,756 @@
+{
+    "$schema": "../schema/oscal_catalog_schema.json",
+    "catalog": {
+        "uuid": "9241a9bf-59e0-475c-8624-9aa816f7d795",
+        "metadata": {
+            "title": "TR-03183-1 Control Catalogue",
+            "last-modified": "2025-07-12T12:00:00Z",
+            "version": "0.10.0",
+            "oscal-version": "1.0.4"
+        },
+        "groups": [
+            {
+                "id": "GroupProductDoc",
+                "title": "Documentation",
+                "class": "control-group",
+                "controls": [
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": "",
+                        "props": [ { "uuid": ""}],
+                        "parts": [{}],
+                        "links": [{}]
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    }
+                ]
+            },
+            {
+                "id": "GroupProductDC",
+                "title": "Data Confidentiality",
+                "class": "control-group",
+                "controls": [
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.1.",
+                        "title": ""
+                    },
+                    {
+                        "id": "DC_TR.1.2.",
+                        "title": ""
+                    }
+                ]
+            },
+            {
+                "id": "GroupProductIAC",
+                "title": "Identification and Access Control",
+                "class": "control-group",
+                "controls": [
+                    {
+                        "id": "SI_UPD.1.1",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    }
+                ]
+            },
+            {
+                "id": "GroupProductSA",
+                "title": "System Availability",
+                "class": "control-group"
+            },
+            {
+                "id": "GroupProductSA",
+                "title": "System Availability",
+                "class": "control-group",
+                "controls": [
+                    {
+                        "id": "SI_UPD.1.1",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    }
+                ]
+            },
+            {
+                "id": "GroupProductSC",
+                "title": "SystemConfigration",
+                "class": "control-group",
+                "controls": [
+                    {
+                        "id": "SMF_GEN.1.1",
+                        "title": ""
+                    },
+                    {
+                        "id": "SMF_GEN.1.2",
+                        "title": ""
+                    },
+                    {
+                        "id": "SMF_GEN.1.3",
+                        "title": ""
+                    },
+                    {
+                        "id": "SMF_GEN.1.4",
+                        "title": ""
+                    },
+                    {
+                        "id": "SMF_GEN.1.5",
+                        "title": ""
+                    },
+                    {
+                        "id": "SMF_GEN.1.6",
+                        "title": ""
+                    },
+                    {
+                        "id": "SMF_GEN.1.7",
+                        "title": ""
+                    },
+                    {
+                        "id": "SMF_GEN.1.8",
+                        "title": ""
+                    },
+                    {
+                        "id": "SMF_GEN.1.9",
+                        "title": ""
+                    },
+                    {
+                        "id": "SMF_GEN.1.10",
+                        "title": ""
+                    }
+                ]
+            },
+            {
+                "id": "GroupProductSI",
+                "title": "System Integrity",
+                "class": "control-group",
+                "controls": [
+                    {
+                        "id": "SI_UPD.1.1",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    }
+                ]
+            },
+            {
+                "id": "GroupProductTRE",
+                "title": "Timely Response to Events",
+                "class": "control-group",
+                "controls": [
+                    {
+                        "id": "SI_UPD.1.1",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    }
+                ]
+            },
+            {
+                "id": "GroupProductUC",
+                "title": "Use Control",
+                "class": "control-group",
+                "controls": [
+                    {
+                        "id": "SI_UPD.1.1",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    },
+                    {
+                        "id": "",
+                        "title": ""
+                    }
+                ]
+            },
+            {
+                "id": "GroupProductRH",
+                "title": "Risk Handling",
+                "class": "control-group",
+                "controls": [
+                    {
+                        "id": "RA_1.1.1",
+                        "title": ""
+                    },
+                    {
+                        "id": "RA_1.1.2",
+                        "title": ""
+                    },
+                    {
+                        "id": "RA_1.2",
+                        "title": ""
+                    },
+                    {
+                        "id": "RA_1.3",
+                        "title": ""
+                    }
+                ]
+            },
+            {
+                "id": "GroupProductVH",
+                "title": "Vulnerability Handling",
+                "class": "control-group",
+                "controls": [
+                    {
+                        "id": "VH.1.1",
+                        "title": "Fix known exploitable vulnerabilities"
+                    },
+                    {
+                        "id": "VH.1.2",
+                        "title": "Fix known vulnerabilities exploitable through network interfaces"
+                    },
+                    {
+                        "id": "VH.1.3",
+                        "title": "Fix known vulnerabilities exploitable through local interfaces"
+                    },
+                    {
+                        "id": "VH.2.1",
+                        "title": "Pre-market vulnerability assessment"
+                    },
+                    {
+                        "id": "VH.2.2",
+                        "title": "Pre-market scan for known exploitable vulnerabilities"
+                    },
+                    {
+                        "id": "VH.2.3",
+                        "title": "Pre-market security tests"
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -580,8 +580,7 @@ as well as the applicable essential requirements.
 
 - Documentation of the risk assessment
 
-====== Reference CRA
-
+==== Reference CRA
 - Article 13 Number 3 & 4
 
 === REQ_RA 4 Update Risk Assessment
@@ -619,7 +618,7 @@ The manufacturer MUST update the risk assessment (TODO REF) when the risk contex
 
 - Updated risk assessment
 
-====== Reference CRA
+==== Reference CRA
 
 - Article 13 Number 3 & 4
 
@@ -838,7 +837,7 @@ The environment indicator is not a precise mathematical calculation of the likel
 
 | Known network | The PwDE communicates with an adjacent multi-purpose network known and trusted by the user which is shared with other PwDEs for multiple use cases, e.g. home or office network. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended    | 50%  | 80%  
   
-| External Network          | The PwDE communicates with a network not under the control of the user or the organisation of the user, e.g. mobile network, WAN or unknown WLANs. Attacker can potentially access the PwDE from anywhere as the topology of the external network is not known.   | 100% | 100%   |
+| External Network          | The PwDE communicates with a network not under the control of the user or the organisation of the user, e.g. mobile network, WAN or unknown WLANs. Attacker can potentially access the PwDE from anywhere as the topology of the external network is not known.   | 100% | 100%  
 |===
 
 NOTE: Interface restriction is about the intended and foreseeable communicative relations of a PwDE not about edge cases which might be possible. For example a webcam connected with the a computer will be handled as an local network although it might be possible for an user to connect the webcam to an external network via the computer, this is normally not the intended and foreseeable use of the wired webcam for a PC. A bluetooth device which is not intended to have connection to an external network will be handled as an isolated known network, even if it might be possible to connect the bluetooth device to an external network via a smartphone.
@@ -891,7 +890,7 @@ The factors used for the formula are derived the following approach:
 -   The fixed factors 1 and 4 are based on the number of the target
     scale 1 to 5.
 
--   For every indicator a base is estimated using a value x>=0 and x<=1. The estimation is based on the experience and evaluation of risk scenarios. 
+-   For every indicator a base is estimated using a value from 0 to 1. The estimation is based on the experience and evaluation of risk scenarios. 
     
 -   The factor is calculated based on estimated base
     percentages b and f =(number of factors)^2 following the formula
