@@ -22,7 +22,91 @@
               <% if (index!=0) { %> , <% } %>
               {
                 "id": "<%= control.ID; %>",
-                "title": "<%= control.Title; %>"
+                "class": "technical-control",
+                "title": "<%= control.Title; %>",
+                "props": [
+                    <%- (typeof control.Assets !== 'undefined')?"{\"name\": \"assets\", \"value\": \""+control.Assets +"\"},":"{\"name\": \"assets\", \"value\": \"*\"},"  %>
+                    <%- (typeof control["Environment - Access Restrictions"] !== 'undefined')?"{\"name\": \"environment-access\", \"value\": \""+control["Environment - Access Restrictions"]+"\"},":"{\"name\": \"environment-access\", \"value\": \"*\"},"  %>
+                    <%- (typeof control["Environment - Interface Restrictions"] !== 'undefined')?"{\"name\": \"environment-interface\", \"value\": \""+control["Environment - Interface Restrictions"]+"\"},":"{\"name\": \"environment-interface\", \"value\": \"*\"},"  %>
+                    <%- (typeof control["Environment - User Capabilities"] !== 'undefined')?"{\"name\": \"environment-user\", \"value\": \""+control["Environment - User Capabilities"]+"\"}":"{\"name\": \"environment-user\", \"value\": \"*\"}"  %>
+                ]
+                <%  
+                    let links = [];
+                    if (typeof control.Tags !== 'undefined'){
+                      links.push("{\"rel\": \"reference\", \"href\": "+JSON.stringify(control.Tags) +"}")
+                    }
+                    if (typeof control.Enhancements !== 'undefined'){
+                      links.push("{\"rel\": \"enhancements\", \"href\": "+JSON.stringify(control.Enhancements) +"}")
+                    }
+                %>
+
+                <% if (links.length > 0) { %>
+                ,
+                "links": [
+                    <%- links.join(",") %>
+                ]
+                <% } %>
+
+
+                <%  
+                    let parts = [];
+                    if (typeof control.General !== 'undefined'){
+                      let part = {};
+                      part.name= control.ID + "_general";
+                      part.title= "General";
+                      part.prose= control.General;
+                      parts.push(part);
+                    }
+                    if (typeof control["Risk Scenario"] !== 'undefined'){
+                      let part = {};
+                      part.name= control.ID + "_scenario";
+                      part.title= "Risk Scenario";
+                      part.prose= control["Risk Scenario"];
+                      parts.push(part);
+                    }
+                    if (typeof control.Input !== 'undefined'){
+                      let part = {};
+                      part.name= control.ID + "_input";
+                      part.title= "Input";
+                      part.prose= control.Input;
+                      parts.push(part);
+                    }
+                    if (typeof control.Control !== 'undefined'){
+                      let part = {};
+                      part.name= control.ID + "_control";
+                      part.title= "Control";
+                      part.prose= control.Control;
+                      parts.push(part);
+                    }
+                    if (typeof control.Output !== 'undefined'){
+                      let part = {};
+                      part.name= control.ID + "_output";
+                      part.title= "Output";
+                      part.prose= control.Output;
+                      parts.push(part);
+                    }
+                    if (typeof control.Notes !== 'undefined'){
+                      let part = {};
+                      part.name= control.ID + "_notes";
+                      part.title= "Notes";
+                      part.prose= control.Notes;
+                      parts.push(part);
+                    }
+                %>
+                <% if (parts.length > 0) { %>
+                  ,"parts": [
+                  <% parts.forEach(function(part,index){ %>
+                    <% if (index!=0) { %> , <% } %>
+                    { 
+                      "name": "<%= part.name %>",
+                      "title": "<%= part.title %>",
+                      "prose": <%- JSON.stringify(part.prose) %>
+                    }
+                  <% }); %>
+                ]
+                <% } %>
+
+
               }
               <% }); %>
               ]

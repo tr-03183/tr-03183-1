@@ -18,7 +18,7 @@ let start_page = "./00_tr-03183.adoc";
 
 class Catalog {
 
-    constructor(id: string = "", title: string = "", uuid: string = "",version: string = "") {
+    constructor(id: string = "", title: string = "", uuid: string = "", version: string = "") {
         this.id = id;
         this.title = title;
         this.uuid = uuid;
@@ -27,7 +27,7 @@ class Catalog {
     }
 
 
-    
+
     id: string;
     title: string;
     uuid: string;
@@ -59,54 +59,57 @@ task("generate-sources", (cb: Function) => {
         },
         function (cb: Function) {
 
-            let catalog: Catalog = new Catalog(catalogue_metadata.id, catalogue_metadata.title,catalogue_metadata.uuid, catalogue_metadata.version);
+            let catalog: Catalog = new Catalog(catalogue_metadata.id, catalogue_metadata.title, catalogue_metadata.uuid, catalogue_metadata.version);
 
             files.forEach((file) => {
 
                 console.info("Processing File: " + file.basename);
+                if (!file.basename.startsWith("~$")) {
 
-                let workbook: any = {};
-                let xlsx: Xlsx.WorkBook = Xlsx.read(file.contents);
-                xlsx.SheetNames.forEach((sheet) => {
-                    let json: any = Xlsx.utils.sheet_to_json(xlsx.Sheets[sheet]);
-                    workbook[sheet] = json;
-                });
 
-                let metadata: any = workbook["Metadata"];
-                if (metadata == undefined) {
-                    throw new Error("No metadata-sheet");
+                    let workbook: any = {};
+                    let xlsx: Xlsx.WorkBook = Xlsx.read(file.contents);
+                    xlsx.SheetNames.forEach((sheet) => {
+                        let json: any = Xlsx.utils.sheet_to_json(xlsx.Sheets[sheet]);
+                        workbook[sheet] = json;
+                    });
+
+                    let metadata: any = workbook["Metadata"];
+                    if (metadata == undefined) {
+                        throw new Error("No metadata-sheet");
+                    }
+
+                    let controls: any = workbook["Controls"];
+
+                    let group: Group = new Group();
+                    group.id = metadata[0].ID
+                    group.title = metadata[0].Title
+                    group.controls = controls;
+
+                    catalog.groups.push(group);
                 }
-
-                let controls: any = workbook["Controls"];
-
-                let group: Group = new Group();
-                group.id = metadata[0].ID
-                group.title = metadata[0].Title
-                group.controls = controls;
-
-                catalog.groups.push(group);
 
             });
 
             const encoder = new TextEncoder();
 
-            let oscalFile:Vinyl;
+            let oscalFile: Vinyl;
 
             console.error(catalog)
 
             ejs.renderFile("./controls/templates/json2oscal.ejs", catalog, {}, function (err, str) {
 
-                if(err != undefined) {
+                if (err != undefined) {
                     throw new Error(err);
                 }
 
                 oscalFile = new Vinyl({
                     path: catalogue_metadata.id + ".json",
-                    contents: Buffer.from(encoder.encode(JSON.stringify(str,null,2)))
+                    contents: Buffer.from(encoder.encode(str))
                 });
 
             });
-            
+
             this.push(oscalFile);
             cb();
 

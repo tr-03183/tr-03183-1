@@ -24,4 +24,6 @@ include::07_documentation.adoc[]
 
 include::A1_glossary.adoc[]
 
+include::A2_bibliography.adoc[]
+
 include::A2_example.adoc[]

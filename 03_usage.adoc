@@ -4,6 +4,25 @@
 
 This Technical Guideline is intended to be used for a self-assessment by the manufacturer or by a third party on behalf of the manufacturer. The following clarifications and assessment procedures have to be taken into account when performing the assessment.
 
+== Requirements Language
+The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “NOT RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in BCP  14  (RFC 2119 , RFC  8174 ) when, and only when, they appear in all capitals, as shown here.
+
+1. MUST   This word, or the terms "REQUIRED" or "SHALL", mean that the
+   definition is an absolute requirement of the specification.
+
+2. MUST NOT   This phrase, or the phrase "SHALL NOT", mean that the
+   definition is an absolute prohibition of the specification.
+
+3. SHOULD   This word, or the adjective "RECOMMENDED", mean that there
+   may exist valid reasons in particular circumstances to ignore a
+   particular item, but the full implications must be understood and
+   carefully weighed before choosing a different course.
+
+4. SHOULD NOT   This phrase, or the phrase "NOT RECOMMENDED" mean that there may exist valid reasons in particular circumstances when the particular behaviour is acceptable or even useful, but the full implications should be understood and the case carefully weighed before implementing any behaviour described with this label.
+
+5. MAY   This word, or the adjective "OPTIONAL", mean that an item is
+   truly optional.
+
 === Evaluator
 
 The assessment is performed by an evaluator, which can be part of the manufacturer organisation or a third party. The following aspects have to be taken into account when selecting an evaluator:
@@ -14,9 +33,9 @@ The assessment is performed by an evaluator, which can be part of the manufactur
 
 As technical skilled personnel is rare the last requirement might not be feasible for SMEs or manufacturers without a strong focus on IT. Thus the evaluation can also be performed by the development team. In this case it is important to perform the assessment with a appropriately critical mindset and to stay objective.
 
-=== Target of Evaluation (TOE)
+=== Assessment Scope
 
-The conformity assessment is performed on a single instance of the product (with digital elements), the Target of Evaluation (TOE). The TOE includes all parts of the product and their remote data processing solutions, which are part of the product at the time of assessment.
+The conformity assessment is performed on a single instance of the product. The TOE includes all parts of the product and their remote data processing solutions, which are part of the product at the time of assessment.
 
 For the use of this guideline the following generic architecture of a PwDE is used. The PwDE consists of the hardware and/or software components placed on the market according to article 2 number 1 CRA. These "placed components" are distributed and given under the control of a user different from the manufacturer and will generally be included in the infrastructure of the user. The PwDE also includes components integrated by the manufacturer, additional components integrated by the user are not part of the PwDE and have to be handled separately, e.g. additional Apps or Services.
 
