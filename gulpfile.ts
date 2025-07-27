@@ -1,13 +1,17 @@
 import { TaskFunctionCallback, task, src, dest, series } from "gulp";
+import * as Crypto from "crypto";
 
 import * as DelUtil from "del";
 import { obj } from 'through2';
 import * as Vinyl from 'vinyl';
-import * as Xlsx from 'xlsx';
+import * as Xlsx from 'xlsx-js-style';
 import * as asciidoctor from '@asciidoctor/gulp-asciidoctor';
 import * as exec from 'gulp-exec';
 import * as catalogue_metadata from "./controls/catalog-metadata.json";
+import * as backmatter from "./controls/templates/back-matter.json";
+
 import * as ejs from "ejs";
+import { Console } from "console";
 
 let controlsDir = "controls/";
 let xlsxDir = controlsDir + "xlsx/";
@@ -15,6 +19,33 @@ let oscalDir = controlsDir + "oscal/";
 let xlsx = xlsxDir + "*.xlsx";
 let buildDir = "./build/";
 let start_page = "./00_tr-03183.adoc";
+let xlsx_headers = [
+    "ID",
+    "Group",
+    "Title",
+    "General",
+    "Risk Scenario",
+    "Assets",
+    "Environment - Access Restrictions",
+    "Environment - Interface Restrictions",
+    "Environment - User Capabilities",
+    "Target",
+    "Input",
+    "Control",
+    "Output",
+    "Assessment Procedure",
+    "Notes",
+    "Specification",
+    "Modal verb",
+    "Action",
+    "CRA",
+    "Documentation",
+    "Related",
+    "Enhancements",
+    "Dependencies",
+    "UUID"
+]
+
 
 class Catalog {
 
@@ -24,6 +55,7 @@ class Catalog {
         this.uuid = uuid;
         this.version = version;
         this.groups = [];
+        
     }
 
 
@@ -33,6 +65,7 @@ class Catalog {
     uuid: string;
     version: string;
     groups: Group[];
+    backmatter: any;
 }
 
 
@@ -48,7 +81,7 @@ task("clean", (cb: TaskFunctionCallback) => {
     return DelUtil.deleteAsync(buildDir);
 })
 
-task("generate-sources", (cb: Function) => {
+task("generate-controls", (cb: Function) => {
     let srcStream: NodeJS.ReadWriteStream = src(xlsx, { encoding: false });
 
     var files = [];
@@ -91,11 +124,13 @@ task("generate-sources", (cb: Function) => {
 
             });
 
+            catalog.backmatter = backmatter;
+
             const encoder = new TextEncoder();
 
             let oscalFile: Vinyl;
 
-            console.error(catalog)
+            
 
             ejs.renderFile("./controls/templates/json2oscal.ejs", catalog, {}, function (err, str) {
 
@@ -161,4 +196,103 @@ task("generate-pdf", (cb: Function) => {
 
 })
 
-task("default", series(task("clean"), task("generate-sources"), task("generate-docx"), task("generate-pdf")));
+task("prepare-sources", (cb: Function) => {
+    let srcStream: NodeJS.ReadWriteStream = src(xlsx, { encoding: false });
+
+    let transformStream: NodeJS.ReadWriteStream = obj(
+        function (file: Vinyl.BufferFile, encoding: String, cb: Function) {
+
+            console.info("Processing File: " + file.basename);
+            if (!file.basename.startsWith("~$")) {
+
+                let metadata: any;
+                let controls: any;
+                let workbook: Xlsx.WorkBook = Xlsx.read(file.contents, { cellStyles: true });
+
+                metadata = Xlsx.utils.sheet_to_json(workbook.Sheets["Metadata"]);
+
+                controls = Xlsx.utils.sheet_to_json(workbook.Sheets["Controls"]);
+
+                if (metadata == undefined) {
+                    throw new Error("No metadata sheet found");
+                }
+
+                if (metadata == undefined) {
+                    throw new Error("No controls sheet found");
+                }
+
+                controls.forEach((control, index) => {
+                    if (typeof control.ID == "undefined") {
+                        control.ID = metadata[0].ID+"_"+index;
+                    }
+                    if (typeof control.UUID == "undefined") {
+                        control.UUID = Crypto.randomUUID();
+                    }
+                })
+
+                workbook.Sheets["Controls"] = Xlsx.utils.json_to_sheet(controls, { cellStyles: true, header: xlsx_headers.slice() });
+
+
+
+                formatSheet(workbook.Sheets["Controls"]);
+                formatSheet(workbook.Sheets["Metadata"]);
+
+
+
+
+                file.contents = Xlsx.write(workbook, { type: "buffer", bookType: "xlsx", cellStyles: true })
+
+                cb(null, file);
+            } else {
+                cb();
+            }
+        });
+    return srcStream.pipe(transformStream).pipe(dest(xlsxDir));
+});
+
+function formatSheet(worksheet: Xlsx.WorkSheet) {
+    const range = Xlsx.utils.decode_range(worksheet["!ref"] ?? "")
+    const rowCount = range.e.r
+    const columnCount = range.e.c
+
+    worksheet["!autofilter"] = { ref: Xlsx.utils.encode_range({ c: 0, r: 0 }, { c: columnCount, r: 0 }) };
+    worksheet["!cols"] = [];
+    for (let i = 0; i <= columnCount; i++) {
+        worksheet["!cols"].push({ wch: 30 })
+    }
+
+    // Add formatting by looping through data in sheet 
+    for (let row = 0; row <= rowCount; row++) {
+        for (let col = 0; col <= columnCount; col++) {
+            const cellRef = Xlsx.utils.encode_cell({ r: row, c: col })
+
+            if (worksheet[cellRef] != undefined) {
+                // Add this format to every cell
+                worksheet[cellRef].s = {
+                    alignment: {
+                        horizontal: "left",
+                        wrapText: true,
+                    },
+                }
+
+                // Format headers bold
+                if (row === 0) {
+
+                    worksheet[cellRef].s = {
+                        //spreads in previous cell settings
+                        ...worksheet[cellRef].s,
+                        font: { bold: true, color: { rgb: "FFFFFF" } },
+                        fill: { fgColor: { rgb: "5B9BD5" } }
+                    }
+                }
+            }
+        }
+
+    }
+
+
+}
+
+
+
+task("default", series(task("clean"), task("generate-controls"), task("generate-docx"), task("generate-pdf")));

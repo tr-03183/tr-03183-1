@@ -1,2 +1,2 @@
-﻿include::CON_AAA.adoc[]
-include::CON_AAB.adoc[]
+﻿
+== Documentation

@@ -1,4193 +1,616 @@
 {
+
   "$schema": "../schema/oscal_catalog_schema.json",
   "catalog": {
     "uuid": "9241a9bf-59e0-475c-8624-9aa816f7d795",
     "metadata": {
-      "title": "TR-03183-1 Control Catalogue",
-      "last-modified": "2025-07-12T12:00:00Z",
-      "version": "0.10.0",
-      "oscal-version": "1.0.4"
+    "title": "TR-03183-1 Control Catalogue",
+    "last-modified": "2025-07-12T12:00:00Z",
+    "version": "0.10.0",
+    "oscal-version": "1.0.4"
     },
     "groups": [
-      {
-        "id": "GroupProductDoc",
-        "title": "Documentation",
-        "class": "control-group",
-        "controls": [
-          {
-            "id": "DC_TR.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "enhancements",
-                "href": "DC_TR.1.2."
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_TR.1.1._control",
-                "title": "Control",
-                "prose": "The PwDE MUST implement and always use a mechanism to protect the confidentiality of data in transit, suitable for the corresponding use case.\r\n"
-              },
-              {
-                "name": "DC_TR.1.1._notes",
-                "title": "Notes",
-                "prose": "QTI: It's common to provide legacy protocols (SMB, FTP, Telnet,...) for integration reasons. How does this fit in this requirement? "
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(3)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "Network"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_TR.1.2._control",
-                "title": "Control",
-                "prose": "The PwDE MUST always use generally acknoledged state of the art cryptography to protect the confidentiality of data in transit."
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(3)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "Network"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_TR.1.1._control",
-                "title": "Control",
-                "prose": "The PwDE MUST by default use well known and trustworthy cryptrographic implementations to deliver network and security functionalities which are actively maintained, if such a implementation is available for the corresponding use case."
-              },
-              {
-                "name": "DC_TR.1.1._notes",
-                "title": "Notes",
-                "prose": "The implementation has to be well known in the industry and actively used by multiple vendors and meet the current technical standards. The general idea behind this requirement is: Don't write your own cryptographic implementations if not completly necessary."
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_TR.1.2._control",
-                "title": "Control",
-                "prose": "The PwDE MUST  implement and always use a mechanism protect the confidentiality of data stored on the PwDE, suitable for the corresponding use case.\r\n"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(4)"
-              },
-              {
-                "name": "environment-access",
-                "value": "Public Restricted, Movable, Non-Restricted"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_TR.1.1._control",
-                "title": "Control",
-                "prose": "The PwDE MUST always use generally acknoledged state of the art cryptography to protect the confidentiality of data at rest."
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(3)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "Network"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_TR.1.2._control",
-                "title": "Control",
-                "prose": "Secrets provided by the manufacturer and stored on the PwDE MUST be generated and distributed according to state of the art key management processes."
-              },
-              {
-                "name": "DC_TR.1.2._notes",
-                "title": "Notes",
-                "prose": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "DC_TR.1.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "GroupProductDC",
-        "title": "Data Confidentiality",
-        "class": "control-group",
-        "controls": [
-          {
-            "id": "DC_TRANSIT.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "enhancements",
-                "href": "DC_TR.1.2."
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_TRANSIT.1.1._control",
-                "title": "Control",
-                "prose": "The PwDE MUST protect the confidentiality of data in transit according to [confidentiality controls], suitable for the corresponding intended purpose and foreseeable use.\r\n"
-              }
-            ]
-          },
-          {
-            "id": "DC_TRANSIT.1.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_TRANSIT.1.2._control",
-                "title": "Control",
-                "prose": "The PwDE MUST always use [confidetiality controls] to protect the confidentiality of data in transit, suitable for the corresponding intended purpose and foreseeable use.\r\n"
-              },
-              {
-                "name": "DC_TRANSIT.1.2._notes",
-                "title": "Notes",
-                "prose": "QTI: It's common to provide legacy protocols (SMB, FTP, Telnet,...) for integration reasons. How does this fit in this requirement? "
-              }
-            ]
-          },
-          {
-            "id": "DC_TRANSIT.2.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(3)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "Network"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_TRANSIT.2.1._control",
-                "title": "Control",
-                "prose": "The [confidentiality controls] of the PwDE MUST use generally acknowledged state of the art cryptography to protect the confidentiality of data in transit."
-              }
-            ]
-          },
-          {
-            "id": "DC_TRANSIT.2.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(3)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "Network"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_TRANSIT.2.2._control",
-                "title": "Control",
-                "prose": "The [confidentiality controls] of the PwDE MUST use known and trustworthy cryptrographic implementations to deliver network and security functionalities which are actively maintained, if such a implementation is available for the corresponding use case."
-              },
-              {
-                "name": "DC_TRANSIT.2.2._notes",
-                "title": "Notes",
-                "prose": "The implementation has to be well known in the industry and actively used by multiple vendors and meet the current technical standards. The general idea behind this requirement is: Don't write your own cryptographic implementations if not completly necessary."
-              }
-            ]
-          },
-          {
-            "id": "DC_REST.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_REST.1.1._control",
-                "title": "Control",
-                "prose": "The PwDE MUST  implement a mechanism to protect the confidentiality of data stored on the PwDE according to [confidetiality controls], suitable for the corresponding use case.\r\n"
-              }
-            ]
-          },
-          {
-            "id": "DC_REST.1.2.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_REST.1.2._control",
-                "title": "Control",
-                "prose": "The PwDE MUST by default use [confidentiality controls] to protect the confidentiality of data at rest, suitable for the corresponding use case.\r\n"
-              }
-            ]
-          },
-          {
-            "id": "DC_REST.2.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(4)"
-              },
-              {
-                "name": "environment-access",
-                "value": "Public Restricted, Movable, Non-Restricted"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_REST.2.1._control",
-                "title": "Control",
-                "prose": "The [confidentiality controls] of the PwDE MUST use generally acknowledged state of the art cryptography to protect the confidentiality of data at rest."
-              }
-            ]
-          },
-          {
-            "id": "DC_DM.1.1.",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "DC_DM.1.1._control",
-                "title": "Control",
-                "prose": "The [confidentiality controls] of the PwDE MUST reduce the impact of a loss of confidentiality by ensuring that only data is processed, which is adequate, relevant and limited to what is necessary to fulfil its intended purpose and reasonably foreseeable use."
-              },
-              {
-                "name": "DC_DM.1.1._notes",
-                "title": "Notes",
-                "prose": "QTI: Generally data minimisation is a process requirement and can not be provided by a security mechanism. What is better: This approach of including data minimisation as a product requirement under the guise of confidentiality or handle it as a risk minimisation activity in risk handling?"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "C(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "enhancements",
-                "href": "DC_TR.1.2."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "GroupProductIAC",
-        "title": "Identification and Access Control",
-        "class": "control-group",
-        "controls": [
-          {
-            "id": "SI_UPD.1.1",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "reference",
-                "href": "CRA Annex I (2) point (b)"
-              }
-            ],
-            "parts": [
-              {
-                "name": "SI_UPD.1.1_control",
-                "title": "Control",
-                "prose": "All software components of the PwDE MUST be updateable except components which can not be updated because of valid technical limitations or security reasons."
-              },
-              {
-                "name": "SI_UPD.1.1_notes",
-                "title": "Notes",
-                "prose": "If a security mechanism can not be updated a valid justification based on the intended purpose and foreseeable use as well as the associated risk has to be provided. This includes technical limitations, making an update unfeasible in comparison to other plausible mitigation measures, e.g. replacement or additional mitigation which can be expected by the environment. As an update mechanism might also impose a security risk which can not be accepted, a risk based justification has to be given."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The PwDE MUST have a mechanism for the secure installation of updates"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The TOE MUST have an automatic update mechanism"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "•\tThe TOE MUST have an easy-to-use opt-out mechanism for the automatic update.\r\n•\tThe TOE MUST notify the user that updates are available."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "Requirement\r\n•\tThe user MUST be able to postpone automatic updates. The TOE MUST repeatedly remind the user to install the update after an appropriate timeframe.\r\n•\tSecurity updates and bugfixes without new functionalities or impact on the usage of the product MAY be installed without the option to postpone."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The TOE MUST notify the user with sufficient information if an update cannot be installed. This MUST also containing the reason, why the update cannot be installed."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "GroupProductSA",
-        "title": "System Availability",
-        "class": "control-group"
-      },
-      {
-        "id": "GroupProductSA",
-        "title": "System Availability",
-        "class": "control-group",
-        "controls": [
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The PwDE MUST protect the availability of essential and basic function according according to [product availability controls], suitable for the corresponding intended purpose and foreseeable use."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The [product availability controls] of the PwDE MUST include a [availability recovery mechanism] able to restore secure operations after a temporay interruption."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The [availability recovery mechanism] of the PwDE MUST be able to restore secure operations automatically after a temporary loss of network or network ressources."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The [availability recovery mechanism] of the PwDE MUST be able to restore secure operations after a temporay loss of power."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The [availability recovery mechanism] of the PwDE MUST be able to restore secure operations after a temporay loss of power."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The [product availability controls] of the PwDE MUST include a [availability protection mechanism] able to protect secure operations during a temporay interruption."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The  [availability protection mechanism] of the PwDE MUST maintain the availability of local safety functions during a temporary loss of network or network ressources."
-              },
-              {
-                "name": "undefined_notes",
-                "title": "Notes",
-                "prose": "Local safety functions are functions with a potential impact on the safety of a person which can be provided by PwDE or part thereof without additional network communciation"
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The  [availability protection mechanism] of the PwDE MUST maintain local essential and basic functions during temporary loss of network or network ressources."
-              },
-              {
-                "name": "undefined_notes",
-                "title": "Notes",
-                "prose": "Local essential and basic functions are functions necessary for the intended purpose of the which can be provided by PwDE or part thereof without additional network communciation.\r\nAdditional Consideration: This requirement only handles a temporary loss of connectivity, manufacturers should also strive for local availability of the PwDE after retirement of an RDPS. Following the principles of the eco-design regulation the durability of products has to be taken into account during product development, thus a PwDE with an artificially shortened lifespan because of a retired RDPS might violate eco design principles."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The PwDE MUST protect the the availability of networks or network ressources according according to [network availability controls], suitable for the corresponding intended purpose and foreseeable use."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The [network availability controls] of the PwDE MUST include a [network usage mechanism] to handle network resources in an ordered manner during normal operation, with regard to the expected capabilites of the network or ressources."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The [network usage mechanism] of the PwDE MUST communicate in an orderly fashion and enables the other products to react to errors."
-              },
-              {
-                "name": "undefined_notes",
-                "title": "Notes",
-                "prose": "A PwDE communicates in an orderly fashion if it adheres to structured communication protocols without undefined behaviour and sufficient error handling."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The [network usage mechanism] of the PwDE MUST take into account the capabilities of known network resources."
-              },
-              {
-                "name": "undefined_notes",
-                "title": "Notes",
-                "prose": "Known network ressources are ressources which are known to the manufacturer and can be taken into account when designing the PwDE. This view also includes the strain of multiple instances of the PwDE on central components such as the RPDS."
-              }
-            ]
-          },
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The [network usage mechanism] of the PwDE MUST prevent load spikes surpassing the capabilites of the RDPS."
-              },
-              {
-                "name": "undefined_notes",
-                "title": "Notes",
-                "prose": "The manufacturer has to take into account the number of active PwDE instances placed on the market as well as the load generated by the affected PwDE functions to prevent an accidental DoS of the PwDE. Commonly used prevention mechanisms are caching of results as well as randomisation of network operations with a heavy load, e.g. download of updates."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "GroupProductSC",
-        "title": "SystemConfigration",
-        "class": "control-group",
-        "controls": [
-          {
-            "id": "",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "parts": [
-              {
-                "name": "undefined_control",
-                "title": "Control",
-                "prose": "The PwDE MUST establish and protect the secure and orderly behavior of the PwDE according to [product configuration controls], suitable for the corresponding intended purpose and foreseeable use."
-              }
-            ]
-          },
-          {
-            "id": "SMF_GEN.1.1",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*.C(2) or *.I(2) or *.A(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "reference",
-                "href": "CRA Annex I (2) point (b)"
-              }
-            ],
-            "parts": [
-              {
-                "name": "SMF_GEN.1.1_scenario",
-                "title": "Risk Scenario",
-                "prose": "The configuration required for secure usage of the PwDE is not applied leaving the PwDE vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
-              },
-              {
-                "name": "SMF_GEN.1.1_control",
-                "title": "Control",
-                "prose": "The [product configuration controls] of the PwDE MUST include a [security configuration mechanism] to enforce a security configuration. "
-              }
-            ]
-          },
-          {
-            "id": "SMF_GEN.1.2",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*.C(2) or *.I(2) or *.A(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "reference",
-                "href": "CRA Annex I (2) point (b)\r\n"
-              }
-            ],
-            "parts": [
-              {
-                "name": "SMF_GEN.1.2_scenario",
-                "title": "Risk Scenario",
-                "prose": "The configuration required for secure usage of the PwDE is not applied leaving the PwDE vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
-              },
-              {
-                "name": "SMF_GEN.1.2_control",
-                "title": "Control",
-                "prose": "The [security configuration mechanism] of the PwDE MUST always enable the mechanism to apply the security configuration. "
-              }
-            ]
-          },
-          {
-            "id": "SMF_GEN.1.3",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*.C(2) or *.I(2) or *.A(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "reference",
-                "href": "CRA Annex I (2) point (b)"
-              }
-            ],
-            "parts": [
-              {
-                "name": "SMF_GEN.1.3_scenario",
-                "title": "Risk Scenario",
-                "prose": "The PwDE is not securely configured without additional user configuration and thus vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
-              },
-              {
-                "name": "SMF_GEN.1.3_control",
-                "title": "Control",
-                "prose": "The [security configuration mechanism] of the PwDE MUST provide secure default values for properties which can not be changed by the user. "
-              },
-              {
-                "name": "SMF_GEN.1.3_notes",
-                "title": "Notes",
-                "prose": "A configuration value is secure if it enables the corresponding security mechanism of the PwDE to provide appropriate level of cybersecurity based on the risks"
-              }
-            ]
-          },
-          {
-            "id": "SMF_GEN.1.4",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*.C(2) or *.I(2) or *.A(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "reference",
-                "href": "CRA Annex I (2) point (b)"
-              }
-            ],
-            "parts": [
-              {
-                "name": "SMF_GEN.1.4_scenario",
-                "title": "Risk Scenario",
-                "prose": "The PwDE is not securely configured without additional user configuration and thus vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
-              },
-              {
-                "name": "SMF_GEN.1.4_control",
-                "title": "Control",
-                "prose": "The [security configuration mechanism] of the PwDE MUST give authorised users the option to change the security configuration of the PwDE, unless a property is not intended to be configurable by an user."
-              }
-            ]
-          },
-          {
-            "id": "SMF_GEN.1.5",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*.C(2) or *.I(2) or *.A(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "reference",
-                "href": "CRA Annex I (2) point (b)"
-              }
-            ],
-            "parts": [
-              {
-                "name": "SMF_GEN.1.5_scenario",
-                "title": "Risk Scenario",
-                "prose": "The PwDE is not securely configured without additional user configuration and thus vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
-              },
-              {
-                "name": "SMF_GEN.1.5_control",
-                "title": "Control",
-                "prose": "The [security configuration mechanism] of the PwDE MUST require the user to set all necessary but not yet defined security properties required for secure operation before the use of the PwDE or the function secured by the configuration."
-              },
-              {
-                "name": "SMF_GEN.1.5_notes",
-                "title": "Notes",
-                "prose": "This control does not force the user to perform a secure configuration as the user is still be able to willingly perform a insecure configuration. "
-              }
-            ]
-          },
-          {
-            "id": "SMF_GEN.1.6",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*.C(2) or *.I(2) or *.A(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "reference",
-                "href": "CRA Annex I (2) point (b)"
-              }
-            ],
-            "parts": [
-              {
-                "name": "SMF_GEN.1.6_scenario",
-                "title": "Risk Scenario",
-                "prose": "The product is not securely configured without additional user configuration. The user is a layman and is prone to misconfiguration potentially leaving the PwDE vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
-              },
-              {
-                "name": "SMF_GEN.1.6_control",
-                "title": "Control",
-                "prose": "The [security configuration mechanism] of the PwDE MUST require minimal decissions from the user for the secure installation and maintenance of the PwDE"
-              }
-            ]
-          },
-          {
-            "id": "SMF_GEN.1.7",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*.C(2) or *.I(2) or *.A(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "reference",
-                "href": "CRA Annex I (2) point (b)"
-              }
-            ],
-            "parts": [
-              {
-                "name": "SMF_GEN.1.7_scenario",
-                "title": "Risk Scenario",
-                "prose": "The product is not securely configured without additional user configuration. The user is a layman and is prone to misconfiguration potentially leaving the PwDE vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
-              },
-              {
-                "name": "SMF_GEN.1.7_control",
-                "title": "Control",
-                "prose": "The [security configuration mechanism] of the PwDE MUST provide secure default values  for all non confidential security properties even if they can be changed by the user."
-              }
-            ]
-          },
-          {
-            "id": "SMF_GEN.1.8",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "*.C(2) or *.I(2) or *.A(2)"
-              },
-              {
-                "name": "environment-access",
-                "value": "*"
-              },
-              {
-                "name": "environment-interface",
-                "value": "*"
-              },
-              {
-                "name": "environment-user",
-                "value": "*"
-              }
-            ],
-            "links": [
-              {
-                "rel": "reference",
-                "href": "CRA Annex I (2) point (b)"
-              }
-            ],
-            "parts": [
-              {
-                "name": "SMF_GEN.1.8_scenario",
-                "title": "Risk Scenario",
-                "prose": "The product is not securely configured without additional user configuration. The user is a layman and is prone to misconfiguration and requires means to revert a misconfiguration as well as deletion of secrets and other sensitive security configuration before decomissioning of the PwDE."
-              },
-              {
-                "name": "SMF_GEN.1.8_control",
-                "title": "Control",
-                "prose": "The [security configuration mechanism] of the PwDE MUST provide a simple to use mechanism to reset the security configuration to secure default values and revert perfomed user configuration.  "
-              }
-            ]
-          },
-          {
-            "id": "SMF_GEN.1.9",
-            "class": "technical-control",
-            "title": "",
-            "props": [
-              {
-                "name": "assets",
-                "value": "Security.PrivateConfiguration.C(3) 
-Security.Secrets.C(3) "},{
-                  "name": "environment-access",
-                  "value": "*"
-                },
-                {
-                  "name": "environment-interface",
-                  "value": "*"
-                },
-                {
-                  "name": "environment-user",
-                  "value": "*"
-                }
-              ],
-              "links": [
-                {
-                  "rel": "reference",
-                  "href": "CRA Annex I (2) point (b)"
-                }
-              ],
-              "parts": [
-                {
-                  "name": "SMF_GEN.1.9_scenario",
-                  "title": "Risk Scenario",
-                  "prose": "Security assets with a moderate impact on Loss of Confidentiality can be reconstructed using another instance of the PwDE or public available ressources thus making the PwDE vulnerable to attacks using the known security assets."
-                },
-                {
-                  "name": "SMF_GEN.1.9_control",
-                  "title": "Control",
-                  "prose": "Confidential security values provided for the [security configuration mechanism] of the PwDE MUST must be specific and unique to the PwDE, if not set an authorized user."
-                },
-                {
-                  "name": "SMF_GEN.1.9_notes",
-                  "title": "Notes",
-                  "prose": "This control requires secrets or other confidential security values to be unique per PwDE if they are provided by the manufacturer. The user is able to freely choose any value.\r\n\r\nCommon default credentials, e.g. admin/admin, are allowed, if they are changed before they become confidential, i.e. before being used to secure another asset with a moderate or higher impact."
-                }
-              ]
-            },
-            {
-              "id": "SMF_GEN.1.10",
-              "class": "technical-control",
-              "title": "",
-              "props": [
-                {
-                  "name": "assets",
-                  "value": "Security.PrivateConfiguration.C(3) 
-Security.Secrets.C(3) "},{
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SMF_GEN.1.10_control",
-                    "title": "Control",
-                    "prose": "Confidential security values provided for the [security configuration mechanism] of the PwDE MUST be generated and distributed according to generally acknowledged state of the art (key) management processes, to protect the confidentiality of the security values as well as the effectiveness of security mechanisms using the security values."
-                  },
-                  {
-                    "name": "SMF_GEN.1.10_notes",
-                    "title": "Notes",
-                    "prose": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html"
-                  }
-                ]
-              },
-              {
-                "id": "",
+      
+        
+          {
+          "id": "PI",
+          "title": "Product Integrity",
+          "class": "control-group"
+            
+              ,"controls": [
+              
+              
+              {
+                "id": "PI_INT.1.1",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "undefined_control",
-                    "title": "Control",
-                    "prose": "The [product configuration controls] of the PwDE MUST ensure that interfaces and services not required for the intended purpose are deactivated by default.\r\n"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "undefined_control",
-                    "title": "Control",
-                    "prose": "The [product configuration controls] of the PwDE MUST ensure that  debug interfaces and functions, which can be used to bypass the security functions of the TOE are disabled by default."
-                  },
-                  {
-                    "name": "undefined_notes",
-                    "title": "Notes",
-                    "prose": "If a debug interface can not be disable via software, it has to be destroyed or physically blocked."
-                  }
-                ]
+                "title": "Integrity Control"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(2)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(2)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(2)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (f)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with low or higher impact which can not be protected if product integrity is lost"},{"name":"statement","title":"Control","prose":"The PwDE MUST protect the integrity of the product with product integrity controls, suitable for the intended purpose and foresseable use."},{"name":"guidance","title":"Notes","prose":"Product integrity includes the integrity of the product software and functions in general as well as the integrity of security functions/controls'  effectiveness"}]
+                
+
+
               }
-            ]
-          },
-          {
-            "id": "GroupProductPI",
-            "title": "Product Integrity",
-            "class": "control-group",
-            "controls": [
+              
+               , 
               {
-                "id": "SI_INT.1.1",
+                "id": "PI_UPD.1.1",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(2) or I(2) or A(2)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_INT.1.1_control",
-                    "title": "Control",
-                    "prose": "The PwDE MUST protect the integrity of the product with product integrity controls, suitable for the intended purpose and foresseable use."
-                  },
-                  {
-                    "name": "SI_INT.1.1_notes",
-                    "title": "Notes",
-                    "prose": "Product integrity includes the integrity of the product software and functions in general as well as the integrity of security functions/controls'  effectiveness "
-                  }
-                ]
-              },
+                "title": "Update Mechanisms"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Known Network"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The product security mechanisms lost integrity   which can only be mitigated with an update and can not be isolated from shared known networks or external networks."},{"name":"statement","title":"Control","prose":"The product integrity controls of PwDE MUST include an update mechanism for all software components of the PwDE except components which can not be updated because of valid technical limitations or security reasons."},{"name":"guidance","title":"Notes","prose":"If a security mechanism can not be updated a valid justification based on the intended purpose and foreseeable use as well as the associated risk has to be provided. This includes technical limitations, making an update unfeasible in comparison to other plausible mitigation measures, e.g. replacement or additional mitigation which can be expected by the environment. As an update mechanism might also impose a security risk which can not be accepted, a risk based justification has to be given."}]
+                
+
+
+              }
+              
+               , 
               {
-                "id": "SI_UPD.1.1",
+                "id": "PI_UPD.1.2",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "CRA Annex I (2) point (b)"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.1.1_control",
-                    "title": "Control",
-                    "prose": "The product integrity controls of PwDE MUST include an update mechanism for all software components of the PwDE except components which can not be updated because of valid technical limitations or security reasons."
-                  },
-                  {
-                    "name": "SI_UPD.1.1_notes",
-                    "title": "Notes",
-                    "prose": "If a security mechanism can not be updated a valid justification based on the intended purpose and foreseeable use as well as the associated risk has to be provided. This includes technical limitations, making an update unfeasible in comparison to other plausible mitigation measures, e.g. replacement or additional mitigation which can be expected by the environment. As an update mechanism might also impose a security risk which can not be accepted, a risk based justification has to be given."
-                  }
-                ]
-              },
+                "title": "Update Error Handling"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Known Network"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. A necessary update could not be installed, making human intervention necessary."},{"name":"statement","title":"Control","prose":"The update mechanism of the PwDE MUST provide the user with sufficient information if an update cannot be installed"},{"name":"guidance","title":"Notes","prose":"Sufficient information entails at least the information that the update could not be installed as well as the reason for the failed installation"}]
+                
+
+
+              }
+              
+               , 
               {
-                "id": "SI_UPD.1.2",
+                "id": "PI_UPD.1.3",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.1.2_control",
-                    "title": "Control",
-                    "prose": "The update mechanism of the PwDE MUST provide the user with sufficient information if an update cannot be installed"
-                  },
-                  {
-                    "name": "SI_UPD.1.2_notes",
-                    "title": "Notes",
-                    "prose": "Sufficient information entails at least the information that the update could not be installed as well as the reason for the failed installation"
-                  }
-                ]
-              },
+                "title": "Update Rollback"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Known Network"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. A necessary update could not be installed and leaves the PwDE in an undefined and potentially insecure state."},{"name":"statement","title":"Control","prose":"The update mechanism of the PwDE MUST restore potentially affected software after a failed update."},{"name":"guidance","title":"Notes","prose":"Possible restoration options are for example the rollback of a failed update, the repeated installation of the update  or a reset to a stable product software by the user"}]
+                
+
+
+              }
+              
+               , 
               {
-                "id": "SI_UPD.1.3",
+                "id": "PI_UPD.2.1",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.1.3_control",
-                    "title": "Control",
-                    "prose": "The update mechanism of the PwDE MUST be able to restore potentially affected software after a failed update."
-                  },
-                  {
-                    "name": "SI_UPD.1.3_notes",
-                    "title": "Notes",
-                    "prose": "Possible restoration options are for example the rollback of a failed update, the repeated installation of the update  or a reset to a stable product software by the user"
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.2.1",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Known Network, Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.2.1_control",
-                    "title": "Control",
-                    "prose": "The update mechanism of the PwDE MUST protect the PwDE from updates from untrusted sources"
-                  },
-                  {
-                    "name": "SI_UPD.2.1_notes",
-                    "title": "Notes",
-                    "prose": "Trusted update sources are the manufacturer of the PwDE or part there of as well as any update source defined as trustworthy by an authorized user. Ever update whose source can not be verified as trusted, is untrusted."
-                  }
-                ]
-              },
+                "title": "Secure Updates"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The update mechanism can be used to disturb the integrity of the PwDE via an external network."},{"name":"statement","title":"Control","prose":"The update mechanism of the PwDE MUST protect the PwDE from updates from untrusted sources"},{"name":"guidance","title":"Notes","prose":"Trusted update sources are the manufacturer of the PwDE or part there of as well as any update source defined as trustworthy by an authorized user. Ever update whose source can not be verified as trusted, is untrusted."}]
+                
+
+
+              }
+              
+               , 
               {
                 "id": "SI_UPD.2.2",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Known Network, Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.2.2_control",
-                    "title": "Control",
-                    "prose": "The update mechanism of the PwDE MUST deny the installation of updates from untrusted sources by default. "
-                  }
-                ]
-              },
+                "title": "Deny Untrusted Updates"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The update mechanism can be used to disturb the integrity of the PwDE  via an external network."},{"name":"statement","title":"Control","prose":"The update mechanism of the PwDE MUST deny the installation of updates from untrusted sources by default."}]
+                
+
+
+              }
+              
+               , 
               {
                 "id": "SI_UPD.2.3",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Known Network, Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.2.3_control",
-                    "title": "Control",
-                    "prose": "The update mechanism of the PwDE MUST protect the PwDE from updates from untrusted sources by ensuring that the update is from a trusted source and was not changed by a third party using cryptography according to the generally acknowledged state of the art."
-                  }
-                ]
-              },
+                "title": "Secure Updates with Cryptography"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The update mechanism can be used to disturb the integrity of the PwDE via an external network."},{"name":"statement","title":"Control","prose":"The update mechanism of the PwDE MUST protect the PwDE from updates from untrusted sources by ensuring that the update is from a trusted source and was not changed by a third party using cryptography according to the generally acknowledged state of the art."}]
+                
+
+
+              }
+              
+               , 
               {
                 "id": "SI_UPD.3.1",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "Layman"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.3.1_control",
-                    "title": "Control",
-                    "prose": "The update mechanism of the PwDE MUST include an automatic update mechanism able to check for new updates automatically."
-                  }
-                ]
-              },
+                "title": "Automatic Update Mechanism"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Layman"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks."},{"name":"statement","title":"Control","prose":"The update mechanism of the PwDE MUST include an automatic update mechanism able to check for new updates automatically."}]
+                
+
+
+              }
+              
+               , 
               {
                 "id": "SI_UPD.3.2",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "Layman"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.3.2_control",
-                    "title": "Control",
-                    "prose": "The automatic update mechanism of the PwDE MUST check for new updates in appropriate intervals."
-                  },
-                  {
-                    "name": "SI_UPD.3.2_notes",
-                    "title": "Notes",
-                    "prose": "An interval is appropriate if the frequency of update checks is sufficient to install a provided update in a timely manner to mitigate a vulnerability."
-                  }
-                ]
-              },
+                "title": "Automatic Update Check Interval"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Layman"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks."},{"name":"statement","title":"Control","prose":"The automatic update mechanism of the PwDE MUST check for new updates in appropriate intervals."},{"name":"guidance","title":"Notes","prose":"An interval is appropriate if the frequency of update checks is sufficient to install a provided update in a timely manner to mitigate a vulnerability."}]
+                
+
+
+              }
+              
+               , 
               {
                 "id": "SI_UPD.3.3",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "Layman"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.3.3_control",
-                    "title": "Control",
-                    "prose": "The automatic update mechanism of the PwDE SHOULD check for new updates at least once a day."
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.3.4",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "Layman"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.3.4_control",
-                    "title": "Control",
-                    "prose": "The automatic update mechanism of the PwDE MUST be able to notify the user if new updates are available."
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.3.5",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "Layman"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.3.5_control",
-                    "title": "Control",
-                    "prose": "The automatic update mechanism of the PwDE MUST be enabled by default.\r\n"
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.3.5",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "Layman"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.3.5_control",
-                    "title": "Control",
-                    "prose": "The automatic update mechanism of the PwDE MUST have an easy-to-use opt-out mechanism for the user to deactivate automatic update checks and installation.\r\n"
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.3.6",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "Layman"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.3.6_control",
-                    "title": "Control",
-                    "prose": "The [automatic update mechanism] of the PwDE MUST install new updates automatically or provide an authorized user with an easy-to-use mechanism to install the new update.\r\n"
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.3.7",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(3) or I(3) or A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "Network"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "Layman"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.3.7_control",
-                    "title": "Control",
-                    "prose": "The [automatic update mechanism] of the PwDE MUST notify an authorized user that a new update will be installed and give the user the option and sufficient opportunity to postpone the update, before the new update is installed automatically.\r\n"
-                  },
-                  {
-                    "name": "SI_UPD.3.7_notes",
-                    "title": "Notes",
-                    "prose": "The time given before an automatic update is performed must be appropriate to the expected impact on availability and function of the update. Generally an update requiring a restart of the PwDE with a potential temporary loss of function or data as well as major impact on functionality can only be automatically installed after a substantial waiting time and several notifications to the user."
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.4.1",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(4) or I(4) or A(4)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.4.1_control",
-                    "title": "Control",
-                    "prose": "The [product integrity controls] of the PwDE MUST include [integrity verification mechanism] be able to verify its own integrity, to prevent unauthorized tampering with security properties of the PwDE"
-                  },
-                  {
-                    "name": "SI_UPD.4.1_notes",
-                    "title": "Notes",
-                    "prose": "There is typically an external or internal component required for the verification which cannot be verified itself and has to be otherwise protected against unwanted tampering, e.g. boat loader or external verification service."
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.4.2",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(4) or I(4) or A(4)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "Layman"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.4.2_control",
-                    "title": "Control",
-                    "prose": "The [integrity verification mechanism] of the PwDE MUST be performed before product usage by default."
-                  },
-                  {
-                    "name": "SI_UPD.4.2_notes",
-                    "title": "Notes",
-                    "prose": "There is typically an external or internal component required for the verification which cannot be verified itself and has to be otherwise protected against unwanted tampering, e.g. boat loader or external verification service."
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.4.3",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(4) or I(4) or A(4)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.4.3_control",
-                    "title": "Control",
-                    "prose": "If [integrity verification mechanism] fails, the TOE MUST notify the user. "
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.4.4",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(4) or I(4) or A(4)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "Layman"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.4.4_control",
-                    "title": "Control",
-                    "prose": "If [integrity verification mechanism] fails, the TOE MUST restrict functionality of the product to a minimum required to notify the user and restore the integrity of the PwDE by default. "
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.4.5",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(4) or I(4) or A(4)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.4.5_control",
-                    "title": "Control",
-                    "prose": "The [integrity verification mechanism] of the PwDE MUST use generally acknowledged state of the art cryptography."
-                  }
-                ]
-              },
-              {
-                "id": "SI_UPD.5.1",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "C(4) or I(4) or A(4)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.5.1_control",
-                    "title": "Control",
-                    "prose": "The [product integrity controls] of the PwDE MUST include a [integrity protection mechanism] to protect it's own integrity during normal operation by handling security relevant system resources in an ordered manner to prevent unwanted system states."
-                  },
-                  {
-                    "name": "SI_UPD.5.1_notes",
-                    "title": "Notes",
-                    "prose": "Possible integrity protection mechanisms are transactions/exclusive access when writing security relevant data, usage of memory access protection, freeing up unused resources, protection against reading undefined memory blocks or other mechanisms used to protect the PwDE against unforeseen behaviour "
-                  }
-                ]
+                "title": "Automatic Update Maximum Interval"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Layman"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks."},{"name":"statement","title":"Control","prose":"The automatic update mechanism of the PwDE SHOULD check for new updates at least once a day."}]
+                
+
+
               }
-            ]
-          },
-          {
-            "id": "GroupProductTRE",
-            "title": "Timely Response to Events",
-            "class": "control-group",
-            "controls": [
+              
+               , 
               {
-                "id": "SI_UPD.1.1",
+                "id": "PI_UPD.3.4",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "CRA Annex I (2) point (b)"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "SI_UPD.1.1_control",
-                    "title": "Control",
-                    "prose": "All software components of the PwDE MUST be updateable except components which can not be updated because of valid technical limitations or security reasons."
-                  },
-                  {
-                    "name": "SI_UPD.1.1_notes",
-                    "title": "Notes",
-                    "prose": "If a security mechanism can not be updated a valid justification based on the intended purpose and foreseeable use as well as the associated risk has to be provided. This includes technical limitations, making an update unfeasible in comparison to other plausible mitigation measures, e.g. replacement or additional mitigation which can be expected by the environment. As an update mechanism might also impose a security risk which can not be accepted, a risk based justification has to be given."
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "undefined_control",
-                    "title": "Control",
-                    "prose": "The PwDE MUST have a mechanism for the secure installation of updates"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "undefined_control",
-                    "title": "Control",
-                    "prose": "The TOE MUST have an automatic update mechanism"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "undefined_control",
-                    "title": "Control",
-                    "prose": "•\tThe TOE MUST have an easy-to-use opt-out mechanism for the automatic update.\r\n•\tThe TOE MUST notify the user that updates are available."
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "undefined_control",
-                    "title": "Control",
-                    "prose": "Requirement\r\n•\tThe user MUST be able to postpone automatic updates. The TOE MUST repeatedly remind the user to install the update after an appropriate timeframe.\r\n•\tSecurity updates and bugfixes without new functionalities or impact on the usage of the product MAY be installed without the option to postpone."
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "undefined_control",
-                    "title": "Control",
-                    "prose": "The TOE MUST notify the user with sufficient information if an update cannot be installed. This MUST also containing the reason, why the update cannot be installed."
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ]
+                "title": "Automatic Update Notification"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Layman"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks."},{"name":"statement","title":"Control","prose":"The automatic update mechanism of the PwDE MUST notify the user if new updates are available."}]
+                
+
+
               }
-            ]
-          },
-          {
-            "id": "GroupProductUC",
-            "title": "Use Control",
-            "class": "control-group",
-            "controls": [
+              
+               , 
               {
-                "id": "",
+                "id": "PI_UPD.3.5",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "undefined_control",
-                    "title": "Control",
-                    "prose": "The PwDE MUST protect the access to it's ressources and functions according [product use controls], suitable for the corresponding intended purpose and foreseeable use."
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "undefined_control",
-                    "title": "Control",
-                    "prose": "The [product use controls] of the PwDE MUST include a [permission mechanism] to control the access to ressources of the PwDE."
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "undefined_control",
-                    "title": "Control",
-                    "prose": "The [permission mechanism] of the PwDE MUST at least differentiate between read and write access."
-                  }
-                ]
-              },
-              {
-                "id": "",
-                "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "undefined_control",
-                    "title": "Control",
-                    "prose": "The [product use controls] of the PwDE MUST ensure that all users and third-party software installed by the user operates with the least necessary privileges by default."
-                  },
-                  {
-                    "name": "undefined_notes",
-                    "title": "Notes",
-                    "prose": "QTI: This requirement is good for mitigation of vulnerabilities and for third party software, but might take a lot of effort to implement correctly based on the granularity of the permission system. Happy for input here. "
-                  }
-                ]
+                "title": "Automatic Update Default"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Layman"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (b)"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks."},{"name":"statement","title":"Control","prose":"The automatic update mechanism of the PwDE MUST be enabled by default."}]
+                
+
+
               }
-            ]
-          },
+              
+               , 
+              {
+                "id": "PI_UPD.3.6",
+                "class": "technical-control",
+                "title": "Automatic Update Opt-Out"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact  on availability which can be lost during or after the installation of an update."},{"name":"statement","title":"Control","prose":"The automatic update mechanism of the PwDE MUST provide an easy-to-use opt-out mechanism for the user to deactivate automatic update checks and installation."}]
+                
+
+
+              }
+              
+               , 
+              {
+                "id": "PI_UPD.3.7",
+                "class": "technical-control",
+                "title": "Automatic Update Installation"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(3)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Network"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Layman"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks."},{"name":"statement","title":"Control","prose":"The automatic update mechanism of the PwDE MUST install new updates automatically or provide an authorized user with an easy-to-use mechanism to install the new update."}]
+                
+
+
+              }
+              
+               , 
+              {
+                "id": "PI_UPD.3.8",
+                "class": "technical-control",
+                "title": "Automatic Update Postpone"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(3)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with moderate or higher impact  on availability which can be lost during or after the installation of an update."},{"name":"statement","title":"Control","prose":"The automatic update mechanism of the PwDE MUST notify an authorized user that a new update will be installed and give the user the option and sufficient opportunity to postpone the update, before the new update is installed automatically."},{"name":"guidance","title":"Notes","prose":"The time given before an automatic update is performed must be appropriate to the expected impact on availability and function of the update. Generally an update requiring a restart of the PwDE with a potential temporary loss of function or data as well as major impact on functionality can only be automatically installed after a substantial waiting time and several notifications to the user."}]
+                
+
+
+              }
+              
+               , 
+              {
+                "id": "PI_VER.1.1",
+                "class": "technical-control",
+                "title": "Integrity Verification Mechanism"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(4)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (f)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken."},{"name":"statement","title":"Control","prose":"The product integrity controls of the PwDE MUST include integrity verification mechanism be able to verify its own integrity, to prevent unauthorized tampering with security properties of the PwDE"},{"name":"guidance","title":"Notes","prose":"There is typically an external or internal component required for the verification which cannot be verified itself and has to be otherwise protected against unwanted tampering, e.g. boat loader or external verification service."}]
+                
+
+
+              }
+              
+               , 
+              {
+                "id": "PI_VER.1.2",
+                "class": "technical-control",
+                "title": "Integrity Verification Default"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(4)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Layman"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (b)"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (c)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken. The user is a layman and is not likely to enable appropriate security mechanisms."},{"name":"statement","title":"Control","prose":"The integrity verification mechanism of the PwDE MUST be performed before product usage by default."},{"name":"guidance","title":"Notes","prose":"There is typically an external or internal component required for the verification which cannot be verified itself and has to be otherwise protected against unwanted tampering, e.g. boat loader or external verification service."}]
+                
+
+
+              }
+              
+               , 
+              {
+                "id": "PI_VER.1.3",
+                "class": "technical-control",
+                "title": "Integrity Verification Notification"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(4)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (f)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken."},{"name":"statement","title":"Control","prose":"If integrity verification mechanism fails, the PwDE MUST notify the user."}]
+                
+
+
+              }
+              
+               , 
+              {
+                "id": "PI_VER.1.4",
+                "class": "technical-control",
+                "title": "Integrity Verification Failure"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(4)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"Layman"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (f)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken. The user is a layman and prone to ignore warnings."},{"name":"statement","title":"Control","prose":"If integrity verification mechanism fails, the PwDE MUST restrict functionality of the product to a minimum required to notify the user and restore the integrity of the PwDE by default."}]
+                
+
+
+              }
+              
+               , 
+              {
+                "id": "PI_VER.1.5",
+                "class": "technical-control",
+                "title": "Integrity Verification Cryptography"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(4)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (f)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken."},{"name":"statement","title":"Control","prose":"The integrity verification mechanism of the PwDE MUST use generally acknowledged state of the art cryptography."}]
+                
+
+
+              }
+              
+               , 
+              {
+                "id": "PI_PROT.1.1",
+                "class": "technical-control",
+                "title": "Integrity Protection"
+                
+                ,"props": [{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"C(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"I(4)"},{"name":"asset","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"A(4)"},{"name":"environment-access","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-interface","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"environment-user","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"*"},{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I (2) point (f)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"objective","title":"Risk Scenario","prose":"The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken."},{"name":"statement","title":"Control","prose":"The product integrity controls of the PwDE MUST include a integrity protection mechanism to protect it's own integrity during normal operation by handling security relevant system resources in an ordered manner to prevent unwanted system states."},{"name":"guidance","title":"Notes","prose":"Possible integrity protection mechanisms are transactions/exclusive access when writing security relevant data, usage of memory access protection, freeing up unused resources, protection against reading undefined memory blocks or other mechanisms used to protect the PwDE against unforeseen behaviour"}]
+                
+
+
+              }
+              
+              ]
+            
+          }
+      
+         , 
           {
-            "id": "GroupProductRH",
-            "title": "Risk Handling",
-            "class": "control-group",
-            "controls": [
+          "id": "RH",
+          "title": "Risk Handling",
+          "class": "control-group"
+            
+              ,"controls": [
+              
+              
               {
                 "id": "RA_1.1.1",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "\r\n- Annex I Part I Number 1"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "RA_1.1.1_general",
-                    "title": "General",
-                    "prose": "To identify potential risks to a product is is necessary to identify the assets of the PwDE potentially affected by the realization of a risk. Assets are everything worth protecting.\r\n\r\nThis includes among others:\r\n- The PwDE, its components and its functions\r\n- Data assets collected, stored or otherwise processed by the PwDE\r\n- Assets protected or influenced by the PwDE, including other PwDEs, financial or physical assets as well as health and safety.\r\n\r\nTo keep the list of identified assets manageable it is advisable to group assets into categories based on the use case and general type of asset based on an asset catalogue. The list of assets in the impact criteria (TODO_REF) may be used as a base for the asset management."
-                  },
-                  {
-                    "name": "RA_1.1.1_input",
-                    "title": "Input",
-                    "prose": "- Functionality of the product with digital elements based on the intended purpose and reasonable foreseeable use\r\n- Recommended: Catalogue of common assets and asset categories"
-                  },
-                  {
-                    "name": "RA_1.1.1_control",
-                    "title": "Control",
-                    "prose": "The manufacturer MUST identify the assets collected, stored, processed, protected or otherwise influenced by the PwDE."
-                  },
-                  {
-                    "name": "RA_1.1.1_output",
-                    "title": "Output",
-                    "prose": "(Categorized) List of Assets of the PwDE"
-                  }
-                ]
-              },
+                "title": "Asset Identification"
+                
+                ,"props": [{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I Part I (1)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"overview","title":"General","prose":"To identify potential risks to a product is is necessary to identify the assets of the PwDE potentially affected by the realization of a risk. Assets are everything worth protecting.\r\r\n\r\r\nThis includes among others:\r\r\n- The PwDE, its components and its functions\r\r\n- Data assets collected, stored or otherwise processed by the PwDE\r\r\n- Assets protected or influenced by the PwDE, including other PwDEs, financial or physical assets as well as health and safety.\r\r\n\r\r\nTo keep the list of identified assets manageable it is advisable to group assets into categories based on the use case and general type of asset based on an asset catalogue. The list of assets in the impact criteria (TODO_REF) may be used as a base for the asset management."},{"name":"input","title":"Input","prose":"Functionality of the product with digital elements based on the intended purpose and reasonable foreseeable use\r\n\r\nRecommended: Catalogue of common assets and asset categories","ns":"http://bsi.bund.de/ns/oscal/tr-03183"},{"name":"statement","title":"Control","prose":"The manufacturer MUST identify the assets collected, stored, processed, protected or otherwise influenced by the PwDE."},{"name":"output","ns":"http://bsi.bund.de/ns/oscal/tr-03183","title":"Output","prose":"(Categorized) List of Assets of the PwDE"}]
+                
+
+
+              }
+              
+               , 
               {
                 "id": "RA_1.1.2",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "\r\n- Annex I Part I Number 1"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "RA_1.1.2_general",
-                    "title": "General",
-                    "prose": "It is possible to identify the potential risks to the PwDE resulting from cyber threats to the previously identified assets.\r\n\r\nThis includes all threats with potential adverse impact to the assets of the PwDE. This is independent of the likeliness or impact of an incident resulting from the cyber threat as this will be considered when the to be identified cyber risk are analysed and evaluated. Generally cyber threats are dependent on the intended purpose and reasonable foreseeable use of the PwDE without regards to a specific threat actor.\r\n\r\nIt is generally advisable to use a structured approach for threat identification based on an existing threat catalogue.\r\n\r\nAs threats can affect different components of PwDE and there relations the threat identification can be supplemented by a data flow model for easier location of the affected components of the PwDE.\r\n\r\nIf components or RDPS of the PwDE are reused for other PwDEs, e.g. a companion app used for multiple IoT devices or a RDPS of the manufacturer used for multiple PwDE it is generally advisable to split threat modelling and the consequent risk assessment into components for easier reuse. This way the risk handling for a common component can be done in one place and only has to be updated for each new related product if necessary."
-                  },
-                  {
-                    "name": "RA_1.1.2_input",
-                    "title": "Input",
-                    "prose": "- Intended purpose and reasonable foreseeable use\r\n- Product architecture\r\n- List of assets\r\n- (Optional: Threat catalogue)"
-                  },
-                  {
-                    "name": "RA_1.1.2_control",
-                    "title": "Control",
-                    "prose": "The manufacturer MUST identify the threats to the assets and the potentially affected components of the PwDE."
-                  },
-                  {
-                    "name": "RA_1.1.2_output",
-                    "title": "Output",
-                    "prose": "List of identified risks resulting from threats and potentially affected assets and components of the PwDE"
-                  }
-                ]
-              },
+                "title": "Threat Modelling"
+                
+                ,"props": [{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I Part I (1)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"overview","title":"General","prose":"It is possible to identify the potential risks to the PwDE resulting from cyber threats to the previously identified assets.\r\r\n\r\r\nThis includes all threats with potential adverse impact to the assets of the PwDE. This is independent of the likeliness or impact of an incident resulting from the cyber threat as this will be considered when the to be identified cyber risk are analysed and evaluated. Generally cyber threats are dependent on the intended purpose and reasonable foreseeable use of the PwDE without regards to a specific threat actor.\r\r\n\r\r\nIt is generally advisable to use a structured approach for threat identification based on an existing threat catalogue.\r\r\n\r\r\nAs threats can affect different components of PwDE and there relations the threat identification can be supplemented by a data flow model for easier location of the affected components of the PwDE.\r\r\n\r\r\nIf components or RDPS of the PwDE are reused for other PwDEs, e.g. a companion app used for multiple IoT devices or a RDPS of the manufacturer used for multiple PwDE it is generally advisable to split threat modelling and the consequent risk assessment into components for easier reuse. This way the risk handling for a common component can be done in one place and only has to be updated for each new related product if necessary."},{"name":"input","title":"Input","prose":"- Intended purpose and reasonable foreseeable use\r\r\n- Product architecture\r\r\n- List of assets\r\r\n- (Optional: Threat catalogue)","ns":"http://bsi.bund.de/ns/oscal/tr-03183"},{"name":"statement","title":"Control","prose":"The manufacturer MUST identify the threats to the assets and the potentially affected components of the PwDE."},{"name":"output","ns":"http://bsi.bund.de/ns/oscal/tr-03183","title":"Output","prose":"List of identified risks resulting from threats and potentially affected assets and components of the PwDE"}]
+                
+
+
+              }
+              
+               , 
               {
                 "id": "RA_1.2",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "\r\n- Annex I Part I Number 1"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "RA_1.2_general",
-                    "title": "General",
-                    "prose": "The Analysis of an identified risks is necessary for the evaluation of the risk and includes the magnitude of the loss or disruption caused by\r\nan incident (impact) and the likelihood of occurrence of the incident.\r\n\r\nThe impact is primarily defined through the value of the affected assets as an incident with a negative influence on an important asset\r\nhas a higher impact than a incident affecting assets of lower importance. The impact can be determined based on impact criteria\r\nfor the affected assets and additional amplifying factors, which can include the amount of affected assets and the duration of the\r\nadverse effect. Generally the value and consequently the potential impact on an assets is dependent on the usage of the product and the\r\ninterests of the involved stakeholders, as businesses might have other priorities as a consumer.\r\n\r\nThe likelihood of an incident is influenced by several factors, which can include\r\n\r\n- Attacker Motivation (Valuable assets raise the likelihood of an incident as there is a higher motivation for more qualified attackers)\r\n\r\n- Communicative capabilities and communicative relations of the PwDE ( Depending on the communicative capabilities and functionality\r\n    communication which can be accessed by external actors, the products\r\n    might be more likely to experience an incident)\r\n\r\n- Potential exposure of the PwDE through existing vulnerabilities\r\n\r\n- Potential exposure of the PwDE through the operational environment\r\n\r\n- Implemented or designed security controls\r\n\r\nGenerally, determining the likelihood of risks requires existing specific experience as well as applicable statistics and threat intelligence. To keep the estimation of likelihood comprehensible appropriate likelihood criteria have to be established.\r\n\r\nIf the impact or likelihood of an identified risk can not be assessed, because it depends on additional parameters, e.g. attacker potential,\r\nduration of the incident, number of affected products, the identified risk should be split into multiple risks depending on the parameters.\r\nThis will result in additional identified risks extending the list generated in REQ_RA 1.1.2.*\r\n\r\n*Rationale on impact and likelihood*\r\n\r\nThe assessment of likelihood and impact can be performed using quantitative or qualitative methods or a mix of both. It is generally advisable to use sectorial appropriate methods for the risk analysis, fitting for the specific use case.\r\n\r\nGenerally, the analysis of risks is subjective and based on the experience of the person performing the risk analysis. Additional\r\ninformation to qualify or quantify the impact or likelihood of a risk enhance the reliability of the risk analysis, but rise the complexity\r\nand effort required for the risk analysis. As it\\'s generally not possible to completely, precisely and objectively assess the likelihood\r\nand impact of risks, the effort used for the risk analysis should be put into perspective to the effort of treating a potential risk.\r\n\r\nThe result of the risk analysis is the decision, if a risk has to be treated - Yes or No. Consequently it might be more reliable and easier\r\nto handle a potential risk, instead of taking the effort to precisely assess the impact and likelihood.\r\n\r\nTo support this statement and not give a false sense of numerical accuracy, this Technical does not use a quantitative approach. Instead a\r\nqualitative approach using parametrized risk scenarios will be used based on asset categories and environmental compensation (TODO_REF)."
-                  },
-                  {
-                    "name": "RA_1.2_input",
-                    "title": "Input",
-                    "prose": "- List of identified risks\r\n\r\n- Likelihood of an incident based on Likelihood criteria\r\n\r\n- impact of a potential incident based on impact criteria"
-                  },
-                  {
-                    "name": "RA_1.2_control",
-                    "title": "Control",
-                    "prose": "The manufacturer MUST analyse the risks of the PwDE in regard to their\r\nlikelihood and potential impact."
-                  },
-                  {
-                    "name": "RA_1.2_output",
-                    "title": "Output",
-                    "prose": "List of (analysed) risks including impact and likelihood"
-                  }
-                ]
-              },
+                "title": "Risk Analysis"
+                
+                ,"props": [{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I Part I (1)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"overview","title":"General","prose":"The Analysis of an identified risks is necessary for the evaluation of the risk and includes the magnitude of the loss or disruption caused by\r\r\nan incident (impact) and the likelihood of occurrence of the incident.\r\r\n\r\r\nThe impact is primarily defined through the value of the affected assets as an incident with a negative influence on an important asset\r\r\nhas a higher impact than a incident affecting assets of lower importance. The impact can be determined based on impact criteria\r\r\nfor the affected assets and additional amplifying factors, which can include the amount of affected assets and the duration of the\r\r\nadverse effect. Generally the value and consequently the potential impact on an assets is dependent on the usage of the product and the\r\r\ninterests of the involved stakeholders, as businesses might have other priorities as a consumer.\r\r\n\r\r\nThe likelihood of an incident is influenced by several factors, which can include\r\r\n\r\r\n- Attacker Motivation (Valuable assets raise the likelihood of an incident as there is a higher motivation for more qualified attackers)\r\r\n\r\r\n- Communicative capabilities and communicative relations of the PwDE ( Depending on the communicative capabilities and functionality\r\r\n    communication which can be accessed by external actors, the products\r\r\n    might be more likely to experience an incident)\r\r\n\r\r\n- Potential exposure of the PwDE through existing vulnerabilities\r\r\n\r\r\n- Potential exposure of the PwDE through the operational environment\r\r\n\r\r\n- Implemented or designed security controls\r\r\n\r\r\nGenerally, determining the likelihood of risks requires existing specific experience as well as applicable statistics and threat intelligence. To keep the estimation of likelihood comprehensible appropriate likelihood criteria have to be established.\r\r\n\r\r\nIf the impact or likelihood of an identified risk can not be assessed, because it depends on additional parameters, e.g. attacker potential,\r\r\nduration of the incident, number of affected products, the identified risk should be split into multiple risks depending on the parameters.\r\r\nThis will result in additional identified risks extending the list generated in REQ_RA 1.1.2.*\r\r\n\r\r\n*Rationale on impact and likelihood*\r\r\n\r\r\nThe assessment of likelihood and impact can be performed using quantitative or qualitative methods or a mix of both. It is generally advisable to use sectorial appropriate methods for the risk analysis, fitting for the specific use case.\r\r\n\r\r\nGenerally, the analysis of risks is subjective and based on the experience of the person performing the risk analysis. Additional\r\r\ninformation to qualify or quantify the impact or likelihood of a risk enhance the reliability of the risk analysis, but rise the complexity\r\r\nand effort required for the risk analysis. As it\\'s generally not possible to completely, precisely and objectively assess the likelihood\r\r\nand impact of risks, the effort used for the risk analysis should be put into perspective to the effort of treating a potential risk.\r\r\n\r\r\nThe result of the risk analysis is the decision, if a risk has to be treated - Yes or No. Consequently it might be more reliable and easier\r\r\nto handle a potential risk, instead of taking the effort to precisely assess the impact and likelihood.\r\r\n\r\r\nTo support this statement and not give a false sense of numerical accuracy, this Technical does not use a quantitative approach. Instead a\r\r\nqualitative approach using parametrized risk scenarios will be used based on asset categories and environmental compensation (TODO_REF)."},{"name":"input","title":"Input","prose":"List of identified risks\r\n\r\nLikelihood of an incident based on Likelihood criteria\r\n\r\nImpact of a potential incident based on impact criteria","ns":"http://bsi.bund.de/ns/oscal/tr-03183"},{"name":"statement","title":"Control","prose":"The manufacturer MUST analyse the risks of the PwDE in regard to their\r\nlikelihood and potential impact."},{"name":"output","ns":"http://bsi.bund.de/ns/oscal/tr-03183","title":"Output","prose":"List of (analysed) risks including impact and likelihood"}]
+                
+
+
+              }
+              
+               , 
               {
                 "id": "RA_1.3",
                 "class": "technical-control",
-                "title": "",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "CRA Annex I Part I Number 1"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "RA_1.3_general",
-                    "title": "General",
-                    "prose": "After the risk have been analysed, the manufacturer needs to evaluate if the analysed risks have to be treated or can be accepted. This activity relies on acceptance criteria containing rules for the acceptance of a risk. As with other decision criteria these can be general, sector, organisation or product specific.\r\n\r\n*Rationale on Acceptance*\r\n\r\nIt is generally possible to include additional parameters in the acceptance criteria and to define risk acceptance levels for different use cases. It might be useful to establish risk acceptance levels for separate usage scenarios, e.g. consumer, business, government to handle multiple scenarios with one set of identified risk and for easier communication of the intended use of the product.\r\n\r\nThis approach is not used in this guideline in order to keep the risk assessment flexible and generally applicable. Conceptually there is no difference as every additional parameter used to evaluate the risk acceptance can be reduced to impact and likelihood.\r\n"
-                  },
-                  {
-                    "name": "RA_1.3_input",
-                    "title": "Input",
-                    "prose": "\r\n- List of analysed risks\r\n\r\n- Acceptance criteria"
-                  },
-                  {
-                    "name": "RA_1.3_control",
-                    "title": "Control",
-                    "prose": "The manufacturer MUST evaluate whether the analysed risks of the PwDE can be accepted or not."
-                  },
-                  {
-                    "name": "RA_1.3_output",
-                    "title": "Output",
-                    "prose": "- List of (evaluated risk), which have to be treated or have been accepted\r\n"
-                  }
-                ]
+                "title": "Risk Evaluation"
+                
+                ,"props": [{"name":"cra","ns":"http://bsi.bund.de/ns/oscal/tr-03183","value":"CRA Annex I Part I (1)"}]
+
+                
+
+                
+
+                
+
+
+                
+                
+                  ,"parts": [{"name":"overview","title":"General","prose":"After the risk have been analysed, the manufacturer needs to evaluate if the analysed risks have to be treated or can be accepted. This activity relies on acceptance criteria containing rules for the acceptance of a risk. As with other decision criteria these can be general, sector, organisation or product specific.\r\r\n\r\r\n*Rationale on Acceptance*\r\r\n\r\r\nIt is generally possible to include additional parameters in the acceptance criteria and to define risk acceptance levels for different use cases. It might be useful to establish risk acceptance levels for separate usage scenarios, e.g. consumer, business, government to handle multiple scenarios with one set of identified risk and for easier communication of the intended use of the product.\r\r\n\r\r\nThis approach is not used in this guideline in order to keep the risk assessment flexible and generally applicable. Conceptually there is no difference as every additional parameter used to evaluate the risk acceptance can be reduced to impact and likelihood."},{"name":"input","title":"Input","prose":"List of analysed risks\r\n\r\nAcceptance criteria","ns":"http://bsi.bund.de/ns/oscal/tr-03183"},{"name":"statement","title":"Control","prose":"The manufacturer MUST evaluate whether the analysed risks of the PwDE can be accepted or not."},{"name":"output","ns":"http://bsi.bund.de/ns/oscal/tr-03183","title":"Output","prose":"List of (evaluated risk), which have to be treated or have been accepted"}]
+                
+
+
               }
-            ]
-          },
-          {
-            "id": "GroupProductVH",
-            "title": "Vulnerability Handling",
-            "class": "control-group",
-            "controls": [
-              {
-                "id": "VH.1.1",
-                "class": "technical-control",
-                "title": "Fix known exploitable vulnerabilities",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*.C(2) or *.I(2) or *.A(2)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "CRA Annex I (2) point (a)"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "VH.1.1_scenario",
-                    "title": "Risk Scenario",
-                    "prose": "The product contains vulnerabilities known to the manufacturer which can be exploited to negativley affect assets with low or higher impact."
-                  },
-                  {
-                    "name": "VH.1.1_control",
-                    "title": "Control",
-                    "prose": "The manufacturer MUST address and remediate all vulnerabilites known to the manufacturer with a low or higher impact which can be exploited in the intended environment of the PwDE or parts thereof before placing the PwDe on the market."
-                  },
-                  {
-                    "name": "VH.1.1_output",
-                    "title": "Output",
-                    "prose": "Remediated exploitable vulnerabilties"
-                  }
-                ]
-              },
-              {
-                "id": "VH.1.2",
-                "class": "technical-control",
-                "title": "Fix known vulnerabilities exploitable through network interfaces",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*.C(2) or *.I(2) or *.A(2)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "CRA Annex I (2) point (a)"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "VH.1.2_scenario",
-                    "title": "Risk Scenario",
-                    "prose": "The product contains vulnerabilities known to the manufacturer which can be exploited via a network interface to negativley affect assets with low or higher impact."
-                  },
-                  {
-                    "name": "VH.1.2_control",
-                    "title": "Control",
-                    "prose": "The manufacturer SHOULD address and remediate all vulnerabilites known to the manufacturer with a low or higher impact which can be exploited via a known or remote network before placing the PwDE on the market."
-                  },
-                  {
-                    "name": "VH.1.2_output",
-                    "title": "Output",
-                    "prose": "Remediated exploitable vulnerabilties"
-                  }
-                ]
-              },
-              {
-                "id": "VH.1.3",
-                "class": "technical-control",
-                "title": "Fix known vulnerabilities exploitable through local interfaces",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*.C(2) or *.I(2) or *.A(2)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "CRA Annex I (2) point (a)"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "VH.1.3_scenario",
-                    "title": "Risk Scenario",
-                    "prose": "The product contains vulnerabilities known to the manufacturer which can be exploited via a network interface to negativley affect assets with low or higher impact."
-                  },
-                  {
-                    "name": "VH.1.3_control",
-                    "title": "Control",
-                    "prose": "The manufacturer SHOULD address and remediate all vulnerabilites known to the manufacturer with a low or higher impact which can be exploited via a local interface before placing the PwDE on the market."
-                  },
-                  {
-                    "name": "VH.1.3_output",
-                    "title": "Output",
-                    "prose": "Remediated exploitable vulnerabilties"
-                  }
-                ]
-              },
-              {
-                "id": "VH.2.1",
-                "class": "technical-control",
-                "title": "Pre-market vulnerability assessment",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*.C(3) or *.I(3) or *.A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "CRA Annex I (2) point (a)"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "VH.2.1_scenario",
-                    "title": "Risk Scenario",
-                    "prose": "The product contains vulnerabilities unknown to the manufacturer which can be exploited to negativley affect assets with moderate or higher impact. "
-                  },
-                  {
-                    "name": "VH.2.1_control",
-                    "title": "Control",
-                    "prose": "The manufacturer MUST actively assess the PwDE or parts thereof for potential exploitable vulnerabilities in accordance with the potential impact of the PwDE."
-                  },
-                  {
-                    "name": "VH.2.1_output",
-                    "title": "Output",
-                    "prose": "Known exploitable vulnerabilties"
-                  }
-                ]
-              },
-              {
-                "id": "VH.2.2",
-                "class": "technical-control",
-                "title": "Pre-market scan for known exploitable vulnerabilities",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*.C(3) or *.I(3) or *.A(3)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "CRA Annex I (2) point (a)"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "VH.2.2_scenario",
-                    "title": "Risk Scenario",
-                    "prose": "The product contains known vulnerabilities which can be exploited via a network interface to negativley affect assets with low or higher impact."
-                  },
-                  {
-                    "name": "VH.2.2_control",
-                    "title": "Control",
-                    "prose": "The manufacturer SHOULD actively assess the PwDE or parts thereof for potential exploitable vulnerabilities using known vulnerability databases either automated or manually"
-                  },
-                  {
-                    "name": "VH.2.2_output",
-                    "title": "Output",
-                    "prose": "Known exploitable vulnerabilties"
-                  }
-                ]
-              },
-              {
-                "id": "VH.2.3",
-                "class": "technical-control",
-                "title": "Pre-market security tests",
-                "props": [
-                  {
-                    "name": "assets",
-                    "value": "*.C(4) or *.I(4) or *.A(4)"
-                  },
-                  {
-                    "name": "environment-access",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-interface",
-                    "value": "*"
-                  },
-                  {
-                    "name": "environment-user",
-                    "value": "*"
-                  }
-                ],
-                "links": [
-                  {
-                    "rel": "reference",
-                    "href": "CRA Annex I (2) point (a)"
-                  }
-                ],
-                "parts": [
-                  {
-                    "name": "VH.2.3_scenario",
-                    "title": "Risk Scenario",
-                    "prose": "The product contains known vulnerabilities which can be exploited via a network interface to negativley affect assets with low or higher impact."
-                  },
-                  {
-                    "name": "VH.2.3_control",
-                    "title": "Control",
-                    "prose": "The manufacturer SHOULD actively assess the PwDE or parts thereof for potential exploitable vulnerabilities by simulating commonly used attack methods either automated or manually"
-                  },
-                  {
-                    "name": "VH.2.3_output",
-                    "title": "Output",
-                    "prose": "Known exploitable vulnerabilties"
-                  }
-                ]
-              }
-            ]
+              
+              ]
+            
           }
-        ]
-      }
       
-    }
+    ],
+    "back-matter": {"resources":[{"uuid":"732b808a-c26b-401e-9dee-c654102cceb9","title":"REGULATION (EU) 2024/2847 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) No 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act)","rlinks":[{"href":"https://www.europarl.europa.eu/RegData/etudes/BRIE/2022/739259/EPRS_BRI(2022)739259_EN.pdf"}],"document-ids":[{"identifier":"CRA Annex I (1)"},{"identifier":"CRA Annex I (2) point (a)"}]}]}
+  }
+}

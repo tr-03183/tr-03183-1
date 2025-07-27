@@ -28,11 +28,11 @@
     "gulp": "^5.0.1",
     "gulp-exec": "^5.0.0",
     "madge": "^8.0.0",
-    "read-excel-file": "^5.8.8",
+    "sheetjs-style": "^0.15.8",
     "through2": "^4.0.2",
     "ts-node": "^10.9.2",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3",
-    "xlsx": "^0.18.5"
+    "xlsx-js-style": "^1.2.0"
   }
 }

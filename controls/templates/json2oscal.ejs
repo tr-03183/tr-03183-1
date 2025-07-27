@@ -23,13 +23,32 @@
               {
                 "id": "<%= control.ID; %>",
                 "class": "technical-control",
-                "title": "<%= control.Title; %>",
-                "props": [
-                    <%- (typeof control.Assets !== 'undefined')?"{\"name\": \"assets\", \"value\": \""+control.Assets +"\"},":"{\"name\": \"assets\", \"value\": \"*\"},"  %>
-                    <%- (typeof control["Environment - Access Restrictions"] !== 'undefined')?"{\"name\": \"environment-access\", \"value\": \""+control["Environment - Access Restrictions"]+"\"},":"{\"name\": \"environment-access\", \"value\": \"*\"},"  %>
-                    <%- (typeof control["Environment - Interface Restrictions"] !== 'undefined')?"{\"name\": \"environment-interface\", \"value\": \""+control["Environment - Interface Restrictions"]+"\"},":"{\"name\": \"environment-interface\", \"value\": \"*\"},"  %>
-                    <%- (typeof control["Environment - User Capabilities"] !== 'undefined')?"{\"name\": \"environment-user\", \"value\": \""+control["Environment - User Capabilities"]+"\"}":"{\"name\": \"environment-user\", \"value\": \"*\"}"  %>
-                ]
+                "title": "<%= control.Title; %>"
+                <%  
+                    let props = [];
+                    let separator =new RegExp("[,\n]", "i");
+                    let namespace = "http://bsi.bund.de/ns/oscal/tr-03183"
+                    if (typeof control.Assets !== 'undefined'){
+                      control.Assets.trim().split(separator).forEach((asset)=> props.push({name:"asset", ns: namespace, value: asset.trim()}));
+                    }
+                    if (typeof control["Environment - Access Restrictions"] !== 'undefined'){
+                      control["Environment - Access Restrictions"].trim().split(separator).forEach((asset)=> props.push({name:"environment-access", ns: namespace, value: asset.trim()}));
+                    }
+                    if (typeof control["Environment - Interface Restrictions"] !== 'undefined'){
+                      control["Environment - Interface Restrictions"].trim().split(separator).forEach((asset)=> props.push({name:"environment-interface", ns: namespace, value: asset.trim()}));
+                    }
+                    if (typeof control["Environment - User Capabilities"] !== 'undefined'){
+                      control["Environment - User Capabilities"].trim().split(separator).forEach((asset)=> props.push({name:"environment-user", ns: namespace, value: asset.trim()}));
+                    }
+                    if (typeof control.CRA !== 'undefined'){
+                      control.CRA.trim().split(separator).forEach((asset)=> props.push({name:"cra", ns: namespace, value: asset.trim()}));
+                    }
+                    if (props.length > 0) {
+                %>
+                ,"props": <%- JSON.stringify(props) %>
+
+                <% } %>
+
                 <%  
                     let links = [];
                     if (typeof control.Tags !== 'undefined'){
@@ -52,58 +71,51 @@
                     let parts = [];
                     if (typeof control.General !== 'undefined'){
                       let part = {};
-                      part.name= control.ID + "_general";
+                      part.name= "overview";
                       part.title= "General";
-                      part.prose= control.General;
+                      part.prose= control.General.trim();
                       parts.push(part);
                     }
                     if (typeof control["Risk Scenario"] !== 'undefined'){
                       let part = {};
-                      part.name= control.ID + "_scenario";
+                      part.name= "objective";
                       part.title= "Risk Scenario";
-                      part.prose= control["Risk Scenario"];
+                      part.prose= control["Risk Scenario"].trim();
                       parts.push(part);
                     }
                     if (typeof control.Input !== 'undefined'){
                       let part = {};
-                      part.name= control.ID + "_input";
+                      part.name= "input";
                       part.title= "Input";
-                      part.prose= control.Input;
+                      part.prose= control.Input.trim();
+                      part.ns = "http://bsi.bund.de/ns/oscal/tr-03183";
                       parts.push(part);
                     }
                     if (typeof control.Control !== 'undefined'){
                       let part = {};
-                      part.name= control.ID + "_control";
+                      part.name= "statement";
                       part.title= "Control";
-                      part.prose= control.Control;
+                      part.prose= control.Control.trim();
                       parts.push(part);
                     }
                     if (typeof control.Output !== 'undefined'){
                       let part = {};
-                      part.name= control.ID + "_output";
+                      part.name= "output";
+                      part.ns = "http://bsi.bund.de/ns/oscal/tr-03183";
                       part.title= "Output";
-                      part.prose= control.Output;
+                      part.prose= control.Output.trim();
                       parts.push(part);
                     }
                     if (typeof control.Notes !== 'undefined'){
                       let part = {};
-                      part.name= control.ID + "_notes";
+                      part.name= "guidance";
                       part.title= "Notes";
-                      part.prose= control.Notes;
+                      part.prose= control.Notes.trim();
                       parts.push(part);
                     }
                 %>
                 <% if (parts.length > 0) { %>
-                  ,"parts": [
-                  <% parts.forEach(function(part,index){ %>
-                    <% if (index!=0) { %> , <% } %>
-                    { 
-                      "name": "<%= part.name %>",
-                      "title": "<%= part.title %>",
-                      "prose": <%- JSON.stringify(part.prose) %>
-                    }
-                  <% }); %>
-                ]
+                  ,"parts": <%- JSON.stringify(parts) %>
                 <% } %>
 
 
@@ -113,6 +125,7 @@
             <% } %>
           }
       <% }); %>
-    ]
+    ],
+    "back-matter": <%- JSON.stringify(backmatter) %>
   }
 }

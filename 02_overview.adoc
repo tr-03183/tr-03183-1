@@ -20,7 +20,7 @@ Market surveillance authorities then carry out checks, mostly through random sam
  
 Regulations of the NLF, like the CRA, set out essential requirements related to products. Manufacturers can choose any technical solution that meets these requirements.
 
-=== CRA
+=== Scope of CRA 
 
 The CRA will apply to products with digital elements (PwDE) made available on the market, the intended purpose or reasonably foreseeable use of which includes a direct or indirect data connection to a device or network. (Article 2(1) CRA) This includes logical connections through a software interface as well physical connection between electronic information systems or components implemented using physical means, including through electrical, optical or mechanical interfaces, wires or radio waves.
 
@@ -90,7 +90,9 @@ The Cyber Resilience Act entered into force on 10 December 2024 but is not yet m
 
 The reporting obligations (Article 14) for manufacturers to report actively exploited vulnerabilities and severe incidents will start on 11 September 2026.
 
-From 11 December 2027, all CRA requirements for products with digital elements that are made available on the European market must be adhered to.
+From 11 December 2027, all CRA requirements for products with digital elements that are made available on the European market must be adhered to. 
+
+Products with digital elements that have been placed on the market before 11 December 2027 are only subject to the CRA those product have been subject to a substantial modification after the 11 December 2027. There will be guidance by the European commission on how to determine what constitutes a substantial modification. Based on the NLF <<NLF>> a substantial modification is given if the type and purpose of a PwDE is changed in a way which was not foreseen in the (potentially performed) initial risk assessment. As such typical maintenance of a PwDE with security updates and bug fixes is not considered a substantial modification.
 
 
 === Concepts
