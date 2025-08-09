@@ -132,373 +132,48 @@ For the risk assessment described in this document three types of criteria will 
 
 A strategy on using these decision criteria as well as an initial set will be provided in TODO_REF and can be tailored by the manufacturer for his specific use case based on its specific processes.
 
-=== CON_RA 1 Risk Assessment
+=== RH_RA.1 - Risk Assessment
 
 Based on the context of the PwDE it is possible to identify and analyse potential cyber security risks to the PwDE. The following requirements are a general approach based on the ISO 31000 scoped for the purpose of assessing the cyber security risk of a PwDE in general manner. Risk assessment consists of risk identification, risk analysis and risk evaluation.
 
-==== CON_RA 1.1 Risk Identification
+==== RH_RA.1.1 - Risk Identification 
 
-===== CON_RA 1.1.1 Asset identification
+include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.1.1,level=3]
 
-====== General
+[#RH_RA_1_1_2]
 
-To identify potential risks to a product is is necessary to identify the assets of the PwDE potentially affected by the realization of a risk. 
+include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.1.2,level=3]
 
-This includes among others:
+include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.2,level=2]
 
-- The PwDE, its components and its functions
+include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.3,level=2]
 
-- Data assets collected, stored or otherwise processed by the PwDE
 
-- Assets protected or influenced by the PwDE, including other PwDEs, financial or physical assets as well as health and safety.
-
-To keep the list of identified assets manageable it is advisable to group assets into categories based on the use case and general type of asset based on an asset catalogue. The list of assets in the impact criteria (TODO_REF) may be used as a base for the initial asset assessment.
-
-====== Input
-
-- Functionality of the product with digital elements based on the intended purpose and reasonable foreseeable use
-
-- Recommended: Catalogue of common assets and asset categories
-
-====== Control
-
-The manufacturer MUST identify the assets collected, stored, processed,
-protected or otherwise influenced by the PwDE.
-
-====== Output
-
-(Categorized) List of Assets of the PwDE
-
-====== Reference CRA
-
-- Annex I Part I (1)
-
-[#CON_RA_1_1_2]
-===== CON_RA 1.1.2 Threat Modelling
-
-====== General
-
-It is possible to identify the potential risks to the PwDE resulting from cyber threats to the previously identified assets.
-
-This includes all threats with potential adverse impact to the assets of the PwDE. This is independent of the likeliness or impact of an incident resulting from the cyber threat as this will be considered when the to be identified cyber risk are analysed and evaluated. Generally cyber
-threats are dependent on the intended purpose and reasonable foreseeable use of the PwDE without regards to a specific threat actor.
-
-It is generally advisable to use a structured approach for threat identification based on an existing threat catalogue. As threats can affect different components of PwDE and there relations the threat identification can be supplemented by a data flow model for easier location of the affected components of the PwDE.
-
-If components or RDPS of the PwDE are reused for other PwDEs, e.g. a companion app used for multiple IoT devices or a RDPS of the manufacturer used for multiple PwDE it is generally advisable to split threat modelling and the consequent risk assessment into components for easier reuse. This way the risk handling for a common component can be done in one place and only has to be updated for each new related product if necessary.
-
-====== Input
-
-- Intended purpose and reasonable foreseeable use
-
-- Product architecture
-
-- List of assets
-
-- (Optional: Threat catalogue)
-
-====== Control
-
-- The manufacturer MUST identify the threats to the assets and the potentially affected components of the PwDE.
-
-====== Output
-
-- List of identified risks resulting from threats and potentially affected assets and components of the PwDE
-
-====== Reference CRA
-
-- Annex I Part I (1)
-
-===== CON_RA 1.2 Risk analysis
-
-====== General
-
-The Analysis of an identified risks is necessary for the evaluation of the risk and includes the magnitude of the loss or disruption caused by
-an incident (impact) and the likelihood of occurrence of the incident.
-
-The impact is primarily defined through the value of the affected assets as an incident with a negative influence on an important asset
-has a higher impact than a incident affecting assets of lower importance. The impact can be determined based on impact criteria
-for the affected assets and additional amplifying factors, which can include the amount of affected assets and the duration of the
-adverse effect. Generally the value and consequently the potential impact on an assets is dependent on the usage of the product and the
-interests of the involved stakeholders, as businesses might have other priorities as a consumer.
-
-The likelihood of an incident is influenced by several factors, which can include
-
-- Attacker Motivation (Valuable assets raise the likelihood of an incident as there is a higher motivation for more qualified attackers)
-
-- Communicative capabilities and communicative relations of the PwDE ( Depending on the communicative capabilities and functionality communication which can be accessed by external actors, the products might be more likely to experience an incident)
-
-- Potential exposure of the PwDE through existing vulnerabilities
-
-- Potential exposure of the PwDE through the operational environment
-
-- Implemented or designed security controls
-
-Generally, determining the likelihood of risks requires existing specific experience as well as applicable statistics and threat intelligence. To keep the estimation of likelihood comprehensible appropriate likelihood criteria have to be established.
-
-If the impact or likelihood of an identified risk can not be assessed, because it depends on additional parameters, e.g. attacker potential,
-duration of the incident, number of affected products, the identified risk should be split into multiple risks depending on the parameters.
-This will result in additional identified risks extending the list generated in <<CON_RA_1_1_2>>
-
-====== Rationale on impact and likelihood
-
-The assessment of likelihood and impact can be performed using quantitative or qualitative methods or a mix of both. It is generally advisable to use sectorial appropriate methods for the risk analysis, fitting for the specific use case.
-
-Generally, the analysis of risks is subjective and based on the experience of the person performing the risk analysis. Additional information to qualify or quantify the impact or likelihood of a risk enhance the reliability of the risk analysis, but rise the complexity and effort required for the risk analysis. As it is generally not possible to completely, precisely and objectively assess the likelihood and impact of risks, the effort used for the risk analysis should be put into perspective to the effort of treating a potential risk.
-
-The result of the risk analysis is the decision, if a risk has to be treated - Yes or No. Consequently it might be more reliable and easier
-to handle a potential risk, instead of taking the effort to precisely assess the impact and likelihood.
-
-To support this statement and not give a false sense of numerical accuracy, this Technical does not use a quantitative approach. Instead a qualitative approach using parametrized risk scenarios will be used based on asset categories and environmental compensation (TODO_REF).
-
-====== Input
-
-- List of identified risks
-
-- Likelihood of an incident based on likelihood criteria
-
-- Impact of a potential incident based on impact criteria
-
-====== Control
-
-The manufacturer MUST analyse the risks of the PwDE in regard to their
-likelihood and potential impact.
-
-====== Output
-
-List of (analysed) risks including impact and likelihood
-
-====== Reference CRA
-
-- Annex I Part I (1)
-
-===== CON_RA 1.3 Evaluate Risks
-
-====== General
-
-After the risk have been analysed, the manufacturer needs to evaluate if the analysed risks have to be treated or can be accepted. This activity relies on acceptance criteria containing rules for the acceptance of a risk. As with other decision criteria these can be general, sector, organisation or product specific.
-
-====== Rationale on Acceptance
-
-It is generally possible to include additional parameters in the acceptance criteria and to define risk acceptance levels for different use cases. It might be useful to establish risk acceptance levels for separate usage scenarios, e.g. consumer, business, government to handle multiple scenarios with one set of identified risk and for easier communication of the intended use of the product.
-
-This approach is not used in this guideline in order to keep the risk assessment flexible and generally applicable. Conceptually there is no difference as every additional parameter used to evaluate the risk acceptance can be reduced to impact and likelihood.
-
-====== Input
-
-- List of analysed risks
-
-- Acceptance criteria
-
-====== Control
-
-The manufacturer MUST evaluate whether the analysed risks of the PwDE can be accepted or not.
-
-====== Output
-
-- List of (evaluated risk), which have to be treated or have been accepted
-
-====== Reference CRA
-
-- Annex I Part I (1)
 
 
 [#Risk_Treatment]
-=== CON_RA 2 Risk Treatment
+=== RH_RT.1 - Risk Treatment
 
 Risks which a not accepted have to be treated. Treatment does not entail the complete eradication of a risk, as that is generally not possible. The goal of the treatment is to reduce the impact or likelihood of a risk to an acceptable level by implementing appropriate security
-measures based on the essential requirements of Annex I Part I.
-
+measures based on the essential requirements of Annex I Part I. 
+ 
 The first essential requirement Part I Number 1 of Annex I states that "products with digital elements shall be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks". This entails that an appropriate risk treatment based on the risk is a required part of the product design. If the product design is properly implemented it will result in a secure development and production.
 
 The treatment of risks is in the responsibility of the manufacturer and up to the process and used standard of the manufacturer. This document will define a strategy for selecting requirements and appropriate controls later on, which can be combined with existing standards and processes.
 
-==== REQ_RA 2.1 Select Appropriate Controls
+include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RT.1.1,level=2]
 
-===== General
+==== RH_RT.1.2 - Risk Sharing
 
-The manufacturer has to meet the applicable requirements of Annex I Part I (2) on the basis of the cybersecurity risk assessment. This requires an initial selection of the corresponding requirements based on the risks to be treated. If a risk can not be effectively treated by the manufacturer on his one, risk sharing can be used.
+include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RT.1.2.1,level=3]
 
-Generally, the risk treatment can initially be performed independent of the essential cybersecurity requirements set out in Annex I Part I (2) as a product has to ensure an appropriate level of cybersecurity based on the risks according to Annex I Part I 1. Nevertheless the PwDE has to fulfil the applicable essential requirements to be compliant with the CRA.
+include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RT.1.2.2,level=3]
 
-A specific way to select the appropriate controls used in this guideline will be discussed in <<Product_Controls>>
+include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RT.1.3,level=2]
 
-===== Input
+include::controls/oscal/TR-03183-1.json[group=RH,control=RH_DOC.1,level=1]
 
-- List of evaluated risk, which have to be treated
-
-- Essential cybersecurity requirements of Annex I Part I
-
-===== Control
-
-- The manufacturer MUST select applicable essential cybersecurity requirements of Annex I Part I and appropriate controls to treat the evaluated risks and to reduce them to an acceptable risk and include the selected controls in the design of the product.
-
-- If the manufacturer is not able to effectively lower a risk on his own he MAY also share selected risks with the manufacturer of an integrated component, the provider of a third-party RDPS or the user to reduce the risk to a acceptable level.
-
-===== Output
-
-- List of selected controls and associated risks to be included in the design of the product
-
-- List of selected risks to share
-
-====== Reference CRA
-
-- Annex I Part I (1)
-- Annex I Part I (2)
-
-==== REQ_RA 2.2 Risk Sharing
-
-===== REQ_RA 2.2.1 Risk Sharing with Suppliers
-
-====== General
-
-If the manufacturer is not able to effectively lower the risk on his own he can use risk sharing to reduce the risk to a acceptable level. The term risk transfer can be used synonymously, but will be avoided as it is generally not possible to transfer a risk completely to a third-party as the manufacturer is still responsible for addressing the risks of the PwDE and has to exercise due diligence according to CRA Article 13 (5) when integrating components. 
-
-Generally there a several way to share risk with suppliert:
-
-- Sharing through compliance (with CRA): If the third-party component is subject to the CRA, the manufacturer can share risks if the intended purpose and foreseeable use as well as the associated handled risks of the component are sufficient for the integration in the PwDE. Other legislation with regard to cyber security, may also be suitable for risk sharing. 
-
-- Sharing through contract: If no regulation ensures that the shared risk are handled by the other party, the manufacturer can enforce the appropriate handling of risks by establishing a contract with the third-party manufacturer of the component or provider of the RDPS to meet the requirements of the CRA. This approach can be combined with existing contractual frameworks like service level agreements, underpinning contracts or data processing agreements.
-
-
-Financial risk sharing in the context of an insurance for cyber security related incident can also be additionally applied, but is generally not a valid approach to meet cyber security requirements.
-
-Note: The sharing of risks when integrating free open source software (FOSS) is uncommon, as these software projects often neither have the capacity, resources and legal obligations to meet the requirements of the CRA. If the manufacturer is not able to treat the risk in relation to a FOSS component appropriately, he may rely on a third party acting as an open-source software steward providing support for the component. This will benefit the development of FOSS and can be a way to make FOSS viable for commercial usage*
-
-====== Input
-
-- List of selected risks to share
-
-====== Control
-
-- If sharing risks with a third-party supplier, the manufacturer MUST exercise due diligence by ensuring that the manufacturer of the integrated component is legally obliged, contractually required or otherwise able and willing to treat the risk accordingly.
-
-====== Output
-
-- List of shared risks including the actions taken by the manufacturer to exercise due diligence
-
-====== Reference CRA
-
-- Annex I Part I (1)
-
-===== REQ_RA 2.2.2 Risk Sharing with Users
-
-====== General
-
-Risks can also be shared with the user by providing sufficient guidance for setting up and maintaining the product. In this case the manufacturer has to take into account the capabilities of the user and the infrastructure of the user. This can only be done if the shared risk meets the foreseeable expectations of the user, as the user is neither legally nor contractually obliged to share the risk. A common expectation for the end consumer context is that the PwDE is secure by default and the secure configuration and operation of the PwDE needs minimal user interaction. For other cases assuming a professional integrator or administrator more risks might be transferred if within the expectation of the user. This also includes providing PwDEs for integration in other PwDEs*
-
-It is also be possible to extend risk sharing through several steps of the supply chain, e.g. if the product integrates a third-party software using a third party RDPS which has to be explicitly enabled and agreed upon by the user in the third-party software, the manufacturer of the third-party application is able to perform risk-sharing directly with the user independent of the integrating manufacturer. This way the integrating manufacturer has to exercise due diligence when integrating the third-party software, but the usage of the third-party RDPS is purely between the user and the provider of the third-party application.
-
-====== Input
-
-- List of selected risks to share
-
-====== Control
-
-- If sharing the risk with the user, the manufacturer MUST ensure that the shared risks are within the foreseeable expectations of the user and that sufficient guidance documenting the risks and the expected mitigation by the user according to <<USER_DOCUMENTATION>> is provided.
-
-
-====== Output
-
-- List of shared risks including the actions taken by the manufacturer to exercise due diligence
-
-====== Reference CRA
-
-- Annex I Part I (1)
-
-
-
-==== REQ_RA 2.3
-
-===== General
-
-The selected controls which were incorporated into the product design have to be implemented accordingly to be effective. This includes all measures necessary to perform the development and production according to the design of the product as well as the verification that the design
-is effective against the assessed risks and the implementation correct according to specification. The verification is part of the conformity assessment required for the CRA and depends on the used module  and the associated risk of the implemented control.
-
-The verification of effectiveness should at least be done on a conceptual level supported by a development process showing that the manufacturer develops and produces the PwDE correctly following the design. Generally higher risks might require additional or in depth verification.
-
-===== Input
-
-- List of selected controls and associated risks to be included in the design of the PwDE
-
-===== Control 
-
-- The manufacturer MUST implement the selected controls and verify their effectiveness and correctness, in accordance with the associated risk.
-
-===== Output
-
-- List of implemented controls and performed verification
-
-===== Reference CRA
-
-- Annex I Part I (1)
-
-=== REQ_RA 3 Documentation of the risk assessment 
-
-==== General
-
-Following Article 13 (3) and (4) the cybersecurity risk assessment shall be documented and included in the technical documentation required pursuant to Article 31 and Annex VII.
-
-Besides that, the documentation of the risk assessment is in the interest of the manufacturer as a well structured and comprehensive documentation can be reused as basis for an update of the risk assessment. The usage of tools or templates for the documentation of the risk assessment is advisable.
-
-==== Input
-
-- Risk context
-
-- Evaluated risks
-
-- Shared risks
-
-- Implemented controls
-
-- Applicable essential cybersecurity requirements
-
-==== Control
-
-The manufacturer MUST document the results of the risk assessment in a comprehensive manner. This includes the risk context, the evaluated risks including the corresponding implemented controls and shared risks as well as the applicable essential cybersecurity requirements.
-
-==== Output
-
-- Documentation of the risk assessment
-
-==== Reference CRA
-- Article 13 (3) & (4)
-
-=== REQ_RA 4 Update Risk Assessment
-
-==== General
-
-The cybersecurity risk assessment has to be updated as appropriate during a defined support period according to Article 13 (3). An update is appropriate every time the existing risk assessment gets deprecated by an external or internal change in the threat context. This is at least the case in the following events:
-
-- Update to the product with security implications
-
-- New vulnerability becomes known
-
-- New threat become known, e.g. new attack methods with potential
-    impact on the product
-
-Additionally, as not all relevant events can be monitored in all cases
-it is generally advisable to update the risk assessment in regular
-intervals.
-
-==== Input
-
-- Risk Assessment
-
-- Optional: Event influencing the risk context
-
-==== Control
-
-The manufacturer MUST update the risk assessment when the risk context of the PwDE changes and treat new unaccepted risks accordingly.
-
-==== Output
-
-- Updated risk assessment
-
-==== Reference CRA
-
-- Article 13 Number (3) and (4)
-
+include::controls/oscal/TR-03183-1.json[group=RH,control=RH_UPD.1,level=1]
 
 === Decision Criteria
 
@@ -681,10 +356,7 @@ used:
 
 Generally, likelihood is highly dependent on the specific risk and should be supported with sector specific knowledge and threat intelligence. 
 
-This guideline will use the a "environment" indicator for the likelihood of an incident based on the protection given by the expected operational environment of the PwDE or its components, lessening the likelihood of an incident. This approach can be used independent of a likelihood specific attacker profile, as this information is already included in the impact in so far that the a higher impact results in a higher likelihood of attacks with higher motivation and capability.
-
-
-The used environment indicators describe the maximum expected exposure of the PwDE to/ the minimum expected protection of the PwDE from network, physical or misuse threats in the expected operational environment. This approach is loosely based on CVSS Environmental Metrics <<CVSS_ENV,6>> and takes into account the diffrent use cases a PwDE might be subject to.
+This guideline will use the a "environment" indicator for the likelihood of an incident based on the protection given by the expected operational environment of the PwDE or its components, lessening the likelihood of an incident. This approach can be used independent of a likelihood specific attacker profile, as this information is already included in the impact in so far that the a higher impact results in a higher likelihood of attacks with higher motivation and capability. 
 
 [cols="1,1"] 
 |===
@@ -702,38 +374,21 @@ The used environment indicators describe the maximum expected exposure of the Pw
 
 |===
  
-Additional expectations for the operational environment can be included in this indicator for more specific scenarios. The environment indicator is estimated using the following formula:
-
-----
-environment = round(1 +  interface restrictions * access restriction * user capability) * 4)]
-----
-
-using the interface restriction, access restriction and user capability factors as defined below.
-
-[IMPORTANT] 
-====
-The environment indicator is not a precise mathematical calculation of the likelihood of an incident, but rather a simplified indicator to support the risk assessment. The factors used for the parameters are a based on a subjective estimation of protection provided by the environment using the following rationales:
-
-- Environments allowing an unregulated physical or logical access to the PwDE grant no protection from attackers have a factor of 100%, as they do not lessen the likelihood of an incident. Thus the likelihood of an incident can be directly based in the impact. Environments allowing only a limited physical or logical access to the PwDE grant some protection from attackers and have a factor less than 100%, as they lessen the likelihood of an incident. The factors are estimated based on potential number od entities known or unknown to the user with access to the environment.
-- Environments without skilled personnel grant no protection against attacks facilitated by misconfiguration, social engineering attacks as well as attacks which can be avoided by manual monitoring of the PwDE and have a factor of 100%, as they do not lessen the likelihood of an incident. Environments with more skilled personnel are expected to be more aware and less likely subject to misconfiguration or other human errors, and thus making risks based on human error less likely. 
-====
-
-
 **Interface Restriction**
 
 [cols="1,1,1,1"]
 |===
-| Value            | Rationale                                                                                                                   | Base | Factor 
+| Value            | Rationale
 
-| Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software products this entails a manipulation of the internal communication/processing of the software. Attackers need direct access to the PwDE and manipulate it internally | 10%  | 38%
+| Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software products this entails a manipulation of the internal communication/processing of the software. Attackers need direct access to the PwDE and manipulate it internally 
 
-| Local |  The PwDE communicates a short distance via a local interface, e.g. embedded user interface, nfc or short distance wired connection. In the case of software this also includes interprocess communication with other software PwDEs on the same device. Attackers need direct local access to the PwDE. | 20%  | 55%  
+| Local |  The PwDE communicates a short distance via a local interface, e.g. embedded user interface, nfc or short distance wired connection. In the case of software this also includes interprocess communication with other software PwDEs on the same device. Attackers need direct local access to the PwDE. 
   
-| Dedicated known Network | The PwDE communicates with an adjacent network known and trusted by the user without intended connection to an external network. The network is dedicated to a use case and is as such expected to consists of limited number PwDE only using the network for the dedicated use case, e.g. local home bus system, peer-to-peer WLAN or bluetooth connection. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended | 40%  | 70% 
+| Dedicated known Network | The PwDE communicates with an adjacent network known and trusted by the user without intended connection to an external network. The network is dedicated to a use case and is as such expected to consists of limited number PwDE only using the network for the dedicated use case, e.g. local home bus system, peer-to-peer WLAN or bluetooth connection. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended
 
-| Known network | The PwDE communicates with an adjacent multi-purpose network known and trusted by the user which is shared with other PwDEs for multiple use cases, e.g. home or office network. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended    | 50%  | 80%  
+| Known network | The PwDE communicates with an adjacent multi-purpose network known and trusted by the user which is shared with other PwDEs for multiple use cases, e.g. home or office network. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended  
   
-| External Network          | The PwDE communicates with a network not under the control of the user or the organisation of the user, e.g. mobile network, WAN or unknown WLANs. Attacker can potentially access the PwDE from anywhere as the topology of the external network is not known.   | 100% | 100%  
+| External Network          | The PwDE communicates with a network not under the control of the user or the organisation of the user, e.g. mobile network, WAN or unknown WLANs. Attacker can potentially access the PwDE from anywhere as the topology of the external network is not known.  
 |===
 
 
@@ -741,15 +396,15 @@ The environment indicator is not a precise mathematical calculation of the likel
 
 [cols="1,1,1,1"]
 |===
-| Value             | Rationale                                                                               | Base | Factor 
+| Value             | Rationale 
 
-| Restricted        | The access to the PwDE is restricted, only a group of known people have access to the PwDE.     | 10%  | 42%    
+| Restricted        | The access to the PwDE is restricted, only a group of known people have access to the PwDE.  
 
-| Public Restricted | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The window for an attack is generally limited.  | 20%  | 58%   
+| Public Restricted | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The window for an attack is generally limited. 
 
-| Movable           | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The PwDE is movable and can be removed by an attacker. The window for an attack is generally limited, but can be extended by moving the object. | 50%  | 81%   
+| Movable           | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The PwDE is movable and can be removed by an attacker. The window for an attack is generally limited, but can be extended by moving the object. 
 
-| Non Restricted    | No particular access restriction, there is no limitation on potential attacker and attack window. This also applies if the local access is restricted, but the attack can be executed without local access.                                            | 100% | 100%  
+| Non Restricted    | No particular access restriction, there is no limitation on potential attacker and attack window. This also applies if the local access is restricted, but the attack can be executed without local access.
 |===
 
 **User Capability**
@@ -758,77 +413,41 @@ The environment indicator is not a precise mathematical calculation of the likel
 |====
 | Value
 | Rationale 
-| Base 
-| Factor 
+
 
 | Non-user-related 
-| User Capabilities have no impact on the likelihood of an incident                                                                                           | 100% 
-| 100% 
+| User Capabilities have no impact on the likelihood of an incident
 
 | Skilled   
 | A skilled user, e.g. an IT professional, is not likely to exposed the product unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise | 20%  | 58%    
 
-| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is is not likely to exposed the product unnecessarily through insufficient handling and configuration                           | 50%  | 81%   
-| Layman           | A not particular skilled user, is likely to expose the product unnecessarily through insufficient handling and configuration                                                                                       | 100% | 100%   
+| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is is not likely to exposed the product unnecessarily through insufficient handling and configuration   
+| Layman           | A not particular skilled user, is likely to expose the product unnecessarily through insufficient handling and configuration 
 |====
 
-**Note on mathematical interpretation:**
 
-As stated before the mathematical precise calculation of impact and especially likelihood is not particular feasible. The "calculated" likelihood in form of environment is just an indicator used to simplify risk the analysis and is not perfect. It is always possible to deviate from the calculated likelihood using a rationale based on experience and threat intelligence.
-
-Instead of the formula the environment indicator can also be expressed with a lookup table. This approach was not used as it will get increasingly confusing with additional parameters.
-
-The factors used for the formula are derived the following approach:
-
--   The fixed factors 1 and 4 are based on the number of the target
-    scale 1 to 5.
-
--   For every indicator a base is estimated using a value from 0 to 1. The estimation is based on the experience and evaluation of risk scenarios. 
-    
--   The factor is calculated based on estimated base
-    percentages b and f =(number of factors)^2 following the formula
-    factor = Log_f( (b*(f-1))+1). This is done in order to compensate
-    the multiplication used in the calculation of the risk indicator.
-
--   The factor 1 has no effect on the calculation and can also be used
-    if a value has no impact on the calculation, e.g. Value
-    "Non-user-related" for User Capabilities. Every lower factor has a
-    beneficial impact on the likelihood.
 
 
 
 ==== Acceptance Criteria 
 
-A risk can be classified based on its likelihood and potential impact.
-The following scale will be used:
+A risk can be classified based on its likelihood and potential impact. 
 
-**Risk Classification:**
+This guideline will use the following criterias:
 
-- 1 - Very Low
-- 2 - Low
-- 3 - Moderate
-- 4 - High
-- 5 - Very high
+- The risk for a moderate or higher impact of a local attack is not acceptable, if the access restrictions do not prevent the local access to potentially malicious actors with the capability to perform low complexity attacks.
+- The risk for a high or higher impact of a local attack is not acceptable, if the access restrictions do not prevent local access to a known but potentially malicious group of actors with enhanced attacker potential with the capability to perform high complexity attacks.
+- The risk for a moderate or higher impact of a network attack is not acceptable, if the network restrictions do not prevent the access to a unknown group of potentially malicious actors with the capability to perform low complexity attacks.
+- The risk for a high or higher impact of a network attack is not acceptable, if the network restrictions do not prevent network access to a known limited group potentially malicious actors with the capability to perform high complexity attacks.
+- The risk for a moderate or higher impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a laymen.
+- The risk for a high or very high impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a instructed tradesmen but not a skilled expert.
 
-**Acceptance Rule:**
+The acceptance of a risk can also be evaluated by using a scoring scheme and a risk matrix, as shown in <<Environmental_Scoring, Annex 4>>. This approach is highly experimental and will not be directly used in this guideline.
 
-Every Low and Very Low Risk can be accepted, every other risk has to be
-treated.
 
-NOTE:  The acceptance criteria is a tool for quick decision making, but not a substitute rationalized decision making process. Generally when accepting a risk the decision must be comprehensible justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining product lifetime. High and very high risks are generally not acceptable and have to be treated.
-
-[cols="1,1,1,1,1,1"]
-|===
-| | Impact 1   | Impact 2   | Impact 3   | Impact 4   | Impact 5    
-| Environment 5         | 1   | 1   | 1   | 2   | 3   
-| Environment 4         | 1   | 1   | 2   | 3   | 3   
-| Environment 3         | 2   | 2   | 3   | 4   | 4   
-| Environment 2         | 2   | 3   | 4   | 4   | 5   
-| Environment 1         | 2   | 3   | 4   | 5   | 5   
-|===
 
 === Risk handling in practice
 
 Risk handling requires experience and is dependent on the product and the persons involved as such it not really feasible to describe risk handling in a way that detailed enough to be helpful but generic enough to be applicable to all products. 
 
-This guideline will show practical risk handling with an example in <<annex_A2, Annex 2>> which can be used as a template for manufacturers without existing risk assessment. 
+This guideline will show practical risk handling with an example in <<Example, Annex 3>> which can be used as a template for manufacturers without existing risk assessment. 

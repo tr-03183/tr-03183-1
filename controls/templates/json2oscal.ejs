@@ -83,6 +83,9 @@
                       part.prose= control["Risk Scenario"].trim();
                       parts.push(part);
                     }
+
+                    if (typeof control.Control !== 'undefined'){
+
                     if (typeof control.Input !== 'undefined'){
                       let part = {};
                       part.name= "input";
@@ -91,7 +94,9 @@
                       part.ns = "http://bsi.bund.de/ns/oscal/tr-03183";
                       parts.push(part);
                     }
-                    if (typeof control.Control !== 'undefined'){
+
+
+
                       let part = {};
                       part.name= "statement";
                       part.title= "Control";
@@ -106,11 +111,18 @@
                       part.prose= control.Output.trim();
                       parts.push(part);
                     }
-                    if (typeof control.Notes !== 'undefined'){
+                    if (typeof control["Assessment Guidance"] !== 'undefined'){
                       let part = {};
                       part.name= "guidance";
-                      part.title= "Notes";
-                      part.prose= control.Notes.trim();
+                      part.title= "Assessment Guidance";
+                      part.prose= control["Assessment Guidance"].trim();
+                      parts.push(part);
+                    }
+                    if (typeof control["Implementation Proposal"] !== 'undefined'){
+                      let part = {};
+                      part.name= "guidance";
+                      part.title= "Implementation Proposal";
+                      part.prose= control["Implementation Proposal"].trim();
                       parts.push(part);
                     }
                 %>

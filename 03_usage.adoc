@@ -103,7 +103,9 @@ Each control consists of the following parts:
 
 -   **Target (Optional):** Type of component or function secured by the control.
 
--   **Assessment Notes (Optional):** Additional information or expectations needed for the assessment of the control. Depending on the associated risks several assessment might be provided. 
+-   **Assessment Guidance (Optional):** Additional guidance for the assessment of the control. Depending on the associated risks several assessment might be provided. 
+
+-   **Implementation Proposal (Optional):** Implementation specific information for the control, e.g. a specific cryptographic algorithm or a specific configuration of the PwDE. This is not a mandatory requirement, but rather a recommendation to implement the control in a specific way in accordance with the associated risk. 
 
 -   **Compensation (Optional):** Alternative control for compensation if this control can not be fulfilled.
 
@@ -115,7 +117,7 @@ This section specifies an assessment procedure on how to assess that the securit
 
 The assessment is as follows:
 
-**Controls:** Controls consist of a normative statement with MUST or SHOULD, the control is fulfilled (PASS) if the statement can be assessed as true, otherwise the control is not fulfilled (FAIL). A control can be marked as not applicable (N/A), if a referenced compensation is fulfilled instead, the target of the control does not exist in the PwDE or the control is in conflict with other regulations. Generally the control should be clear enough for evaluation, if not the control will be supplemented by additional assessment notes which have to be used for assessing the control. Controls have to be at least assessed on a conceptional level based on the documentation of the PwDE. A functional assessment based on the behaviour of the PwDE or the manufacturer is recommended for additional assurance if possible, but not required. 
+**Controls:** Controls consist of a normative statement with MUST, the control is fulfilled (PASS) if the statement can be assessed as true, otherwise the control is not fulfilled (FAIL). A control can be marked as not applicable (N/A), if a referenced compensation is fulfilled instead, the target of the control does not exist in the PwDE or the control is in conflict with other regulations. Generally controls are specific enough for evaluation, if not the control will be supplemented by additional guidance which has to be used for assessing the control. Controls have to be at least assessed on a conceptional level based on the documentation of the PwDE. A functional assessment based on the behaviour of the PwDE or the manufacturer is recommended for additional assurance if possible, but not required. 
 
 **Risk-based Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optional assessment criteria. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fulfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk. 
 
@@ -131,7 +133,7 @@ Generally the requirements of the CRA can be satisfied with any kind of control 
 
 The assessment is preferably integrated into the development processes and continuous quality assurance processes, if possible in an automated matter.
 
-The overall verdict "PASS" is given if all mandatory (MUST) requirements are marked as "PASS" or "N/A", otherwise "FAIL". Recommended (SHOULD) requirements have no impact on the overall verdict, but should be implemented if possible as they often support mandatory requirements. 
+The overall verdict "PASS" is given if all controls are marked as "PASS" or "N/A", otherwise "FAIL".  
 
 The assessment step might include one of the following terms, which have to be interpreted by the evaluator:
 

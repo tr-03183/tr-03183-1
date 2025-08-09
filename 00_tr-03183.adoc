@@ -16,4 +16,12 @@ include::03_usage.adoc[]
 
 include::04_risk_handling.adoc[]
 
+include::05_product_controls.adoc[]
+
+include::A1_glossary.adoc[]
+
 include::A2_bibliography.adoc[]
+
+include::A3_example.adoc[]
+
+include::A4_risk_scoring.adoc[]

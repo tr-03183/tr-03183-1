@@ -4,11 +4,14 @@ import * as Crypto from "crypto";
 import * as DelUtil from "del";
 import { obj } from 'through2';
 import * as Vinyl from 'vinyl';
+import zip from 'gulp-zip';
 import * as Xlsx from 'xlsx-js-style';
 import * as asciidoctor from '@asciidoctor/gulp-asciidoctor';
+import * as asciidoctorExt from '@asciidoctor/core';
 import * as exec from 'gulp-exec';
 import * as catalogue_metadata from "./controls/catalog-metadata.json";
 import * as backmatter from "./controls/templates/back-matter.json";
+import * as includeOSCAL from "./.asciidoctor/lib/include-oscal.js";
 
 import * as ejs from "ejs";
 import { Console } from "console";
@@ -21,8 +24,8 @@ let buildDir = "./build/";
 let start_page = "./00_tr-03183.adoc";
 let xlsx_headers = [
     "ID",
-    "Group",
     "Title",
+    "Type",
     "General",
     "Risk Scenario",
     "Assets",
@@ -34,8 +37,8 @@ let xlsx_headers = [
     "Control",
     "Output",
     "Assessment Procedure",
-    "Notes",
-    "Specification",
+    "Assessment Guidance",
+    "Implementation Proposal",
     "Modal verb",
     "Action",
     "CRA",
@@ -55,7 +58,7 @@ class Catalog {
         this.uuid = uuid;
         this.version = version;
         this.groups = [];
-        
+
     }
 
 
@@ -118,7 +121,6 @@ task("generate-controls", (cb: Function) => {
                     group.id = metadata[0].ID
                     group.title = metadata[0].Title
                     group.controls = controls;
-
                     catalog.groups.push(group);
                 }
 
@@ -130,7 +132,7 @@ task("generate-controls", (cb: Function) => {
 
             let oscalFile: Vinyl;
 
-            
+
 
             ejs.renderFile("./controls/templates/json2oscal.ejs", catalog, {}, function (err, str) {
 
@@ -154,6 +156,14 @@ task("generate-controls", (cb: Function) => {
     return srcStream.pipe(transformStream).pipe(dest(oscalDir));
 })
 
+
+task("zip-controls", (cb: Function) => {
+    let xlsxStream: NodeJS.ReadWriteStream = src(xlsxDir + "/**", { encoding: false });
+    let oscalStream: NodeJS.ReadWriteStream = src(oscalDir + "/**", { encoding: false });
+
+    return xlsxStream.pipe(oscalStream).pipe(zip('controls.zip')).pipe(dest(buildDir));
+})
+
 task("generate-docx", (cb: Function) => {
 
     let srcStream: NodeJS.ReadWriteStream = src(start_page, { encoding: false });
@@ -167,8 +177,11 @@ task("generate-docx", (cb: Function) => {
         stdout: true // default = true, false means don't write stdout
     };
 
-    console.error('pandoc -f docbook -t docx -o ' + buildDir + start_page + ".docx");
-    return srcStream.pipe(asciidoctor({ backend: "docbook5" })).pipe(dest(buildDir)).pipe(exec(file => `pandoc -f docbook -t docx -o ${buildDir}${start_page}.docx ${file.path}`, options));
+    var registry = asciidoctorExt.default().Extensions.create();
+    includeOSCAL.register(registry)
+
+    //console.error('pandoc -f docbook -t docx -o ' + buildDir + start_page + ".docx");
+    return srcStream.pipe(asciidoctor({ backend: "docbook5", extension_registry: registry })).pipe(dest(buildDir)).pipe(exec(file => `pandoc -f docbook -t docx -o ${buildDir}${start_page}.docx ${file.path}`, options));
 
     // return srcStream.pipe(asciidoctor({ backend: "docbook5" })).pipe(dest(buildDir)) ;
 
@@ -187,8 +200,11 @@ task("generate-pdf", (cb: Function) => {
         stdout: true // default = true, false means don't write stdout
     };
 
+    var registry = asciidoctorExt.default().Extensions.create();
+    includeOSCAL.register(registry)
+
     console.error('pandoc -f docbook -t pdf -o ' + buildDir + start_page + ".pdf");
-    let retValue = srcStream.pipe(asciidoctor({ backend: "docbook5" })).pipe(dest(buildDir)).pipe(exec(file => `pandoc -f docbook -t pdf  -o ${buildDir}${start_page}.pdf ${file.path}`, options));
+    let retValue = srcStream.pipe(asciidoctor({ backend: "docbook5", extension_registry: registry })).pipe(dest(buildDir)).pipe(exec(file => `pandoc -f docbook -t pdf  -o ${buildDir}${start_page}.pdf ${file.path}`, options));
 
     return retValue;
 
@@ -223,7 +239,7 @@ task("prepare-sources", (cb: Function) => {
 
                 controls.forEach((control, index) => {
                     if (typeof control.ID == "undefined") {
-                        control.ID = metadata[0].ID+"_"+index;
+                        control.ID = metadata[0].ID + "_" + index;
                     }
                     if (typeof control.UUID == "undefined") {
                         control.UUID = Crypto.randomUUID();
@@ -295,4 +311,4 @@ function formatSheet(worksheet: Xlsx.WorkSheet) {
 
 
 
-task("default", series(task("clean"), task("generate-controls"), task("generate-docx"), task("generate-pdf")));
+task("default", series(task("clean"), task("generate-controls"), task("zip-controls"), task("generate-docx"), task("generate-pdf")));

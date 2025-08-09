@@ -1,0 +1,80 @@
+[#Annex_Environmental_Scoring]
+[appendix]
+== Risk Scoring
+
+=== Environment Scoring
+
+
+The mathematical interpretation is an experimental procedure which can be used to score the likelihood of an incident in a given environment.
+
+The used environment indicators describe the maximum expected exposure of the PwDE to the minimum expected protection of the PwDE from network, physical or misuse threats in the expected operational environment and can be used for scoring of risks. This approach is loosely based on CVSS Environmental Metrics <<CVSS_ENV,6>> and takes into account the different use cases a PwDE might be subject to.
+
+
+Additional expectations for the operational environment can be included in this indicator for more specific scenarios. The environment indicator is estimated using the following formula:
+
+----
+environment = round(1 +  interface restrictions * access restriction * user capability) * 4)]
+----
+
+using the interface restriction, access restriction and user capability factors as defined below:
+
+
+
+[IMPORTANT] 
+====
+The environment indicator is not a precise mathematical calculation of the likelihood of an incident, but rather a simplified indicator to support the risk assessment. The factors used for the parameters are a based on a subjective estimation of protection provided by the environment using the following rationales:
+
+- Environments allowing an unregulated physical or logical access to the PwDE grant no protection from attackers have a factor of 100%, as they do not lessen the likelihood of an incident. Thus the likelihood of an incident can be directly based in the impact. Environments allowing only a limited physical or logical access to the PwDE grant some protection from attackers and have a factor less than 100%, as they lessen the likelihood of an incident. The factors are estimated based on potential number od entities known or unknown to the user with access to the environment.
+- Environments without skilled personnel grant no protection against attacks facilitated by misconfiguration, social engineering attacks as well as attacks which can be avoided by manual monitoring of the PwDE and have a factor of 100%, as they do not lessen the likelihood of an incident. Environments with more skilled personnel are expected to be more aware and less likely subject to misconfiguration or other human errors, and thus making risks based on human error less likely. 
+====
+
+
+As stated before the mathematical precise calculation of impact and especially likelihood is not particular feasible. The "calculated" likelihood in form of environment is just an indicator used to simplify risk the analysis and is not perfect. It is always possible to deviate from the calculated likelihood using a rationale based on experience and threat intelligence. Instead of the formula the environment indicator can also be expressed with a lookup table. This approach was not used as it will get increasingly confusing with additional parameters.
+
+The factors used for the formula are derived the following approach:
+
+-   The fixed factors 1 and 4 are based on the number of the target
+    scale 1 to 5.
+
+-   For every indicator a base is estimated using a value from 0 to 1. The estimation is based on the experience and evaluation of risk scenarios. 
+    
+-   The factor is calculated based on estimated base
+    percentages b and f =(number of factors)^2 following the formula
+    factor = Log_f( (b*(f-1))+1). This is done in order to compensate
+    the multiplication used in the calculation of the risk indicator.
+
+-   The factor 1 has no effect on the calculation and can also be used
+    if a value has no impact on the calculation, e.g. Value
+    "Non-user-related" for User Capabilities. Every lower factor has a
+    beneficial impact on the likelihood.
+
+
+==== Acceptance Criteria 
+
+A risk can be classified based on its likelihood and potential impact.
+The following scale will be used:
+
+**Risk Classification:**
+
+- 1 - Very Low
+- 2 - Low
+- 3 - Moderate
+- 4 - High
+- 5 - Very high
+
+**Acceptance Rule:**
+
+Every Low and Very Low Risk can be accepted, every other risk has to be
+treated.
+
+NOTE:  The acceptance criteria is a tool for quick decision making, but not a substitute rationalized decision making process. Generally when accepting a risk the decision must be comprehensible justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining product lifetime. High and very high risks are generally not acceptable and have to be treated.
+
+[cols="1,1,1,1,1,1"]
+|===
+| | Impact 1   | Impact 2   | Impact 3   | Impact 4   | Impact 5    
+| Environment 5         | 1   | 1   | 1   | 2   | 3   
+| Environment 4         | 1   | 1   | 2   | 3   | 3   
+| Environment 3         | 2   | 2   | 3   | 4   | 4   
+| Environment 2         | 2   | 3   | 4   | 4   | 5   
+| Environment 1         | 2   | 3   | 4   | 5   | 5   
+|===
