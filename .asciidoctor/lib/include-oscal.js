@@ -36,7 +36,7 @@ function controlToAsciiDoc(content, catalog, filterGroup, filterControl, level) 
       group.controls.forEach(control => {
 
         if (typeof filterControl == 'undefined' || control.id == filterControl) {
-          content.push(`==${"=".repeat(level)}  ${control.id} - ${control.title}`);
+          content.push(`==${"=".repeat(level)}  ${control.id} - ${control.title} (${control.class})`);
 
           control.parts.filter(e => e.name == "overview").find(e => {
             content.push(`===${"=".repeat(level)}  General`);

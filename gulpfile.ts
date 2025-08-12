@@ -142,7 +142,7 @@ task("generate-controls", (cb: Function) => {
 
                 oscalFile = new Vinyl({
                     path: catalogue_metadata.id + ".json",
-                    contents: Buffer.from(encoder.encode(str))
+                    contents: Buffer.from(encoder.encode(JSON.stringify(JSON.parse(str),null,2)))
                 });
 
             });

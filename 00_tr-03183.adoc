@@ -18,6 +18,8 @@ include::04_risk_handling.adoc[]
 
 include::05_product_controls.adoc[]
 
+include::06_vulnerability_handling.adoc[]
+
 include::A1_glossary.adoc[]
 
 include::A2_bibliography.adoc[]

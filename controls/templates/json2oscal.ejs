@@ -22,7 +22,7 @@
               <% if (index!=0) { %> , <% } %>
               {
                 "id": "<%= control.ID; %>",
-                "class": "technical-control",
+                "class": "<%= typeof control.Type == 'undefined' || control.Type === '' ?"Control":control.Type; %>",
                 "title": "<%= control.Title; %>"
                 <%  
                     let props = [];
