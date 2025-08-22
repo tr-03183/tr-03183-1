@@ -36,10 +36,8 @@ let xlsx_headers = [
     "Input",
     "Control",
     "Output",
-    "Assessment Procedure",
     "Assessment Guidance",
-    "Implementation Proposal",
-    "Modal verb",
+    "Implementation Guidance",
     "Action",
     "CRA",
     "Documentation",
@@ -203,7 +201,7 @@ task("generate-pdf", (cb: Function) => {
     var registry = asciidoctorExt.default().Extensions.create();
     includeOSCAL.register(registry)
 
-    console.error('pandoc -f docbook -t pdf -o ' + buildDir + start_page + ".pdf");
+    console.info('pandoc -f docbook -t pdf -o ' + buildDir + start_page + ".pdf");
     let retValue = srcStream.pipe(asciidoctor({ backend: "docbook5", extension_registry: registry })).pipe(dest(buildDir)).pipe(exec(file => `pandoc -f docbook -t pdf  -o ${buildDir}${start_page}.pdf ${file.path}`, options));
 
     return retValue;

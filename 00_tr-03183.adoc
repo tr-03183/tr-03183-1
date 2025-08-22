@@ -20,6 +20,8 @@ include::05_product_controls.adoc[]
 
 include::06_vulnerability_handling.adoc[]
 
+include::07_user_documentation.adoc[]
+
 include::A1_glossary.adoc[]
 
 include::A2_bibliography.adoc[]

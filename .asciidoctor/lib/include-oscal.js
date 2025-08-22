@@ -68,13 +68,13 @@ function controlToAsciiDoc(content, catalog, filterGroup, filterControl, level) 
 
               let prefix = "";
               if (e.name == "environment-interface") {
-                prefix = "*Interface Restriction:* ";
+                prefix = "Interface Restriction: ";
               }
               if (e.name == "environment-access") {
-                prefix = "*Access Restriction:* ";
+                prefix = "Access Restriction: ";
               }
               if (e.name == "environment-user") {
-                prefix = "*User Capabilites:* ";
+                prefix = "User Capabilites: ";
               }
               content.push(`- ${prefix} ${e.value}`);
               content.push("");

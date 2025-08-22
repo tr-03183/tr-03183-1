@@ -127,7 +127,7 @@ The manufacturer has the several obligations before placing a product with digit
 
 - Apply due diligence when integrating third-party components, including open source software, and address and remediate vulnerabilities in these components. The manufacturer have to report found vulnerabilities found in third-party components to the person or entity manufacturing or maintaining the component.
 
-- Draw up the technical documentation set out in Annex VII that demonstrates compliance with the essential cybersecurity requirements. This documentation includes information about the product, its intended purpose, its design and development. It must also include a cybersecurity risk assessment that identifies potential threats and vulnerabilities, assesses their impact, and outlines the measures taken to mitigate these risks.
+- Draw up the technical documentation (Article 31 CRA) containing at least the information set out in Annex VII that demonstrates compliance with the essential cybersecurity requirements. This documentation includes information about the product, its intended purpose, its design and development. It must also include a cybersecurity risk assessment that identifies potential threats and vulnerabilities, assesses their impact, and outlines the measures taken to mitigate these risks.
 
 - Provide clear information and instructions to users set out in Annex II, such as manufacturer identification, contact details, and a single point of contact for vulnerability reporting. The PwDE has to be accompanied by the user information set out in Annex II, in paper or electronic form. 
 
@@ -168,7 +168,7 @@ CSIRTs and ENISA must ensure confidentiality and appropriate protection of the i
 [#PresumptionOfConformity]
 === Presumption of Conformity
 
-The Cyber Resilience Act (CRA) introduces the concept of "presumption of conformity" (Article 27 CRA) which means that if a product with digital elements and the manufacturer's processes comply with specific harmonised European standards, common specifications or European cybersecurity certification scheme, it's assumed to meet the essential cybersecurity requirements of the CRA.
+The Cyber Resilience Act introduces the concept of "presumption of conformity" (Article 27 CRA) which means that if a product with digital elements and the manufacturer's processes comply with specific harmonised European standards, common specifications or European cybersecurity certification scheme, it's assumed to meet the essential cybersecurity requirements of the CRA.
 
 Harmonised European standards (HES) are written on request of the European Commission by one or more European standardisation organisations. If a harmonised standard satisfies the requirements which it aims to cover the European Commission will publish a reference in the Official Journal of the European Union. HES published in this way can be used for presumption of conformity. In the context of the CRA harmonised European Standards specify the essential cybersecurity requirements set out in Annex I or part there of. 
 
@@ -285,6 +285,19 @@ Manufacturers are required to cooperate with the market surveillance authorities
 
 Non-compliance with the obligations of the CRA can result in significant fines (up to €15 million or 2.5% of global annual turnover), market restrictions, or product recalls.
 
+=== How to prepare for the CRA
+
+Simplified the following aspects should be considered to prepare for the CRA even without specific regulatory guidance:
+
+. Perform an honest cybersecurity risk assessment for the PwDE including the assets which have to be protected by the PwDE and potential threats.
+. Mitigate identified risks to a tolerable level using appropriate security controls based on the essential requirements of the CRA
+. Keep your users in mind and communicate openly and transparent in the users best interest
+. Maintain the security of the PwDE throughout its lifecycle and cooperate with the authorities on vulnerabilities
+. Use existing best practices and do not reinvent the wheel
+
+Following these aspects every manufacturer, especially those already versed in cybersecurity, should be well equipped for the CRA. 
+
+This technical guideline will go more into detail to a potential implementation of the CRA especially for manufacturers new to the topic of cybersecurity.
 
 
  

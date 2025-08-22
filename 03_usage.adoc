@@ -125,7 +125,7 @@ Generally the requirements of the CRA can be satisfied with any kind of control 
 
 **Activity** Activities are administrative controls consisting of an activity to be performed by the manufacturer as well as an expected input and an output. Process controls are fulfilled (PASS) if the activity stated in the requirement is performed by the manufacturer and the required output is produced, , otherwise the control is not fulfilled (FAIL).
 
-**Mechanism**  Mechanisms are active technical controls and are fulfilled (PASS) if the control is implemented as described by the PwDE, otherwise the control is not fulfilled (FAIL). Mechanism controls will handle multiple types of  
+**Mechanism**  Mechanisms are active technical controls and are fulfilled (PASS) if the control is implemented as described by the PwDE, otherwise the control is not fulfilled (FAIL). 
 
 **Documentation**  Documentation is generated in the context of the PwDE but not direct part of the PwDE. Documentation controls are fulfilled (PASS) if the manufacturer provides the described documentation in the described manner for internal, external or public consumption. The assessment of documentation does not include the assessment of the underlying processes.
 
@@ -144,8 +144,8 @@ The assessment step might include one of the following terms, which have to be i
       standards meeting the requirements of ISO 18033-1 Annex A. A cryptographic mechanism can be considered state of the art if it is suitable for the corresponding use case and no feasible attack with current readily available technology is known.
 
 -   **Provide and publish** indicates the required distribution of an information. By default the manufacturer is not required to make documentation or other records available for third-parties if not otherwise specified with provide or publish. Providing means granting access to a document for a specific third-party, e.g. the user of the PwDE. Publish means that something is documented and available for free, easy and public access.
-    **support and implement** indicates if a functionality has to be implemented by the PwDE directly or only supported in the context of integration, e.g. the PwDE "implements a logging mechanism" indicated that the PwDE is able to create and store log files on its own, but the PwDE "supports a logging mechanism" means that the PwDE only provide the means, e.g. an API, to be logged.
-    **by default and always** indicates the validity of a configuration/policy of the PwDE. "by default" means the PwDE behaves in a described manner if not configured otherwise by the user. "Always" means the behaviour is enforced and cannot be changed by the user.
+-   **support and implement** indicates if a functionality has to be implemented by the PwDE directly or only supported in the context of integration into another PwDE.
+-   **by default and always** indicates the validity of a configuration/policy of the PwDE. "by default" means the PwDE behaves in a described manner if not configured otherwise by the user. "Always" means the behaviour is enforced and cannot be changed by the user.
 
 
 === Interpretation of the overall verdict
@@ -157,4 +157,18 @@ A "FAIL" does not necessarily mean the PwDE is not compliant with the CRA, as so
 This Guideline has to be used as a preparation for the CRA and to get involved with product security.
 
 
+=== Documentation 
 
+Pursuant to Article 31 CRA the manufacturer must draw up technical documentation before placing a PwDE on the market. This includes among others things:
+
+. A general description of the product with digital elements, including its intended purpose, versions of software affecting compliance with essential cybersecurity requirements, user information and instructions as set out in Annex II as well as photographs or illustrations showing external features, marking and internal layout in case of a hardware.
+
+. A description of the design, development and production of the product with digital elements and vulnerability handling processes
+
+. Necessary information and specifications of the production and monitoring processes of the product with digital elements and the validation of those processes;
+
+. An assessment of the cybersecurity risks against which the product with digital elements is designed, developed, produced including how the essential cybersecurity requirements of Annex I Part I are applicable;
+
+. Reports of the tests carried out to verify the conformity of the product with digital elements and of the vulnerability handling processes with the applicable essential cybersecurity requirements as set out in Parts I and II of Annex I;
+
+This guideline includes an <<ASSESSMENT_FORM>> containing a questionnaire for technical documentation as well as a checklist with all controls set out in this document and their corresponding essential cybersecurity requirements.

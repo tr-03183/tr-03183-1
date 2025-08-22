@@ -216,14 +216,14 @@ The impact of security assets is equal to impact the assets they protect, this w
 
 
 
-**Assets**
-[cols="20%,10%,10%,10%,50%""] 
+**Data Assets**
+[cols="20%,10%,10%,10%,50%"] 
 |===
 | Asset                  
 | Confidentiality 
 | Integrity 
 | Availability
-|Rationale
+| Rationale
                                                                                                                                                                                  | PII.TechnicalNecessary
 | 2              
 | 1         
@@ -253,8 +253,13 @@ The impact of security assets is equal to impact the assets they protect, this w
 | 1               
 | 3         
 | 1            
-| Configuration containing no PII and no security relevant data might disturb the function of the PwDE if integrity is lost                                                                                                                                        
+| Configuration containing no PII and no security relevant data might disturb the function of the PwDE if integrity is lost
+|===
 
+
+**Functional Assets**
+[cols="20%,10%,10%,10%,50%"]
+|===
 | Functions.Essential    
 | -               
 | -         
@@ -302,20 +307,25 @@ The impact of security assets is equal to impact the assets they protect, this w
 | I'               
 | I'        
 | A'            
-| Secrets (api-keys, passwords or other) are used for ensuring integrity of many security mechanisms and their impact is in direct relation to the protected assets. This also applies to availability as without secrets functionalities or access to assets can not be performed
+| Secrets (api-keys, passwords or other) used for ensuring integrity of many security mechanisms and their impact is in direct relation to the protected assets. This also applies to availability as without secrets functionalities or access to assets can not be performed
 
 | Security.Secrets.Confidentiality             
 | C'               
 | C'        
 | A'            
-| Secrets (api-keys, passwords or other) are used for ensuring confidentiality of many security mechanisms and their impact is in direct relation to the protected assets. This also applies to availability as without secrets functionalities or access to assets can not be performed
+| Secrets (api-keys, passwords or other) used for ensuring confidentiality of many security mechanisms and their impact is in direct relation to the protected assets. This also applies to availability as without secrets functionalities or access to assets can not be performed
 
 | Security.PrivateConfiguration.Integrity 
 | I'               
 | I'         
 | A'            
-| Security relevant configurations are used to ensure confidentiality and integrity and their impact is in direct relation to the protected assets. This also applies to availability as the security mechanisms might exhibit unwanted behaviour without configuration.                  
+| Security relevant configurations used to ensure confidentiality and integrity and their impact is in direct relation to the protected assets. This also applies to availability as the security mechanisms might exhibit unwanted behaviour without configuration.                  
 
+| Security.Secrets.NetworkCredentials              
+| 3/4               
+| A'        
+| A'            
+| Secrets (api-keys, passwords or other) used by the PwDE for authentication to networks or network resources. Generally the impact for loss of confidentiality is equal to the impact of an unauthorised access to the affected network or network resource using the disclosed secret. For secrets affecting the authentication to a complete network the impact 4 is assumed and for single network resources the impact 3 is taken as baseline, which can be changed based on the specific use case.
 
 | Security.PrivateConfiguration.Confidentiality  
 | C'               
@@ -376,7 +386,7 @@ This guideline will use the a "environment" indicator for the likelihood of an i
  
 **Interface Restriction**
 
-[cols="1,1,1,1"]
+[cols="1,1"]
 |===
 | Value            | Rationale
 
@@ -394,7 +404,7 @@ This guideline will use the a "environment" indicator for the likelihood of an i
 
 **Access Restrictions**
 
-[cols="1,1,1,1"]
+[cols="1,1"]
 |===
 | Value             | Rationale 
 
@@ -409,7 +419,7 @@ This guideline will use the a "environment" indicator for the likelihood of an i
 
 **User Capability**
 
-[cols="1,1,1,1"]
+[cols="1,1"]
 |====
 | Value
 | Rationale 
@@ -419,10 +429,10 @@ This guideline will use the a "environment" indicator for the likelihood of an i
 | User Capabilities have no impact on the likelihood of an incident
 
 | Skilled   
-| A skilled user, e.g. an IT professional, is not likely to exposed the product unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise | 20%  | 58%    
+| A skilled user, e.g. an IT professional, is not likely to exposed the product unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise  
 
 | Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is is not likely to exposed the product unnecessarily through insufficient handling and configuration   
-| Layman           | A not particular skilled user, is likely to expose the product unnecessarily through insufficient handling and configuration 
+| Layman           | A not particular skilled user is likely to expose the product unnecessarily through insufficient handling and configuration 
 |====
 
 
