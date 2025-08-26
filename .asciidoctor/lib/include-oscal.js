@@ -99,14 +99,14 @@ function controlToAsciiDoc(content, catalog, filterGroup, filterControl, level) 
           });
 
 
-          control.parts.filter(e => e.name == "Assessment Guidance").find(e => {
+          control.parts.filter(e => e.title == "Assessment Guidance").find(e => {
             content.push(`===${"=".repeat(level)}  Assessment Guidance`);
             content.push(e.prose);
             content.push("");
           });
 
-          control.parts.filter(e => e.name == "Implementation Proposal").find(e => {
-            content.push(`===${"=".repeat(level)}  Implementation Proposal`);
+          control.parts.filter(e => e.title == "Implementation Guidance").find(e => {
+            content.push(`===${"=".repeat(level)}  Implementation Guidance`);
             content.push(e.prose);
             content.push("");
           });

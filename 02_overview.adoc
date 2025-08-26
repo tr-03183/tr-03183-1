@@ -265,17 +265,17 @@ Manufacturers of products with digital elements shall:
 
 '''
 
-PwDEs have to comply to the essential requirements of the CRA by demonstrating conformity directly or by leveraging presumption of conformity mechanisms. As shown in <<img_02,Figure 2>> the essential requirements are divided Part I containing requirements for the design, development and production of PwDE based on a cybersecurity risk assessment and Part II containing requirements for vulnerability handling, including vulnerability identification, remediation, and disclosure.
+PwDEs and manufacturers have to comply and demonstrate conformity to the essential cybersecurity requirements of the CRA. As shown in <<img_02,Figure 2>> the essential requirements are divided Part I containing requirements for the design, development and production of PwDE based on a cybersecurity risk assessment and Part II containing requirements for vulnerability handling of the manufacturer, including vulnerability identification, remediation, and disclosure.
 
 .Structure and interplay of essential requirements
 [#img_02,caption='{figure-caption} {counter:figure-number}: ', .center]
 image::images/EssentialRequirements.png[align="center"]
 
-The requirements are structured in a way that the Part I requirements are to be fulfilled by the manufacturer before placing the product with digital elements on the market, while the Part II requirements are to be fulfilled during the support period of the product. The Part I requirements are focused on ensuring that products are secure by design and by default, while the Part II requirements focus on ongoing vulnerability handling response. 
+Only PwDE meeting requirements the requirements of part I may be placed on the European market, this has to be demonstrated by the manufacturer before hand. Part II requirements are to be fulfilled by the manufacturer after placing the PwDE on the market during the support period of the product. The requirements of part I are focused on ensuring that products are secure by design and by default, while the Part II requirements focus on ongoing vulnerability handling processes. 
 
 Nevertheless both parts are not independent of each other as Part I 2 a requires the product to be free of known exploitable vulnerabilities and thus requires the manufacturer to have a vulnerability handling process in place to mitigate known exploitable vulnerabilities before placing a PwDE on the market. Part II requires the manufacturer to identify, address and remediate vulnerabilities, this might include an update of the risk assessment of the PwDE and changes to the implementation of the requirements of Part I.
 
-Part I Number 1 is the overarching requirement of the CRA and requires the manufacturer to ensure an appropriate level of cybersecurity of the PwDE based on a cybersecurity risk assessment. This includes identifying potential risks and implementing appropriate measures to mitigate these risks. Part I Number 2 supports the first requirement with high-level product requirements which have to be implemented into the PwDE based on the risk assessment and where applicable.
+Part I Number 1 is the overarching requirement of the CRA and requires the manufacturer to ensure an appropriate level of cybersecurity of the PwDE based on a cybersecurity risk assessment. This includes identifying potential risks and implementing appropriate measures on the PwDE to mitigate these risks. Part I Number 2 supports the first requirement with high-level product requirements which have to be implemented into the PwDE based on the risk assessment and where applicable.
 
 === Consequences of Non-Compliance  
         

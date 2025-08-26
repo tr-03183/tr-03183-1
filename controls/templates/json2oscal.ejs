@@ -27,18 +27,17 @@
                 <%  
                     let props = [];
                     let separator =new RegExp("[,\n]", "i");
-                    let namespace = "http://bsi.bund.de/ns/oscal/tr-03183"
                     if (typeof control.Assets !== 'undefined'){
-                      control.Assets.trim().split(separator).forEach((asset)=> props.push({name:"asset", ns: namespace, value: asset.trim()}));
+                      control.Assets.trim().split(separator).forEach((asset)=> props.push({name:"marking", class:"asset", value: asset.trim()}));
                     }
                     if (typeof control["Environment - Access Restrictions"] !== 'undefined'){
-                      control["Environment - Access Restrictions"].trim().split(separator).forEach((asset)=> props.push({name:"environment-access", ns: namespace, value: asset.trim()}));
+                      control["Environment - Access Restrictions"].trim().split(separator).forEach((asset)=> props.push({name:"marking", class:"environment-access", value: asset.trim()}));
                     }
                     if (typeof control["Environment - Interface Restrictions"] !== 'undefined'){
-                      control["Environment - Interface Restrictions"].trim().split(separator).forEach((asset)=> props.push({name:"environment-interface", ns: namespace, value: asset.trim()}));
+                      control["Environment - Interface Restrictions"].trim().split(separator).forEach((asset)=> props.push({name:"marking", class:"environment-interface", value: asset.trim()}));
                     }
                     if (typeof control["Environment - User Capabilities"] !== 'undefined'){
-                      control["Environment - User Capabilities"].trim().split(separator).forEach((asset)=> props.push({name:"environment-user", ns: namespace, value: asset.trim()}));
+                      control["Environment - User Capabilities"].trim().split(separator).forEach((asset)=> props.push({name:"marking", class:"environment-user", value: asset.trim()}));
                     }
                     if (typeof control.CRA !== 'undefined'){
                       control.CRA.trim().split(separator).forEach((asset)=> props.push({name:"cra", ns: namespace, value: asset.trim()}));
@@ -78,7 +77,7 @@
                     }
                     if (typeof control["Risk Scenario"] !== 'undefined'){
                       let part = {};
-                      part.name= "objective";
+                      part.name= "overview";
                       part.title= "Risk Scenario";
                       part.prose= control["Risk Scenario"].trim();
                       parts.push(part);
@@ -121,7 +120,7 @@
                     if (typeof control["Implementation Guidance"] !== 'undefined'){
                       let part = {};
                       part.name= "guidance";
-                      part.title= "Implementation Proposal";
+                      part.title= "Implementation Guidance";
                       part.prose= control["Implementation Guidance"].trim();
                       parts.push(part);
                     }

@@ -22,6 +22,7 @@ let oscalDir = controlsDir + "oscal/";
 let xlsx = xlsxDir + "*.xlsx";
 let buildDir = "./build/";
 let start_page = "./00_tr-03183.adoc";
+let projectName = "TR-03183-1";
 let xlsx_headers = [
     "ID",
     "Title",
@@ -179,7 +180,7 @@ task("generate-docx", (cb: Function) => {
     includeOSCAL.register(registry)
 
     //console.error('pandoc -f docbook -t docx -o ' + buildDir + start_page + ".docx");
-    return srcStream.pipe(asciidoctor({ backend: "docbook5", extension_registry: registry })).pipe(dest(buildDir)).pipe(exec(file => `pandoc -f docbook -t docx -o ${buildDir}${start_page}.docx ${file.path}`, options));
+    return srcStream.pipe(asciidoctor({ backend: "docbook5", extension_registry: registry })).pipe(dest(buildDir)).pipe(exec(file => `pandoc -f docbook -t docx -o ${buildDir}/${projectName}_${new Date().toISOString().substring(0, 10)}.docx ${file.path}`, options));
 
     // return srcStream.pipe(asciidoctor({ backend: "docbook5" })).pipe(dest(buildDir)) ;
 

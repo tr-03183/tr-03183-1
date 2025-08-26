@@ -14,20 +14,22 @@ The assessment is performed by an evaluator, which can be part of the manufactur
 - The evaluator requires access to or be provided with all informations required to perform the assessment
 - The evaluator has to be be impartial and should not be involved in the development of the PwDE, to facilitate an independent assessment.
 
-As technical skilled personnel is rare the last requirement might not be feasible for SMEs or manufacturers without a strong focus on IT. Thus the evaluation can also be performed by the development team. In this case it is important to perform the assessment with a appropriately critical mindset and to stay objective.
+As technical skilled personnel is rare the last recommendation might not be feasible for SMEs or manufacturers without a strong focus on IT. Thus the evaluation can also be performed by the development team. In this case it is important to perform the assessment with a appropriately critical mindset and to stay objective.
 
 === Assessment Scope
 
 The conformity assessment is performed on the design of the PwDE or a instance of the finished PwDE. The generic PwDE architecture in <<FigPwDEArchitecture>> will be used.
 
-The PwDE consists of the hardware and/or software components placed on the market according (Article 2(1) CRA). These "placed components" are distributed and given under the control of a user different from the manufacturer and will generally be integrated into the infrastructure of the user. 
+The PwDE consists of the hardware and/or software components placed on the market according (Article 2(1) CRA). These "placed components" can be distributed and given under the control of a user different from the manufacturer and will generally be integrated into the infrastructure of the user. 
 
-The PwDE also includes components integrated by the manufacturer, additional components integrated by the user are not part of the PwDE, e.g. additional Apps or Services. Although these components not integrated by the manufacturer are not part of the PwDE, the associated risks still have to be taken into account when performing the risk assessment if they integration of third-party components by the user is within intended purpose or foreseeable use of the PwDE.
+NOTE: A PwDE might have multiple users, e.g. an integrator installing the PwDE, an administrator configuring and maintaining the PwDE or an end-user actually using the functionality of the PwDE. A Distributor reselling the PwDE as is is not regarded as a user, as the distributor does neither change the PwDE nor uses it for one of it's functionalities.
+
+The PwDE can also includes components integrated by the manufacturer, additional components integrated by the user are not part of the PwDE, e.g. additional Apps or Services. Although these components not integrated by the manufacturer are not part of the PwDE, the associated risks still have to be taken into account when performing the risk assessment if they integration of third-party components by the user is within intended purpose or foreseeable use of the PwDE.
 
 
 NOTE: The separation of components into different PwDEs does not have an impact on the appropriate security measures but might have an heavy impact on the applicability of harmonised European standards and the categorization into the product categories default, important 1/2 or critical. This topic is out of scope of this technical guideline.
 
-Besides the software and hardware components placed on the market, the PwDE also includes remote data processing solutions (RDPS) designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions (Article 2(2) CRA).
+Besides the software and hardware components placed on the market, the PwDE can also includes remote data processing solutions (RDPS) designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions (Article 2(2) CRA).
 
 [#FigPwDEArchitecture]
 .Generic PwDE architecture

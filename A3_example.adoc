@@ -1,3 +1,67 @@
 [appendix]
 [#Annex_Example]
 == Example
+
+This example illustrates how the risk assessment for a product with digital elements might be performed, based on a simple network-connected camera. The example is not exhaustive and does not cover all possible threats, vulnerabilities, or controls that may be relevant for such a product. It is intended to provide a general idea of the risk assessment process and the types of considerations that may be involved.
+
+
+=== Product description
+
+Following is a brief description of the example product from the manufacturer's marketing material:
+
+[quote]
+====
+
+*Simple Network Camera (SNC) X5 – Everyday Made Easy*
+
+Stay connected to your space with this easy-to-use network camera, designed for casual, everyday use. Whether you're checking in on pets, monitoring a room, or sharing live video with family or friends, this compact camera makes it simple.
+
+Key Features:
+
+- Clear HD *Video and Audio*: Stream in 1080p resolution for smooth, clear visuals—ideal for general viewing and sharing.
+
+- Live Streaming Access: Connect to your *home network* and view the camera feed in real time from your phone, tablet, or computer via a web interface or streaming protocol.
+
+- Flexible Mounting Options: Compact and lightweight, place it on a desk, shelf, or mount it to a wall with ease. Suitable for every kind of *indoor* use.
+
+- Quick Setup: *No complicated* installation - just plug it in, *configure* with the *web interface*, connect to your *home Wi-Fi* and start streaming in minutes.
+
+- 
+
+- Everyday Monitoring: Perfect for *non-security applications* like checking in on a workspace, monitoring a hobby room, or staying in touch with loved ones remotely.
+
+This simple network camera offers a convenient way to stay visually connected—without the complexity or features of a full security system.
+
+====
+
+
+.Product image SNC X5
+[#img_example,caption='{figure-caption} {counter:figure-number}: ', .center]
+image::images/Example_SNC-X5.jpg[align="center"]
+
+
+
+=== Risk context
+
+Following this product description, the following risk context can be derived:
+
+The camera is intended to
+
+- capture video and audio data,
+- store that data on the local storage of the camera,
+- stream that data over a home network to a user device using a web interface or streaming protocol,
+- be configured and managed via a web interface,
+- be used by consumers,
+- be operated in a home network via Wi-Fi,
+- be set up indoor in a restricted home environment and
+- not used for security applications.
+
+The camera is a standalone device without need for a backend service or companion app. The camera is not intended to be used in a professional or industrial environment, nor in a public space. The camera is not intended to be used for surveillance or security purposes.
+
+
+
+
+
+=== Asset identification
+
+=== Threat modelling
