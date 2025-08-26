@@ -8,25 +8,25 @@ The CRA aims to:
 - addresses cybersecurity risks across the supply chain, ensuring that products are secure by design and by default, and that users have the necessary information to use products securely;
 - harmonize cybersecurity standards across the EU, replacing a fragmented regulatory landscape with a unified approach.
 
-This chapter serves as an introduction to European product legislation and overview of the obligations and concept set out by the CRA. 
+This chapter serves as a basic introduction to European product legislation and as an overview of the concepts and obligations set out by the CRA. 
 
 === New Legislative Framework
 
-The CRA is part of the New Legislative Framework (NLF)<<NLF>> that is a set of European Union (EU) regulations and decisions adopted in 2008, which came into full effect in 2010, designed to improve the functioning of the internal market for goods and to strengthen product safety and now security and regulatory coherence across the EU. It aims to facilitate the free movement of goods within the EU by harmonizing product legislation and reducing technical barriers to trade. It reinforces market surveillance rules to better protect consumers and professionals from unsafe and now unsecure products, including those imported from outside the EU. The framework sets clear rules for conformity assessments, ensuring products meet EU legislation supported by harmonised European standards before being placed on the market. The NLF provides a common legal framework for products and harmonises obligations for economic operators in the EU. 
+The CRA is part of the New Legislative Framework (NLF)<<NLF>> that is a set of European Union (EU) regulations and decisions adopted in 2008, which came into full effect in 2010. It is designed to improve the functioning of the internal market for goods and to strengthen product safety and now security and regulatory coherence across the EU. It aims to facilitate the free movement of goods within the EU by harmonizing product legislation and reducing technical barriers to trade. It reinforces market surveillance rules to better protect consumers and professionals from unsafe and now unsecure products, including those imported from outside the EU. The framework sets clear rules for conformity assessments, ensuring products meet EU legislation supported by harmonised European standards before being placed on the market. The NLF provides a common legal framework for products and harmonises obligations for economic operators in the EU. 
 
 The fundamental idea of the New Legislative Framework is trust before control. The framework obliges manufacturers to ensure that their products fulfil the applicable legal requirements. By affixing the CE marking on their products, they declare that these product comply with the essential requirements of the relevant directives and regulations. 
 
-Market surveillance authorities then carry out checks, mostly through random sampling, rather than requiring pre-market approval for most products. A pre-market conformity assessment by an authorized independent third party - a notified body - is only necessary for special product categories laid out in the corresponding regulations.
+Market surveillance authorities then carry out checks, mostly through random sampling, rather than requiring pre-market approval for most products. A pre-market conformity assessment by an authorized independent third party - a notified body - is only necessary for specific product categories laid out in the corresponding regulations.
  
 Regulations of the NLF, like the CRA, set out essential requirements related to products. Manufacturers can choose any technical solution that meets these requirements.
 
 === Scope of CRA 
 
-The CRA will apply to products with digital elements (PwDE) made available on the market, the intended purpose or reasonably foreseeable use of which includes a direct or indirect data connection to a device or network. (Article 2(1) CRA) This includes logical connections through a software interface as well physical connection between electronic information systems or components implemented using physical means, including through electrical, optical or mechanical interfaces, wires or radio waves.
+The CRA will apply to products with digital elements (PwDE) made available on the market, where the intended purpose or reasonably foreseeable use of which includes a direct or indirect data connection to a device or network. (Article 2(1) CRA) This includes logical connections through a software interface as well physical connection between electronic information systems or components implemented using physical means, including through electrical, optical or mechanical interfaces, wires or radio waves.
 
-A PwDE consists of a software or hardware product and its remote data processing solutions (RDPS), including its software or hardware components which might have been placed on the market separately. RDPS includes every data processing at a distance for which the software is designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions (Article 3(1) and (2) CRA).
+A PwDE is a software or hardware product and its remote data processing solutions (RDPS), including its software or hardware components which might have been placed on the market separately. RDPS includes every data processing at a distance for which the software is designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions (Article 3(1) and (2) CRA).
 
-Besides digital hardware, which was already mostly required to meet the requirements of the CE mark, software commercially distributed on the European Market will now be subject to the CE mark. This also includes “free software” which is made available on the market free of charge but with commercial intent, e.g. a mobile app for a online storage service with a for-profit service model or software supported by advertisement. (Article 3(22) CRA).
+Besides digital hardware, which was already mostly required to meet the requirements of the CE mark, software commercially distributed on the European Market will now be subject to the CE mark. This also includes software which is made available on the market free of charge but with commercial intent, e.g. a mobile app for an online storage service with a for-profit service model or software supported by advertisement. (Article 3(22) CRA).
 
 ==== Exclusions
 
@@ -47,7 +47,7 @@ The CRA does also not apply to:
 
 ==== "Placing on the market" and "Making available on the market"
 
-The CRA applies to all PwDE that are “placed on the market” in the European Union. Understanding these term is crucial for compliance with the CRA. The definition originates from the "Blue Guide" <<BLUE>> for European product legislation. 
+The CRA applies to all PwDE that are “placed on the market” in the European Union. Understanding these term is crucial for compliance with the CRA. The definition originates from "The Blue Guide on implementation of EU product rules" <<BLUE>> for European product legislation. 
 
 *Definition:* “Placing on the market” means the moment when a product is made available for the first time on the EU market. This is done by a manufacturer or an importer, and it refers to each individual product, not to a type or model.
 
@@ -88,12 +88,13 @@ This Technical Guideline will not go in detail into “distributor”, “import
 
 The Cyber Resilience Act entered into force on 10 December 2024 but is not yet mandatory for products with digital elements placed on the European Market, as there are various transitional periods for implementing the requirements.
 
-The reporting obligations (Article 14) for manufacturers to report actively exploited vulnerabilities and severe incidents will start on 11 September 2026.
+The reporting obligations (Article 14 CRA) for manufacturers to report actively exploited vulnerabilities and severe incidents will start on 11 September 2026.
 
 From 11 December 2027, all CRA requirements for products with digital elements that are made available on the European market must be adhered to. 
 
-Products with digital elements that have been placed on the market before 11 December 2027 are only subject to the CRA those product have been subject to a substantial modification after the 11 December 2027. There will be guidance by the European commission on how to determine what constitutes a substantial modification. Based on the NLF <<NLF>> a substantial modification is given if the type and purpose of a PwDE is changed in a way which was not foreseen in the (potentially performed) initial risk assessment. As such typical maintenance of a PwDE with security updates and bug fixes is not considered a substantial modification.
+Products with digital elements that have been placed on the market before 11 December 2027 are only subject to the CRA those product have been subject to a substantial modification after the 11 December 2027 (Article 69(2) CRA). There will be guidance by the European commission on how to determine what constitutes a substantial modification. Based on the NLF <<NLF>> a substantial modification is given if the type and purpose of a PwDE is changed in a way which was not foreseen in the (potentially performed) initial risk assessment. As such typical maintenance of a PwDE with security updates and bug fixes is not considered a substantial modification.
 
+Obligations laid down in Article 14  apply to all products with digital elements that fall within the scope of this Regulation that have been placed on the market before 11 December 2027 (Article 69(3) CRA).
 
 === Concepts
 
@@ -105,11 +106,11 @@ The CRA mandates that manufacturers integrate cybersecurity into the planning, d
 
 *Risk-based approach*
 
-The essential cybersecurity requirements have be implemented based on a cybersecurity risk assessment taking into account the intended purpose and foreseeable use of a product with digital elements. This approach ensures that all cybersecurity risks relevant to the PwDE have to be addressed ensuring an appropriate level of cybersecurity any kind of PwDE.
+The essential cybersecurity requirements have to be implemented based on a cybersecurity risk assessment taking into account the intended purpose and reasonably foreseeable use of a product with digital elements. This approach ensures that all cybersecurity risks relevant to the PwDE have to be addressed ensuring an appropriate level of cybersecurity for any kind of PwDE.
 
 *Lifecycle Responsibility*
 
-Manufacturers are responsible for cybersecurity throughout the entire lifecycle of their products, not just at the point of sale. This includes providing timely security updates, managing vulnerabilities, and supporting products for a defined period after market launch (minimum five years in many cases). 
+Manufacturers are responsible for cybersecurity throughout the entire lifecycle of their products, not just at the point of sale. This includes providing timely security updates, handling vulnerabilities, and supporting products for a defined period after market launch (minimum five years in many cases). 
     
 *Transparency and Information for Users*
 
@@ -121,11 +122,11 @@ Article 13 and 14 of the CRA set out comprehensive obligations for manufacturers
 
 *Pre-Market Obligations*
 
-The manufacturer has the several obligations before placing a product with digital elements (PwDE) on the market:
+The manufacturer has several obligations before placing a product with digital elements (PwDE) on the market:
 
-- Ensure that products meet the essential cybersecurity requirements outlined in Annex I, which includes designing, developing, and producing products to achieve an appropriate level of cybersecurity. The level of cybersecurity is based on a cybersecurity risk assessment for each product as well as an appropriate treatment of potentials risks to a tolerable level, considering the intended purpose, foreseeable use, operational environment, and expected period of use.
+- Ensure that products meet the essential cybersecurity requirements outlined in Annex I, which includes designing, developing, and producing products to achieve an appropriate level of cybersecurity. The level of cybersecurity is based on a cybersecurity risk assessment for each product as well as an appropriate treatment of potentials risks to a tolerable level, considering the intended purpose, reasonably foreseeable use, operational environment, and expected period of use.
 
-- Apply due diligence when integrating third-party components, including open source software, and address and remediate vulnerabilities in these components. The manufacturer have to report found vulnerabilities found in third-party components to the person or entity manufacturing or maintaining the component.
+- Apply due diligence when integrating third-party components, including open source software, and address and remediate vulnerabilities in these components. The manufacturer have to report found vulnerabilities found in third-party components to the person or entity manufacturing or maintaining the component. If the manufacturer develops a software or hardware modification that addresses the found vulnerability in the component, it has to share that relevant code or documentation with the person or entity manufacturing or maintaining the component in a machine-readable format.
 
 - Draw up the technical documentation (Article 31 CRA) containing at least the information set out in Annex VII that demonstrates compliance with the essential cybersecurity requirements. This documentation includes information about the product, its intended purpose, its design and development. It must also include a cybersecurity risk assessment that identifies potential threats and vulnerabilities, assesses their impact, and outlines the measures taken to mitigate these risks.
 
@@ -168,9 +169,9 @@ CSIRTs and ENISA must ensure confidentiality and appropriate protection of the i
 [#PresumptionOfConformity]
 === Presumption of Conformity
 
-The Cyber Resilience Act introduces the concept of "presumption of conformity" (Article 27 CRA) which means that if a product with digital elements and the manufacturer's processes comply with specific harmonised European standards, common specifications or European cybersecurity certification scheme, it's assumed to meet the essential cybersecurity requirements of the CRA.
+The Cyber Resilience Act utilises the concept of "presumption of conformity" (Article 27 CRA) which means that if a product with digital elements and the manufacturer's processes comply with specific harmonised European standards, common specifications or European cybersecurity certification scheme, it's assumed to meet the essential cybersecurity requirements of the CRA.
 
-Harmonised European standards (HES) are written on request of the European Commission by one or more European standardisation organisations. If a harmonised standard satisfies the requirements which it aims to cover the European Commission will publish a reference in the Official Journal of the European Union. HES published in this way can be used for presumption of conformity. In the context of the CRA harmonised European Standards specify the essential cybersecurity requirements set out in Annex I or part there of. 
+Harmonised European standards (HES) are drawn up at the request of the European Commission by one or more European standardisation organisations. If a harmonised standard satisfies the requirements which it aims to cover the European Commission will publish a reference in the Official Journal of the European Union. HES published in this way can be used for presumption of conformity. In the context of the CRA harmonised European Standards specify the essential cybersecurity requirements set out in Annex I or part there of. 
 
 If a requested Harmonised European standard (HES) can not be delivered or not be delivered in time, the European Commission may adopt implementing acts establishing common specifications covering technical requirements that provide a means to comply with the essential cybersecurity requirements set out in Annex I. 
 
