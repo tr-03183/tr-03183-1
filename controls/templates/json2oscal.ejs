@@ -40,7 +40,7 @@
                       control["Environment - User Capabilities"].trim().split(separator).forEach((asset)=> props.push({name:"marking", class:"environment-user", value: asset.trim()}));
                     }
                     if (typeof control.CRA !== 'undefined'){
-                      control.CRA.trim().split(separator).forEach((asset)=> props.push({name:"cra", ns: namespace, value: asset.trim()}));
+                      control.CRA.trim().split(separator).forEach((asset)=> props.push({name:"marking", class: "cra", value: asset.trim()}));
                     }
                     if (props.length > 0) {
                 %>

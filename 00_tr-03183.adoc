@@ -16,11 +16,15 @@ include::03_usage.adoc[]
 
 include::04_risk_handling.adoc[]
 
-include::05_product_controls.adoc[]
+include::05_risk_based_controls.adoc[]
 
-include::06_vulnerability_handling.adoc[]
+include::06_environments_assets.adoc[]
 
-include::07_user_documentation.adoc[]
+include::07_product_controls.adoc[]
+
+include::08_vulnerability_handling.adoc[]
+
+include::09_user_documentation.adoc[]
 
 include::A1_glossary.adoc[]
 
@@ -29,3 +33,5 @@ include::A2_bibliography.adoc[]
 include::A3_example.adoc[]
 
 include::A4_risk_scoring.adoc[]
+
+include::A5_documentation_checklist.adoc[]

@@ -119,7 +119,12 @@ This section specifies an assessment procedure on how to assess that the securit
 
 The assessment is as follows:
 
-**Controls:** Controls consist of a normative statement with MUST, the control is fulfilled (PASS) if the statement can be assessed as true, otherwise the control is not fulfilled (FAIL). A control can be marked as not applicable (N/A), if a referenced compensation is fulfilled instead, the target of the control does not exist in the PwDE or the control is in conflict with other regulations. Generally controls are specific enough for evaluation, if not the control will be supplemented by additional guidance which has to be used for assessing the control. Controls have to be at least assessed on a conceptional level based on the documentation of the PwDE. A functional assessment based on the behaviour of the PwDE or the manufacturer is recommended for additional assurance if possible, but not required. 
+**Controls:** Controls consist of a normative statement with MUST, the control is fulfilled (PASS) if the statement can be assessed as true, otherwise the control is not fulfilled (FAIL). A control can be marked as not applicable (N/A), if 
+- a referenced compensation is fulfilled instead,
+- the target mechanism of the control does not exist in the PwDE,
+- a "if" condition in the control statement does not apply, 
+- or the control is in conflict with other regulations. 
+Generally controls are specific enough for evaluation, if not the control will be supplemented by additional guidance which has to be used for assessing the control. Controls have to be at least assessed on a conceptional level based on the documentation of the PwDE. A functional assessment based on the behaviour of the PwDE or the manufacturer is recommended for additional assurance if possible, but not required. 
 
 **Risk-based Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optional assessment criteria. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fulfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk. 
 
@@ -173,4 +178,4 @@ Pursuant to Article 31 CRA the manufacturer must draw up technical documentation
 
 . Reports of the tests carried out to verify the conformity of the product with digital elements and of the vulnerability handling processes with the applicable essential cybersecurity requirements as set out in Parts I and II of Annex I;
 
-This guideline includes an <<ASSESSMENT_FORM>> containing a questionnaire for technical documentation as well as a checklist with all controls set out in this document and their corresponding essential cybersecurity requirements.
+ <<ASSESSMENT_FORM, Annex 5>> contains a checklist for the technical documentation as well as all controls set out in this document and their corresponding essential cybersecurity requirements.

@@ -1,0 +1,93 @@
+[appendix]
+[#Annex_Example]
+== Example
+
+This example illustrates how the risk assessment for a product with digital elements might be performed, based on a simple network-connected camera. The example is not exhaustive and does not cover all possible threats, vulnerabilities, or controls that may be relevant for such a product. It is intended to provide a general idea of the risk assessment process and the types of considerations that may be involved.
+
+
+=== Product description
+
+Following is a brief description of the example product from the manufacturer's marketing material:
+
+[quote]
+====
+
+*Simple Network Camera (SNC) X5 – Everyday Made Easy*
+
+Stay connected to your space with this easy-to-use network camera, designed for casual, everyday use. Whether you're checking in on pets, monitoring a room, or sharing live video with family or friends, this compact camera makes it simple.
+
+Key Features:
+
+- Clear HD *Video and Audio*: Stream in 1080p resolution for smooth, clear visuals—ideal for general viewing and sharing.
+
+- Live Streaming Access: Connect to your *home network* and view the camera feed in real time from your phone, tablet, or computer via a web interface or streaming protocol.
+
+- Flexible Mounting Options: Compact and lightweight, place it on a desk, shelf, or mount it to a wall with ease. Suitable for every kind of *indoor* use.
+
+- Quick Setup: *No complicated* installation - just plug it in, *configure* with the *web interface*, connect to your *home Wi-Fi* and start streaming in minutes.
+
+- Expandable Local Storage: *Insert* an *SD-Card* with up to 256GB and *save footage locally*, ensuring your videos are safe even if the network goes down.
+
+- Everyday Monitoring: Perfect for *non-security applications* like checking in on a workspace, monitoring a hobby room, or staying in touch with loved ones remotely.
+
+This simple network camera offers a convenient way to stay visually connected—without the complexity or features of a full security system.
+
+====
+
+
+.Product image SNC X5
+[#img_example,caption='{figure-caption} {counter:figure-number}: ', .center]
+image::images/Example_SNC-X5.jpg[align="center"]
+
+
+
+=== Risk context
+
+For simplicity this example will derive a risk context from the product description above. 
+
+The risk context is a summary of the intended purpose, foreseeable user and environment of the product, as well as its main functions and interfaces. Implementation and design documents are normally a better source for this information than a marketing description.
+
+The camera is intended to perform the following functions:
+
+- capture video and audio data,
+- store that data on a storage card locally inserted into the camera,
+- stream that data over a home network to a user device using a web interface or streaming protocol,
+- be configured and managed via a web interface,
+
+The camera is intended to be operated
+
+- by unskilled consumers,
+- in a home network via WLAN and
+- indoor in a restricted home environment
+
+The camera is not intended
+
+- for security applications,
+- for professional or industrial environments,
+- for public spaces.
+
+The camera is a standalone device without need for a backend service or companion app.
+
+The Camera possesses the following interfaces:
+
+* Local card slot
+* Wireless network (Wi-Fi)
+**  Web interface (HTTP/HTTPS)
+**  Streaming protocol (SRTP/RTP)
+* Power supply (DC jack - no data transmission)
+
+The communicative relationships of the camera as shown in <<img_example_network, Figure 2>> are expected.
+
+.Network Architecture SNC X5
+[#img_example_network,caption='{figure-caption} {counter:figure-number}: ', .center]
+image::images/Example_SNC-X5_Architecture.drawio.png[]
+
+The camera is not intended to access the internet but is connected to a home network which presumably has internet access via a gateway. The home network is not dedicated to the camera and is shared with other devices.
+
+=== Asset identification
+
+From the risk context the following assets can be derived:
+
+
+
+=== Threat modelling

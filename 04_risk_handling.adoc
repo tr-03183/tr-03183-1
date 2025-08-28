@@ -183,6 +183,7 @@ Decision criteria are a tool to simplify the analysis and evaluation of risks an
 
 The risk assessment can be performed without detailed decision criteria as this will give additional freedom in performing the risk assessment, but might result in a higher effort necessary to perform a comprehensible and consistent risk assessment.
 
+[#IMPACT_CRITERIA]
 ==== Impact Criteria
 
 The impact of an incident is primarily dependent on the adversely affected assets. To estimate the potential impact of an incident the following
@@ -206,7 +207,7 @@ The impact is estimated by selecting the base impact from the impact criteria in
 The base impact might not be representative based on the amount of affected Assets, in case of long time impact or other additional factors. In case an amplifier will be used in the context of this guideline a scenario/use case specific justification will be given.
 
 ----
-Impact = BaseImpact + Amplifier
+Impact = BaseImpact * Amplifier
 ----
 
 This guideline differentiates between assets to be protected and security assets required to protect the assets. 
@@ -224,23 +225,23 @@ The impact of security assets is equal to impact the assets they protect, this w
 | Integrity 
 | Availability
 | Rationale
-                                                                                                                                                                                 | PII.TechnicalNecessary
+
+| PII.TechnicalNecessary
 | 2              
 | 1         
 | 1           
 | Technical necessary PII is data necessary for network communication and authentication related to a person with minor impact on confidentiality, which can not be protected without loss of function. This includes IP addresses and other technical identifiers
 
-
-
 | PII.Generic            
 | 3               
 | 2         
-| 2            
-| Generic PII with moderate impact in confidentiality, e.g. names, addresses, pictures or other                                                                                                                                                         
+| 3           
+| Generic PII with moderate impact in confidentiality, e.g. names, addresses, pictures or other
+
 | PII.Important          
 | 4               
 | 3         
-| 2            
+| 3            
 | PII with a major impact on the associated person in case of information disclosure. This includes financial and health data. Note: This does not entail data, which is mixed with generic PII and can not be identified as important.                            
 
 | Other.Telemetric      
@@ -368,6 +369,8 @@ Generally, likelihood is highly dependent on the specific risk and should be sup
 
 This guideline will use the a "environment" indicator for the likelihood of an incident based on the protection given by the expected operational environment of the PwDE or its components, lessening the likelihood of an incident. This approach can be used independent of a likelihood specific attacker profile, as this information is already included in the impact in so far that the a higher impact results in a higher likelihood of attacks with higher motivation and capability. 
 
+NOTE: The environment indicator can be tailored to the specific use case including more sophisticated approaches. The initially defined indicators are not including the consideration of attack chains or granular defence in depth strategies, as this would require assumptions of potentially broken environments or environment sensitive changes to asset impacts.
+
 [cols="1,1"] 
 |===
 | Indicator             
@@ -438,12 +441,12 @@ This guideline will use the a "environment" indicator for the likelihood of an i
 
 
 
-
+[#ACCEPTANCE_CRITERIA]
 ==== Acceptance Criteria 
 
 A risk can be classified based on its likelihood and potential impact. 
 
-This guideline will use the following criterias:
+This guideline will use the following criteria:
 
 - The risk for a moderate or higher impact of a local attack is not acceptable, if the access restrictions do not prevent the local access to potentially malicious actors with the capability to perform low complexity attacks.
 - The risk for a high or higher impact of a local attack is not acceptable, if the access restrictions do not prevent local access to a known but potentially malicious group of actors with enhanced attacker potential with the capability to perform high complexity attacks.
@@ -452,7 +455,7 @@ This guideline will use the following criterias:
 - The risk for a moderate or higher impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a laymen.
 - The risk for a high or very high impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a instructed tradesmen but not a skilled expert.
 
-The acceptance of a risk can also be evaluated by using a scoring scheme and a risk matrix, as shown in <<Environmental_Scoring, Annex 4>>. This approach is highly experimental and will not be directly used in this guideline.
+The acceptance of a risk can also be evaluated by using a scoring scheme and a risk matrix, as shown in <<RISK_SCORING, Annex 4>>. This approach is highly experimental and will not be directly used in this guideline.
 
 
 
@@ -460,4 +463,4 @@ The acceptance of a risk can also be evaluated by using a scoring scheme and a r
 
 Risk handling requires experience and is dependent on the product and the persons involved as such it not really feasible to describe risk handling in a way that detailed enough to be helpful but generic enough to be applicable to all products. 
 
-This guideline will show practical risk handling with an example in <<ANNEX_EXAMPLE, Annex 3>> which can be used as a template for manufacturers without existing risk assessment. 
+This guideline will show a example for a potential risk handling approach in <<ANNEX_EXAMPLE, Annex 3>> which can be used as an initial guidance for manufacturers without existing risk assessment. 

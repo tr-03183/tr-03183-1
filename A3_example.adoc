@@ -26,7 +26,7 @@ Key Features:
 
 - Quick Setup: *No complicated* installation - just plug it in, *configure* with the *web interface*, connect to your *home Wi-Fi* and start streaming in minutes.
 
-- 
+- Expandable Local Storage: *Insert* an *SD-Card* with up to 256GB and *save footage locally*, ensuring your videos are safe even if the network goes down.
 
 - Everyday Monitoring: Perfect for *non-security applications* like checking in on a workspace, monitoring a hobby room, or staying in touch with loved ones remotely.
 
@@ -43,25 +43,247 @@ image::images/Example_SNC-X5.jpg[align="center"]
 
 === Risk context
 
-Following this product description, the following risk context can be derived:
+For simplicity this example will derive a risk context from the product description above. 
 
-The camera is intended to
+The risk context is a summary of the intended purpose, foreseeable user and environment of the product, as well as its main functions and interfaces. Implementation and design documents are normally a better source for this information than a marketing description.
+
+The camera is intended to perform the following functions:
 
 - capture video and audio data,
-- store that data on the local storage of the camera,
+- store that data on a storage card locally inserted into the camera,
 - stream that data over a home network to a user device using a web interface or streaming protocol,
 - be configured and managed via a web interface,
-- be used by consumers,
-- be operated in a home network via Wi-Fi,
-- be set up indoor in a restricted home environment and
-- not used for security applications.
 
-The camera is a standalone device without need for a backend service or companion app. The camera is not intended to be used in a professional or industrial environment, nor in a public space. The camera is not intended to be used for surveillance or security purposes.
+The camera is intended to be operated
+
+- by unskilled consumers,
+- in a home network via WLAN and
+- indoor in a restricted home environment
+
+The camera is not intended
+
+- for security applications,
+- for professional or industrial environments,
+- for public spaces.
+
+The camera is a standalone device without need for a backend service or companion app.
+
+The Camera possesses the following interfaces:
+
+* Local card slot
+* Wireless network (Wi-Fi)
+**  Web interface (HTTP/HTTPS)
+**  Streaming protocol (SRTP/RTP)
+* Power supply (DC jack - no data transmission)
+
+The communicative relationships of the camera as shown in <<img_example_network, Figure 2>> are expected.
+
+.Network Architecture SNC X5
+[#img_example_network,caption='{figure-caption} {counter:figure-number}: ', .center]
+image::images/Example_SNC-X5_Architecture.drawio.png[]
+
+The camera is not intended to access the internet but is connected to a home network which presumably has internet access via a gateway. The home network is not dedicated to the camera and is shared with other devices.
+
+The home network is expected to be protected by a home router with basic security features like WPA2/WPA3 authentication.
+
+=== Asset identification (Initial)
 
 
 
+From the risk context some initial assets and asset categories can be derived. This is important to assess what has to be protected.
 
 
-=== Asset identification
+Based on the further development of necessary security features there will be additional assets which can not directly derived from the pure functionality alone.
+
+Data Assets
+
+- Video and audio data (PII.Generic)
+- Connection data (PII.TechnicalNecessary)
+- General Configuration data (Other.Configuration)
+
+Security Assets
+
+- WPA-Key for WLAN access (Security.Secrets.NetworkCredentials)
+- WLAN configuration besides WPA-Key (Security.PrivateConfiguration.Confidentiality)
+
+Functional Assets
+
+- Video and audio capturing function (Functions.Essential)
+- Web-Interface Configuration (Functions.NonEssential)
+- Web-Interface Streaming (Functions.Essential)
+- Streaming Protocol (Functions.Essential)
 
 === Threat modelling
+
+As the assets are not all handled the same way not all threats/attack scenarios apply to all kinds of assets. 
+
+To understand this a data flow diagram can be used including the data assets generated, stored and communicated by the PwDE. Especially important is the communication across (trust) boundaries between environments, this normally includes communication over interfaces of the PwDE with other systems, programs or users not part of the PwDE. 
+
+Functional assets are in the same way affected depending on the environment they are used in, e.g. a function only used internally is not directly affected by threats affecting network communication.
+
+Communication not involving data assets can be ignored, in this case the power supply interface is not relevant as it does not involve data communication.
+
+To the identified assets are stored and communicated as following this data flow diagram:
+
+.Data Flow Diagram SNC X5
+[#img_example_dfd,caption='{figure-caption} {counter:figure-number}: ', .center]
+image::images/Example_SNC-X5_DataFlow.drawio.png[]
+
+Following this the PwDE has three different communicative environments:
+
+- Internal (1): Everything stored and processed inside the camera
+- Local (2): The local SD-Card interface
+- Known network (3): The WLAN home network shared with other PwDEs of the user. 
+
+
+This results in the following asset - environment pairing
+
+Data Assets
+
+- Video and audio data (PII.Generic): Environment 1,2 & 3 
+- Connection data (PII.TechnicalNecessary): Environment 1 & 3
+- General Configuration data (Other.Configuration): Environment 1 & 3
+
+Security Assets
+
+- WPA-Key for WLAN access (Security.Secrets.NetworkCredentials): Environment 1 & 3
+- WLAN Configuration (Security.PrivateConfiguration): Environment 1
+
+Functional Assets
+
+- Video and audio capturing function (Functions.Essential): Environment 1 & 3
+- Web-Interface Configuration (Functions.NonEssential): Environment 1 & 3
+- Web-Interface Streaming (Functions.Essential): Environment 1 & 3
+- Streaming Protocol (Functions.Essential): Environment 1 & 3
+
+The simple list of threats can be generated from all possible combinations of assets, applicable environments as well as these generic threats:
+
+For data assets
+
+- Loss of Confidentiality
+- Loss of Integrity
+- Loss of Availability
+
+For functional assets
+
+- Loss of Integrity (Corruption of functional assets)
+- Loss of Availability
+
+This is not done verbosely here. Just a few threat examples:
+
+- Loss of confidentiality of video and audio data based on local access to the SD-Card: PII.Generic.Local.Confidentiality
+
+- Loss of integrity of security configuration data via the web-interface: Security.PrivateConfiguration.KnownNetwork.Integrity 
+
+- Loss of availability of the video streaming function via the web-interface: Function.Essential.KnownNetwork.Availability 
+
+These threats might be invoked by any events and are not necessarily attacker based. There are generally three types of events:
+
+- Intentional attacks by malicious actors (Attack)
+- Unintentional human errors (Misconfiguration)
+- Natural or technical failures (Failure)
+
+If necessary these events can be added to the threat description, e.g. PII.Generic.Local.Confidentiality.Attack.
+
+
+=== Risk Evaluation
+
+
+Based on the identified assets and their environments the risks can be evaluated in regards to their impact and likelihood.
+
+Impact is based on the (C/I/A) values of the corresponding asset categories as described in <<IMPACT_CRITERIA>>.
+
+Data Assets
+
+- Video and audio data (PII.Generic): (3/2/3)
+- Connection data (PII.TechnicalNecessary): (2/1/1)
+- General Configuration data (Other.Configuration): (1/3/1)
+
+Security Assets
+
+- WPA-Key for WLAN access (Security.Secrets.NetworkCredentials): (4/3/3) Note: Integrity and availability is 3 because both will impact the availability of essential functions (A:3).
+- WLAN Configuration (Security.PrivateConfiguration.Confidentiality): (3/3/3) Confidentiality and Integrity is 3 because both will impact the confidentiality of PII.Generic (C:3).
+
+Functional Assets
+
+- Video and audio capturing function (Functions.Essential): (-/-/3)
+- Web-Interface Configuration (Functions.NonEssential): (-/-/1)
+- Web-Interface Streaming (Functions.Essential): (-/-/3)
+- Streaming Protocol (Functions.Essential): (-/-/3)
+
+
+The likelihood of a threat is based on the environment the asset is handled in.
+
+For assets handled in the internal environment (1) the following parameters apply:
+ 
+ - Access Restriction: Restricted
+ - Interface Restriction: Physical
+ - User Capability: Layman 
+
+For assets handled in the local environment (2) the following parameters apply:
+ 
+ - Access Restriction: Restricted
+ - Interface Restriction: Local
+ - User Capability: Layman 
+
+
+For assets handled in the known network environment (3) the following parameters apply:
+ 
+ - Access Restriction: Restricted
+ - Interface Restriction: Known Network
+ - User Capability: Layman
+
+
+=== Risk Acceptance
+
+Based on the impact and likelihood the risks can be evaluated in regards to their acceptance following the acceptance criteria in <<ACCEPTANCE_CRITERIA>>.
+
+In the given example has generally assets with a moderate impact at best with an outliner of the WPA-Key with a high impact on confidentiality.
+
+Local Threats to data assets with moderate impact can be accepted, as they are mitigated by the local access restriction. There are no threats with high or very high impact in the local environment.
+
+Network Threats to data assets with moderate impact might be accepted, as they are mitigated by the closed network behind a gateway. As the network is not dedicated and might contain other potentially compromised devices, this is not advisable. As assets with a high impact are exchanged via the network, these threats are definitely not acceptable as an attacker might be motivated and capable enough to compromise the network.
+
+Threats on misconfiguration can also not be accepted as the user is a layman and might easily misconfigure the device resulting in an adverse affect.
+
+The results and rationale of risk acceptance are documented after performing the risk evaluation for all identified threats.
+
+=== Mitigation of Risks
+
+Unaccepted risks have to be mitigated by appropriate controls. The manufacturer decides
+to protect the confidentiality and integrity of the PwDEs assets against network threats.
+
+This includes for example the following controls:
+- Use of encrypted protocols für the web interface and streaming protocol following the generally acknowledged state of the art (e.g. HTTPS, DTLS-SRTP)
+- Authentication for access to the web and streaming interface following the generally acknowledged state of the art (e.g. strong passwords, no default passwords)
+- Additional protection of the WPA-Key against information disclosure by not showing it in the web interface.
+
+Risks mitigated by these controls have to be re-evaluated in the updated risk assessment.
+
+=== Updating the Risk Assessment
+
+Following the implementation of the controls the risk assessment has to be updated to reflect the changed situation. This includes an update of the assets as the implementation of authentication and encryption made additional security asset necessary.
+
+The encryption of the web and streaming interface is based on public and private keys provided by the manufacturer.
+
+Based on the confidentiality impact of the WPA-Keys this will result in the following additional assets:
+- HTTPS-Private Key (Security.Secrets.Confidentiality): Environment 1: (4/4/3)
+- HTTPS-Public Key (Security.PublicConfiguration): Environment 1 & 3: (1/4/3)
+
+Based on the confidentiality impact of the video and audio data this will result in the following additional assets:
+- SRTP-Private Key (Security.Secrets.Confidentiality): Environment 1: (3/3/3)
+- SRTP-Public Key (Security.PublicConfiguration): Environment 1 & 3: (1/3/3)
+
+Based on the integrity impact of the con
+
+
+
+
+
+
+
+
+
+
+
+
