@@ -141,7 +141,6 @@ Based on the context of the PwDE it is possible to identify and analyse potentia
 include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.1.1,level=3]
 
 [#RH_RA_1_1_2]
-
 include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.1.2,level=3]
 
 include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.2,level=2]
@@ -304,23 +303,13 @@ The impact of security assets is equal to impact the assets they protect, this w
 |Rationale      
 
 
-| Security.Secrets.Integrity              
-| I'               
-| I'        
-| A'            
-| Secrets (api-keys, passwords or other) used for ensuring integrity of many security mechanisms and their impact is in direct relation to the protected assets. This also applies to availability as without secrets functionalities or access to assets can not be performed
 
-| Security.Secrets.Confidentiality             
-| C'               
-| C'        
+| Security.Secrets             
+| C' / I'               
+| C' / I'   
 | A'            
-| Secrets (api-keys, passwords or other) used for ensuring confidentiality of many security mechanisms and their impact is in direct relation to the protected assets. This also applies to availability as without secrets functionalities or access to assets can not be performed
+| Secrets (api-keys, passwords or other) used for ensuring confidentiality or integrity of a protected asset. The confidentiality and integrity impact of a secret is equal to the impact on either the confidentiality or integrity of the protected asset depending on the security mechanism. This also applies to availability as without secrets functionalities or access to assets can not be performed.
 
-| Security.PrivateConfiguration.Integrity 
-| I'               
-| I'         
-| A'            
-| Security relevant configurations used to ensure confidentiality and integrity and their impact is in direct relation to the protected assets. This also applies to availability as the security mechanisms might exhibit unwanted behaviour without configuration.                  
 
 | Security.Secrets.NetworkCredentials              
 | 3/4               
@@ -328,24 +317,23 @@ The impact of security assets is equal to impact the assets they protect, this w
 | A'            
 | Secrets (api-keys, passwords or other) used by the PwDE for authentication to networks or network resources. Generally the impact for loss of confidentiality is equal to the impact of an unauthorised access to the affected network or network resource using the disclosed secret. For secrets affecting the authentication to a complete network the impact 4 is assumed and for single network resources the impact 3 is taken as baseline, which can be changed based on the specific use case.
 
-| Security.PrivateConfiguration.Confidentiality  
-| C'               
-| C'          
-| A'            
-| Security relevant configurations are used to ensure confidentiality and integrity and their impact is in direct relation to the protected assets. This also applies to availability as the security mechanisms might exhibit unwanted behaviour without configuration.                  
-
-
 | Security.PublicConfiguration  
 | 1               
-| I'         
+| I' / C'         
 | A'            
-| Security relevant configuration, whose loss of confidentiality has no impact on the protected assets still needs to be protected in regard to integrity and availability. This includes e.g. server certificates or cypher suites for cryptographic negotiation.
+| Security relevant configuration, whose loss of confidentiality has no impact on the protected assets still needs to be protected in regard to integrity and availability depending on the confidentiality or integrity of the protected asset. This includes e.g. server certificates or cypher suites for cryptographic negotiation.
 
 | Security.Logs                 
 | C'               
 | I'         
 | 2            
 | Security relevant logs contain information which might disclose security relevant data in case of an incident or might be manipulated to hide an incident. A short term loss of availability is of minor concern. If the long term loss of availability of security relevant log data is a major concern, an amplifier can be used.
+
+| Security.Mechanism                 
+| -               
+| I' / C'         
+| A'            
+| Security relevant functions which needs to be protected in regard to integrity and availability depending on the confidentiality/integrity and availability of the protected asset.
 |===
 
 ==== Likelihood Criteria 

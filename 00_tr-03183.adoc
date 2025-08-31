@@ -33,5 +33,3 @@ include::A2_bibliography.adoc[]
 include::A3_example.adoc[]
 
 include::A4_risk_scoring.adoc[]
-
-include::A5_documentation_checklist.adoc[]

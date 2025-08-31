@@ -18,6 +18,7 @@ function includeOSCAL(registry) {
       let catalog = readCatalog(doc, target);
       let content = [];
       controlToAsciiDoc(content, catalog, filterGroup, filterControl, level);
+      content.push("");
 
       reader.pushInclude(content, target, target, 1, attrs)
     })

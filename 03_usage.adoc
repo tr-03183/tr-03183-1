@@ -164,18 +164,39 @@ A "FAIL" does not necessarily mean the PwDE is not compliant with the CRA, as so
 This Guideline has to be used as a preparation for the CRA and to get involved with product security.
 
 
-=== Documentation 
+=== Test Report
 
 Pursuant to Article 31 CRA the manufacturer must draw up technical documentation before placing a PwDE on the market. This includes among others things:
 
-. A general description of the product with digital elements, including its intended purpose, versions of software affecting compliance with essential cybersecurity requirements, user information and instructions as set out in Annex II as well as photographs or illustrations showing external features, marking and internal layout in case of a hardware.
+* A general description of the product with digital elements, including its intended purpose, versions of software affecting compliance with essential cybersecurity requirements, user information and instructions as set out in Annex II as well as photographs or illustrations showing external features, marking and internal layout in case of a hardware.
+* A description of the design, development and production of the product with digital elements and vulnerability handling processes
+* Necessary information and specifications of the production and monitoring processes of the product with digital elements and the validation of those processes;
+* An assessment of the cybersecurity risks against which the product with digital elements is designed, developed, produced including how the essential cybersecurity requirements of Annex I Part I are applicable;
+* Reports of the tests carried out to verify the conformity of the product with digital elements and of the vulnerability handling processes with the applicable essential cybersecurity requirements as set out in Parts I and II of Annex I;
 
-. A description of the design, development and production of the product with digital elements and vulnerability handling processes
+Using this Technical Guideline a test report can be generated to document the assessment of the PwDE. The test report has to include at least the following information:
 
-. Necessary information and specifications of the production and monitoring processes of the product with digital elements and the validation of those processes;
+* Date of the assessment
+* Identification of the PwDE, including at least:
+** Name and model of the PwDE
+** Description of the PwDE and intended purpose 
+** Version of hardware and software
+** Software bill of materials (SBOM) where applicable
+** For hardware PwDE: Photographs or illustrations showing external features, marking and internal layout as well as hardware components with digital elements
 
-. An assessment of the cybersecurity risks against which the product with digital elements is designed, developed, produced including how the essential cybersecurity requirements of Annex I Part I are applicable;
 
-. Reports of the tests carried out to verify the conformity of the product with digital elements and of the vulnerability handling processes with the applicable essential cybersecurity requirements as set out in Parts I and II of Annex I;
+* Risk assessment
+** Identified assets and threats
+** Evaluated risks
+** Accepted risks
 
- <<ASSESSMENT_FORM, Annex 5>> contains a checklist for the technical documentation as well as all controls set out in this document and their corresponding essential cybersecurity requirements.
+* Design Documentation
+** Architecture of the PwDE, including hardware and software components with digital elements as well as network and physical interfaces
+** Selected controls including mitigated risk and corresponding essential cybersecurity requirements
+** Description of implementation of selected controls
+** Verification processes for the selected controls
+
+* Description of vulnerability handling activities (See <<VULNERABILITY_HANDLING>>)
+
+* User Documentation (See <<USER_DOCUMENTATION>>)
+
