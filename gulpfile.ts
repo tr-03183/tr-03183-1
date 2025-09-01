@@ -10,19 +10,34 @@ import * as asciidoctor from '@asciidoctor/gulp-asciidoctor';
 import * as asciidoctorExt from '@asciidoctor/core';
 import * as exec from 'gulp-exec';
 import * as catalogue_metadata from "./controls/catalog-metadata.json";
-import * as backmatter from "./controls/templates/back-matter.json";
+import * as backmatter from "./controls/catalog-backmatter.json";
 import * as includeOSCAL from "./.asciidoctor/lib/include-oscal.js";
 
 import * as ejs from "ejs";
-import { Console } from "console";
+import { Console, group } from "console";
 
 let controlsDir = "controls/";
 let xlsxDir = controlsDir + "xlsx/";
 let oscalDir = controlsDir + "oscal/";
 let xlsx = xlsxDir + "*.xlsx";
 let buildDir = "./build/";
-let start_page = "./00_tr-03183.adoc";
-let projectName = "TR-03183-1";
+
+let documents = [
+    {
+        start: "./00_tr-03183.adoc",
+        document: "TR-03183-1",
+        output: ["pdf", "docx"]
+
+
+    },
+    {
+        start: "./00_tr-03183_Intro.adoc",
+        document: "TR-03183-1_Intro",
+        output: ["pdf", "docx"]
+
+
+    }
+]
 let xlsx_headers = [
     "ID",
     "Title",
@@ -44,8 +59,7 @@ let xlsx_headers = [
     "Documentation",
     "Related",
     "Enhancements",
-    "Dependencies",
-    "UUID"
+    "Dependencies"
 ]
 
 
@@ -139,9 +153,17 @@ task("generate-controls", (cb: Function) => {
                     throw new Error(err);
                 }
 
+                let oscal: any = JSON.parse(str);
+
+                let warnings: Array<string> = validateIDs(oscal);
+
+                warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
+
+
+
                 oscalFile = new Vinyl({
                     path: catalogue_metadata.id + ".json",
-                    contents: Buffer.from(encoder.encode(JSON.stringify(JSON.parse(str),null,2)))
+                    contents: Buffer.from(encoder.encode(JSON.stringify(oscal, null, 2)))
                 });
 
             });
@@ -163,49 +185,42 @@ task("zip-controls", (cb: Function) => {
     return xlsxStream.pipe(oscalStream).pipe(zip('controls.zip')).pipe(dest(buildDir));
 })
 
-task("generate-docx", (cb: Function) => {
+task("generate-documents", (cb: Function) => {
 
-    let srcStream: NodeJS.ReadWriteStream = src(start_page, { encoding: false });
-    var options = {
-        continueOnError: false, // default = false, true means don't emit error event
-        pipeStdout: false, // default = false, true means stdout is written to file.contents
-    };
-    var reportOptions = {
-        err: true, // default = true, false means don't write err
-        stderr: true, // default = true, false means don't write stderr
-        stdout: true // default = true, false means don't write stdout
-    };
+    let outStream: NodeJS.ReadWriteStream;
 
-    var registry = asciidoctorExt.default().Extensions.create();
-    includeOSCAL.register(registry)
+    documents.forEach(document => {
 
-    //console.error('pandoc -f docbook -t docx -o ' + buildDir + start_page + ".docx");
-    return srcStream.pipe(asciidoctor({ backend: "docbook5", extension_registry: registry })).pipe(dest(buildDir)).pipe(exec(file => `pandoc -f docbook -t docx -o ${buildDir}/${projectName}_${new Date().toISOString().substring(0, 10)}.docx ${file.path}`, options));
 
-    // return srcStream.pipe(asciidoctor({ backend: "docbook5" })).pipe(dest(buildDir)) ;
+        var options = {
+            continueOnError: false, // default = false, true means don't emit error event
+            pipeStdout: false, // default = false, true means stdout is written to file.contents
+        };
+        var reportOptions = {
+            err: true, // default = true, false means don't write err
+            stderr: true, // default = true, false means don't write stderr
+            stdout: true // default = true, false means don't write stdout
+        };
 
-})
+        
+        
+        document.output.forEach(output => {
 
-task("generate-pdf", (cb: Function) => {
+            let srcStream: NodeJS.ReadWriteStream = src(document.start, { encoding: false });
+            var registry = asciidoctorExt.default().Extensions.create();
+            includeOSCAL.register(registry)
 
-    let srcStream: NodeJS.ReadWriteStream = src(start_page, { encoding: false });
-    var options = {
-        continueOnError: false, // default = false, true means don't emit error event
-        pipeStdout: false, // default = false, true means stdout is written to file.contents
-    };
-    var reportOptions = {
-        err: true, // default = true, false means don't write err
-        stderr: true, // default = true, false means don't write stderr
-        stdout: true // default = true, false means don't write stdout
-    };
+            let docbook: NodeJS.ReadWriteStream = srcStream.pipe(asciidoctor({ backend: "docbook5", extension_registry: registry })).pipe(dest(buildDir))
+            let command: string = `pandoc --data-dir ./pando -f docbook -t ${output} -o "${buildDir + document.document}.${output}"`
+            console.info(command);
 
-    var registry = asciidoctorExt.default().Extensions.create();
-    includeOSCAL.register(registry)
+            outStream = docbook.pipe(exec(file => `${command} ${file.path}`, options));
 
-    console.info('pandoc -f docbook -t pdf -o ' + buildDir + start_page + ".pdf");
-    let retValue = srcStream.pipe(asciidoctor({ backend: "docbook5", extension_registry: registry })).pipe(dest(buildDir)).pipe(exec(file => `pandoc -f docbook -t pdf  -o ${buildDir}${start_page}.pdf ${file.path}`, options));
+        });
 
-    return retValue;
+    });
+
+    return outStream;
 
     // return srcStream.pipe(asciidoctor({ backend: "docbook5" })).pipe(dest(buildDir)) ;
 
@@ -308,6 +323,32 @@ function formatSheet(worksheet: Xlsx.WorkSheet) {
 
 }
 
+function validateIDs(oscal: any): Array<string> {
+
+    let results: Array<string> = [];
+
+    let controlSet = new Set<string>();
+    let groupSet = new Set<string>();
+
+    oscal.catalog.groups.forEach(group => {
+        if (groupSet.has(group.id)) {
+            results.push(`Duplicate group ID found: ${group.id}`);
+        } else {
+            groupSet.add(group.id)
+        }
+        group.controls.forEach(control => {
+            if (controlSet.has(control.id)) {
+                results.push(`Duplicate control ID found: ${control.id}`);
+            } else {
+                controlSet.add(control.id)
+            }
 
 
-task("default", series(task("clean"), task("generate-controls"), task("zip-controls"), task("generate-docx"), task("generate-pdf")));
+        })
+    });
+
+
+    return results;
+}
+
+task("default", series(task("clean"), task("generate-controls"), task("zip-controls"), task("generate-documents")));

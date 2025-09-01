@@ -18,16 +18,18 @@
             "id": "IAC.1.1",
             "class": "Control",
             "title": "Identification and authentication control",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The PwDE MUST implement Identification and authentication controls to protect to the PwDE from unauthorized access, suitable for the intended purpose and foreseeable use."
               },
@@ -42,16 +44,18 @@
             "id": "IAC.2.1",
             "class": "Mechanism",
             "title": "Authentication mechanism for human users",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The identification and authentication controls of the PwDE MUST include a authentication mechanism to control access on all interfaces intended for machine access."
               },
@@ -66,16 +70,18 @@
             "id": "IAC.2.2",
             "class": "Mechanism",
             "title": "Authentication mechanism for machine users",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The identification and authentication controls of the PwDE MUST include a authentication mechanism to control access on all interfaces intended for human user access."
               },
@@ -115,11 +121,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -130,6 +139,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The authentication mechanism MUST require a successful authentication before allowing access to security data via a network interface in the initialized state."
               },
@@ -169,11 +179,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -184,6 +197,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The authentication mechanism MUST require a successful authentication before allowing access to security data via a local interface in the initialized state."
               },
@@ -223,11 +237,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -238,6 +255,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The authentication mechanism MUST require a successful authentication before allowing access to data via a network interface by default."
               },
@@ -277,11 +295,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -292,6 +313,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The authentication mechanism MUST require a successful authentication before allowing access to data via a local interface by default."
               },
@@ -316,11 +338,14 @@
                 "name": "marking",
                 "class": "asset",
                 "value": "I(3)"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -331,6 +356,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "If the PwDE is intended to be used by multiple users, the authentication mechanism of the PwDE MUST provide the capability to uniquely identify and authenticate all human users."
               },
@@ -370,11 +396,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -385,6 +414,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The authentication mechanism of the PwDE MUST provide the capability to employ multifactor authentication for all human users."
               },
@@ -424,11 +454,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -439,6 +472,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "If multifactor authentication is enable the PwDE MUST prevent a downgrade to one factor authentication."
               },
@@ -478,11 +512,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -493,6 +530,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "If multifactor authentication PwDE MUST require different kind of factors based on knowledge, ownership or identity."
               },
@@ -532,11 +570,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -547,6 +588,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The Identification and authentication controls of PwDE MUST include an account management mechanism capable of modifying user accounts and credentials."
               },
@@ -586,11 +628,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -601,6 +646,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The authentication mechanism PwDE MUST be able to prevent brute force or dictionary attacks."
               },
@@ -640,11 +686,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -655,6 +704,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The authentication mechanism of the PwDE MUST use cryptography according to the generally acknowledged state of the art ."
               },
@@ -694,11 +744,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -709,6 +762,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The authentication mechanism of the PwDE MUST be able to limit unsuccessful authentication attempts."
               },
@@ -748,11 +802,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I Part I (2) point (d)"
               }
             ],
             "parts": [
@@ -763,6 +820,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The authentication mechanism of the PwDE MUST provide a function to notify an authorized user about unsuccessful logging attempts."
               },
@@ -784,16 +842,18 @@
             "id": "DC_TRANSIT.1.1",
             "class": "Control",
             "title": "Protect Confidentiality",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (e)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(e)",
+                "text": "CRA Annex I Part I (2) point (e)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The PwDE MUST protect the confidentiality of data at rest and in transit with confidetiality control, suitable for the intended purpose and foresseable use."
               }
@@ -828,11 +888,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (e)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(e)",
+                "text": "CRA Annex I Part I (2) point (e)"
               }
             ],
             "parts": [
@@ -843,6 +906,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The PwDE MUST provide confidentiality mechanism to protect the confidentiality of data in transit."
               }
@@ -877,16 +941,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Laymen"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I Part I (2) point (b)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (b)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (e)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(e)",
+                "text": "CRA Annex I (2) point (e)"
               }
             ],
             "parts": [
@@ -897,6 +965,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The PwDE MUST always use the  confidentiality mechanism to protect data in transit."
               },
@@ -936,11 +1005,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (e)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(e)",
+                "text": "CRA Annex I Part I (2) point (e)"
               }
             ],
             "parts": [
@@ -951,6 +1023,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The confidentiality mechanism of the PwDE MUST use generally acknowledged state of the art cryptography to protect data in transit."
               }
@@ -985,11 +1058,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (e)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(e)",
+                "text": "CRA Annex I Part I (2) point (e)"
               }
             ],
             "parts": [
@@ -1000,6 +1076,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The confidentiality mechanism of the PwDE MUST use known and trustworthy cryptrographic implementations to deliver network and security functionalities which are actively maintained, if such a implementation is available for the corresponding use case."
               },
@@ -1034,11 +1111,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I  (2) point (e)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20%20(2)%20point%20(e)",
+                "text": "CRA Annex I Part I  (2) point (e)"
               }
             ],
             "parts": [
@@ -1049,6 +1129,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The confidetiality controls of the PwDE MUST  implement a mechanism to protect the confidentiality of data at rest processed by the PwDE, suitable for the corresponding use case."
               },
@@ -1083,16 +1164,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Laymen"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (e)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(e)",
+                "text": "CRA Annex I (2) point (e)"
               }
             ],
             "parts": [
@@ -1103,6 +1188,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The PwDE MUST by default use the confidentiality mechanism to protect the confidentiality of data at rest, suitable for the corresponding use case."
               }
@@ -1142,11 +1228,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (e)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(e)",
+                "text": "CRA Annex I Part I (2) point (e)"
               }
             ],
             "parts": [
@@ -1157,6 +1246,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The confidetiality mechanism of the PwDE MUST implement a mechanism to protect the confidentiality of data at rest against physical attacks bypassing the authentication mechanism."
               },
@@ -1201,11 +1291,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (e)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(e)",
+                "text": "CRA Annex I Part I (2) point (e)"
               }
             ],
             "parts": [
@@ -1216,6 +1309,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The confidentiality mechanism of the PwDE MUST use generally acknowledged state of the art cryptography to protect the confidentiality of data at rest."
               }
@@ -1225,21 +1319,24 @@
             "id": "DC_DM.1.1",
             "class": "Control",
             "title": "Data Minimisation",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (e)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(e)",
+                "text": "CRA Annex I (2) point (e)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (g)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(g)",
+                "text": "CRA Annex I (2) point (g)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The confidentiality controls of the PwDE MUST reduce the impact of a loss of confidentiality by ensuring that only data is processed, which is adequate, relevant and limited to what is necessary to fulfil its intended purpose and reasonably foreseeable use."
               },
@@ -1279,16 +1376,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(e)",
+                "text": "CRA Annex I (2) point (e)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (e)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (m)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(m)",
+                "text": "CRA Annex I (2) point (m)"
               }
             ],
             "parts": [
@@ -1299,6 +1400,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The confidentiality controls of the PwDE MUST include a data destruction mechanism which can be used to render all confidential data on the PwDE unreadable or otherwise indefinitely protected from unauthorised access."
               },
@@ -1348,6 +1450,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The data destruction mechanism of the PwDE MUST enable the user to easily delete all confidential data on the PwDE."
               },
@@ -1369,21 +1472,24 @@
             "id": "EC.1.1",
             "class": "Control",
             "title": "Event detection",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The PwDE MUST implement event detection controls capable of detecting security relevant events and enabling a timely response, suitable for the corresponding intended purpose and foreseeable use."
               }
@@ -1423,16 +1529,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -1443,6 +1553,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product event detection controls of the PwDE MUST include a logging mechanism capable to record security relevant events."
               }
@@ -1482,16 +1593,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -1502,6 +1617,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST record security relevant events in such a way that the time, type and effect of the event can be analysed."
               },
@@ -1536,16 +1652,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -1556,6 +1676,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST not contain more data than necessary to analyse a security relevant event by default."
               },
@@ -1600,16 +1721,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -1620,6 +1745,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST support a sufficient retention time of recorded data to facilitate a retrospective analysis."
               },
@@ -1664,16 +1790,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -1684,6 +1814,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST ensure that recorded data is only available to authorised users."
               },
@@ -1718,16 +1849,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -1738,6 +1873,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST not negatively affect the availability of the PwDE in case of an error."
               },
@@ -1777,16 +1913,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -1797,6 +1937,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST be able to record failed authentication attempts including the time of the attempt, the accessed ressource and the result of the logging attempt."
               }
@@ -1831,16 +1972,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -1851,6 +1996,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST be able to record all authentication attempts including the time of the attempt, the accessed ressource and the result of the logging attempt."
               }
@@ -1885,16 +2031,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -1905,6 +2055,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST record failed authentication attempts by default"
               }
@@ -1939,16 +2090,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -1959,6 +2114,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST record all authentication attempts by default"
               }
@@ -2008,16 +2164,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -2028,6 +2188,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST be able to record  network events to detect possible security anomalies in \r\r\nthe network communication including time, source/target and type of relevant network events."
               }
@@ -2077,16 +2238,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I Part I (2) point (k)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (k)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -2097,6 +2262,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST record network events to detect possible security anomalies by default."
               }
@@ -2126,11 +2292,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (l)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(l)",
+                "text": "CRA Annex I Part I (2) point (l)"
               }
             ],
             "parts": [
@@ -2141,6 +2310,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The logging mechanism of the PwDE MUST provide the option to opt-out from recording security relevant data."
               }
@@ -2157,16 +2327,18 @@
             "id": "PA_GEN.1.1",
             "class": "Control",
             "title": "Product availability",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (h)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(h)",
+                "text": "CRA Annex I Part I (2) point (h)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The PwDE MUST protect the availability of essential and basic function according according to product availability controls, suitable for the corresponding intended purpose and foreseeable use."
               }
@@ -2196,16 +2368,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (h)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(h)",
+                "text": "CRA Annex I Part I (2) point (h)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product availability controls of the PwDE MUST include a availability recovery mechanism able to restore secure operations after a temporay interruption."
               }
@@ -2245,16 +2421,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (h)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(h)",
+                "text": "CRA Annex I Part I (2) point (h)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The availability recovery mechanism of the PwDE MUST be able to restore secure operations automatically after a temporary loss of network or network ressources."
               }
@@ -2284,16 +2464,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (h)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(h)",
+                "text": "CRA Annex I Part I (2) point (h)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The availability recovery mechanism of the PwDE MUST be able to restore secure operations after a temporay loss of power."
               }
@@ -2323,16 +2507,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (h)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(h)",
+                "text": "CRA Annex I Part I (2) point (h)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The availability recovery mechanism of the PwDE MUST be able to restore secure operations automatically after a temporay loss of power."
               }
@@ -2362,16 +2550,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (h)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(h)",
+                "text": "CRA Annex I Part I (2) point (h)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product availability controls of the PwDE MUST include a availability protection mechanism able to protect secure operations during a temporay interruption."
               }
@@ -2411,16 +2603,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (h)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(h)",
+                "text": "CRA Annex I Part I (2) point (h)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The  availability protection mechanism of the PwDE MUST maintain the availability of local safety functions during a loss of network or network ressources."
               },
@@ -2465,16 +2661,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (h)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(h)",
+                "text": "CRA Annex I Part I (2) point (h)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The  availability protection mechanism of the PwDE MUST maintain local essential and basic functions during temporary loss of network or network ressources."
               },
@@ -2514,16 +2714,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (i)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(i)",
+                "text": "CRA Annex I Part I (2) point (i)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The PwDE MUST protect the the availability of networks or network ressources according according to network availability controls, suitable for the corresponding intended purpose and foreseeable use."
               }
@@ -2563,16 +2767,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (i)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(i)",
+                "text": "CRA Annex I Part I (2) point (i)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The network availability controls of the PwDE MUST include a network usage mechanism to handle network resources in an ordered manner during normal operation, with regard to the expected capabilites of the network or ressources."
               }
@@ -2612,16 +2820,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (i)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(i)",
+                "text": "CRA Annex I Part I (2) point (i)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The network usage mechanism of the PwDE MUST communicate in an orderly fashion and enables the other products to react to errors."
               },
@@ -2666,16 +2878,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (i)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(i)",
+                "text": "CRA Annex I Part I (2) point (i)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The network usage mechanism of the PwDE MUST take into account the capabilities of known network resources."
               },
@@ -2720,16 +2936,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (i)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(i)",
+                "text": "CRA Annex I Part I (2) point (i)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The network usage mechanism of the PwDE MUST prevent load spikes surpassing the capabilites of the expected network capabilites."
               },
@@ -2751,16 +2971,18 @@
             "id": "PI_INT.1.1",
             "class": "Control",
             "title": "Integrity Control",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (f)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(f)",
+                "text": "CRA Annex I Part I (2) point (f)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The PwDE MUST protect the integrity of the product with product integrity controls, suitable for the intended purpose and foresseable use."
               },
@@ -2810,16 +3032,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -2830,6 +3056,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product integrity controls of PwDE MUST include an update mechanism for all software components of the PwDE except components which can not be updated because of valid technical limitations or security reasons."
               },
@@ -2879,16 +3106,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -2899,6 +3130,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The update mechanism of the PwDE MUST provide the user with sufficient information if an update cannot be installed"
               },
@@ -2948,16 +3180,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -2968,6 +3204,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The update mechanism of the PwDE MUST restore potentially affected software after a failed update."
               },
@@ -3012,16 +3249,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -3032,6 +3273,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The update mechanism of the PwDE MUST protect the PwDE from updates from untrusted sources"
               },
@@ -3076,16 +3318,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -3096,6 +3342,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The update mechanism of the PwDE MUST deny the installation of updates from untrusted sources by default."
               }
@@ -3135,16 +3382,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -3155,6 +3406,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The update mechanism of the PwDE MUST protect the PwDE from updates from untrusted sources by ensuring that the update is from a trusted source and was not changed by a third party using cryptography according to the generally acknowledged state of the art."
               }
@@ -3194,16 +3446,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -3214,6 +3470,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The update mechanism of the PwDE MUST include an automatic update mechanism able to check for new updates automatically."
               }
@@ -3253,16 +3510,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -3273,6 +3534,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The automatic update mechanism of the PwDE MUST check for new updates in appropriate intervals."
               },
@@ -3322,16 +3584,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -3342,6 +3608,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The automatic update mechanism of the PwDE MUST notify the user if new updates are available."
               }
@@ -3381,16 +3648,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -3401,6 +3672,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The automatic update mechanism of the PwDE MUST be enabled by default."
               }
@@ -3440,16 +3712,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -3460,6 +3736,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The automatic update mechanism of the PwDE MUST provide an easy-to-use opt-out mechanism for the user to deactivate automatic update checks and installation."
               }
@@ -3499,16 +3776,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -3519,6 +3800,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The automatic update mechanism of the PwDE MUST install new updates automatically or provide an authorized user with an easy-to-use mechanism to install the new update."
               }
@@ -3548,16 +3830,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20II%20(2)",
+                "text": "CRA Annex I Part II (2)"
               }
             ],
             "parts": [
@@ -3568,6 +3854,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The automatic update mechanism of the PwDE MUST notify an authorized user that a new update will be installed and give the user the option and sufficient opportunity to postpone the update, before the new update is installed automatically."
               },
@@ -3612,11 +3899,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (f)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(f)",
+                "text": "CRA Annex I Part I (2) point (f)"
               }
             ],
             "parts": [
@@ -3627,6 +3917,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product integrity controls of the PwDE MUST include integrity verification mechanism be able to verify its own integrity, to prevent unauthorized tampering with security properties of the PwDE"
               },
@@ -3671,16 +3962,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
+              }
+            ],
+            "links": [
+              {
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I Part I (2) point (b)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (b)"
-              },
-              {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (c)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(c)",
+                "text": "CRA Annex I Part I (2) point (c)"
               }
             ],
             "parts": [
@@ -3691,6 +3986,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The integrity verification mechanism of the PwDE MUST be performed before product usage by default."
               },
@@ -3735,11 +4031,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (f)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(f)",
+                "text": "CRA Annex I Part I (2) point (f)"
               }
             ],
             "parts": [
@@ -3750,6 +4049,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "If integrity verification mechanism fails, the PwDE MUST notify the user."
               }
@@ -3789,11 +4089,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (f)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(f)",
+                "text": "CRA Annex I Part I (2) point (f)"
               }
             ],
             "parts": [
@@ -3804,6 +4107,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "If integrity verification mechanism fails, the PwDE MUST restrict functionality of the product to a minimum required to notify the user and restore the integrity of the PwDE by default."
               }
@@ -3843,11 +4147,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (f)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(f)",
+                "text": "CRA Annex I Part I (2) point (f)"
               }
             ],
             "parts": [
@@ -3858,6 +4165,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The integrity verification mechanism of the PwDE MUST use generally acknowledged state of the art cryptography."
               }
@@ -3897,11 +4205,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (f)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(f)",
+                "text": "CRA Annex I Part I (2) point (f)"
               }
             ],
             "parts": [
@@ -3912,6 +4223,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product integrity controls of the PwDE MUST include a integrity protection mechanism to protect it's own integrity during normal operation by handling security relevant system resources in an ordered manner to prevent unwanted system states or system modifications."
               },
@@ -3956,11 +4268,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (f)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(f)",
+                "text": "CRA Annex I Part I (2) point (f)"
               }
             ],
             "parts": [
@@ -3971,6 +4286,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product integrity controls of the PwDE MUST include a log integrity protection mechanism to protect the integrity of security logs."
               },
@@ -3982,7 +4298,7 @@
             ]
           },
           {
-            "id": "PI_VER.1.1",
+            "id": "PI_VAL.1.1",
             "class": "Mechanism",
             "title": "Input validation",
             "props": [
@@ -4015,11 +4331,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2) point (f)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)%20point%20(f)",
+                "text": "CRA Annex I Part I (2) point (f)"
               }
             ],
             "parts": [
@@ -4030,6 +4349,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product integrity controls of the PwDE MUST include a input validation mechanism able to recognise and handle potentially malicious input."
               },
@@ -4041,7 +4361,7 @@
             ]
           },
           {
-            "id": "PI_VER.1.2",
+            "id": "PI_VAL.1.2",
             "class": "Mechanism",
             "title": "Handle malicious input",
             "props": [
@@ -4084,6 +4404,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The input validation mechanism of the PwDE MUST either reject or sanatize potentially malicous input."
               }
@@ -4100,11 +4421,12 @@
             "id": "RH_RA.1.1.1",
             "class": "Activity",
             "title": "Asset Identification",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(1)",
+                "text": "CRA Annex I Part I (1)"
               }
             ],
             "parts": [
@@ -4114,19 +4436,20 @@
                 "prose": "To identify potential risks to a product is is necessary to identify the assets of the PwDE potentially affected by the realization of a risk. Assets are everything of the PwDE worth protecting.\r\n\r\nThis includes among others:\r\n\r\n- The PwDE, its components and its functions\r\n\r\n- Data assets collected, stored or otherwise processed by the PwDE\r\n\r\nThe list of asset should not include objects outside of the PwDE, as those can not be directly protected by the PwDE and will be unnecessary redundant, as everything outside of the PwDE which can be affected by the PwDE has a corresponding asset in the PwDE.\r\n\r\nTo keep the list of identified assets manageable it is advisable to group assets into categories based on the use case and general type of asset based on an asset catalogue. The list of assets in the impact criteria may be used as a base for the asset management."
               },
               {
-                "name": "input",
+                "name": "statement",
+                "class": "input",
                 "title": "Input",
-                "prose": "Functionality of the product with digital elements based on the intended purpose and reasonable foreseeable use\r\r\r\r\r\n\r\r\r\r\r\nRecommended: Catalogue of common assets and asset categories",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183"
+                "prose": "Functionality of the product with digital elements based on the intended purpose and reasonable foreseeable use\r\r\r\r\r\n\r\r\r\r\r\nRecommended: Catalogue of common assets and asset categories"
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST identify the assets collected, stored, processed, protected or otherwise influenced by the PwDE."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "(Categorized) List of Assets of the PwDE"
               }
@@ -4136,11 +4459,12 @@
             "id": "RH_RA.1.1.2",
             "class": "Activity",
             "title": "Threat Modelling",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(1)",
+                "text": "CRA Annex I Part I (1)"
               }
             ],
             "parts": [
@@ -4150,19 +4474,20 @@
                 "prose": "It is possible to identify the potential risks to the PwDE resulting from threats to the previously identified assets. \r\n\r\nThis includes all threats with potential adverse impact to the assets of the PwDE. This is independent of the likeliness or impact of an incident resulting from the threat as this will be considered when the to be identified risk are analysed and evaluated. \r\n\r\nGenerally threats are dependent on the intended purpose and reasonable foreseeable use of the PwDE without regards to a specific threat actor. It is generally advisable to use a structured approach for threat identification based on an existing threat catalogue.\r\n\r\nAs threats can affect different components of PwDE and there relations the threat identification can be supplemented by a data flow model for easier location of the affected components of the PwDE.\r\n\r\nIf components or RDPS of the PwDE are reused for other PwDEs, e.g. a companion app used for multiple IoT devices or a RDPS of the manufacturer used for multiple PwDE it is generally advisable to split threat modelling and the consequent risk assessment into components for easier reuse. \r\n\r\nThis way the risk handling for a common component can be done in one place and only has to be updated for each new related product if necessary."
               },
               {
-                "name": "input",
+                "name": "statement",
+                "class": "input",
                 "title": "Input",
-                "prose": "Intended purpose and reasonable foreseeable use\r\r\r\r\n\r\r\r\r\nProduct architecture\r\r\r\r\n\r\r\r\r\nList of assets\r\r\r\r\n\r\r\r\r\n(Optional: Threat catalogue)",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183"
+                "prose": "Intended purpose and reasonable foreseeable use\r\r\r\r\n\r\r\r\r\nProduct architecture\r\r\r\r\n\r\r\r\r\nList of assets\r\r\r\r\n\r\r\r\r\n(Optional: Threat catalogue)"
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST identify threats to the assets and the potentially affected components of the PwDE."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "List of identified risks consisting of threats to the assets and potentially affected components of the PwDE"
               }
@@ -4172,11 +4497,12 @@
             "id": "RH_RA.1.2",
             "class": "Activity",
             "title": "Risk Analysis",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(1)",
+                "text": "CRA Annex I Part I (1)"
               }
             ],
             "parts": [
@@ -4186,19 +4512,20 @@
                 "prose": "The Analysis of an identified risks is necessary for the evaluation of the risk and includes the magnitude of the loss or disruption caused byan incident (impact) and the likelihood of occurrence of the incident.The impact is primarily defined through the value of the affected assets as an incident with a negative influence on an important assethas a higher impact than a incident affecting assets of lower importance. The impact can be determined based on impact criteriafor the affected assets and additional amplifying factors, which can include the amount of affected assets and the duration of theadverse effect. Generally the value and consequently the potential impact on an assets is dependent on the usage of the product and theinterests of the involved stakeholders, as businesses might have other priorities as a consumer.\r\n\r\nThe likelihood of an incident is influenced by several factors, which can include\r\n\r\n- Attacker Motivation (Valuable assets raise the likelihood of an incident as there is a higher motivation for more qualified attackers)\r\n\r\n- Communicative capabilities and communicative relations of the PwDE ( Depending on the communicative capabilities and functionality    communication which can be accessed by external actors, the products    might be more likely to experience an incident)\r\n\r\n- Potential exposure of the PwDE through existing vulnerabilities\r\n\r\n- Potential exposure of the PwDE through the operational environment- Implemented or designed security controls\r\n\r\nGenerally, determining the likelihood of risks requires existing specific experience as well as applicable statistics and threat intelligence. To keep the estimation of likelihood comprehensible appropriate likelihood criteria have to be established.If the impact or likelihood of an identified risk can not be assessed, because it depends on additional parameters, e.g. attacker potential,duration of the incident, number of affected products, the identified risk should be split into multiple risks depending on the parameters.This will result in additional identified risks extending the list generated in REQ_RA 1.1.2.\r\n\r\n[NOTE]\r\n.Rationale on impact and likelihood\r\n====\r\nThe assessment of likelihood and impact can be performed using quantitative or qualitative methods or a mix of both. It is generally advisable to use sectorial appropriate methods for the risk analysis, fitting for the specific use case.\r\n\r\nGenerally, the analysis of risks is subjective and based on the experience of the person performing the risk analysis. Additionalinformation to qualify or quantify the impact or likelihood of a risk enhance the reliability of the risk analysis, but rise the complexityand effort required for the risk analysis. \r\n\r\nAs it's generally not possible to completely, precisely and objectively assess the likelihoodand impact of risks, the effort used for the risk analysis should be put into perspective to the effort of treating a potential risk.The result of the risk analysis is the decision, if a risk has to be treated - Yes or No. \r\n\r\nConsequently it might be more reliable and easierto handle a potential risk, instead of taking the effort to precisely assess the impact and likelihood.To support this statement and not give a false sense of numerical accuracy, this Technical does not use a quantitative approach. Instead a qualitative approach using parametrized risk scenarios will be used based on asset categories and operational environments.\r\n===="
               },
               {
-                "name": "input",
+                "name": "statement",
+                "class": "input",
                 "title": "Input",
-                "prose": "List of identified risks\r\r\r\r\r\n\r\r\r\r\r\nLikelihood of an incident based on Likelihood criteria\r\r\r\r\r\n\r\r\r\r\r\nImpact of a potential incident based on impact criteria",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183"
+                "prose": "List of identified risks\r\r\r\r\r\n\r\r\r\r\r\nLikelihood of an incident based on Likelihood criteria\r\r\r\r\r\n\r\r\r\r\r\nImpact of a potential incident based on impact criteria"
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST analyse the risks of the PwDE in regard to their\r\r\r\r\r\nlikelihood and potential impact."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "List of (analysed) risks including impact and likelihood"
               }
@@ -4208,33 +4535,35 @@
             "id": "RH_RA.1.3",
             "class": "Activity",
             "title": "Risk Evaluation",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(1)",
+                "text": "CRA Annex I Part I (1)"
               }
             ],
             "parts": [
               {
                 "name": "overview",
                 "title": "General",
-                "prose": "After the risk have been analysed, the manufacturer needs to evaluate if the analysed risks have to be treated or can be accepted. This activity relies on acceptance criteria containing rules for the acceptance of a risk. As with other decision criteria these can be general, sector, organisation or product specific.\r\r\n\r\r\n[NOTE]\r\r\n.Rationale on Acceptance\r\r\n====\r\r\nIt is generally possible to include additional parameters in the acceptance criteria and to define risk acceptance levels for different use cases. It might be useful to establish risk acceptance levels for separate usage scenarios, e.g. consumer, business, government to handle multiple scenarios with one set of identified risk and for easier communication of the intended use of the product.This approach is not used in this guideline in order to keep the risk assessment flexible and generally applicable. Conceptually there is no difference as every additional parameter used to evaluate the risk acceptance can be reduced to impact and likelihood.\r\r\n===="
-              },
-              {
-                "name": "input",
-                "title": "Input",
-                "prose": "List of analysed risks\r\r\r\r\r\n\r\r\r\r\r\nAcceptance criteria",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183"
+                "prose": "After the risk have been analysed, the manufacturer needs to evaluate if the analysed risks have to be treated or can be accepted. This activity relies on acceptance criteria containing rules for the acceptance of a risk. As with other decision criteria these can be general, sector, organisation or product specific.\r\n\r\n[NOTE]\r\n.Rationale on Acceptance\r\n====\r\nIt is generally possible to include additional parameters in the acceptance criteria and to define risk acceptance levels for different use cases. It might be useful to establish risk acceptance levels for separate usage scenarios, e.g. consumer, business, government to handle multiple scenarios with one set of identified risk and for easier communication of the intended use of the product.This approach is not used in this guideline in order to keep the risk assessment flexible and generally applicable. Conceptually there is no difference as every additional parameter used to evaluate the risk acceptance can be reduced to impact and likelihood.\r\n===="
               },
               {
                 "name": "statement",
+                "class": "input",
+                "title": "Input",
+                "prose": "List of analysed risks\r\r\r\r\r\n\r\r\r\r\r\nAcceptance criteria"
+              },
+              {
+                "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST evaluate whether the analysed risks of the PwDE can be accepted or not."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "List of (evaluated risk), which have to be treated or have been accepted"
               }
@@ -4244,16 +4573,18 @@
             "id": "RH_RT.1.1",
             "class": "Activity",
             "title": "Select appropriate controls",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(1)",
+                "text": "CRA Annex I Part I (1)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(2)",
+                "text": "CRA Annex I Part I (2)"
               }
             ],
             "parts": [
@@ -4263,19 +4594,20 @@
                 "prose": "The manufacturer has to meet the applicable requirements of Annex I Part I (2) on the basis of the cybersecurity risk assessment. This requires an initial selection of the corresponding requirements based on the risks to be treated. If a risk can not be effectively treated by the manufacturer on his one, risk sharing can be used.\r\r\r\r\r\n\r\r\r\r\r\nGenerally, the risk treatment can initially be performed independent of the essential cybersecurity requirements set out in Annex I Part I (2) as a product has to ensure an appropriate level of cybersecurity based on the risks according to Annex I Part I 1. Nevertheless the PwDE has to fulfil the applicable essential requirements to be compliant with the CRA.\r\r\r\r\r\n\r\r\r\r\r\nA specific way to select the appropriate controls used in this guideline will be discussed in <<Product_Controls>>"
               },
               {
-                "name": "input",
+                "name": "statement",
+                "class": "input",
                 "title": "Input",
-                "prose": "List of evaluated risk, which have to be treated\r\r\r\r\r\n\r\r\r\r\r\nEssential cybersecurity requirements of Annex I Part I",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183"
+                "prose": "List of evaluated risk, which have to be treated\r\r\r\r\r\n\r\r\r\r\r\nEssential cybersecurity requirements of Annex I Part I"
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST select applicable essential cybersecurity requirements of Annex I Part I and appropriate controls to treat the evaluated risks and to reduce them to an acceptable level and include the selected controls in the design of the product."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "List of selected controls and associated risks to be included in the design of the product"
               }
@@ -4285,11 +4617,12 @@
             "id": "RH_RT.1.2.1",
             "class": "Activity",
             "title": "Risk Sharing with Suppliers",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(1)",
+                "text": "CRA Annex I Part I (1)"
               }
             ],
             "parts": [
@@ -4299,19 +4632,20 @@
                 "prose": "If the manufacturer is not able to effectively lower the risk on his own he can use risk sharing to reduce the risk to a acceptable level. The term risk transfer can be used synonymously, but will be avoided as it is generally not possible to transfer a risk completely to a third-party as the manufacturer is still responsible for addressing the risks of the PwDE and has to exercise due diligence according to CRA Article 13 (5) when integrating components. \r\r\r\r\r\n\r\r\r\r\r\nGenerally there a several way to share risk with suppliers:\r\r\r\r\r\n\r\r\r\r\r\n- Sharing through compliance (with CRA): If the third-party component is subject to the CRA, the manufacturer can share risks if the intended purpose and foreseeable use as well as the associated handled risks of the component are sufficient for the integration in the PwDE. Other legislation with regard to cyber security, may also be suitable for risk sharing. \r\r\r\r\r\n\r\r\r\r\r\n- Sharing through contract: If no regulation ensures that the shared risk are handled by the other party, the manufacturer can enforce the appropriate handling of risks by establishing a contract with the third-party manufacturer of the component or provider of the RDPS to meet the requirements of the CRA. This approach can be combined with existing contractual frameworks like service level agreements, underpinning contracts or data processing agreements.\r\r\r\r\r\n\r\r\r\r\r\n\r\r\r\r\r\nFinancial risk sharing in the context of an insurance for cyber security related incident can also be additionally applied, but is generally not a valid approach to meet cyber security requirements.\r\r\r\r\r\n\r\r\r\r\r\nNote: The sharing of risks when integrating free open source software (FOSS) is uncommon, as these software projects often neither have the capacity, resources and legal obligations to meet the requirements of the CRA. If the manufacturer is not able to treat the risk in relation to a FOSS component appropriately, he may rely on a third party acting as an open-source software steward providing support for the component. This will benefit the development of FOSS and can be a way to make FOSS viable for commercial usage."
               },
               {
-                "name": "input",
+                "name": "statement",
+                "class": "input",
                 "title": "Input",
-                "prose": "List of selected risks to share",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183"
+                "prose": "List of selected risks to share"
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "If sharing risks with a third-party supplier, the manufacturer MUST exercise due diligence by ensuring that the manufacturer of the integrated component is legally obliged, contractually required or otherwise able and willing to treat the risk accordingly."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "List of shared risks including the actions taken by the manufacturer to exercise due diligence"
               }
@@ -4321,11 +4655,12 @@
             "id": "RH_RT.1.2.2",
             "class": "Activity",
             "title": "Risk Sharing with Users",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(1)",
+                "text": "CRA Annex I Part I (1)"
               }
             ],
             "parts": [
@@ -4335,19 +4670,20 @@
                 "prose": "Risks can also be shared with the user by providing sufficient guidance for setting up and maintaining the product. In this case the manufacturer has to take into account the capabilities of the user and the infrastructure of the user. This can only be done if the shared risk meets the foreseeable expectations of the user, as the user is neither legally nor contractually obliged to share the risk. A common expectation for the end consumer context is that the PwDE is secure by default and the secure configuration and operation of the PwDE needs minimal user interaction. For other cases assuming a professional integrator or administrator more risks might be transferred if within the expectation of the user. This also includes providing PwDEs for integration in other PwDEs\r\n\r\nIt is also be possible to extend risk sharing through several steps of the supply chain, e.g. if the product integrates a third-party software using a third party RDPS which has to be explicitly enabled and agreed upon by the user in the third-party software, the manufacturer of the third-party application is able to perform risk-sharing directly with the user independent of the integrating manufacturer. This way the integrating manufacturer has to exercise due diligence when integrating the third-party software, but the usage of the third-party RDPS is purely between the user and the provider of the third-party application."
               },
               {
-                "name": "input",
+                "name": "statement",
+                "class": "input",
                 "title": "Input",
-                "prose": "List of selected risks to share",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183"
+                "prose": "List of selected risks to share"
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "If sharing the risk with the user, the manufacturer MUST ensure that the shared risks are within the foreseeable expectations of the user and that sufficient guidance documenting the risks and the expected mitigation by the user according to <<USER_DOCUMENTATION>> is provided."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "List of shared risks including the actions taken by the manufacturer to document shared risks"
               }
@@ -4357,11 +4693,12 @@
             "id": "RH_RT.1.3",
             "class": "Activity",
             "title": "Implementation and Verification",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I Part I (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20Part%20I%20(1)",
+                "text": "CRA Annex I Part I (1)"
               }
             ],
             "parts": [
@@ -4371,19 +4708,20 @@
                 "prose": "The selected controls which were incorporated into the product design have to be implemented accordingly to be effective. This includes all measures necessary to perform the development and production according to the design of the product as well as the verification that the design\r\r\r\r\nis effective against the assessed risks and the implementation correct according to specification. The verification is part of the conformity assessment required for the CRA and depends on the used module  and the associated risk of the implemented control.\r\r\r\r\n\r\r\r\r\nThe verification of effectiveness should at least be done on a conceptual level supported by a development process showing that the manufacturer develops and produces the PwDE correctly following the design. Generally higher risks might require additional or in depth verification."
               },
               {
-                "name": "input",
+                "name": "statement",
+                "class": "input",
                 "title": "Input",
-                "prose": "List of selected controls and associated risks to be included in the design of the PwDE",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183"
+                "prose": "List of selected controls and associated risks to be included in the design of the PwDE"
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST implement the selected controls and verify their effectiveness and correctness, in accordance with the associated risk."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "List of implemented controls and performed verification"
               }
@@ -4393,11 +4731,12 @@
             "id": "RH_DOC.1",
             "class": "Activity",
             "title": "Documentation of the risk assessment ",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Article 13 (3) & (4)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Article%2013%20(3)%20&%20(4)",
+                "text": "CRA Article 13 (3) & (4)"
               }
             ],
             "parts": [
@@ -4407,19 +4746,20 @@
                 "prose": "Following Article 13 (3) and (4) the cybersecurity risk assessment shall be documented and included in the technical documentation required pursuant to Article 31 and Annex VII.\r\r\r\r\n\r\r\r\r\nBesides that, the documentation of the risk assessment is in the interest of the manufacturer as a well structured and comprehensive documentation can be reused as basis for an update of the risk assessment. The usage of tools or templates for the documentation of the risk assessment is advisable."
               },
               {
-                "name": "input",
+                "name": "statement",
+                "class": "input",
                 "title": "Input",
-                "prose": "Risk context\r\r\r\r\n\r\r\r\r\nEvaluated risks\r\r\r\r\n\r\r\r\r\nShared risks\r\r\r\r\n\r\r\r\r\nImplemented controls\r\r\r\r\n\r\r\r\r\nApplicable essential cybersecurity requirements",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183"
+                "prose": "Risk context\r\r\r\r\n\r\r\r\r\nEvaluated risks\r\r\r\r\n\r\r\r\r\nShared risks\r\r\r\r\n\r\r\r\r\nImplemented controls\r\r\r\r\n\r\r\r\r\nApplicable essential cybersecurity requirements"
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST document the results of the risk assessment in a comprehensive manner. This includes the risk context, the evaluated risks including the corresponding implemented controls and shared risks as well as the applicable essential cybersecurity requirements."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Documentation of the risk assessment"
               }
@@ -4436,19 +4776,20 @@
                 "prose": "The cybersecurity risk assessment has to be updated as appropriate during a defined support period according to Article 13 (3). An update is appropriate every time the existing risk assessment gets deprecated by an external or internal change in the threat context. This is at least the case in the following events:\r\r\r\r\n\r\r\r\r\n- Update to the product with security implications\r\r\r\r\n\r\r\r\r\n- New vulnerability becomes known\r\r\r\r\n\r\r\r\r\n- New threat become known, e.g. new attack methods with potential\r\r\r\r\n    impact on the product\r\r\r\r\n\r\r\r\r\nAdditionally, as not all relevant events can be monitored in all cases\r\r\r\r\nit is generally advisable to update the risk assessment in regular\r\r\r\r\nintervals."
               },
               {
-                "name": "input",
+                "name": "statement",
+                "class": "input",
                 "title": "Input",
-                "prose": "- Risk Assessment\r\r\r\r\n\r\r\r\r\n- Optional: Event influencing the risk context",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183"
+                "prose": "- Risk Assessment\r\r\r\r\n\r\r\r\r\n- Optional: Event influencing the risk context"
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST update the risk assessment when the risk context of the PwDE changes and treat new unaccepted risks accordingly."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Updated risk assessment"
               }
@@ -4470,16 +4811,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The PwDE MUST establish and protect the secure and orderly behavior of the PwDE according to product configuration controls, suitable for the corresponding intended purpose and foreseeable use."
               }
@@ -4509,11 +4854,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               }
             ],
             "parts": [
@@ -4524,6 +4872,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product configuration controls of the PwDE MUST include a security configuration mechanism to enforce a security configuration."
               }
@@ -4553,11 +4902,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               }
             ],
             "parts": [
@@ -4568,6 +4920,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The security configuration mechanism of the PwDE MUST always enable the mechanism to apply the security configuration."
               }
@@ -4597,11 +4950,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               }
             ],
             "parts": [
@@ -4612,6 +4968,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The security configuration mechanism of the PwDE MUST provide secure default values for properties which can not be changed by the user."
               }
@@ -4641,11 +4998,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               }
             ],
             "parts": [
@@ -4656,6 +5016,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The security configuration mechanism of the PwDE MUST give authorised users the option to change the security configuration of the PwDE, unless a property is not intended to be configurable by an user."
               }
@@ -4685,11 +5046,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               }
             ],
             "parts": [
@@ -4700,6 +5064,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The security configuration mechanism of the PwDE MUST require the user to set all necessary but not yet defined security properties required for secure operation before the use of the PwDE or the function secured by the configuration."
               }
@@ -4729,11 +5094,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               }
             ],
             "parts": [
@@ -4744,6 +5112,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The security configuration mechanism of the PwDE MUST require minimal decissions from the user for the secure installation and maintenance of the PwDE"
               }
@@ -4773,11 +5142,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               }
             ],
             "parts": [
@@ -4788,6 +5160,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The security configuration mechanism of the PwDE MUST provide secure default values  for all non confidential security properties even if they can be changed by the user."
               }
@@ -4817,11 +5190,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               }
             ],
             "parts": [
@@ -4832,6 +5208,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The security configuration mechanism of the PwDE MUST provide a simple to use mechanism to reset the security configuration to secure default values and revert perfomed user configuration."
               }
@@ -4866,11 +5243,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               }
             ],
             "parts": [
@@ -4881,6 +5261,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "Confidential security values provided for the security configuration mechanism of the PwDE MUST must be specific and unique to the PwDE, if not set by an authorized user."
               }
@@ -4915,16 +5296,20 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (b)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(b)",
+                "text": "CRA Annex I (2) point (b)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "Confidential security values provided for the security configuration mechanism of the PwDE MUST be generated and distributed according to generally acknowledged state of the art key/secret management, to protect the confidentiality of the security values as well as the effectiveness of the security mechanism using the security values."
               }
@@ -4934,16 +5319,18 @@
             "id": "SC_MF.1.1",
             "class": "Control",
             "title": "No unnecessary attack surface",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (j)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(j)",
+                "text": "CRA Annex I (2) point (j)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product configuration controls of the PwDE MUST ensure that interfaces and services not required for the intended purpose are deactivated by default."
               }
@@ -4953,16 +5340,18 @@
             "id": "SC_MF.1.2",
             "class": "Control",
             "title": "Disable debug interface",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (j)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(j)",
+                "text": "CRA Annex I (2) point (j)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product configuration controls of the PwDE MUST ensure that  debug interfaces and functions, which can be used to bypass the security functions of the TOE are disabled by default."
               }
@@ -4979,16 +5368,18 @@
             "id": "UC.1.1",
             "class": "Control",
             "title": "Use controls",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I (2) point (d)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The PwDE MUST protect the access to it's ressources and functions with use controls, suitable for the corresponding intended purpose and foreseeable use."
               }
@@ -5023,11 +5414,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I (2) point (d)"
               }
             ],
             "parts": [
@@ -5038,6 +5432,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The product use controls of the PwDE MUST include a permission mechanism to control the access to ressources of the PwDE."
               },
@@ -5077,11 +5472,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I (2) point (d)"
               }
             ],
             "parts": [
@@ -5092,6 +5490,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The permission mechanism of the PwDE MUST be granular enough to appropriately control the access to ressources of the PwDE."
               },
@@ -5131,11 +5530,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I (2) point (d)"
               }
             ],
             "parts": [
@@ -5146,6 +5548,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The permission mechanism of the PwDE MUST at least differentiate between read and write access."
               },
@@ -5185,11 +5588,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (d)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(d)",
+                "text": "CRA Annex I (2) point (d)"
               }
             ],
             "parts": [
@@ -5200,6 +5606,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The permission mechanism of the PwDE MUST be enforced for every access."
               },
@@ -5239,11 +5646,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (k)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(k)",
+                "text": "CRA Annex I (2) point (k)"
               }
             ],
             "parts": [
@@ -5254,6 +5664,7 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The use controls of the PwDE MUST ensure that all users and third-party software installed by the user operates with the least necessary privileges by default."
               },
@@ -5278,6 +5689,7 @@
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The user documentation related to the PwDE MUST contain the name, registered trade name or registered trademark of the manufacturer, and the postal address, the email address or other digital contact as well as, where available, the website with the means to contact the manufacturer."
               }
@@ -5290,6 +5702,7 @@
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The user documentation related to the PwDE MUST contain the name and type and any additional \r\ninformation enabling the unique identification of the PwDE."
               }
@@ -5302,6 +5715,7 @@
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The user documentation related to the PwDE MUST contain the type of technical security support offered by the manufacturer and the end-date of the support period during which users can expect vulnerabilities to be handled and to receive security updates."
               }
@@ -5314,6 +5728,7 @@
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The user documentation related to the PwDE MUST contain detailed information on the necessary \r\nmeasures during initial commissioning and throughout the lifetime of the PwDE to ensure its secure \r\nuse."
               }
@@ -5326,6 +5741,7 @@
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The user documentation related to the PwDE MUST contain detailed information on how \r\nmodifications to the TOE can affect the security of data."
               }
@@ -5338,6 +5754,7 @@
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The user documentation related to the PwDE MUST contain detailed information on how security\r\nrelevant updates can be installed."
               }
@@ -5350,6 +5767,7 @@
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The user documentation related to the PwDE MUST contain detailed information on the secure \r\ndecommissioning of the product with digital elements, including information on how user data can \r\nbe securely removed."
               }
@@ -5362,6 +5780,7 @@
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The user documentation related to the PwDE MUST contain detailed information on how the default \r\nsetting enabling the automatic installation of security updates can be turned off."
               }
@@ -5374,6 +5793,7 @@
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The user documentation related to the PwDE MUST contain detailed information on where the PwDE is \r\nintended for integration into other products with digital elements and the information necessary for \r\nthe integrator to comply with the essential requirements."
               }
@@ -5390,22 +5810,24 @@
             "id": "VH_PRE.1.1",
             "class": "Activity",
             "title": "Fix known exploitable vulnerabilities",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (a)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(a)",
+                "text": "CRA Annex I (2) point (a)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST address and remediate all vulnerabilities known to the manufacturer which can be exploited in the intended environment of the PwDE or parts thereof before placing the PwDE on the market in accordance with the associated risk."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Remediated exploitable vulnerabilities"
               }
@@ -5440,11 +5862,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (a)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(a)",
+                "text": "CRA Annex I (2) point (a)"
               }
             ],
             "parts": [
@@ -5455,12 +5880,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST address and remediate all vulnerabilities known to the manufacturer with a low or higher impact which can be exploited via a known or remote network before placing the PwDE on the market."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Remediated exploitable vulnerabilities"
               }
@@ -5500,11 +5926,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (a)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(a)",
+                "text": "CRA Annex I (2) point (a)"
               }
             ],
             "parts": [
@@ -5515,12 +5944,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST address and remediate all vulnerabilities known to the manufacturer with a low or higher impact which can be exploited via a local interface before placing the PwDE on the market."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Remediated exploitable vulnerabilities"
               }
@@ -5550,11 +5980,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (a)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(a)",
+                "text": "CRA Annex I (2) point (a)"
               }
             ],
             "parts": [
@@ -5565,12 +5998,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST assess the PwDE or parts thereof for potential exploitable vulnerabilities in accordance with the potential impact of the PwDE before placing it on the market."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Known exploitable vulnerabilities"
               },
@@ -5605,11 +6039,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex I (2) point (a)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20I%20(2)%20point%20(a)",
+                "text": "CRA Annex I (2) point (a)"
               }
             ],
             "parts": [
@@ -5620,12 +6057,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST assess the PwDE or parts thereof for potential exploitable vulnerabilities by simulating commonly used attack methods either automated or manually before placing the PwDE on the market."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Known exploitable vulnerabilities"
               }
@@ -5655,11 +6093,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(1)",
+                "text": "CRA Annex II (1)"
               }
             ],
             "parts": [
@@ -5670,12 +6111,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST document all software components of the PwDE in a transitive Software Bill of Materials (SBOM) according to BSI TR-03183-2."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Transitive SBOM"
               }
@@ -5705,11 +6147,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(1)",
+                "text": "CRA Annex II (1)"
               }
             ],
             "parts": [
@@ -5720,12 +6165,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST document all software components of the PwDE in a delivery item Software Bill of Materials (SBOM) according to BSI TR-03183-2."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Delivery Item SBOM"
               }
@@ -5755,11 +6201,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(1)",
+                "text": "CRA Annex II (1)"
               }
             ],
             "parts": [
@@ -5770,12 +6219,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST document all hardware components with digital elements of the PwDE."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Hardware components of the PwDE"
               },
@@ -5790,22 +6240,24 @@
             "id": "VH_SUP.1.1",
             "class": "Activity",
             "title": "Post-market vulnerability identification",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(1)",
+                "text": "CRA Annex II (1)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST ensure that vulnerabilities from external or internal sources are identified."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Identified Vulnerabilities"
               },
@@ -5820,22 +6272,24 @@
             "id": "VH_SUP.2.1",
             "class": "Activity",
             "title": "Post-market vulnerability analysis",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (1)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(1)",
+                "text": "CRA Annex II (1)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST ensure that identified vulnerabilities are analysed without undue delay and assessed according to the associated risk of the vulnerability taking also into account if the vulnerability is actively exploited."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Analysed Vulnerabilities"
               },
@@ -5850,22 +6304,24 @@
             "id": "VH_SUP.3.1",
             "class": "Activity",
             "title": "Post-market vulnerability mitigation",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(2)",
+                "text": "CRA Annex II (2)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST ensure that identified vulnerabilities are addressed and mitigated in a timely manner accordance with the associated risk."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Remidiated Vulnerabilities"
               },
@@ -5900,11 +6356,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(2)",
+                "text": "CRA Annex II (2)"
               }
             ],
             "parts": [
@@ -5915,12 +6374,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST ensure that identified vulnerabilities are addressed and mitigated by providing appropriate security updates in a timely feasible manner in accordance with the associated risk."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Software Update"
               }
@@ -5950,11 +6410,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (2)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(2)",
+                "text": "CRA Annex II (2)"
               }
             ],
             "parts": [
@@ -5965,12 +6428,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST ensure that security updates are provided separately from functionality updates, where technical feasible."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Separate Security Update"
               }
@@ -5980,22 +6444,24 @@
             "id": "VH_SUP.4.1",
             "class": "Activity",
             "title": "Post-market security reviews",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (3)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(3)",
+                "text": "CRA Annex II (3)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST review the security of the PwDE regularily during the defined support period."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Review Report"
               },
@@ -6035,11 +6501,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (3)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(3)",
+                "text": "CRA Annex II (3)"
               }
             ],
             "parts": [
@@ -6050,12 +6519,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST assess the PwDE or parts thereof for publicly known vulnerabilities regularily during the defined support period."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Known vulnerabilities"
               },
@@ -6095,11 +6565,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (3)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(3)",
+                "text": "CRA Annex II (3)"
               }
             ],
             "parts": [
@@ -6110,12 +6583,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST assess the PwDE or parts thereof for potential exploitable vulnerabilities by simulating commonly used attack methods either automated or manually regularily during the defined support period."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Known vulnerabilities"
               },
@@ -6130,22 +6604,24 @@
             "id": "VH_INF.1.1",
             "class": "Activity",
             "title": "Disclosure of adressed vulnerabilities",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (4)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(4)",
+                "text": "CRA Annex II (4)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "After a security update has been made available the manufacturer MUST inform the user about the mitigated vulnerabilitities by publicly disclosing security advisories."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Security Advisories"
               }
@@ -6155,22 +6631,24 @@
             "id": "VH_INF.1.2",
             "class": "Activity",
             "title": "Timely Disclosure of adressed vulnerabilities",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (4)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(4)",
+                "text": "CRA Annex II (4)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST publish security advisories at latest after users have been given the possibility to apply the relevant patch."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Timely published security advisories"
               },
@@ -6185,22 +6663,24 @@
             "id": "VH_INF.1.3",
             "class": "Activity",
             "title": "Instant Disclosure of adressed vulnerabilities",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (4)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(4)",
+                "text": "CRA Annex II (4)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST publish security advisories as soon as the corresponding security update has been made available, if the security risks of publication do not outweigh the security benefits."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Instantly published Security Advisories"
               },
@@ -6215,22 +6695,24 @@
             "id": "VH_INF.1.4",
             "class": "Activity",
             "title": "Vulnerability information",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (4)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(4)",
+                "text": "CRA Annex II (4)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST publish security advisories containing at least information about the affected product, the severity and impact of the fixed vulnerabilities in a clear and transparent manner."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Vulnerability information"
               }
@@ -6260,11 +6742,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "Layman"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (4)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(4)",
+                "text": "CRA Annex II (4)"
               }
             ],
             "parts": [
@@ -6275,12 +6760,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST publish security advisories with clear, accesible and easy to understand information enabling a user with special technical skills to understand and mitigate the vulnerability."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Vulnerability information"
               }
@@ -6320,11 +6806,14 @@
                 "name": "marking",
                 "class": "environment-user",
                 "value": "*"
-              },
+              }
+            ],
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (4)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(4)",
+                "text": "CRA Annex II (4)"
               }
             ],
             "parts": [
@@ -6335,12 +6824,13 @@
               },
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST publish security advisories in a machine processable way."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Machine readable security advisories"
               }
@@ -6350,27 +6840,30 @@
             "id": "VH_CVD.1.1",
             "class": "Activity",
             "title": "Coordinated Vulnerability Disclosure",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (5)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(5)",
+                "text": "CRA Annex II (5)"
               },
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (6)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(6)",
+                "text": "CRA Annex II (6)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST have published and implemented a vulnerability disclosure process according to BSI TR-03183-3"
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Disclosed Vulnerabilities"
               }
@@ -6380,22 +6873,24 @@
             "id": "VH_UPD.2.1",
             "class": "Activity",
             "title": "Dissemination of Updates",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (8)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(8)",
+                "text": "CRA Annex II (8)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST disseminate finished updates without undue delay."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Provided Updates"
               }
@@ -6405,22 +6900,24 @@
             "id": "VH_UPD.2.2",
             "class": "Activity",
             "title": "Update Release Notes",
-            "props": [
+            "links": [
               {
-                "name": "marking",
-                "class": "cra",
-                "value": "CRA Annex II (8)"
+                "rel": "reference",
+                "href": "#732b808a-c26b-401e-9dee-c654102cceb9",
+                "resource-fragment": "CRA%20Annex%20II%20(8)",
+                "text": "CRA Annex II (8)"
               }
             ],
             "parts": [
               {
                 "name": "statement",
+                "class": "control",
                 "title": "Control",
                 "prose": "The manufacturer MUST ensure that security updates can be attributed to the corresponding published security advisories."
               },
               {
-                "name": "output",
-                "ns": "http://bsi.bund.de/ns/oscal/tr-03183",
+                "name": "statement",
+                "class": "output",
                 "title": "Output",
                 "prose": "Provided Updates"
               }
@@ -6436,7 +6933,7 @@
           "title": "REGULATION (EU) 2024/2847 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) No 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act)",
           "rlinks": [
             {
-              "href": "https://www.europarl.europa.eu/RegData/etudes/BRIE/2022/739259/EPRS_BRI(2022)739259_EN.pdf"
+              "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R2847"
             }
           ]
         }

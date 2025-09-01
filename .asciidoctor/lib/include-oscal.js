@@ -16,11 +16,14 @@ function includeOSCAL(registry) {
       let level = attrs['level'] == undefined ? 0 : Number.parseInt(attrs['level']);
 
       let catalog = readCatalog(doc, target);
-      let content = [];
-      controlToAsciiDoc(content, catalog, filterGroup, filterControl, level);
-      content.push("");
+      let contents = [];
+      controlToAsciiDoc(contents, catalog, filterGroup, filterControl, level);
+      contents.push("");
 
-      reader.pushInclude(content, target, target, 1, attrs)
+      contents.forEach((content,idx) => {
+        reader.pushInclude(content, target, target, 1+idx, attrs)
+      })
+
     })
   })
 
@@ -61,7 +64,6 @@ function controlToAsciiDoc(content, catalog, filterGroup, filterControl, level) 
               content.push("");
             });
 
-
             control.props.sort((a, b) => a.name.localeCompare(b.name)).filter(e => e.name.startsWith("environment")).forEach((e, idx) => {
               if (idx == 0) {
                 content.push(`===${"=".repeat(level)}  Environment`);
@@ -83,17 +85,17 @@ function controlToAsciiDoc(content, catalog, filterGroup, filterControl, level) 
 
           }
 
-          control.parts.filter(e => e.name == "input").find(e => {
+          control.parts.filter(e => e.class == "input").find(e => {
             content.push(`===${"=".repeat(level)}  Input`);
-            control.parts.filter(e => e.name == "statement").find(e => content.push(e.prose));
+            content.push(e.prose);
             content.push("");
           });
 
           content.push(`===${"=".repeat(level)}  Control`);
-          control.parts.filter(e => e.name == "statement").find(e => content.push(e.prose));
+          control.parts.filter(e => e.class == "control").find(e => content.push(e.prose));
           content.push("");
 
-          control.parts.filter(e => e.name == "output").find(e => {
+          control.parts.filter(e => e.class == "output").find(e => {
             content.push(`===${"=".repeat(level)}  Output`);
             content.push(e.prose);
             content.push("");
@@ -113,13 +115,13 @@ function controlToAsciiDoc(content, catalog, filterGroup, filterControl, level) 
           });
 
 
-          if (typeof control.props != 'undefined') {
+          if (typeof control.links !== 'undefined') {
 
-            control.props.filter(e => e.name == "cra").forEach((e, idx) => {
+            control.links.filter(e => e.rel == "reference").forEach((e, idx) => {
               if (idx == 0) {
                 content.push(`===${"=".repeat(level)}  Reference CRA`);
               }
-              content.push(`- ${e.value}`);
+              content.push(`- ${e.text}`);
               content.push("");
             });
           }

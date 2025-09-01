@@ -39,9 +39,7 @@
                     if (typeof control["Environment - User Capabilities"] !== 'undefined'){
                       control["Environment - User Capabilities"].trim().split(separator).forEach((asset)=> props.push({name:"marking", class:"environment-user", value: asset.trim()}));
                     }
-                    if (typeof control.CRA !== 'undefined'){
-                      control.CRA.trim().split(separator).forEach((asset)=> props.push({name:"marking", class: "cra", value: asset.trim()}));
-                    }
+
                     if (props.length > 0) {
                 %>
                 ,"props": <%- JSON.stringify(props) %>
@@ -50,19 +48,16 @@
 
                 <%  
                     let links = [];
-                    if (typeof control.Tags !== 'undefined'){
-                      links.push("{\"rel\": \"reference\", \"href\": "+JSON.stringify(control.Tags) +"}")
-                    }
                     if (typeof control.Enhancements !== 'undefined'){
-                      links.push("{\"rel\": \"enhancements\", \"href\": "+JSON.stringify(control.Enhancements) +"}")
+                      links.push({"rel": "enhancement", "href": asset.trim(control.Enhancements) })
                     }
+                    if (typeof control.CRA !== 'undefined'){
+                      control.CRA.trim().split(separator).forEach(reference=> links.push(
+                        {rel:"reference", href: "#732b808a-c26b-401e-9dee-c654102cceb9", "resource-fragment":encodeURI(reference.trim()), text:reference.trim()}));
+                    }
+                    if (links.length > 0) {
                 %>
-
-                <% if (links.length > 0) { %>
-                ,
-                "links": [
-                    <%- links.join(",") %>
-                ]
+                ,"links": <%- JSON.stringify(links) %>
                 <% } %>
 
 
@@ -87,10 +82,10 @@
 
                     if (typeof control.Input !== 'undefined'){
                       let part = {};
-                      part.name= "input";
+                      part.name= "statement";
+                      part.class= "input";
                       part.title= "Input";
                       part.prose= control.Input.trim();
-                      part.ns = "http://bsi.bund.de/ns/oscal/tr-03183";
                       parts.push(part);
                     }
 
@@ -98,14 +93,15 @@
 
                       let part = {};
                       part.name= "statement";
+                      part.class="control"
                       part.title= "Control";
                       part.prose= control.Control.trim();
                       parts.push(part);
                     }
                     if (typeof control.Output !== 'undefined'){
                       let part = {};
-                      part.name= "output";
-                      part.ns = "http://bsi.bund.de/ns/oscal/tr-03183";
+                      part.name= "statement";
+                      part.class = "output"
                       part.title= "Output";
                       part.prose= control.Output.trim();
                       parts.push(part);
