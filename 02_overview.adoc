@@ -4,9 +4,10 @@
 The Cyber Resilience Act (CRA) refers to the Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 and is the first horizontal European regulation to set a mandatory level of cyber security for products with digital elements available on the EU market. It applies to both hardware and software products that can connect directly or indirectly to a device or network, such as smartphones, laptops, smart home devices, IoT products, software applications, and even components like microprocessors and firewalls. Manufacturers need to take responsibility for cybersecurity during the entire support period of the product. On the other hand, Users will be supported in the appropriate selection of products with respect to cybersecurity properties and their secure usage. The new regulation applies in all EU member states and will be implemented gradually.
 
 The CRA aims to:
-- protect consumers and businesses from cybersecurity flaws and vulnerabilities in digital products;
-- addresses cybersecurity risks across the supply chain, ensuring that products are secure by design and by default, and that users have the necessary information to use products securely;
-- harmonize cybersecurity standards across the EU, replacing a fragmented regulatory landscape with a unified approach.
+
+* protect consumers and businesses from cybersecurity flaws and vulnerabilities in digital products;
+* addresses cybersecurity risks across the supply chain, ensuring that products are secure by design and by default, and that users have the necessary information to use products securely;
+* harmonize cybersecurity standards across the EU, replacing a fragmented regulatory landscape with a unified approach.
 
 This chapter serves as a basic introduction to European product legislation and as an overview of the concepts and obligations set out by the CRA. 
 
@@ -190,7 +191,7 @@ The CRA classifies products with digital elements according to their the core fu
 
 .Product Categories
 [caption='{figure-caption} {counter:figure-number}: ']
-image::images/ProductCategories.png[]
+image::images/ProductCategories.png[Product categories of the CRA]
 
 
 ==== Default Category
@@ -268,11 +269,11 @@ Manufacturers of products with digital elements shall:
 
 PwDEs and manufacturers have to comply and demonstrate conformity to the essential cybersecurity requirements of the CRA. As shown in <<img_02,Figure 2>> the essential requirements are divided Part I containing requirements for the design, development and production of PwDE based on a cybersecurity risk assessment and Part II containing requirements for vulnerability handling of the manufacturer, including vulnerability identification, remediation, and disclosure.
 
-.Structure and interplay of essential requirements
+.Structure and interplay of essential cybersecurity requirements
 [#img_02,caption='{figure-caption} {counter:figure-number}: ', .center]
-image::images/EssentialRequirements.png[align="center"]
+image::images/EssentialRequirements.png[Interplay of essential cybersecurity requirements, align="center"]
 
-Only PwDE meeting requirements the requirements of part I may be placed on the European market, this has to be demonstrated by the manufacturer before hand. Part II requirements are to be fulfilled by the manufacturer after placing the PwDE on the market during the support period of the product. The requirements of part I are focused on ensuring that products are secure by design and by default, while the Part II requirements focus on ongoing vulnerability handling processes. 
+Only PwDE meeting requirements the requirements of part I may be placed on the European market, this has to be demonstrated by the manufacturer beforehand. Part II requirements are to be fulfilled by the manufacturer from the moment, the PwDE is placed on the market and for the entire support period of the product. The requirements of part I are focused on ensuring that products are secure by design and by default, while the Part II requirements focus on ongoing vulnerability handling processes. 
 
 Nevertheless both parts are not independent of each other as Part I 2 a requires the product to be free of known exploitable vulnerabilities and thus requires the manufacturer to have a vulnerability handling process in place to mitigate known exploitable vulnerabilities before placing a PwDE on the market. Part II requires the manufacturer to identify, address and remediate vulnerabilities, this might include an update of the risk assessment of the PwDE and changes to the implementation of the requirements of Part I.
 

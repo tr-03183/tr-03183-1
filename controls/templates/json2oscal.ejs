@@ -66,6 +66,7 @@
                     if (typeof control.General !== 'undefined'){
                       let part = {};
                       part.name= "overview";
+                      part.class="overview"
                       part.title= "General";
                       part.prose= control.General.trim();
                       parts.push(part);
@@ -73,6 +74,7 @@
                     if (typeof control["Risk Scenario"] !== 'undefined'){
                       let part = {};
                       part.name= "overview";
+                      part.class="risk"
                       part.title= "Risk Scenario";
                       part.prose= control["Risk Scenario"].trim();
                       parts.push(part);
@@ -109,6 +111,7 @@
                     if (typeof control["Assessment Guidance"] !== 'undefined'){
                       let part = {};
                       part.name= "guidance";
+                      part.class="assessment-guidance"
                       part.title= "Assessment Guidance";
                       part.prose= control["Assessment Guidance"].trim();
                       parts.push(part);
@@ -116,6 +119,7 @@
                     if (typeof control["Implementation Guidance"] !== 'undefined'){
                       let part = {};
                       part.name= "guidance";
+                      part.class="implementation-guidance"
                       part.title= "Implementation Guidance";
                       part.prose= control["Implementation Guidance"].trim();
                       parts.push(part);

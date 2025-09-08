@@ -1,19 +1,11 @@
-﻿
+﻿== Controls
 
-== Controls
+The cybersecurity controls of this technical guideline are defined in the machine-readable format OSCAL in order to
 
-include::controls/oscal/TR-03183-1.json[group=SC,level=2]
+- provide the capability for filtering of the appropriate controls for depending use cases
+- simplify the reuse of existing controls and definition of custom control catalogs
+- establish a structured format for documentation and assessment of the implemented controls
 
-include::controls/oscal/TR-03183-1.json[group=IAC,level=2]
+The OSCAL controls are provided via the Github-Repository: https://github.com/tr-03183/tr-03183-1
 
-include::controls/oscal/TR-03183-1.json[group=UC,level=2]
-
-include::controls/oscal/TR-03183-1.json[group=DC,level=2]
-
-include::controls/oscal/TR-03183-1.json[group=PI,level=2]
-
-include::controls/oscal/TR-03183-1.json[group=PA,level=2]
-
-include::controls/oscal/TR-03183-1.json[group=ED,level=2]
-
-
+Access in conjunction with additional information on the usage of the repository and OSCAL will be provided upon request to mailto:tr-03183@bsi.bund.de[]. 

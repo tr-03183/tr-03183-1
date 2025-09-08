@@ -14,20 +14,23 @@ The assessment is performed by an evaluator, which can be part of the manufactur
 - The evaluator requires access to or be provided with all informations required to perform the assessment
 - The evaluator has to be be impartial and should not be involved in the development of the PwDE, to facilitate an independent assessment.
 
-As technical skilled personnel is rare the last recommendation might not be feasible for SMEs or manufacturers without a strong focus on IT. Thus the evaluation can also be performed by the development team. In this case it is important to perform the assessment with a appropriately critical mindset and to stay objective.
+It is always important to perform the assessment with an appropriately critical mindset and to stay objective, even if the evaluation is performed by the development team
 
 === Assessment Scope
 
 The conformity assessment is performed on the design of the PwDE or a instance of the finished PwDE. The generic PwDE architecture in <<FigPwDEArchitecture>> will be used.
 
-The PwDE consists of the hardware and/or software components placed on the market according (Article 2(1) CRA). These "placed components" can be distributed and given under the control of a user different from the manufacturer and will generally be integrated into the infrastructure of the user. 
+The PwDE consists of the hardware and/or software components placed on the market according (Article 2(1) CRA). These "placed components" are distributed and given under the control of a user.
 
 NOTE: A PwDE might have multiple users, e.g. an integrator installing the PwDE, an administrator configuring and maintaining the PwDE or an end-user actually using the functionality of the PwDE. A Distributor reselling the PwDE as is is not regarded as a user, as the distributor does neither change the PwDE nor uses it for one of it's functionalities.
 
+Where the PwDE provides the possibility to be altered by hardware or software components, placed on the marked by, or under control of the manufacturer or other parties, these components do not have to be considered in the assessment. The interfaces to accommodate these components on the other hand are part of the PwDE and part the assessment. Furthermore, the effects of possible additional components have to be considered on the risk assessment.
+
+The same is true for PwDE, that are supposed to be used in conjunction with other PwDE, placed on the marked by, or under control of the manufacturer or other parties. 
+
+NOTE: The separation of components into different PwDEs does not have an impact on the appropriate security measures but might have a heavy impact on the applicability of harmonised European standards and the categorization into the product categories default, important 1/2 or critical. This topic is out of scope of this technical guideline.
+
 The PwDE can also includes components integrated by the manufacturer, additional components integrated by the user are not part of the PwDE, e.g. additional Apps or Services. Although these components not integrated by the manufacturer are not part of the PwDE, the associated risks still have to be taken into account when performing the risk assessment if they integration of third-party components by the user is within intended purpose or foreseeable use of the PwDE.
-
-
-NOTE: The separation of components into different PwDEs does not have an impact on the appropriate security measures but might have an heavy impact on the applicability of harmonised European standards and the categorization into the product categories default, important 1/2 or critical. This topic is out of scope of this technical guideline.
 
 Besides the software and hardware components placed on the market, the PwDE can also includes remote data processing solutions (RDPS) designed and developed by the manufacturer, or under the responsibility of the manufacturer, and the absence of which would prevent the product with digital elements from performing one of its functions (Article 2(2) CRA).
 
@@ -36,17 +39,15 @@ Besides the software and hardware components placed on the market, the PwDE can 
 [caption='{figure-caption} {counter:figure-number} ']
 image::images/GenericArchitecture.png[]
 
-
-
 According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission. For the meantime this technical guideline will assume that every software designed and developed by or on behalf of the manufacturer, which is not placed on the market but provides a function used by the "placed components" are "RDPS components" of the PwDE. Development also includes the customization of third-party software and implementation of new features used by the PwDE. The act of configuring a third-party software is not regarded as development. 
 
 This includes software designed and developed by the manufacturer required for essential functionalities of the PwDE as well as services for other PwDE functionalities without importance for the user, like telemetry or advertisement, as these non-essential functions might also pose a risk to the PwDE. Software with no direct impact on the functionality of the PwDE is not part of the PwDE even if developed by the manufacturer, e.g. schedulers, backend logging frameworks, storage without business logic or other infrastructure services.
 
 Placed components and RDPS components are both regarded as components of the PwDE, but will be handled separately on occasion as not all obligations of the CRA can be feasible implemented for RDPS components.
 
-CAUTION: This definition of RDPS is chosen to keep the requirements of the CRA on backend services feasible taking into account that service providers are already subject to cyber security regulations like NIS2 or data security provisions of the GDPR.
+CAUTION: This preliminary definition of RDPS is chosen to keep the requirements of the CRA on backend services feasible taking into account that service providers are already subject to cyber security regulations like NIS2 or data security provisions of the GDPR.
 
-The infrastructure of an RDPS component, i.e. the hardware, third-party software and organisational measures required to operate the RDPS component, are not part of the PwDE.   Nevertheless the manufacturer is responsible for the RDPS component and has to ensure secure operations by providing the necessary infrastructure.
+The infrastructure of an RDPS component, i.e. the hardware, third-party software and organisational measures required to operate the RDPS component, are not part of the PwDE. Nevertheless the manufacturer is responsible for the RDPS component and has to ensure secure operations by providing the necessary infrastructure.
 
 Also other services of the manufacturer not directly associated with the PwDE may be included as an RDPS in order to handle the risks appropriately. This also includes edge cases like a manufacturers website providing software updates for manual installation by the user, as the website is not directly providing a function for the placed components of the PwDE. In this case the update section of the website can be included in the PwDE to establish the security function of secure updates, otherwise the security of updates has to be handled by the PwDE alone.
 
@@ -98,7 +99,7 @@ Each control consists of the following parts:
 
 -   **Risk scenario (Optional):** Risk-based scenario under which the control is applicable
 
--   **Control:** has to be met by the TOE. Those statements can be recommended or mandatory, as indicated by the corresponding modal verbs MUST and SHOULD.
+-   **Control:** has to be met by the PwDE or part thereof where applicable.
 
 -   **Output (Activity only):** Expected output of manufacturer
     activities
@@ -107,7 +108,7 @@ Each control consists of the following parts:
 
 -   **Assessment Guidance (Optional):** Additional guidance for the assessment of the control. Depending on the associated risks several assessment might be provided. 
 
--   **Implementation Proposal (Optional):** Implementation specific information for the control, e.g. a specific cryptographic algorithm or a specific configuration of the PwDE. This is not a mandatory requirement, but rather a recommendation to implement the control in a specific way in accordance with the associated risk. 
+-   **Implementation Guidance (Optional):** Implementation specific information for the control, e.g. a specific cryptographic algorithm or a specific configuration of the PwDE. This is not a mandatory requirement, but rather a recommendation to implement the control in a specific way in accordance with the associated risk. 
 
 -   **Compensation (Optional):** Alternative control for compensation if this control can not be fulfilled.
 

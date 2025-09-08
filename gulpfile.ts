@@ -24,15 +24,22 @@ let buildDir = "./build/";
 
 let documents = [
     {
-        start: "./00_tr-03183.adoc",
+        start: "./00_tr-03183-1.adoc",
         document: "TR-03183-1",
         output: ["pdf", "docx"]
 
 
     },
     {
-        start: "./00_tr-03183_Intro.adoc",
+        start: "./00_tr-03183-1_intro.adoc",
         document: "TR-03183-1_Intro",
+        output: ["pdf", "docx"]
+
+
+    },
+    {
+        start: "./00_tr-03183-1_complete.adoc",
+        document: "TR-03183-1_Complete",
         output: ["pdf", "docx"]
 
 
@@ -210,8 +217,8 @@ task("generate-documents", (cb: Function) => {
             var registry = asciidoctorExt.default().Extensions.create();
             includeOSCAL.register(registry)
 
-            let docbook: NodeJS.ReadWriteStream = srcStream.pipe(asciidoctor({ backend: "docbook5", extension_registry: registry })).pipe(dest(buildDir))
-            let command: string = `pandoc --data-dir ./pando -f docbook -t ${output} -o "${buildDir + document.document}.${output}"`
+            let docbook: NodeJS.ReadWriteStream = srcStream.pipe(asciidoctor({ backend: "html", extension_registry: registry })).pipe(dest(buildDir))
+            let command: string = `pandoc --citeproc -f html -t ${output} -o "${buildDir + document.document}.${output}"`
             console.info(command);
 
             outStream = docbook.pipe(exec(file => `${command} ${file.path}`, options));

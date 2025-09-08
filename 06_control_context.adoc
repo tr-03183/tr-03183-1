@@ -1,0 +1,8 @@
+﻿== Control Context
+
+This guideline defines an initial set of controls that are commonly implemented by the manufacturer in order to ensure the cyber resilience of a PwDE. 
+
+These controls are generic and designed to be applicable for a wide range of products and are consequently rather high-level with the intent for further specification by the manufacturer depending on the use case and the specific type of PwDE.
+
+
+

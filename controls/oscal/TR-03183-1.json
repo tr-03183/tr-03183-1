@@ -35,6 +35,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "the PwDE must implement identification and authentication controls that are appropriate to its intended purpose and foreseeable use. These controls must protect against unauthorized access across all interfaces and usage scenarios, ensuring secure and accountable operation."
               }
@@ -61,6 +62,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "Interfaces capable of human user access include local display, web interfaces or everything which can be accessed by a user client software. Commonly these interfaces are at least protected by username and password authentication."
               }
@@ -87,6 +89,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "the PwDE must implement authentication mechanisms on all interfaces that allow human user access. This ensures that only authorized users can interact with the system, protecting against unauthorized access and maintaining consistent security across all entry points."
               }
@@ -134,6 +137,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The access to security data with high or very high impact is possible without authentication via a network interface."
               },
@@ -145,6 +149,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "the PwDE must enforce authentication by default before allowing any access to security data via network interfaces in the initialized state. This ensures that only authorized users can read or modify sensitive data, protecting the system from unauthorized access and remote threats."
               }
@@ -192,6 +197,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The access to security data with high or very high impact is possible without authentication via a unrestricted local interface."
               },
@@ -203,6 +209,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "the PwDE must enforce authentication by default before allowing any access to security data via local interfaces in the initialized state. This ensures that only authorized users can read or modify sensitive data, protecting the system from unauthorized access or tampering."
               }
@@ -250,6 +257,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The access to data with moderate or higher impact is possible without authentication via a network interface."
               },
@@ -261,6 +269,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "the PwDE must enforce authentication by default before allowing any data to be read or modified via network interfaces in the initialized state. This ensures that only authorized users can access or manipulate data, protecting against unauthorized access and network-based threats."
               }
@@ -308,6 +317,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The access to data with moderate or higher impact is possible without authentication via a unrestricted local interface."
               },
@@ -319,6 +329,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The PwDE must support secure authentication and unique identification for each human user, ensuring accountability and enabling role-based access control and auditing. Additionally, the PwDE must enforce authentication by default before allowing any data to be read or modified via local interfaces in the initialized state. This protects against unauthorized access and ensures secure operation."
               }
@@ -351,6 +362,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The access to data with moderate or higher impact is possible for other users which are authenticated on the same PwDE but potentially not authorised."
               },
@@ -362,6 +374,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "This requirement ensures accountability and prevents unauthorized access. Each user must be uniquely identifiable so that actions, configurations, and security events can be traced to an individual account, reducing the risk of shared or anonymous access.\r\r\r\nThink about: User Identification, Authentication Mechanisms, Session & Access Controls, Audit & Accountability, Scalability Considerations"
               }
@@ -409,6 +422,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The access to data with high or very high impact is possible via network by a simple authentication factor which can be easily corrupted."
               },
@@ -420,6 +434,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "the PwDE must support multifactor authentication for all human users, regardless of role or access method. This includes enabling combinations of distinct factor types (e.g., password + authenticator app) and providing secure, user-friendly enrolment and recovery options."
               }
@@ -467,6 +482,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The access to data with high or very high impact is protected by multiple factors. The multi factor authentication can by bypassed by downgrading to a single factor."
               },
@@ -478,6 +494,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "To meet this requirement, the PwDE must ensure that once multifactor authentication is enabled, it cannot be downgraded to single-factor authentication. This includes securing configuration settings, enforcing MFA in all authentication flows, and logging any attempts to modify MFA status."
               }
@@ -525,6 +542,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The access to data with high or very high impact is protected by multiple factors. The factors are similar in kind and can be corrupted in one go."
               },
@@ -536,6 +554,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The PwDE must enforce multifactor authentication using at least two distinct types of factors—such as a password (knowledge) and a hardware token or authenticator app (ownership), or a biometric scan (identity). This ensures stronger protection against unauthorized access."
               }
@@ -583,6 +602,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "Credentials of a user get corrupted and can not be changed allowing access to data with moderate or higher impact to unauthorized actors."
               },
@@ -594,6 +614,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The PwDE must provide secure and user-friendly features for managing user accounts and credentials. This includes account creation, updates, deletion, password changes, and support for multi-factor authentication. Administrative controls and audit logging should also be implemented to ensure proper oversight and security."
               }
@@ -641,6 +662,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "Credentials of a user can be broken by brute force allowing access to data with moderate or higher impact to unauthorized actors."
               },
@@ -652,6 +674,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The PwDE requires user passwords to be of at least 12-14 characters that include a mix of uppercase and lowercase letters, numbers, and symbols, and avoid dictionary words or personal information."
               }
@@ -699,6 +722,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "Cryptographic authentication mechanisms can be broken allowing access to data with moderate or higher impact to unauthorized actors."
               },
@@ -710,6 +734,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The authentication mechanism must employ cryptographic algorithms and protocols that are widely recognized as secure by current industry standards. This includes using strong password hashing algorithms (e.g., Argon2id), enforcing TLS 1.3 for secure communication, and supporting multi-factor authentication (MFA). All cryptographic components should be regularly reviewed and updated to align with recommendations from trusted sources such as NIST, ENISA, and OWASP."
               }
@@ -757,6 +782,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "Credentials of a user can be broken by frequent brute force attacks allowing access to data with moderate or higher impact to unauthorized actors."
               },
@@ -768,6 +794,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The authentication mechanism must enforce a limit on consecutive failed login attempts (e.g., 5 tries), followed by temporary account lockout or throttling. This helps prevent brute force attacks. Additional measures such as CAPTCHA, rate limiting, and user notifications should be considered to enhance protection and usability."
               }
@@ -815,6 +842,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "Credentials of a user can be broken by unnoticed long term brute force attacks allowing access to data with moderate or higher impact to unauthorized actors."
               },
@@ -826,6 +854,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The authentication mechanism must include a function that alerts authorized users of failed login attempts. Notifications should be sent via secure channels (e.g., email or push) and include relevant details such as time, location, and device information. This helps users detect and respond to potential unauthorized access."
               }
@@ -901,6 +930,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE transmits Assets with moderate or higher impact on confidentiality over a network which might be subject to access to malicious actors."
               },
@@ -960,6 +990,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE transmits Assets with moderate or higher impact on confidentiality over a network which might be subject to access to malicious actors. The user is a laymen and might be prone to not appropraitly use the confidentiality controls of the PwDE."
               },
@@ -971,6 +1002,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "QTI: It's common to provide legacy protocols (SMB, FTP, Telnet,...) for integration reasons. How does this fit in this requirement?"
               }
@@ -1018,6 +1050,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE transmits Assets with moderate or higher impact on confidentiality over a network which might be subject to access to malicious actors. The used confidentitality mechanism might be subject to cryptographic attacks."
               },
@@ -1071,6 +1104,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE transmits Assets with moderate or higher impact on confidentiality over a network which might be subject to access to malicious actors. The used confidentitality mechanism might be subject to cryptographic attacks based on implementation flaws."
               },
@@ -1082,6 +1116,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "The implementation has to be well known in the industry and actively used by multiple vendors and meet the current technical standards. The general idea behind this requirement is: Don't write your own cryptographic implementations if not completly necessary."
               }
@@ -1124,6 +1159,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE stores or processes Assets with moderate or higher impact on confidentiality and might be subject to access from malicious actors."
               },
@@ -1135,6 +1171,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The confidentiality of data at rest is protected by an user authorization and enforced permission system, granting only access to authorized users."
               }
@@ -1183,6 +1220,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE stores or processes Assets with moderate or higher impact on confidentiality and might be subject to access from malicious actors. The user is a laymen and might be prone to not appropraitly use the confidentiality controls of the PwDE."
               },
@@ -1241,6 +1279,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE stores or processes Assets with high or very high impact on confidentiality and might be subject to access from malicious actors locally accessing the storage of the PwDE bypassing the authentication."
               },
@@ -1252,6 +1291,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The confidentiality of data at rest is protected by encrypting the user data at rest using a device unique key and password of the authorized user."
               }
@@ -1304,6 +1344,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE stores or processes data assets with high or very high impact on confidentiality and might be subject to access from malicious actors locally accessing the storage of the PwDE bypassing the authentication. The used confidentitality mechanism might be subject to cryptographic attacks"
               },
@@ -1342,11 +1383,13 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "QTI: Generally data minimisation is a process requirement and can not be provided by a security mechanism. What is better: This approach of including data minimisation as a product requirement under the guise of confidentiality or handle it as a risk minimisation activity in risk handling?"
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The manufacturer applies the GDPR concept of data minimisation according to the purpose of data processed and stored by the part of the PwDE placed on the market."
               }
@@ -1395,6 +1438,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE stores data assets with moderate or higher impact on confidentiality. This data might be read from an malicious actor after the PwDE decomissioned."
               },
@@ -1406,11 +1450,13 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "Hardcoded secrets can generally not be deleted, but are in the case of decommision not considered confidential anymore.\r\r\r\n\r\r\r\nThis also include data on RDPS components. As that is generally not feasible to directly delete all personal data on a RDPS, it is also sufficient to mark the data as deleted, block access to the data and delete it after the existing data retention rate following other regulations, like GDPR or Tax-Codes."
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The user of the PwDE can delete his personal data."
               }
@@ -1445,6 +1491,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE stores data assets with moderate or higher impact on confidentiality. This data might be read from an malicious actor after the PwDE decomissioned. The user of the PwDE is a laymen and can not be expected to detect and destroy all relevant confidential data himself."
               },
@@ -1456,6 +1503,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The user of the PwDE can delete all his personal data with one action."
               }
@@ -1548,6 +1596,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with moderate or higher impact. Security incidents can not be detected because security relevant events are not recorded."
               },
@@ -1612,6 +1661,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with moderate or higher impact. Security incidents can not be detected because security relevant events are not recorded with sufficient information."
               },
@@ -1623,6 +1673,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The logging mechanism should record the timestamp, type and affected part of the PwDE for each relevant event."
               }
@@ -1671,6 +1722,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with moderate or higher impact. The log mechanisms contains unnecessary information constituting an additional risk for unwanted infromation disclosure."
               },
@@ -1682,6 +1734,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "Logging data should never contain secrets or a substantial amount of personal data by default. If more granular log data is needed, this should be actively enabled by a configuration."
               }
@@ -1740,6 +1793,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with moderate or higher impact. Security incidents can not be detected because security relevant events are not retained and can not be analysed."
               },
@@ -1751,6 +1805,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "If the PwDE stores the log data directly, it should be able to retain logged data for a long enough time to detect and handle a potential security incident, e.g. a month. If not, the PwDE should provide the option to export log data to a long time storage."
               }
@@ -1809,6 +1864,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with moderate or higher impact. Security logs might be used by an malicious actor to facilitate a security incident."
               },
@@ -1820,6 +1876,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "Read access to security log data should only be granted to authorized users with sufficient permissions. If an external log service can be configured, the PwDE has to ensure that this configuration is performed by an user who is also able to access the logs."
               }
@@ -1868,6 +1925,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with moderate or higher impact on availability. An error in logging mechanism might interrupt availability."
               },
@@ -1879,6 +1937,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "Read access to security log data should only be granted to authorized users with sufficient permissions. If an external log service can be configured, the PwDE has to ensure that this configuration is performed by an user who is also able to access the logs."
               }
@@ -1932,6 +1991,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with moderate or higher impact. Failed authentication attemps showing a potential brute force attack are not recorded and consequently not handled."
               },
@@ -1991,6 +2051,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with very high impact. Authentication attemps showing a potential malicious access are not recorded and consequently not handled."
               },
@@ -2050,6 +2111,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with moderate or higher impact. Failed authentication attemps showing a potential brute force attack are not recorded and consequently not handled. The user is a layman and can not be expected to enable logging by himself."
               },
@@ -2109,6 +2171,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with very high impact. Authentication attemps showing a potential malicious access are not recorded and consequently not handled. The user is a layman and can not be expected to enable logging by himself."
               },
@@ -2183,6 +2246,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with very high impact. Network events showing a potential security anomaly are not recorded and consequently not handled."
               },
@@ -2257,6 +2321,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with very high impact. Network events showing a potential security anomaly are not recorded and consequently not handled. The user is a layman and can not be expected to enable logging by himself."
               },
@@ -2305,6 +2370,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The logging mechanism of the PwDE records security events with high or very high impact in confidentiality. These logging mechanism might constitute a security risk if not deactivated."
               },
@@ -2622,6 +2688,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "Local safety functions are functions with a potential impact on the safety of a person which can be provided by PwDE or part thereof without additional network communciation. Local safety functions have to be designed and implemented to handle even long term loss of network."
               }
@@ -2680,6 +2747,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "Local essential and basic functions are functions necessary for the intended purpose of the which can be provided by PwDE or part thereof without additional network communciation. \r\r\n\r\r\nThis control only handles a temporary loss of connectivity, manufacturers should also strive for local availability of the PwDE after retirement of an RDPS. Following the principles of the eco-design regulation the durability of products has to be taken into account during product development, thus a PwDE with an artificially shortened lifespan because of a retired RDPS might violate eco design principles."
               }
@@ -2839,6 +2907,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "A PwDE communicates in an orderly fashion if it adheres to structured communication protocols without undefined behaviour and sufficient error handling."
               }
@@ -2897,6 +2966,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "Known network ressources are ressources which are known to the manufacturer and can be taken into account when designing the PwDE. This view also includes the strain of multiple instances of the PwDE on central components such as the RPDS."
               }
@@ -2955,6 +3025,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "The manufacturer has to take into account the number of active PwDE instances placed on the market as well as the load generated by the affected PwDE functions to prevent an accidental DoS of the PwDE. Commonly used prevention mechanisms are caching of results as well as randomisation of network operations with a heavy load, e.g. download of updates."
               }
@@ -2988,6 +3059,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "Product integrity includes the integrity of the product software and functions in general as well as the integrity of security functions/controls'  effectiveness"
               }
@@ -3051,6 +3123,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The product security mechanisms lost integrity   which can only be mitigated with an update and can not be isolated from shared known networks or external networks."
               },
@@ -3062,6 +3135,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "If a security mechanism can not be updated a valid justification based on the intended purpose and foreseeable use as well as the associated risk has to be provided. This includes technical limitations, making an update unfeasible in comparison to other plausible mitigation measures, e.g. replacement or additional mitigation which can be expected by the environment. As an update mechanism might also impose a security risk which can not be accepted, a risk based justification has to be given."
               }
@@ -3125,6 +3199,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. A necessary update could not be installed, making human intervention necessary."
               },
@@ -3136,6 +3211,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "Sufficient information entails at least the information that the update could not be installed as well as the reason for the failed installation"
               }
@@ -3199,6 +3275,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. A necessary update could not be installed and leaves the PwDE in an undefined and potentially insecure state."
               },
@@ -3210,6 +3287,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "Possible restoration options are for example the rollback of a failed update, the repeated installation of the update  or a reset to a stable product software by the user"
               }
@@ -3268,6 +3346,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The update mechanism can be used to disturb the integrity of the PwDE via an external network."
               },
@@ -3279,6 +3358,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "Trusted update sources are the manufacturer of the PwDE or part there of as well as any update source defined as trustworthy by an authorized user. Ever update whose source can not be verified as trusted, is untrusted."
               }
@@ -3337,6 +3417,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The update mechanism can be used to disturb the integrity of the PwDE  via an external network."
               },
@@ -3401,6 +3482,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The update mechanism can be used to disturb the integrity of the PwDE via an external network."
               },
@@ -3465,6 +3547,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks."
               },
@@ -3529,6 +3612,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks."
               },
@@ -3540,11 +3624,13 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "An interval is appropriate if the frequency of update checks is sufficient to install a provided update in a timely manner to mitigate a vulnerability."
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The automatic update mechanism of the PwDE checks for new updates at least once a day."
               }
@@ -3603,6 +3689,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks."
               },
@@ -3667,6 +3754,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks."
               },
@@ -3731,6 +3819,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact  on availability which can be lost during or after the installation of an update."
               },
@@ -3795,6 +3884,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks."
               },
@@ -3849,6 +3939,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact  on availability which can be lost during or after the installation of an update."
               },
@@ -3860,6 +3951,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "The time given before an automatic update is performed must be appropriate to the expected impact on availability and function of the update. Generally an update requiring a restart of the PwDE with a potential temporary loss of function or data as well as major impact on functionality can only be automatically installed after a substantial waiting time and several notifications to the user."
               }
@@ -3912,6 +4004,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken."
               },
@@ -3923,6 +4016,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "There is typically an external or internal component required for the verification which cannot be verified itself and has to be otherwise protected against unwanted tampering, e.g. boat loader or external verification service."
               }
@@ -3981,6 +4075,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken. The user is a layman and is not likely to enable appropriate security mechanisms."
               },
@@ -3992,6 +4087,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "There is typically an external or internal component required for the verification which cannot be verified itself and has to be otherwise protected against unwanted tampering, e.g. boat loader or external verification service."
               }
@@ -4044,6 +4140,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken."
               },
@@ -4102,6 +4199,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken. The user is a layman and prone to ignore warnings."
               },
@@ -4160,6 +4258,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken."
               },
@@ -4218,6 +4317,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost and no counter measures are taken."
               },
@@ -4229,6 +4329,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "Possible integrity protection mechanisms are transactions/exclusive access when writing security relevant data, usage of memory access protection, freeing up unused resources, protection against reading undefined memory blocks or other mechanisms used to protect the PwDE against unforeseen behaviour"
               }
@@ -4281,6 +4382,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles Assets with high or very high impact and produces security log data necessary to detect security relevant events. This log data might be changed to hide security relevant events."
               },
@@ -4292,6 +4394,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "This is usally handled by only allowing read access to log data. This does not affect the availability of log data, as deletion of log data by the user or the product is still possible as log as the deletion is clearly recognisable."
               }
@@ -4344,6 +4447,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with moderate or higher impact which can not be protected if product integrity is lost. The PwDE is subject to potentially malicious input able to endanger the integrity of the PwDE."
               },
@@ -4355,6 +4459,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "Possible integrity protection mechanisms are transactions/exclusive access when writing security relevant data, usage of memory access protection, freeing up unused resources, protection against reading undefined memory blocks or other mechanisms used to protect the PwDE against unforeseen behaviour"
               }
@@ -4399,6 +4504,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE handles assets with moderate or higher impact which can not be protected if product integrity is lost. The PwDE is subject to potentially malicious input able to endanger the integrity of the PwDE."
               },
@@ -4432,6 +4538,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "overview",
                 "title": "General",
                 "prose": "To identify potential risks to a product is is necessary to identify the assets of the PwDE potentially affected by the realization of a risk. Assets are everything of the PwDE worth protecting.\r\n\r\nThis includes among others:\r\n\r\n- The PwDE, its components and its functions\r\n\r\n- Data assets collected, stored or otherwise processed by the PwDE\r\n\r\nThe list of asset should not include objects outside of the PwDE, as those can not be directly protected by the PwDE and will be unnecessary redundant, as everything outside of the PwDE which can be affected by the PwDE has a corresponding asset in the PwDE.\r\n\r\nTo keep the list of identified assets manageable it is advisable to group assets into categories based on the use case and general type of asset based on an asset catalogue. The list of assets in the impact criteria may be used as a base for the asset management."
               },
@@ -4470,6 +4577,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "overview",
                 "title": "General",
                 "prose": "It is possible to identify the potential risks to the PwDE resulting from threats to the previously identified assets. \r\n\r\nThis includes all threats with potential adverse impact to the assets of the PwDE. This is independent of the likeliness or impact of an incident resulting from the threat as this will be considered when the to be identified risk are analysed and evaluated. \r\n\r\nGenerally threats are dependent on the intended purpose and reasonable foreseeable use of the PwDE without regards to a specific threat actor. It is generally advisable to use a structured approach for threat identification based on an existing threat catalogue.\r\n\r\nAs threats can affect different components of PwDE and there relations the threat identification can be supplemented by a data flow model for easier location of the affected components of the PwDE.\r\n\r\nIf components or RDPS of the PwDE are reused for other PwDEs, e.g. a companion app used for multiple IoT devices or a RDPS of the manufacturer used for multiple PwDE it is generally advisable to split threat modelling and the consequent risk assessment into components for easier reuse. \r\n\r\nThis way the risk handling for a common component can be done in one place and only has to be updated for each new related product if necessary."
               },
@@ -4508,6 +4616,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "overview",
                 "title": "General",
                 "prose": "The Analysis of an identified risks is necessary for the evaluation of the risk and includes the magnitude of the loss or disruption caused byan incident (impact) and the likelihood of occurrence of the incident.The impact is primarily defined through the value of the affected assets as an incident with a negative influence on an important assethas a higher impact than a incident affecting assets of lower importance. The impact can be determined based on impact criteriafor the affected assets and additional amplifying factors, which can include the amount of affected assets and the duration of theadverse effect. Generally the value and consequently the potential impact on an assets is dependent on the usage of the product and theinterests of the involved stakeholders, as businesses might have other priorities as a consumer.\r\n\r\nThe likelihood of an incident is influenced by several factors, which can include\r\n\r\n- Attacker Motivation (Valuable assets raise the likelihood of an incident as there is a higher motivation for more qualified attackers)\r\n\r\n- Communicative capabilities and communicative relations of the PwDE ( Depending on the communicative capabilities and functionality    communication which can be accessed by external actors, the products    might be more likely to experience an incident)\r\n\r\n- Potential exposure of the PwDE through existing vulnerabilities\r\n\r\n- Potential exposure of the PwDE through the operational environment- Implemented or designed security controls\r\n\r\nGenerally, determining the likelihood of risks requires existing specific experience as well as applicable statistics and threat intelligence. To keep the estimation of likelihood comprehensible appropriate likelihood criteria have to be established.If the impact or likelihood of an identified risk can not be assessed, because it depends on additional parameters, e.g. attacker potential,duration of the incident, number of affected products, the identified risk should be split into multiple risks depending on the parameters.This will result in additional identified risks extending the list generated in REQ_RA 1.1.2.\r\n\r\n[NOTE]\r\n.Rationale on impact and likelihood\r\n====\r\nThe assessment of likelihood and impact can be performed using quantitative or qualitative methods or a mix of both. It is generally advisable to use sectorial appropriate methods for the risk analysis, fitting for the specific use case.\r\n\r\nGenerally, the analysis of risks is subjective and based on the experience of the person performing the risk analysis. Additionalinformation to qualify or quantify the impact or likelihood of a risk enhance the reliability of the risk analysis, but rise the complexityand effort required for the risk analysis. \r\n\r\nAs it's generally not possible to completely, precisely and objectively assess the likelihoodand impact of risks, the effort used for the risk analysis should be put into perspective to the effort of treating a potential risk.The result of the risk analysis is the decision, if a risk has to be treated - Yes or No. \r\n\r\nConsequently it might be more reliable and easierto handle a potential risk, instead of taking the effort to precisely assess the impact and likelihood.To support this statement and not give a false sense of numerical accuracy, this Technical does not use a quantitative approach. Instead a qualitative approach using parametrized risk scenarios will be used based on asset categories and operational environments.\r\n===="
               },
@@ -4546,6 +4655,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "overview",
                 "title": "General",
                 "prose": "After the risk have been analysed, the manufacturer needs to evaluate if the analysed risks have to be treated or can be accepted. This activity relies on acceptance criteria containing rules for the acceptance of a risk. As with other decision criteria these can be general, sector, organisation or product specific.\r\n\r\n[NOTE]\r\n.Rationale on Acceptance\r\n====\r\nIt is generally possible to include additional parameters in the acceptance criteria and to define risk acceptance levels for different use cases. It might be useful to establish risk acceptance levels for separate usage scenarios, e.g. consumer, business, government to handle multiple scenarios with one set of identified risk and for easier communication of the intended use of the product.This approach is not used in this guideline in order to keep the risk assessment flexible and generally applicable. Conceptually there is no difference as every additional parameter used to evaluate the risk acceptance can be reduced to impact and likelihood.\r\n===="
               },
@@ -4590,6 +4700,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "overview",
                 "title": "General",
                 "prose": "The manufacturer has to meet the applicable requirements of Annex I Part I (2) on the basis of the cybersecurity risk assessment. This requires an initial selection of the corresponding requirements based on the risks to be treated. If a risk can not be effectively treated by the manufacturer on his one, risk sharing can be used.\r\r\r\r\r\n\r\r\r\r\r\nGenerally, the risk treatment can initially be performed independent of the essential cybersecurity requirements set out in Annex I Part I (2) as a product has to ensure an appropriate level of cybersecurity based on the risks according to Annex I Part I 1. Nevertheless the PwDE has to fulfil the applicable essential requirements to be compliant with the CRA.\r\r\r\r\r\n\r\r\r\r\r\nA specific way to select the appropriate controls used in this guideline will be discussed in <<Product_Controls>>"
               },
@@ -4628,6 +4739,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "overview",
                 "title": "General",
                 "prose": "If the manufacturer is not able to effectively lower the risk on his own he can use risk sharing to reduce the risk to a acceptable level. The term risk transfer can be used synonymously, but will be avoided as it is generally not possible to transfer a risk completely to a third-party as the manufacturer is still responsible for addressing the risks of the PwDE and has to exercise due diligence according to CRA Article 13 (5) when integrating components. \r\r\r\r\r\n\r\r\r\r\r\nGenerally there a several way to share risk with suppliers:\r\r\r\r\r\n\r\r\r\r\r\n- Sharing through compliance (with CRA): If the third-party component is subject to the CRA, the manufacturer can share risks if the intended purpose and foreseeable use as well as the associated handled risks of the component are sufficient for the integration in the PwDE. Other legislation with regard to cyber security, may also be suitable for risk sharing. \r\r\r\r\r\n\r\r\r\r\r\n- Sharing through contract: If no regulation ensures that the shared risk are handled by the other party, the manufacturer can enforce the appropriate handling of risks by establishing a contract with the third-party manufacturer of the component or provider of the RDPS to meet the requirements of the CRA. This approach can be combined with existing contractual frameworks like service level agreements, underpinning contracts or data processing agreements.\r\r\r\r\r\n\r\r\r\r\r\n\r\r\r\r\r\nFinancial risk sharing in the context of an insurance for cyber security related incident can also be additionally applied, but is generally not a valid approach to meet cyber security requirements.\r\r\r\r\r\n\r\r\r\r\r\nNote: The sharing of risks when integrating free open source software (FOSS) is uncommon, as these software projects often neither have the capacity, resources and legal obligations to meet the requirements of the CRA. If the manufacturer is not able to treat the risk in relation to a FOSS component appropriately, he may rely on a third party acting as an open-source software steward providing support for the component. This will benefit the development of FOSS and can be a way to make FOSS viable for commercial usage."
               },
@@ -4666,6 +4778,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "overview",
                 "title": "General",
                 "prose": "Risks can also be shared with the user by providing sufficient guidance for setting up and maintaining the product. In this case the manufacturer has to take into account the capabilities of the user and the infrastructure of the user. This can only be done if the shared risk meets the foreseeable expectations of the user, as the user is neither legally nor contractually obliged to share the risk. A common expectation for the end consumer context is that the PwDE is secure by default and the secure configuration and operation of the PwDE needs minimal user interaction. For other cases assuming a professional integrator or administrator more risks might be transferred if within the expectation of the user. This also includes providing PwDEs for integration in other PwDEs\r\n\r\nIt is also be possible to extend risk sharing through several steps of the supply chain, e.g. if the product integrates a third-party software using a third party RDPS which has to be explicitly enabled and agreed upon by the user in the third-party software, the manufacturer of the third-party application is able to perform risk-sharing directly with the user independent of the integrating manufacturer. This way the integrating manufacturer has to exercise due diligence when integrating the third-party software, but the usage of the third-party RDPS is purely between the user and the provider of the third-party application."
               },
@@ -4704,6 +4817,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "overview",
                 "title": "General",
                 "prose": "The selected controls which were incorporated into the product design have to be implemented accordingly to be effective. This includes all measures necessary to perform the development and production according to the design of the product as well as the verification that the design\r\r\r\r\nis effective against the assessed risks and the implementation correct according to specification. The verification is part of the conformity assessment required for the CRA and depends on the used module  and the associated risk of the implemented control.\r\r\r\r\n\r\r\r\r\nThe verification of effectiveness should at least be done on a conceptual level supported by a development process showing that the manufacturer develops and produces the PwDE correctly following the design. Generally higher risks might require additional or in depth verification."
               },
@@ -4742,6 +4856,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "overview",
                 "title": "General",
                 "prose": "Following Article 13 (3) and (4) the cybersecurity risk assessment shall be documented and included in the technical documentation required pursuant to Article 31 and Annex VII.\r\r\r\r\n\r\r\r\r\nBesides that, the documentation of the risk assessment is in the interest of the manufacturer as a well structured and comprehensive documentation can be reused as basis for an update of the risk assessment. The usage of tools or templates for the documentation of the risk assessment is advisable."
               },
@@ -4772,6 +4887,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "overview",
                 "title": "General",
                 "prose": "The cybersecurity risk assessment has to be updated as appropriate during a defined support period according to Article 13 (3). An update is appropriate every time the existing risk assessment gets deprecated by an external or internal change in the threat context. This is at least the case in the following events:\r\r\r\r\n\r\r\r\r\n- Update to the product with security implications\r\r\r\r\n\r\r\r\r\n- New vulnerability becomes known\r\r\r\r\n\r\r\r\r\n- New threat become known, e.g. new attack methods with potential\r\r\r\r\n    impact on the product\r\r\r\r\n\r\r\r\r\nAdditionally, as not all relevant events can be monitored in all cases\r\r\r\r\nit is generally advisable to update the risk assessment in regular\r\r\r\r\nintervals."
               },
@@ -4867,6 +4983,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The configuration required for secure usage of the PwDE is not applied leaving the PwDE vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
               },
@@ -4915,6 +5032,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The configuration required for secure usage of the PwDE is not applied leaving the PwDE vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
               },
@@ -4963,6 +5081,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE is not securely configured without additional user configuration and thus vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
               },
@@ -5011,6 +5130,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE is not securely configured without additional user configuration and thus vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
               },
@@ -5059,6 +5179,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE is not securely configured without additional user configuration and thus vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
               },
@@ -5107,6 +5228,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The product is not securely configured without additional user configuration. The user is a layman and is prone to misconfiguration potentially leaving the PwDE vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
               },
@@ -5155,6 +5277,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The product is not securely configured without additional user configuration. The user is a layman and is prone to misconfiguration potentially leaving the PwDE vulnerable to attacks with a moderate impact on confidentiality, integrity and/or availability."
               },
@@ -5203,6 +5326,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The product is not securely configured without additional user configuration. The user is a layman and is prone to misconfiguration and requires means to revert a misconfiguration as well as deletion of secrets and other sensitive security configuration before decomissioning of the PwDE."
               },
@@ -5256,6 +5380,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "Security assets with a moderate impact on Loss of Confidentiality can be reconstructed using another instance of the PwDE or public available ressources thus making the PwDE vulnerable to attacks using the known security assets."
               },
@@ -5427,6 +5552,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "Assets with moderate or higher impact can be accessed by potentially malicious actors without sufficient permissions."
               },
@@ -5438,6 +5564,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "Typical examples are a discretionary access control for file system and a a role-based access control for APIs."
               }
@@ -5485,6 +5612,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "Assets with moderate or higher impact can be accessed by potentially malicious actors which are not intended to access these assets but have the permissions because the permission system is not granular enough."
               },
@@ -5496,6 +5624,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "For file systems a common discretionary access control is sufficient for most use case. For APIs which are not file based a role or attribute based access control should be implemented differentiating between different kinds of users and use cases."
               }
@@ -5543,6 +5672,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "Assets with moderate or higher impact can be read and modified by potentially malicious actors which are only intended to either read or modify these assets."
               },
@@ -5554,6 +5684,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "For file systems a common discretionary access control is sufficient for most use cases. APIs have to be able to differentiate between read and write access and act accordingly."
               }
@@ -5601,6 +5732,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "Assets with moderate or higher impact can be accessed by potentially malicious actors because the permission policy is not enforced."
               },
@@ -5612,6 +5744,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "Generally this is achieved by the implementation of a policy enforcement point, which is controlling the access to ressources. In case of file access this is normally handled by the operating system ."
               }
@@ -5659,6 +5792,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "Assets with moderate or higher impact can be accessed by potentially malicious actors which have been granted too extensive permissions. The PwDE is used by a layman not capable of appropriatly managing permissions of software and users."
               },
@@ -5670,6 +5804,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The least necessary privilige principle is a tradeoff between flexibility and security during the design of a PwDE and can generally not be realised perfectly. Permissions of a user or software should only include an appropriate set of permissions required for the normal operation. Extensive system permissions have to be granted only with a sufficient reason."
               }
@@ -5743,7 +5878,7 @@
                 "name": "statement",
                 "class": "control",
                 "title": "Control",
-                "prose": "The user documentation related to the PwDE MUST contain detailed information on how \r\nmodifications to the TOE can affect the security of data."
+                "prose": "The user documentation related to the PwDE MUST contain detailed information on how \r\nmodifications to the PwDE can affect the security of data."
               }
             ]
           },
@@ -5875,6 +6010,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE contains vulnerabilities known to the manufacturer which can be exploited via a network interface to negatively affect assets with low or higher impact."
               },
@@ -5939,6 +6075,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE contains vulnerabilities known to the manufacturer which can be exploited via a network interface to negatively affect assets with low or higher impact."
               },
@@ -5993,6 +6130,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE might contain vulnerabilities unknown to the manufacturer which can be exploited to negatively affect assets with moderate or higher impact."
               },
@@ -6010,6 +6148,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The manufacturer assess the PwDE or parts thereof for potential exploitable vulnerabilities using a known vulnerability database either automated or manually"
               }
@@ -6052,6 +6191,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE might contain vulnerabilities unknown to the manufacturer which can be exploited to negatively affect assets with high or very high impact."
               },
@@ -6106,6 +6246,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE might contain software vulnerabilities which can not be identified because the software components of the PwDE are not known."
               },
@@ -6160,6 +6301,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE might contain software vulnerabilities which can not be identified because not all software components of the PwDE are not known."
               },
@@ -6214,6 +6356,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE might contain hardware vulnerabilities which can not be identified because the software components of the PwDE are not known."
               },
@@ -6231,6 +6374,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The manufacturer documents all hardware components with digital elements of the PwDE in an machine readable format (HBOM)."
               }
@@ -6263,6 +6407,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The manufacturer documents all vulnerabilities of the PwDE after the have become known."
               }
@@ -6295,6 +6440,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The manufacturer uses CVSS [CVSS] and EPSS [EPSS] to analyse the severity of vulnerabilities of the PwDE"
               }
@@ -6327,6 +6473,7 @@
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The manufacturer vulnererability handling processess require a mitigation without undue delay, with a timeframe of maximum 30 days after initial analysis to mitigate critical or high severity vulnerabilities."
               }
@@ -6369,6 +6516,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE contains software vulnerabilities which are not mitigated in timely manner"
               },
@@ -6423,6 +6571,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE contains software vulnerabilities which are not installed by the user because of a disruption on the availability of the PwDE or major functional change."
               },
@@ -6467,11 +6616,13 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "An assessment is deemed regular if the time between assessments is sufficient to react to new vulnerabilites, e.g. at least every three months. Generally an assessment should at least be actively performed before every major change to the functionality of the PwDE."
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The manufacturer reassess the risk assessment and the implemented controls every three months."
               }
@@ -6514,6 +6665,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE might contain vulnerabilities unknown to the manufacturer which can be exploited to negatively affect assets with moderate or higher impact."
               },
@@ -6531,11 +6683,13 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "An assessment is deemed regular if the time between assessments is sufficient to react to new vulnerabilites, e.g. at least every three months. Generally an assessment should at least be actively performed before every major change to the functionality of the PwDE."
               },
               {
                 "name": "guidance",
+                "class": "implementation-guidance",
                 "title": "Implementation Guidance",
                 "prose": "The manufacturer assess the PwDE or parts thereof for potential exploitable vulnerabilities using a known vulnerability database automatically as part of the software development process."
               }
@@ -6578,6 +6732,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The PwDE might contain vulnerabilities unknown to the manufacturer which can be exploited via a network interface to negatively affect assets with high or very high impact."
               },
@@ -6595,6 +6750,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "An assessment is deemed regular if the time between assessments is sufficient to react to new vulnerabilites. Generally an assessment should at least be actively performed before every major change to the functionality of the PwDE."
               }
@@ -6654,6 +6810,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "QTI: What is appropriate time to apply an update (for guidance)"
               }
@@ -6686,6 +6843,7 @@
               },
               {
                 "name": "guidance",
+                "class": "assessment-guidance",
                 "title": "Assessment Guidance",
                 "prose": "Actively exploited vulnerabilities are already puplically known and have to be directly published with the corresponding update, as no additional benefit can be gained for attackers upon disclosure of the information"
               }
@@ -6755,6 +6913,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The security advisories are not understood by a layman user and the correct mitigation measures are not taken."
               },
@@ -6819,6 +6978,7 @@
             "parts": [
               {
                 "name": "overview",
+                "class": "risk",
                 "title": "Risk Scenario",
                 "prose": "The security advisories can not be easily accessed and evaluated by manufacturer integrating the PwDE, authorities or other entities handling substantial amounts of security advisories and can not be assessed and handled in a appropriately timely manner."
               },

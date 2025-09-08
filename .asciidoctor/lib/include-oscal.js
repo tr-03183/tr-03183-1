@@ -19,10 +19,9 @@ function includeOSCAL(registry) {
       let contents = [];
       controlToAsciiDoc(contents, catalog, filterGroup, filterControl, level);
       contents.push("");
-
-      contents.forEach((content,idx) => {
-        reader.pushInclude(content, target, target, 1+idx, attrs)
-      })
+      
+      reader.pushInclude(contents, target, target, 1, attrs)
+      
 
     })
   })
@@ -42,13 +41,13 @@ function controlToAsciiDoc(content, catalog, filterGroup, filterControl, level) 
         if (typeof filterControl == 'undefined' || control.id == filterControl) {
           content.push(`==${"=".repeat(level)}  ${control.id} - ${control.title} (${control.class})`);
 
-          control.parts.filter(e => e.name == "overview").find(e => {
+          control.parts.filter(e => e.class == "general").find(e => {
             content.push(`===${"=".repeat(level)}  General`);
             e.prose.split('\n').forEach(e => content.push(e));
             content.push("");
           });
 
-          control.parts.filter(e => e.name == "objective").find(e => {
+          control.parts.filter(e => e.class == "risk").find(e => {
             content.push(`===${"=".repeat(level)}  Risk Scenario`);
             e.prose.split('\n').forEach(e => content.push(e));
             content.push("");
@@ -56,7 +55,7 @@ function controlToAsciiDoc(content, catalog, filterGroup, filterControl, level) 
 
           if (typeof control.props != 'undefined') {
 
-            control.props.filter(e => e.name == "asset").forEach((e, idx) => {
+            control.props.filter(e => e.class == "asset").forEach((e, idx) => {
               if (idx == 0) {
                 content.push(`===${"=".repeat(level)}  Assets`);
               }
@@ -64,19 +63,19 @@ function controlToAsciiDoc(content, catalog, filterGroup, filterControl, level) 
               content.push("");
             });
 
-            control.props.sort((a, b) => a.name.localeCompare(b.name)).filter(e => e.name.startsWith("environment")).forEach((e, idx) => {
+            control.props.sort((a, b) => a.class.localeCompare(b.class)).filter(e => e.class.startsWith("environment")).forEach((e, idx) => {
               if (idx == 0) {
                 content.push(`===${"=".repeat(level)}  Environment`);
               }
 
               let prefix = "";
-              if (e.name == "environment-interface") {
+              if (e.class == "environment-interface") {
                 prefix = "Interface Restriction: ";
               }
-              if (e.name == "environment-access") {
+              if (e.class == "environment-access") {
                 prefix = "Access Restriction: ";
               }
-              if (e.name == "environment-user") {
+              if (e.class == "environment-user") {
                 prefix = "User Capabilites: ";
               }
               content.push(`- ${prefix} ${e.value}`);

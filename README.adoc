@@ -4,7 +4,7 @@
 
 This repository includes the working draft of the TR-03183: Cyber Resilience Requirements for Manufacturers. 
 
-Link to Dokument: 00_tr-03183.adoc[]
+Link to Dokument: 
 
 == How to build
 
