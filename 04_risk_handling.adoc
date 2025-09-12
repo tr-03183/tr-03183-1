@@ -431,9 +431,10 @@ NOTE: The environment indicator can be tailored to the specific use case includi
 [#ACCEPTANCE_CRITERIA]
 ==== Acceptance Criteria 
 
-A risk can be classified based on its likelihood and potential impact. 
+A risk can be classified and evaluated based on its likelihood and potential impact.
 
-This guideline will use the following criteria:
+
+This guideline will use the following criteria for acceptance of risks:
 
 - The risk for a moderate or higher impact of a local attack is not acceptable, if the access restrictions do not prevent the local access to potentially malicious actors with the capability to perform low complexity attacks.
 - The risk for a high or higher impact of a local attack is not acceptable, if the access restrictions do not prevent local access to a known but potentially malicious group of actors with enhanced attacker potential with the capability to perform high complexity attacks.

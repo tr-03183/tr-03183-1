@@ -18,9 +18,9 @@ include::04_risk_handling.adoc[]
 
 include::05_risk_based_controls.adoc[]
 
-include::06_control_context.adoc[]
+include::06_cybersecurity_controls.adoc[]
 
-include::07_product_controls_inline.adoc[]
+include::07_product_controls.adoc[]
 
 include::08_vulnerability_handling.adoc[]
 
