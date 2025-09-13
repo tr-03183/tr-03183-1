@@ -4540,13 +4540,13 @@
                 "name": "overview",
                 "class": "general",
                 "title": "General",
-                "prose": "To identify potential risks to a product is is necessary to identify the assets of the PwDE potentially affected by the realization of a risk. Assets are everything of the PwDE worth protecting.\r\n\r\nThis includes among others:\r\n\r\n- The PwDE, its components and its functions\r\n\r\n- Data assets collected, stored or otherwise processed by the PwDE\r\n\r\nThe list of asset should not include objects outside of the PwDE, as those can not be directly protected by the PwDE and will be unnecessary redundant, as everything outside of the PwDE which can be affected by the PwDE has a corresponding asset in the PwDE.\r\n\r\nTo keep the list of identified assets manageable it is advisable to group assets into categories based on the use case and general type of asset based on an asset catalogue. The list of assets in the impact criteria may be used as a base for the asset management."
+                "prose": "To identify potential risks to a product it is necessary to identify the assets of the PwDE potentially affected by the realization of a risk. Assets are everything of the PwDE worth protecting.\r\n\r\nThis includes among others:\r\n\r\n- The PwDE, its components and its functions\r\n\r\n- Data assets collected, stored or otherwise processed by the PwDE\r\n\r\nThe list of asset should not include objects outside of the PwDE, as those can not be directly protected by the PwDE and will be unnecessary redundant, as everything outside of the PwDE which can be affected by the PwDE has a corresponding asset in the PwDE.\r\n\r\nTo keep the list of identified assets manageable it is advisable to group assets into categories based on the use case and general type of asset based on an asset catalogue. The list of assets in the impact criteria may be used as a base for the asset management."
               },
               {
                 "name": "statement",
                 "class": "input",
                 "title": "Input",
-                "prose": "Functionality of the product with digital elements based on the intended purpose and reasonable foreseeable use\r\r\r\r\r\n\r\r\r\r\r\nRecommended: Catalogue of common assets and asset categories"
+                "prose": "* Functionality of the product with digital elements based on the intended purpose and reasonable foreseeable use\r\n\r\n\r\n\r\n* Recommended: Catalogue of common assets and asset categories"
               },
               {
                 "name": "statement",
@@ -4558,7 +4558,7 @@
                 "name": "statement",
                 "class": "output",
                 "title": "Output",
-                "prose": "(Categorized) List of Assets of the PwDE"
+                "prose": "* (Categorized) List of Assets of the PwDE"
               }
             ]
           },
@@ -4585,7 +4585,7 @@
                 "name": "statement",
                 "class": "input",
                 "title": "Input",
-                "prose": "Intended purpose and reasonable foreseeable use\r\r\r\r\n\r\r\r\r\nProduct architecture\r\r\r\r\n\r\r\r\r\nList of assets\r\r\r\r\n\r\r\r\r\n(Optional: Threat catalogue)"
+                "prose": "* Intended purpose and reasonable foreseeable use\r\n\r\n* Product architecture\r\n\r\n* List of assets\r\n\r\n* (Optional: Threat catalogue)"
               },
               {
                 "name": "statement",
@@ -4597,7 +4597,7 @@
                 "name": "statement",
                 "class": "output",
                 "title": "Output",
-                "prose": "List of identified risks consisting of threats to the assets and potentially affected components of the PwDE"
+                "prose": "* List of identified risks consisting of threats to the assets and potentially affected components of the PwDE"
               }
             ]
           },
@@ -4618,13 +4618,13 @@
                 "name": "overview",
                 "class": "general",
                 "title": "General",
-                "prose": "The Analysis of an identified risks is necessary for the evaluation of the risk and includes the magnitude of the loss or disruption caused byan incident (impact) and the likelihood of occurrence of the incident.The impact is primarily defined through the value of the affected assets as an incident with a negative influence on an important assethas a higher impact than a incident affecting assets of lower importance. The impact can be determined based on impact criteriafor the affected assets and additional amplifying factors, which can include the amount of affected assets and the duration of theadverse effect. Generally the value and consequently the potential impact on an assets is dependent on the usage of the product and theinterests of the involved stakeholders, as businesses might have other priorities as a consumer.\r\n\r\nThe likelihood of an incident is influenced by several factors, which can include\r\n\r\n- Attacker Motivation (Valuable assets raise the likelihood of an incident as there is a higher motivation for more qualified attackers)\r\n\r\n- Communicative capabilities and communicative relations of the PwDE ( Depending on the communicative capabilities and functionality    communication which can be accessed by external actors, the products    might be more likely to experience an incident)\r\n\r\n- Potential exposure of the PwDE through existing vulnerabilities\r\n\r\n- Potential exposure of the PwDE through the operational environment- Implemented or designed security controls\r\n\r\nGenerally, determining the likelihood of risks requires existing specific experience as well as applicable statistics and threat intelligence. To keep the estimation of likelihood comprehensible appropriate likelihood criteria have to be established.If the impact or likelihood of an identified risk can not be assessed, because it depends on additional parameters, e.g. attacker potential,duration of the incident, number of affected products, the identified risk should be split into multiple risks depending on the parameters.This will result in additional identified risks extending the list generated in REQ_RA 1.1.2.\r\n\r\n[NOTE]\r\n.Rationale on impact and likelihood\r\n====\r\nThe assessment of likelihood and impact can be performed using quantitative or qualitative methods or a mix of both. It is generally advisable to use sectorial appropriate methods for the risk analysis, fitting for the specific use case.\r\n\r\nGenerally, the analysis of risks is subjective and based on the experience of the person performing the risk analysis. Additionalinformation to qualify or quantify the impact or likelihood of a risk enhance the reliability of the risk analysis, but rise the complexityand effort required for the risk analysis. \r\n\r\nAs it's generally not possible to completely, precisely and objectively assess the likelihoodand impact of risks, the effort used for the risk analysis should be put into perspective to the effort of treating a potential risk.The result of the risk analysis is the decision, if a risk has to be treated - Yes or No. \r\n\r\nConsequently it might be more reliable and easierto handle a potential risk, instead of taking the effort to precisely assess the impact and likelihood.To support this statement and not give a false sense of numerical accuracy, this Technical does not use a quantitative approach. Instead a qualitative approach using parametrized risk scenarios will be used based on asset categories and operational environments.\r\n===="
+                "prose": "The Analysis of an identified risks is necessary for the evaluation of the risk and includes the magnitude of the loss or disruption caused byan incident (impact) and the likelihood of occurrence of the incident. The impact is primarily defined through the value of the affected assets as an incident with a negative influence on an important asset has a higher impact than a incident affecting assets of lower importance. The impact can be determined based on impact criteria for the affected assets and additional amplifying factors, which can include the amount of affected assets and the duration of the adverse effect. Generally the value and consequently the potential impact on an assets is dependent on the usage of the product and the interests of the involved stakeholders, as businesses might have other priorities as a consumer.\r\n\r\nThe likelihood of an incident is influenced by several factors, which can include\r\n\r\n- Attacker Motivation (Valuable assets raise the likelihood of an incident as there is a higher motivation for more qualified attackers)\r\n\r\n- Communicative capabilities and communicative relations of the PwDE ( Depending on the communicative capabilities and functionality    communication which can be accessed by external actors, the products    might be more likely to experience an incident)\r\n\r\n- Potential exposure of the PwDE through existing vulnerabilities\r\n\r\n- Potential exposure of the PwDE through the operational environment- Implemented or designed security controls\r\n\r\nGenerally, determining the likelihood of risks requires existing specific experience as well as applicable statistics and threat intelligence. To keep the estimation of likelihood comprehensible appropriate likelihood criteria have to be established. If the impact or likelihood of an identified risk can not be assessed, because it depends on additional parameters, e.g. attacker potential, duration of the incident, number of affected products, the identified risk should be split into multiple risks depending on the parameters. This will result in additional identified risks extending the list generated in RH_RA 1.1.2.\r\n\r\n[NOTE]\r\n.Rationale on impact and likelihood\r\n====\r\nThe assessment of likelihood and impact can be performed using quantitative or qualitative methods or a mix of both. It is generally advisable to use sectorial appropriate methods for the risk analysis, fitting for the specific use case.\r\n\r\nGenerally, the analysis of risks is subjective and based on the experience of the person performing the risk analysis. Additionalinformation to qualify or quantify the impact or likelihood of a risk enhance the reliability of the risk analysis, but rise the complexityand effort required for the risk analysis. \r\n\r\nAs it's generally not possible to completely, precisely and objectively assess the likelihoodand impact of risks, the effort used for the risk analysis should be put into perspective to the effort of treating a potential risk.The result of the risk analysis is the decision, if a risk has to be treated - Yes or No. \r\n\r\nConsequently it might be more reliable and easier to handle a potential risk, instead of taking the effort to precisely assess the impact and likelihood. To support this statement and not give a false sense of numerical accuracy, this Technical does not use a quantitative approach. Instead a qualitative approach using parametrized risk scenarios will be used based on asset categories and operational environments.\r\n===="
               },
               {
                 "name": "statement",
                 "class": "input",
                 "title": "Input",
-                "prose": "List of identified risks\r\r\r\r\r\n\r\r\r\r\r\nLikelihood of an incident based on Likelihood criteria\r\r\r\r\r\n\r\r\r\r\r\nImpact of a potential incident based on impact criteria"
+                "prose": "* List of identified risks\r\n\r\n\r\n\r\n* Likelihood of an incident based on likelihood criteria\r\n\r\n\r\n\r\n* Impact of a potential incident based on impact criteria"
               },
               {
                 "name": "statement",
@@ -4636,7 +4636,7 @@
                 "name": "statement",
                 "class": "output",
                 "title": "Output",
-                "prose": "List of (analysed) risks including impact and likelihood"
+                "prose": "* List of (analysed) risks including impact and likelihood"
               }
             ]
           },
@@ -4657,13 +4657,13 @@
                 "name": "overview",
                 "class": "general",
                 "title": "General",
-                "prose": "After the risk have been analysed, the manufacturer needs to evaluate if the analysed risks have to be treated or can be accepted based on the impact and likelyhood of a risk. This activity relies on acceptance criteria containing rules for the acceptance of a risk. As with other decision criteria these can be general, sector, organisation or product specific. As a general rule every risk which is plausible to happen and will exert a noticeable adverse effect for the user should be treated.\r\n\r\n[NOTE]\r\n.Rationale on Acceptance\r\n====\r\nIt is generally possible to define multiple levels of acceptance criteria and to define risk acceptance for different use cases. It might be useful to establish risk acceptance levels for separate usage scenarios, e.g. consumer, business, government to handle multiple scenarios with one set of identified risk and for easier communication of the intended use of the product.This approach is not used in this guideline in order to keep the risk assessment flexible and generally applicable. Conceptually there is no difference as every additional parameter used to evaluate the risk acceptance can be reduced to impact and likelihood.\r\n===="
+                "prose": "After the risk have been analysed, the manufacturer needs to evaluate if the analysed risks have to be treated or can be accepted based on the impact and likelihood of a risk. This activity relies on acceptance criteria containing rules for the acceptance of a risk. As with other decision criteria these can be general, sector, organisation or product specific. As a general rule every risk which is plausible to happen and will exert a noticeable adverse effect for the user should be treated.\r\n\r\n[NOTE]\r\n.Rationale on Acceptance\r\n====\r\nIt is generally possible to define multiple levels of acceptance criteria and to define risk acceptance for different use cases. It might be useful to establish risk acceptance levels for separate usage scenarios, e.g. consumer, business, government to handle multiple scenarios with one set of identified risk and for easier communication of the intended use of the product. This approach is not used in this guideline in order to keep the risk assessment flexible and generally applicable. Conceptually there is no difference as every additional parameter used to evaluate the risk acceptance can be reduced to impact and likelihood.\r\n===="
               },
               {
                 "name": "statement",
                 "class": "input",
                 "title": "Input",
-                "prose": "List of analysed risks\r\r\r\r\r\n\r\r\r\r\r\nAcceptance criteria"
+                "prose": "* List of analysed risks\r\n\r\n\r\n\r\n* Acceptance criteria"
               },
               {
                 "name": "statement",
@@ -4675,7 +4675,7 @@
                 "name": "statement",
                 "class": "output",
                 "title": "Output",
-                "prose": "List of (evaluated risk), which have to be treated or have been accepted"
+                "prose": "* List of (evaluated risk), which have to be treated or have been accepted"
               }
             ]
           },
@@ -4702,13 +4702,13 @@
                 "name": "overview",
                 "class": "general",
                 "title": "General",
-                "prose": "The manufacturer has to meet the applicable requirements of Annex I Part I (2) on the basis of the cybersecurity risk assessment. This requires an initial selection of the corresponding requirements based on the risks to be treated. If a risk can not be effectively treated by the manufacturer on his one, risk sharing can be used.\r\r\r\r\r\n\r\r\r\r\r\nGenerally, the risk treatment can initially be performed independent of the essential cybersecurity requirements set out in Annex I Part I (2) as a product has to ensure an appropriate level of cybersecurity based on the risks according to Annex I Part I 1. Nevertheless the PwDE has to fulfil the applicable essential requirements to be compliant with the CRA.\r\r\r\r\r\n\r\r\r\r\r\nA specific way to select the appropriate controls used in this guideline will be discussed in <<Product_Controls>>"
+                "prose": "The manufacturer has to meet the applicable requirements of Annex I Part I (2) on the basis of the cybersecurity risk assessment. This requires an initial selection of the corresponding requirements based on the risks to be treated. If a risk can not be effectively treated by the manufacturer on his one, risk sharing can be used.\r\n\r\n\r\n\r\nGenerally, the risk treatment can initially be performed independent of the essential cybersecurity requirements set out in Annex I Part I (2) as a product has to ensure an appropriate level of cybersecurity based on the risks according to Annex I Part I 1. Nevertheless the PwDE has to fulfil the applicable essential requirements to be compliant with the CRA.\r\n\r\n\r\n\r\nThe specific way to select the appropriate controls used in this guideline will be discussed in chapter <<ARC>>."
               },
               {
                 "name": "statement",
                 "class": "input",
                 "title": "Input",
-                "prose": "List of evaluated risk, which have to be treated\r\r\r\r\r\n\r\r\r\r\r\nEssential cybersecurity requirements of Annex I Part I"
+                "prose": "* List of evaluated risk, which have to be treated\r\n\r\n\r\n\r\n* Essential cybersecurity requirements of Annex I Part I"
               },
               {
                 "name": "statement",
@@ -4720,7 +4720,7 @@
                 "name": "statement",
                 "class": "output",
                 "title": "Output",
-                "prose": "List of selected controls and associated risks to be included in the design of the product"
+                "prose": "* List of selected controls and associated risks to be included in the design of the product"
               }
             ]
           },
@@ -4741,7 +4741,7 @@
                 "name": "overview",
                 "class": "general",
                 "title": "General",
-                "prose": "If the manufacturer is not able to effectively lower the risk on his own he can use risk sharing to reduce the risk to a acceptable level. The term risk transfer can be used synonymously, but will be avoided as it is generally not possible to transfer a risk completely to a third-party as the manufacturer is still responsible for addressing the risks of the PwDE and has to exercise due diligence according to CRA Article 13 (5) when integrating components. \r\r\r\r\r\n\r\r\r\r\r\nGenerally there a several way to share risk with suppliers:\r\r\r\r\r\n\r\r\r\r\r\n- Sharing through compliance (with CRA): If the third-party component is subject to the CRA, the manufacturer can share risks if the intended purpose and foreseeable use as well as the associated handled risks of the component are sufficient for the integration in the PwDE. Other legislation with regard to cyber security, may also be suitable for risk sharing. \r\r\r\r\r\n\r\r\r\r\r\n- Sharing through contract: If no regulation ensures that the shared risk are handled by the other party, the manufacturer can enforce the appropriate handling of risks by establishing a contract with the third-party manufacturer of the component or provider of the RDPS to meet the requirements of the CRA. This approach can be combined with existing contractual frameworks like service level agreements, underpinning contracts or data processing agreements.\r\r\r\r\r\n\r\r\r\r\r\n\r\r\r\r\r\nFinancial risk sharing in the context of an insurance for cyber security related incident can also be additionally applied, but is generally not a valid approach to meet cyber security requirements.\r\r\r\r\r\n\r\r\r\r\r\nNote: The sharing of risks when integrating free open source software (FOSS) is uncommon, as these software projects often neither have the capacity, resources and legal obligations to meet the requirements of the CRA. If the manufacturer is not able to treat the risk in relation to a FOSS component appropriately, he may rely on a third party acting as an open-source software steward providing support for the component. This will benefit the development of FOSS and can be a way to make FOSS viable for commercial usage."
+                "prose": "If the manufacturer is not able to effectively lower the risk on his own he can use risk sharing to reduce the risk to a acceptable level. The term risk transfer can be used synonymously, but will be avoided as it is generally not possible to transfer a risk completely to a third-party as the manufacturer is still responsible for addressing the risks of the PwDE and has to exercise due diligence according to CRA Article 13 (5) when integrating components. \r\n\r\n\r\n\r\nGenerally there a several way to share risk with suppliers:\r\n\r\n\r\n\r\n- Sharing through compliance (with CRA): If the third-party component is subject to the CRA, the manufacturer can share risks if the intended purpose and foreseeable use as well as the associated handled risks of the component are sufficient for the integration in the PwDE. Other legislation with regard to cyber security, may also be suitable for risk sharing. \r\n\r\n\r\n\r\n- Sharing through contract: If no regulation ensures that the shared risk are handled by the other party, the manufacturer can enforce the appropriate handling of risks by establishing a contract with the third-party manufacturer of a component to meet the requirements of the CRA. This approach can be combined with existing contractual frameworks like service level agreements, underpinning contracts or data processing agreements.\r\n\r\n\r\n\r\n\r\n\r\nFinancial risk sharing in the context of an insurance for cyber security related incident can also be additionally applied, but is generally not a valid approach to meet cyber security requirements.\r\n\r\n\r\n\r\nNote: The sharing of risks when integrating free open source software (FOSS) is uncommon, as these software projects often neither have the capacity, resources and legal obligations to meet the requirements of the CRA. If the manufacturer is not able to treat the risk in relation to a FOSS component appropriately, he may rely on a third party acting as an open-source software steward providing support for the component. This will benefit the development of FOSS and can be a way to make FOSS viable for commercial usage."
               },
               {
                 "name": "statement",
@@ -4759,7 +4759,7 @@
                 "name": "statement",
                 "class": "output",
                 "title": "Output",
-                "prose": "List of shared risks including the actions taken by the manufacturer to exercise due diligence"
+                "prose": "* List of shared risks including the actions taken by the manufacturer to exercise due diligence"
               }
             ]
           },
@@ -4780,13 +4780,13 @@
                 "name": "overview",
                 "class": "general",
                 "title": "General",
-                "prose": "Risks can also be shared with the user by providing sufficient guidance for setting up and maintaining the product. In this case the manufacturer has to take into account the capabilities of the user and the infrastructure of the user. This can only be done if the shared risk meets the foreseeable expectations of the user, as the user is neither legally nor contractually obliged to share the risk. A common expectation for the end consumer context is that the PwDE is secure by default and the secure configuration and operation of the PwDE needs minimal user interaction. For other cases assuming a professional integrator or administrator more risks might be transferred if within the expectation of the user. This also includes providing PwDEs for integration in other PwDEs\r\n\r\nIt is also be possible to extend risk sharing through several steps of the supply chain, e.g. if the product integrates a third-party software using a third party RDPS which has to be explicitly enabled and agreed upon by the user in the third-party software, the manufacturer of the third-party application is able to perform risk-sharing directly with the user independent of the integrating manufacturer. This way the integrating manufacturer has to exercise due diligence when integrating the third-party software, but the usage of the third-party RDPS is purely between the user and the provider of the third-party application."
+                "prose": "Risks can also be shared with the user by providing sufficient guidance for setting up and maintaining the product. In this case the manufacturer has to take into account the capabilities of the user and the infrastructure of the user. This can only be done if the shared risk meets the foreseeable expectations of the user, as the user is neither legally nor contractually obliged to share the risk. A common expectation for the end consumer context is that the PwDE is secure by default and the secure configuration and operation of the PwDE needs minimal user interaction. For other cases assuming a professional integrator or administrator more risks might be transferred if within the expectation of the user. This also includes providing PwDEs for integration in other PwDEs"
               },
               {
                 "name": "statement",
                 "class": "input",
                 "title": "Input",
-                "prose": "List of selected risks to share"
+                "prose": "* List of selected risks to share"
               },
               {
                 "name": "statement",
@@ -4798,7 +4798,7 @@
                 "name": "statement",
                 "class": "output",
                 "title": "Output",
-                "prose": "List of shared risks including the actions taken by the manufacturer to document shared risks"
+                "prose": "* List of shared risks including the actions taken by the manufacturer to document shared risks"
               }
             ]
           },
@@ -4825,7 +4825,7 @@
                 "name": "statement",
                 "class": "input",
                 "title": "Input",
-                "prose": "List of selected controls and associated risks to be included in the design of the PwDE"
+                "prose": "* List of selected controls and associated risks to be included in the design of the PwDE"
               },
               {
                 "name": "statement",
@@ -4837,7 +4837,7 @@
                 "name": "statement",
                 "class": "output",
                 "title": "Output",
-                "prose": "List of implemented controls and performed verification"
+                "prose": "* List of implemented controls and performed verification"
               }
             ]
           },
@@ -4864,7 +4864,7 @@
                 "name": "statement",
                 "class": "input",
                 "title": "Input",
-                "prose": "Risk context\r\r\r\r\n\r\r\r\r\nEvaluated risks\r\r\r\r\n\r\r\r\r\nShared risks\r\r\r\r\n\r\r\r\r\nImplemented controls\r\r\r\r\n\r\r\r\r\nApplicable essential cybersecurity requirements"
+                "prose": "* Risk context\r\n\r\n* Evaluated risks\r\n\r\n* Shared risks\r\n\r\n* Implemented controls\r\n\r\n* Applicable essential cybersecurity requirements"
               },
               {
                 "name": "statement",
@@ -4876,7 +4876,7 @@
                 "name": "statement",
                 "class": "output",
                 "title": "Output",
-                "prose": "Documentation of the risk assessment"
+                "prose": "* Documentation of the risk assessment"
               }
             ]
           },
@@ -4889,7 +4889,7 @@
                 "name": "overview",
                 "class": "general",
                 "title": "General",
-                "prose": "The cybersecurity risk assessment has to be updated as appropriate during a defined support period according to Article 13 (3). An update is appropriate every time the existing risk assessment gets deprecated by an external or internal change in the threat context. This is at least the case in the following events:\r\r\r\r\n\r\r\r\r\n- Update to the product with security implications\r\r\r\r\n\r\r\r\r\n- New vulnerability becomes known\r\r\r\r\n\r\r\r\r\n- New threat become known, e.g. new attack methods with potential\r\r\r\r\n    impact on the product\r\r\r\r\n\r\r\r\r\nAdditionally, as not all relevant events can be monitored in all cases\r\r\r\r\nit is generally advisable to update the risk assessment in regular\r\r\r\r\nintervals."
+                "prose": "The cybersecurity risk assessment has to be updated as appropriate during a defined support period according to Article 13 (3). An update is appropriate every time the existing risk assessment gets deprecated by an external or internal change in the threat context. This is at least the case in the following events:\r\n\r\n- Update to the product with security implications\r\n\r\n- New vulnerability becomes known\r\n\r\n- New threat become known, e.g. new attack methods with potential\r\n    impact on the product\r\n\r\nAdditionally, as not all relevant events can be monitored in all cases\r\nit is generally advisable to update the risk assessment in regular\r\nintervals."
               },
               {
                 "name": "statement",
@@ -4907,7 +4907,7 @@
                 "name": "statement",
                 "class": "output",
                 "title": "Output",
-                "prose": "Updated risk assessment"
+                "prose": "* Updated risk assessment"
               }
             ]
           }

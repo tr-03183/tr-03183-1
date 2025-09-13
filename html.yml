@@ -1,13 +1,13 @@
 site:
-  title: "TR-03183-1: Cyber Resilience Requirements"
-  start_page: "00_tr-03183-1.adoc"
+  title: "Technical Guideline TR-03183: Cyber Resilience Requirements for Manufacturers and Products: Part 1 General requirements"
+  start_page: tr-03183-1:ROOT:index.adoc
 content:
   sources:
   - url: .
     branches: HEAD
 ui:
   bundle:
-    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    url: ./ui-bundles/default
   supplemental_files:
   - path: ui.yml
     contents: |

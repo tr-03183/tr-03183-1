@@ -8,7 +8,7 @@ According to Article 13 and Annex I Part 1 manufacturers shall ensure that their
 For this manufacturers, shall undertake an assessment of the (cybersecurity) risks associated with a PwDE and take the outcome of that assessment into account during the planning, design, development, production, delivery and maintenance phases of the product with digital
 elements with a view to minimising cybersecurity risks by preventing incidents and minimising (cybersecurity) their impact.
 
-This approach is necessary to establish an appropriate level of cyber security for the broad spectrum of products covered by the CRA and to enable the manufacturer to exercise due diligence during the complete product lifecycles with the actions and processes fitting for its specific use case.
+This approach is necessary to establish an appropriate level of cybersecurity for the broad spectrum of products covered by the CRA and to enable the manufacturer to exercise due diligence during the complete product lifecycles with the actions and processes fitting for its specific use case.
 
 Risk Assessment is widely used in different use cases as every decision has an inherent risk. For the scope of this document the term "risk" is always used in the context of cybersecurity with the goal to reduce the risk to the PwDE, the user, the environment and networks connected to the PwDE to an acceptable level. The term "minimising" as stated in the legislation will not be used, as it is generally not the goal to reduce the associated risk to a minimum as that is generally not feasible and not necessary to handle risks in an appropriate manner.
 
@@ -40,14 +40,14 @@ This guideline can be used standalone or in conjunction with other sector specif
 [#Risk_Handling]
 === Risk Handling
 
-The minimal risk handling activities as shown in figure TODO_REF consists of the risk assessment consisting of identification, analysis and evaluation of potential risks and the risk treatment to reduce risks to an acceptable level. Both activities are based on a risk context which describes the PwDE as well as criteria for the analysis and evaluation of risks.
+The minimal risk handling activities as shown in <<FigRiskHandlingOverview>> are risk assessment consisting of identification, analysis and evaluation of potential risks and the risk treatment to reduce risks to an acceptable level. Both activities are based on a risk context which describes the PwDE as well as criteria for the analysis and evaluation of risks.
 
 The ISO 31000 uses the term risk management which also includes the activities "communication and consultation" for communicating and coordination risks with stakeholders, "review and monitoring" for reviewing the existing risks assessment and reacting to new risks as well as "recording and reporting" for the documentation of risks. Those activities are also partially included in the manufacturers obligations of updating the risk assessment and reporting risks and will be described separately, if needed.
 
 [#FigRiskHandlingOverview]
 .Risk Handling Overview
 [caption='{figure-caption} {counter:figure-number} ']
-image::images/RiskHandlingOverview.png[]
+image::images/RiskHandlingOverview.png[Overview of Risk Handling Activities]
 
 === Risk handling as a process
 
@@ -63,7 +63,7 @@ Risk handling processes are individual based on the specific organisational need
 
 Risk handling is based on the expertise of the people involved as well as their perspective. Risk handling has to find an appropriate balance between the different perspectives. Common perspectives for risk handling are: 
 
-- Cyber Security perspective: The PwDE has to be protect the user or other stakeholders. Cyber security tries to assess what aspects of the PwDE are valuable and how to protect them. This perspective tries to represent the cyber security needs of the user or other entities affected by the PwDE and to reduce cyber security risks as much as possible.
+- Cyber Security perspective: The PwDE has to be protect the user or other stakeholders. Cybersecurity tries to assess what aspects of the PwDE are valuable and how to protect them. This perspective tries to represent the cybersecurity needs of the user or other entities affected by the PwDE and to reduce cybersecurity risks as much as possible.
 
 - Developer perspective: The PwDE has to provide a function for the user. A developer has primarily the function in mind and thus risks have to be assessed and treated in harmony with the intended purpose of the PwDE. This perspective is needed to ensure that the PwDE stays usable and functional for the user. 
 
@@ -82,9 +82,9 @@ To assess the scope of the risk assessment it is necessary to define the context
 This means that the manufacturer can assume that their products are used for their intended purpose or other use cases that can be reasonably foreseen. 'reasonably foreseeable use' means use that is not necessarily the intended purpose supplied by the manufacturer, but which is likely
 to result from reasonably foreseeable human behaviour or technical operations or interactions.
 
-The CRA also addresses reasonably foreseeable misuse, which is in general not part of the risk assessment but has to be documented according to <<USER_DOCUMENTATION>> if it pose a significant security risk. 'reasonably foreseeable misuse' means the use of a product with digital elements in a way that is not in accordance with its intended purpose, but which may result from reasonably foreseeable human behaviour or interaction with other systems. Intentionally malicious or detrimental actions by the users, which deliberately endanger the security of the PwDE or other systems, e.g. jailbreaking of a device or intentionally configuring a product to be insecure are generally not part of intended purpose or foreseeable use.
+The CRA also addresses reasonably foreseeable misuse, which is in general not part of the risk assessment but has to be documented according to chapter <<USER_DOCUMENTATION>> when posing a significant security risk. 'reasonably foreseeable misuse' means the use of a product with digital elements in a way that is not in accordance with its intended purpose, but which may result from reasonably foreseeable human behaviour or interaction with other systems. Intentionally malicious or detrimental actions by the users, which deliberately endanger the security of the PwDE or other systems, e.g. jailbreaking of a device or intentionally configuring a product to be insecure are generally not part of intended purpose or foreseeable use.
 
-Based on this assumption the manufacturer can establish his risk assessment based on the intended purpose of the product as well as the reasonable foreseeable use. Following article 13 number 3 this includes among other things
+Based on this assumption the manufacturer can establish his risk assessment based on the intended purpose of the product as well as the reasonable foreseeable use. Following article 13 (3) this includes among other things
 
 - The functionality of the product required to serve the intended purpose
 
@@ -113,7 +113,7 @@ should include:
 
 Generally the risk context also includes the boundaries of the assessed PwDE as the risk assessment and especially the risk treatment can often only be sufficiently performed for products or components under the responsibility of the manufacturer. Risks associated with components outside of the PwDE might have to be handle by other entities. This is generally no problem for components in scope of the CRA as they are required to be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks for the intended purpose.
 
-The manufacturer is generally responsible for third-party components integrated by the manufacturer itself and has to exercise due diligence according to CRA Article 13 (5). How to handle risks relating third-party components integrated by the manufacturer will be discussed in risk treatment <<Risk_Treatment>>.
+The manufacturer is generally responsible for third-party components integrated by the manufacturer itself and has to exercise due diligence according to CRA Article 13 (5). How to handle risks relating third-party components integrated by the manufacturer will be discussed in section <<Risk_Treatment>>.
 
 ==== Decision Criteria
 
@@ -129,11 +129,11 @@ For the risk assessment described in this document three types of criteria will 
 
 - Acceptance criteria define which risks are acceptable, based on the potential impact and likelihood of the risk.
 
-A strategy on using these decision criteria as well as an initial set will be provided in TODO_REF and can be tailored by the manufacturer for his specific use case based on its specific processes.
+A strategy on using these decision criteria as well as an initial set of criteria will be provided at the end of the chapter and can be tailored by the manufacturer for his specific use case based on its specific processes.
 
 === RH_RA.1 - Risk Assessment
 
-Based on the context of the PwDE it is possible to identify and analyse potential cyber security risks to the PwDE. The following requirements are a general approach based on the ISO 31000 scoped for the purpose of assessing the cyber security risk of a PwDE in general manner. Risk assessment consists of risk identification, risk analysis and risk evaluation.
+Based on the context of the PwDE it is possible to identify and analyse potential cybersecurity risks to the PwDE. The following requirements are a general approach based on the ISO 31000 scoped for the purpose of assessing the cybersecurity risk of a PwDE in general manner. Risk assessment consists of risk identification, risk analysis and risk evaluation.
 
 ==== RH_RA.1.1 - Risk Identification 
 
@@ -153,9 +153,9 @@ include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.3,level=2]
 === RH_RT.1 - Risk Treatment
 
 Risks which a not accepted have to be treated. Treatment does not entail the complete eradication of a risk, as that is generally not possible. The goal of the treatment is to reduce the impact or likelihood of a risk to an acceptable level by implementing appropriate security
-measures based on the essential requirements of Annex I Part I. 
+measures based on the essential cybersecurity requirements of Annex I Part I. 
  
-The first essential requirement Part I Number 1 of Annex I states that "products with digital elements shall be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks". This entails that an appropriate risk treatment based on the risk is a required part of the product design. If the product design is properly implemented it will result in a secure development and production.
+The first essential cybersecurity requirement Part I (1) of Annex I states that "products with digital elements shall be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks". This entails that an appropriate risk treatment based on the risk is a required part of the product design. If the product design is properly implemented it will result in a secure development and production.
 
 The treatment of risks is in the responsibility of the manufacturer and up to the process and used standard of the manufacturer. This document will define a strategy for selecting requirements and appropriate controls later on, which can be combined with existing standards and processes.
 
@@ -437,13 +437,13 @@ A risk can be classified and evaluated based on its likelihood and potential imp
 This guideline will use the following criteria for acceptance of risks:
 
 - The risk for a moderate or higher impact of a local attack is not acceptable, if the access restrictions do not prevent the local access to potentially malicious actors with the capability to perform low complexity attacks.
-- The risk for a high or higher impact of a local attack is not acceptable, if the access restrictions do not prevent local access to a known but potentially malicious group of actors with enhanced attacker potential with the capability to perform high complexity attacks.
+- The risk for a high or higher impact of a local attack is not acceptable, if the access restrictions do not prevent local access to a known but potentially malicious group of actors with the capability to perform high complexity attacks.
 - The risk for a moderate or higher impact of a network attack is not acceptable, if the network restrictions do not prevent the access to a unknown group of potentially malicious actors with the capability to perform low complexity attacks.
 - The risk for a high or higher impact of a network attack is not acceptable, if the network restrictions do not prevent network access to a known limited group potentially malicious actors with the capability to perform high complexity attacks.
-- The risk for a moderate or higher impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a laymen.
+- The risk for a moderate or higher impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a layman.
 - The risk for a high or very high impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a instructed tradesmen but not a skilled expert.
 
-The acceptance of a risk can also be evaluated by using a scoring scheme and a risk matrix, as shown in <<RISK_SCORING, Annex 4>>. This approach is highly experimental and will not be directly used in this guideline.
+The acceptance of a risk can also be evaluated by using a scoring scheme and a risk matrix, as shown in <<RISK_SCORING, Annex 3>>. This approach is highly experimental and will not be directly used in this guideline.
 
 
 
@@ -451,4 +451,4 @@ The acceptance of a risk can also be evaluated by using a scoring scheme and a r
 
 Risk handling requires experience and is dependent on the product and the persons involved as such it not really feasible to describe risk handling in a way that detailed enough to be helpful but generic enough to be applicable to all products. 
 
-This guideline will show a example for a potential risk handling approach in <<ANNEX_EXAMPLE, Annex 3>> which can be used as an initial guidance for manufacturers without existing risk assessment. 
+This guideline contains a simple example in <<ANNEX_EXAMPLE, Annex 2>> which can be used as an initial guidance for manufacturers without existing risk handling. 

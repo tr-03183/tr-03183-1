@@ -2,11 +2,11 @@ const jsonpath = require('jsonpath');
 
 
 function includeOSCAL(registry) {
-  let logger = Opal.Asciidoctor.LoggerManager.getLogger();
   registry.includeProcessor(function () {
 
     var self = this;
     self.handles(function (target) {
+      console.error(target);
       return target.endsWith('.json');
     })
     self.process(function (doc, reader, target, attrs) {
@@ -86,7 +86,7 @@ function controlToAsciiDoc(content, catalog, filterGroup, filterControl, level) 
 
           control.parts.filter(e => e.class == "input").find(e => {
             content.push(`===${"=".repeat(level)}  Input`);
-            content.push(e.prose);
+            e.prose.split('\n').forEach(e => content.push(e));
             content.push("");
           });
 
@@ -96,14 +96,14 @@ function controlToAsciiDoc(content, catalog, filterGroup, filterControl, level) 
 
           control.parts.filter(e => e.class == "output").find(e => {
             content.push(`===${"=".repeat(level)}  Output`);
-            content.push(e.prose);
+            e.prose.split('\n').forEach(e => content.push(e));
             content.push("");
           });
 
 
           control.parts.filter(e => e.title == "Assessment Guidance").find(e => {
             content.push(`===${"=".repeat(level)}  Assessment Guidance`);
-            content.push(e.prose);
+            e.prose.split('\n').forEach(e => content.push(e));
             content.push("");
           });
 

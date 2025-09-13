@@ -5,9 +5,9 @@ import * as DelUtil from "del";
 import { obj } from 'through2';
 import * as Vinyl from 'vinyl';
 import zip from 'gulp-zip';
+import * as rename from 'gulp-rename';
 import * as Xlsx from 'xlsx-js-style';
-import * as asciidoctor from '@asciidoctor/gulp-asciidoctor';
-import * as asciidoctorExt from '@asciidoctor/core';
+import * as asciidoctor from '@asciidoctor/core';
 import * as exec from 'gulp-exec';
 import * as catalogue_metadata from "./controls/catalog-metadata.json";
 import * as backmatter from "./controls/catalog-backmatter.json";
@@ -19,28 +19,28 @@ import { Console, group } from "console";
 let controlsDir = "controls/";
 let xlsxDir = controlsDir + "xlsx/";
 let oscalDir = controlsDir + "oscal/";
+let imagesDir = "images/";
 let xlsx = xlsxDir + "*.xlsx";
 let buildDir = "./build/";
+let sourcesDir = buildDir + "sources/";
+let siteDir = buildDir + "sites/";
 
 let documents = [
     {
-        start: "./00_tr-03183-1.adoc",
-        document: "TR-03183-1",
-        output: ["pdf", "docx"]
+        id: "00_tr-03183-1",
+        document: "TR-03183-1"
 
 
     },
     {
-        start: "./00_tr-03183-1_intro.adoc",
-        document: "TR-03183-1_Intro",
-        output: ["pdf", "docx"]
+        id: "00_tr-03183-1_intro",
+        document: "TR-03183-1_Intro"
 
 
     },
     {
-        start: "./00_tr-03183-1_complete.adoc",
-        document: "TR-03183-1_Complete",
-        output: ["pdf", "docx"]
+        id: "00_tr-03183-1_complete",
+        document: "TR-03183-1_Complete"
 
 
     }
@@ -154,7 +154,7 @@ task("generate-controls", (cb: Function) => {
 
 
 
-            ejs.renderFile("./controls/templates/json2oscal.ejs", catalog, {}, function (err, str) {
+            ejs.renderFile("./templates/json2oscal.ejs", catalog, {}, function (err, str) {
 
                 if (err != undefined) {
                     throw new Error(err);
@@ -192,42 +192,116 @@ task("zip-controls", (cb: Function) => {
     return xlsxStream.pipe(oscalStream).pipe(zip('controls.zip')).pipe(dest(buildDir));
 })
 
-task("generate-documents", (cb: Function) => {
+task("copy-resources", series(
+    (cb: Function) => {
+        let images: NodeJS.ReadWriteStream = src([imagesDir + "/*.png",imagesDir + "/*.jpg"], { encoding: false });
 
-    let outStream: NodeJS.ReadWriteStream;
+        return images.pipe(dest(buildDir + "sources/images"));
+    },
+    (cb: Function) => {
+        let pages: NodeJS.ReadWriteStream = src("./*.adoc", { encoding: false });
 
-    documents.forEach(document => {
+        return pages.pipe(dest(buildDir + "sources/"));
+    },
+    (cb: Function) => {
+        let oscal: NodeJS.ReadWriteStream = src(oscalDir + "/*.json", { encoding: false });
+
+        return oscal.pipe(dest(buildDir + "sources/" + oscalDir));
+    }
 
 
-        var options = {
-            continueOnError: false, // default = false, true means don't emit error event
-            pipeStdout: false, // default = false, true means stdout is written to file.contents
-        };
-        var reportOptions = {
-            err: true, // default = true, false means don't write err
-            stderr: true, // default = true, false means don't write stderr
-            stdout: true // default = true, false means don't write stdout
-        };
+)
 
-        
-        
-        document.output.forEach(output => {
+)
 
-            let srcStream: NodeJS.ReadWriteStream = src(document.start, { encoding: false });
-            var registry = asciidoctorExt.default().Extensions.create();
-            includeOSCAL.register(registry)
+task("build-documents", (cb: Function) => {
 
-            let docbook: NodeJS.ReadWriteStream = srcStream.pipe(asciidoctor({ backend: "html", extension_registry: registry })).pipe(dest(buildDir))
-            let command: string = `pandoc --citeproc -f html -t ${output} -o "${buildDir + document.document}.${output}"`
-            console.info(command);
 
-            outStream = docbook.pipe(exec(file => `${command} ${file.path}`, options));
 
-        });
+    var options = {
+        continueOnError: false, // default = false, true means don't emit error event
+        pipeStdout: false, // default = false, true means stdout is written to file.contents
+    };
+    var reportOptions = {
+        err: true, // default = true, false means don't write err
+        stderr: true, // default = true, false means don't write stderr
+        stdout: true // default = true, false means don't write stdout
+    };
 
-    });
 
-    return outStream;
+
+    let srcStream: NodeJS.ReadWriteStream = src(siteDir + "/*.html", { encoding: false });
+
+    let command: string = `pandoc -f html -t docx `
+    console.info(command);
+
+    return srcStream.pipe(exec(file => `${command} -o "${buildDir + file.stem}_${new Date().toISOString().substring(0, 10)}.docx" ${file.path}`, options));
+
+    // return srcStream.pipe(asciidoctor({ backend: "docbook5" })).pipe(dest(buildDir)) ;
+
+})
+
+
+
+task("build-site", (cb: Function) => {
+
+    let srcStream: NodeJS.ReadWriteStream = src(documents.map(e => sourcesDir + e.id + ".adoc"))
+
+    var transform = obj(function (file, encoding, callback) {
+
+        var options: any = {}
+        // do whatever necessary to process the file
+        if (file.isNull()) {
+            callback(null, file)
+            return
+        }
+
+        let registry = asciidoctor.default().Extensions.create();
+        includeOSCAL.register(registry)
+
+        // Set a base_dir if no one is given to resolve relative filenames
+        // when using include::[]
+        // see https://github.com/asciidoctor/gulp-asciidoctor/issues/5
+        options.base_dir = file.dirname
+        options.extension = ".html"
+        options.safe = 'unsafe' // unsafe, safe, server or secure
+        options.doctype =  'article' // book,inline
+        options.attributes = ['showtitle']
+        // Fixed typo for issue #29
+        options.backend = 'html5' // defaults to html5
+        options.doctype = 'article' // defaults to article
+
+        options.extension_registry = registry
+
+
+
+
+
+        // just pipe data next, or just do nothing to process file later in flushFunction
+        // never forget callback to indicate that the file has been processed.
+        let data: any = asciidoctor.default().convert(file.contents.toString(),
+            options)
+
+        file.contents = Buffer.from(data)
+
+        callback(null, file)
+    }, function (callback) {
+        // just pipe data next, just callback to indicate that the stream's over
+        // this.push(something);
+        callback()
+    })
+
+
+
+
+    return srcStream.pipe(transform).pipe(
+        rename(
+            path => {
+                path.basename = documents.find(e => e.id == path.basename).document;
+                path.extname = ".html";
+            }
+        )).pipe(dest(siteDir));
+
 
     // return srcStream.pipe(asciidoctor({ backend: "docbook5" })).pipe(dest(buildDir)) ;
 
@@ -358,4 +432,5 @@ function validateIDs(oscal: any): Array<string> {
     return results;
 }
 
-task("default", series(task("clean"), task("generate-controls"), task("zip-controls"), task("generate-documents")));
+task("default", series(task("clean"), task("generate-controls"), task("copy-resources"), task("build-site")));
+task("export", series(task("default"), task("zip-controls"), task("build-documents")));

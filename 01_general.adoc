@@ -9,7 +9,7 @@ This Technical Guideline (TR) is intended to help manufacturers of products with
 
 Feedback to this Technical Guideline can serve as input for the current and future work in the context of standardisation request in support of Union policy on cybersecurity requirements for products with digital elements. This request asks amongst others for the development of standardisation deliverables that aim to become harmonised European standards. Conformity with those harmonised European standards, will provide presumption of conformity within their scope and possible limits due to restrictions. This applies to general horizontal standards as well as product type specific vertical standards.
 
-This Technical Guideline will be be superseded in the current form as soon as its content is covered by the corresponding standardisation deliverables under the aforementioned standardisation request.
+This Technical Guideline will be superseded in the current form as soon as its content is covered by the corresponding standardisation deliverables under the aforementioned standardisation request.
 
 == 	Important: State of this Document
 
@@ -18,7 +18,7 @@ As the technical and legal details of the CRA are still in development this docu
 This document can be used as
 
 - a collection of information for manufacturers about the CRA;
-- a platform for feedback for the CRA implementation and to support CRA standardisation ;
+- a platform for feedback for the CRA implementation and to support CRA standardisation;
 - an entry into the CRA and a guideline to prepare for manufacturers without sufficiently structured security-by-design and vulnerability handling processes.
 
 This document does NOT
