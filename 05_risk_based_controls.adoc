@@ -7,15 +7,15 @@ This technical guideline will use an approach called "Adaptable Risk-based Contr
 
 A risk scenario contains the following information:
 
-- General: Prose describing the risk scenario
+- Risk Scenario: Prose describing the risk scenario
 - Assets: Affected Assets and Impact
 - Environment: Environment parameters (Access Restriction, Interface Restriction, User Capabilities)
 
-If a risk applies to the PwDe can be evaluated following these steps:
+If a risk applies to the PwDE can be evaluated following these steps:
 
 . Perform the risk assessment as described in risk handling.
 
-. Categorize the assets identified in according to the impact criteria and the environment the component of the PwDe handling the asset in is. This will result in a mapping from asset to base impact in confidentially, integrity and availability and corresponding environment.
+. Categorize the assets identified in according to the impact criteria and the environment the component of the PwDE handling the asset in is. This will result in a mapping from asset to base impact in confidentially, integrity and availability and corresponding environment.
 
 . Separate the PwDE into different environments. Following the likelihood criteria the environment is a tuple of access restriction, user capability and interface restriction. Note the tuple describing the environment This can be started on a component basis and refined on a interface and functions basis later on. For RDPS under its responsibility the manufacturer is able to choose the environment it is willing to provide for the operation of the RDPS.
 
@@ -57,7 +57,7 @@ Automatic Update Mechanism (Mechanism)
 
 * Access Restriction: *
 * Interface Restriction: External network
-* User Capabilites: Layman
+* User Capabilities: Layman
 
 **Control:**
 

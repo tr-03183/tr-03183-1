@@ -20,7 +20,7 @@ Market surveillance authorities then carry out checks, mostly through random sam
  
 Regulations of the NLF, like the CRA, set out essential requirements related to products. Manufacturers can choose any technical solution that meets these requirements.
 
-=== Scope of CRA 
+=== Scope of the CRA 
 
 The CRA will apply to products with digital elements (PwDE) made available on the market, where the intended purpose or reasonably foreseeable use of which includes a direct or indirect data connection to a device or network. (Article 2(1) CRA) This includes logical connections through a software interface as well physical connection between electronic information systems or components implemented using physical means, including through electrical, optical or mechanical interfaces, wires or radio waves.
 

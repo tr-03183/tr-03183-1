@@ -5,7 +5,7 @@
 
 According to Article 13 and Annex I Part 1 manufacturers shall ensure that their products are designed, developed and produced according to the essential cybersecurity requirements set out in Part I of Annex I in such a way that they ensure an appropriate level of cybersecurity based on the risks. 
 
-For this manufacturers, shall undertake an assessment of the (cybersecurity) risks associated with a PwDE and take the outcome of that assessment into account during the planning, design, development, production, delivery and maintenance phases of the product with digital
+For this; manufacturers shall undertake an assessment of the (cybersecurity) risks associated with a PwDE and take the outcome of that assessment into account during the planning, design, development, production, delivery and maintenance phases of the product with digital
 elements with a view to minimising cybersecurity risks by preventing incidents and minimising (cybersecurity) their impact.
 
 This approach is necessary to establish an appropriate level of cybersecurity for the broad spectrum of products covered by the CRA and to enable the manufacturer to exercise due diligence during the complete product lifecycles with the actions and processes fitting for its specific use case.
@@ -55,11 +55,11 @@ Risk handling processes are individual based on the specific organisational need
 
 - Risk handling is iterative: It is not possible to handle all relevant risks in one go, as even with the most rigorous risk assessment there will still very likely still be risks not evaluated before as reality is complex and external factors can change often and risk mitigation measures will introduce new or affect existing interactions inside the PwDE, that have to be reassessed. Thus it is important to stay flexible by implementing usable and structured processes able to react to change and uncertainty. This applies to pre- as well as post-market.
 
-- Risk handling is multilayered: Risk handling is part of every part of a PwDEs lifecycle with different layers of granularity, based on the relevant stakeholders from governance, design, development, production and operations. This multilayered approach will ensure an appropriate stakeholder engagement as well as multiple viewpoints necessary to get a good result. This guideline will stay on a level of granularity fit for product design as it is intended to help technical experts preparing for the CRA while simultaneously giving them the freedom for specific implementations.
+- Risk handling is multi-layered: Risk handling is part of every part of a PwDEs lifecycle with different layers of granularity, based on the relevant stakeholders from governance, design, development, production and operations. This multi-layered approach will ensure an appropriate stakeholder engagement as well as multiple viewpoints necessary to get a good result. This guideline will stay on a level of granularity fit for product design as it is intended to help technical experts preparing for the CRA while simultaneously giving them the freedom for specific implementations.
 
 - Risk handling is communication: The key to successful risk handling is communication as everyone involved in the PwDE is able to contribute with valuable insights and information necessary to handle risks appropriately. Thus it is important to be transparent on risks and communicate them with the relevant stakeholders.
 
-=== Perspective for risk handling
+=== Perspectives for risk handling
 
 Risk handling is based on the expertise of the people involved as well as their perspective. Risk handling has to find an appropriate balance between the different perspectives. Common perspectives for risk handling are: 
 
@@ -354,9 +354,11 @@ used:
 
 Generally, likelihood is highly dependent on the specific risk and should be supported with sector specific knowledge and threat intelligence. 
 
-This guideline will use the a "environment" indicator for the likelihood of an incident based on the protection given by the expected operational environment of the PwDE or its components, lessening the likelihood of an incident. This approach can be used independent of a likelihood specific attacker profile, as this information is already included in the impact in so far that the a higher impact results in a higher likelihood of attacks with higher motivation and capability. 
+This guideline will use "environment" indicators for the likelihood of an incident based on the protection given by the expected operational environment of the PwDE or its components, lessening the likelihood of an incident. This approach can be used independent of a likelihood specific attacker profile, as this information is already included in the impact in so far that a higher impact results in a higher likelihood of attacks with higher motivation and capability. 
 
-NOTE: The environment indicator can be tailored to the specific use case including more sophisticated approaches. The initially defined indicators are not including the consideration of attack chains or granular defence in depth strategies, as this would require assumptions of potentially broken environments or environment sensitive changes to asset impacts.
+NOTE: The environment indicators can be tailored to the specific use case including more sophisticated approaches. The initially defined indicators are not including the consideration of attack chains or granular defence in depth strategies, as this would require assumptions of potentially broken environments or environment sensitive changes to asset impacts.
+
+*Indicators**
 
 [cols="1,1"] 
 |===

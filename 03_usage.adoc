@@ -145,8 +145,6 @@ The overall verdict is as an indicator if a PwDE is compliant with the requireme
 
 A "FAIL" does not necessarily mean the PwDE is not compliant with the CRA, as some requirements of this guideline might not be applicable for every product. Neither does a "PASS" mean that the PwDE is compliant with the CRA, as the PwDE might impose risks which are not covered by this Technical Guideline.
 
-This Guideline has to be used as a preparation for the CRA and to get involved with product security.
-
 [#TestReport]
 === Test Report
 
