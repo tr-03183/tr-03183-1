@@ -1,17 +1,16 @@
-= TR-03183 : Cyber Resilience Requirements for Manufacturers
+= TR-03183-1 - Cyber Resilience Requirements for Manufacturers: Part 1 - General Requirement
 
 == About
 
-This repository includes the working draft of the TR-03183: Cyber Resilience Requirements for Manufacturers. 
+This repository contains the TR-03183: Cyber Resilience Requirements for Manufacturers. 
 
-Link to Dokument: 
+== Respository Structure
+
+
 
 == How to build
 
-This project uses gradle for processing and generation of document artifact.
+This project requires Node.js(R). Download and install under https://nodejs.org
 
-For the inital setup run: gradlew install
-
-To build the OSCAL controls and the document run: gradlew build
-
+npm install
 
