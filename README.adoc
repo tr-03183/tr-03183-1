@@ -8,13 +8,11 @@ This project is intended as a platform for cooperation and feedback on the upcom
 
 == Quickstart
 
-To view the complete guideline follow this link: link:sites/00_tr-03183-1_complete.html[TR-03183-1 - Cyber Resilience Requirements for Manufacturers - General Requirements (Complete)]
+To view the complete guideline follow this link: link:sites/TR-03183-1_Complete.html[TR-03183-1 - Cyber Resilience Requirements for Manufacturers - General Requirements (Complete)]
 
 == Respository Structure
 
 The repository is structured in the following manner:
-
-=== Technical Guideline
 
 The base directory contains the general prose of the technical guideline in the Asciidoc format (*.adoc). 
 
@@ -22,19 +20,39 @@ More about Asciidoc: https://asciidoctor.org/.
 
 There are two versions of this technical guideline:
 
-A reduced version (link:00_tr-03183-1.adoc[]) containing only the necessary information about the CRA, risk handling and usage of the Technical Guideline but not the product or vunerability handling controls. 
+A reduced version (link:./00_tr-03183-1.adoc[]) containing only the necessary information about the CRA, risk handling and usage of the Technical Guideline but not the product or vunerability handling controls. 
 
-The complete version (link:00_tr-03183-1_complete.adoc[]) including all product and vulnerability handling controls
+The complete version (link:./00_tr-03183-1_complete.adoc[]) including all product and vulnerability handling controls
 
-=== Controls
+The "link:./images[images]"-directory includes images included in the document as well as source files for diagrams. The diagrams can be edited with link:https://www.drawio.com/[draw.io]
 
+The "link:./controls[controls]"-directory includes controls included in the document. These controls are present in two formats - an inital excel format and a generated OSCAL format. OSCAL is a structured format to describe security controls as well as document their implementation and assessment. See https://pages.nist.gov/OSCAL/
+
+The primary format to define controls is currently the Excel format as described link:./README_Control_Format.adoc[here]
 
 
 == How to build your own version
 
-This project can be taylored to needs of the user.
+This project is intended to be taylored and newly generated to needs of the user. Following this the project data may be reused and forked if a reference to the TR-03183-1 and the Federal Office for Information Security is given.
 
-requires Node.js(R). Download and install under https://nodejs.org
+Building the project requires Node.js(R) and git. Download and install under https://nodejs.org and https://git-scm.com/.
 
-npm install
+For exporting the generated documents to Word or PDF a local installation of pandoc (https://pandoc.org/) is needed.
+
+To setup the repository for local development run the following commands in a project folder:
+ 
+ git clone tr-03183/tr-03183-1
+ 
+ npm install
+
+To build to project run:
+
+ gulp
+
+To export the documents to word and pdf as well as a zip of the controls run:  
+
+ gulp export
+
+Note: The documents do not include the Federal Office of Informations Security Logo and Layout, as this hat to be changed to the entity customizing the document.
+
 
