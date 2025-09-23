@@ -23,18 +23,13 @@ let imagesDir = "images/";
 let xlsx = xlsxDir + "*.xlsx";
 let buildDir = "./build/";
 let sourcesDir = buildDir + "sources/";
-let siteDir = buildDir + "sites/";
+let htmlDir = buildDir + "html/";
+let deployDir = "sites/";
 
 let documents = [
     {
         id: "00_tr-03183-1",
         document: "TR-03183-1"
-
-
-    },
-    {
-        id: "00_tr-03183-1_intro",
-        document: "TR-03183-1_Intro"
 
 
     },
@@ -194,7 +189,7 @@ task("zip-controls", (cb: Function) => {
 
 task("copy-resources", series(
     (cb: Function) => {
-        let images: NodeJS.ReadWriteStream = src([imagesDir + "/*.png",imagesDir + "/*.jpg"], { encoding: false });
+        let images: NodeJS.ReadWriteStream = src([imagesDir + "/*.png", imagesDir + "/*.jpg"], { encoding: false });
 
         return images.pipe(dest(buildDir + "sources/images"));
     },
@@ -230,20 +225,19 @@ task("build-documents", (cb: Function) => {
 
 
 
-    let srcStream: NodeJS.ReadWriteStream = src(siteDir + "/*.html", { encoding: false });
+    let srcStream: NodeJS.ReadWriteStream = src(htmlDir + "/*.html", { encoding: false });
 
     let command: string = `pandoc -f html -t docx `
     console.info(command);
 
     return srcStream.pipe(exec(file => `${command} -o "${buildDir + file.stem}_${new Date().toISOString().substring(0, 10)}.docx" ${file.path}`, options));
 
-    // return srcStream.pipe(asciidoctor({ backend: "docbook5" })).pipe(dest(buildDir)) ;
 
 })
 
 
 
-task("build-site", (cb: Function) => {
+task("build-html", (cb: Function) => {
 
     let srcStream: NodeJS.ReadWriteStream = src(documents.map(e => sourcesDir + e.id + ".adoc"))
 
@@ -259,20 +253,14 @@ task("build-site", (cb: Function) => {
         let registry = asciidoctor.default().Extensions.create();
         includeOSCAL.register(registry)
 
-        // Set a base_dir if no one is given to resolve relative filenames
-        // when using include::[]
-        // see https://github.com/asciidoctor/gulp-asciidoctor/issues/5
         options.base_dir = file.dirname
         options.extension = ".html"
-        options.safe = 'unsafe' // unsafe, safe, server or secure
-        options.doctype =  'article' // book,inline
+        options.safe = 'unsafe' 
+        options.doctype = 'book' 
         options.attributes = ['showtitle']
-        // Fixed typo for issue #29
-        options.backend = 'html5' // defaults to html5
-        options.doctype = 'article' // defaults to article
-
+        options.backend = 'xhtml5' 
         options.extension_registry = registry
-
+        options.standalone = true
 
 
 
@@ -300,12 +288,30 @@ task("build-site", (cb: Function) => {
                 path.basename = documents.find(e => e.id == path.basename).document;
                 path.extname = ".html";
             }
-        )).pipe(dest(siteDir));
+        )).pipe(dest(htmlDir));
 
 
     // return srcStream.pipe(asciidoctor({ backend: "docbook5" })).pipe(dest(buildDir)) ;
 
 })
+
+
+task("deploy-site", series(
+    (cb: Function) => {
+        let images: NodeJS.ReadWriteStream = src([sourcesDir + imagesDir + "/*.png", sourcesDir + imagesDir + "/*.jpg"], { encoding: false });
+
+        return images.pipe(dest(deployDir + imagesDir));
+    },
+    (cb: Function) => {
+        let oscal: NodeJS.ReadWriteStream = src(htmlDir + "/*.html", { encoding: false });
+
+        return oscal.pipe(dest(deployDir));
+    }
+
+
+)
+
+)
 
 task("prepare-sources", (cb: Function) => {
     let srcStream: NodeJS.ReadWriteStream = src(xlsx, { encoding: false });
@@ -432,5 +438,5 @@ function validateIDs(oscal: any): Array<string> {
     return results;
 }
 
-task("default", series(task("clean"), task("generate-controls"), task("copy-resources"), task("build-site")));
+task("default", series(task("clean"), task("generate-controls"), task("copy-resources"), task("build-html"), task("deploy-site")));
 task("export", series(task("default"), task("zip-controls"), task("build-documents")));

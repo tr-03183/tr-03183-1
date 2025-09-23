@@ -36,7 +36,7 @@ This simple network camera offers a convenient way to stay visually connected—
 
 
 .Product image SNC X5
-[#img_example,caption='{figure-caption} {counter:figure-number}: ', .center]
+[#img_example_product,caption='{figure-caption} {counter:figure-number}: ', .center]
 image::images/Example_SNC-X5.jpg[Picture of example product, align="center"]
 
 

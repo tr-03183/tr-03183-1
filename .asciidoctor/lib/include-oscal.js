@@ -6,7 +6,6 @@ function includeOSCAL(registry) {
 
     var self = this;
     self.handles(function (target) {
-      console.error(target);
       return target.endsWith('.json');
     })
     self.process(function (doc, reader, target, attrs) {

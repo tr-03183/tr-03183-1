@@ -1,16 +1,40 @@
-= TR-03183-1 - Cyber Resilience Requirements for Manufacturers: Part 1 - General Requirement
+= TR-03183-1 - Cyber Resilience Requirements for Manufacturers - General Requirements
 
 == About
 
-This repository contains the TR-03183: Cyber Resilience Requirements for Manufacturers. 
+This repository contains the TR-03183-1: Cyber Resilience Requirements for Manufacturers - General Requirements including prose with general and usage informationen as well as controls to support the implementation of the essential cybersecurity requirements of the the Cyber Resilience Act (CRA). 
+
+This project is intended as a platform for cooperation and feedback on the upcoming requirements of the CRA. The information laid out in this document do not constitute a basis for presumption of conformity.
+
+== Quickstart
+
+To view the complete guideline follow this link: link:sites/00_tr-03183-1_complete.html[TR-03183-1 - Cyber Resilience Requirements for Manufacturers - General Requirements (Complete)]
 
 == Respository Structure
 
+The repository is structured in the following manner:
+
+=== Technical Guideline
+
+The base directory contains the general prose of the technical guideline in the Asciidoc format (*.adoc). 
+
+More about Asciidoc: https://asciidoctor.org/.
+
+There are two versions of this technical guideline:
+
+A reduced version (link:00_tr-03183-1.adoc[]) containing only the necessary information about the CRA, risk handling and usage of the Technical Guideline but not the product or vunerability handling controls. 
+
+The complete version (link:00_tr-03183-1_complete.adoc[]) including all product and vulnerability handling controls
+
+=== Controls
 
 
-== How to build
 
-This project requires Node.js(R). Download and install under https://nodejs.org
+== How to build your own version
+
+This project can be taylored to needs of the user.
+
+requires Node.js(R). Download and install under https://nodejs.org
 
 npm install
 
