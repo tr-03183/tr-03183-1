@@ -56,12 +56,12 @@ let xlsx_headers = [
     "Output",
     "Assessment Guidance",
     "Implementation Guidance",
-    "Action",
     "CRA",
     "Documentation",
     "Related",
     "Enhancements",
-    "Dependencies"
+    "Dependencies",
+    "Remarks"
 ]
 
 
@@ -341,9 +341,6 @@ task("prepare-sources", (cb: Function) => {
                 controls.forEach((control, index) => {
                     if (typeof control.ID == "undefined") {
                         control.ID = metadata[0].ID + "_" + index;
-                    }
-                    if (typeof control.UUID == "undefined") {
-                        control.UUID = Crypto.randomUUID();
                     }
                 })
 
