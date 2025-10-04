@@ -2,13 +2,11 @@
 :doctype: book
 :author: Federal Office for Information Security (BSI)
 :revnumber: 0.10.0
-:toc: macro
+:toc: left
 :sectnums:
 :stem:
 :xrefstyle: short
 :!section-refsig:
-
-toc::[]
 
 include::01_general.adoc[]
 

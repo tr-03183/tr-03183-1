@@ -9,12 +9,11 @@ import * as rename from 'gulp-rename';
 import * as Xlsx from 'xlsx-js-style';
 import * as asciidoctor from '@asciidoctor/core';
 import * as exec from 'gulp-exec';
+import * as includeOSCAL from "asciidoctor-oscal";
 import * as catalogue_metadata from "./controls/catalog-metadata.json";
 import * as backmatter from "./controls/catalog-backmatter.json";
-import * as includeOSCAL from "./.asciidoctor/lib/include-oscal.js";
 
 import * as ejs from "ejs";
-import { Console, group } from "console";
 
 let controlsDir = "controls/";
 let xlsxDir = controlsDir + "xlsx/";

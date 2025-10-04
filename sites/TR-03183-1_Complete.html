@@ -435,19 +435,15 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 @media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
 </style>
 </head>
-<body class="book">
+<body class="book toc2 toc-left">
 <div id="header">
 <h1>Technical Guideline TR-03183: Cyber Resilience Requirements for Manufacturers and Products : Part 1 General requirements</h1>
 <div class="details">
 <span id="author" class="author">Federal Office for Information Security (BSI)</span><br/>
 <span id="revnumber">version 0.10.0</span>
 </div>
-</div>
-<div id="content">
-<div id="preamble">
-<div class="sectionbody">
-<div id="toc" class="toc">
-<div id="toctitle" class="title">Table of Contents</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
 <li><a href="#_introduction">1. Introduction</a></li>
 <li><a href="#_important_state_of_this_document">2. Important: State of this Document</a></li>
@@ -545,7 +541,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </ul>
 </div>
 </div>
-</div>
+<div id="content">
 <div class="sect1">
 <h2 id="_introduction">1. Introduction</h2>
 <div class="sectionbody">
@@ -3906,7 +3902,7 @@ The environment indicators can be tailored to the specific use case including mo
 <div class="sect5">
 <h6 id="_implementation_guidance_8">Implementation Guidance</h6>
 <div class="paragraph">
-<p>This requirement ensures accountability and prevents unauthorized access. Each user must be uniquely identifiable so that actions, configurations, and security events can be traced to an individual account, reducing the risk of shared or anonymous access.
+<p>This requirement ensures accountability and prevents unauthorized access. Each user must be uniquely identifiable so that actions, configurations, and security events can be traced to an individual account, reducing the risk of shared or anonymous access.
 Think about: User Identification, Authentication Mechanisms, Session &amp; Access Controls, Audit &amp; Accountability, Scalability Considerations</p>
 </div>
 </div>
@@ -5284,8 +5280,8 @@ Think about: User Identification, Authentication Mechanisms, Session &amp; Acces
 <div class="sect5">
 <h6 id="_assessment_guidance_4">Assessment Guidance</h6>
 <div class="paragraph">
-<p>Hardcoded secrets can generally not be deleted, but are in the case of decommision not considered confidential anymore.
-
+<p>Hardcoded secrets can generally not be deleted, but are in the case of decommision not considered confidential anymore.
+
 This also include data on RDPS components. As that is generally not feasible to directly delete all personal data on a RDPS, it is also sufficient to mark the data as deleted, block access to the data and delete it after the existing data retention rate following other regulations, like GDPR or Tax-Codes.</p>
 </div>
 </div>
@@ -8057,7 +8053,7 @@ This control only handles a temporary loss of connectivity, manufacturers should
 <div class="sect5">
 <h6 id="_control_106">Control</h6>
 <div class="paragraph">
-<p>The logging mechanism of the PwDE MUST be able to record  network events to detect possible security anomalies in 
+<p>The logging mechanism of the PwDE MUST be able to record  network events to detect possible security anomalies in 
 the network communication including time, source/target and type of relevant network events.</p>
 </div>
 </div>
@@ -10405,7 +10401,7 @@ The acceptance criteria is a tool for quick decision making, but not a substitut
 <div id="footer">
 <div id="footer-text">
 Version 0.10.0<br/>
-Last updated 2025-09-23 11:41:20 +0200
+Last updated 2025-09-29 10:37:04 +0200
 </div>
 </div>
 <script type="text/x-mathjax-config">

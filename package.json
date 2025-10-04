@@ -1,10 +1,6 @@
 {
   "name": "tr-03183-1",
   "version": "0.10.0",
-  "private": true,
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
     "build": "gulp"
   },
@@ -24,6 +20,7 @@
     "@asciidoctor/gulp-asciidoctor": "^2.2.5",
     "@types/gulp": "^4.0.17",
     "asciidoctor": "^3.0.4",
+    "asciidoctor-oscal": "file:packages/asciidoctor-oscal",
     "del": "^8.0.1",
     "ejs": "^3.1.10",
     "glob": "^11.0.3",

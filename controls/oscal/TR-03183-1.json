@@ -376,7 +376,7 @@
                 "name": "guidance",
                 "class": "implementation-guidance",
                 "title": "Implementation Guidance",
-                "prose": "This requirement ensures accountability and prevents unauthorized access. Each user must be uniquely identifiable so that actions, configurations, and security events can be traced to an individual account, reducing the risk of shared or anonymous access.\r\r\r\nThink about: User Identification, Authentication Mechanisms, Session & Access Controls, Audit & Accountability, Scalability Considerations"
+                "prose": "This requirement ensures accountability and prevents unauthorized access. Each user must be uniquely identifiable so that actions, configurations, and security events can be traced to an individual account, reducing the risk of shared or anonymous access.\r\r\r\r\r\nThink about: User Identification, Authentication Mechanisms, Session & Access Controls, Audit & Accountability, Scalability Considerations"
               }
             ]
           },
@@ -1452,7 +1452,7 @@
                 "name": "guidance",
                 "class": "assessment-guidance",
                 "title": "Assessment Guidance",
-                "prose": "Hardcoded secrets can generally not be deleted, but are in the case of decommision not considered confidential anymore.\r\r\r\n\r\r\r\nThis also include data on RDPS components. As that is generally not feasible to directly delete all personal data on a RDPS, it is also sufficient to mark the data as deleted, block access to the data and delete it after the existing data retention rate following other regulations, like GDPR or Tax-Codes."
+                "prose": "Hardcoded secrets can generally not be deleted, but are in the case of decommision not considered confidential anymore.\r\r\r\r\n\r\r\r\r\nThis also include data on RDPS components. As that is generally not feasible to directly delete all personal data on a RDPS, it is also sufficient to mark the data as deleted, block access to the data and delete it after the existing data retention rate following other regulations, like GDPR or Tax-Codes."
               },
               {
                 "name": "guidance",
@@ -2254,7 +2254,7 @@
                 "name": "statement",
                 "class": "control",
                 "title": "Control",
-                "prose": "The logging mechanism of the PwDE MUST be able to record  network events to detect possible security anomalies in \r\r\nthe network communication including time, source/target and type of relevant network events."
+                "prose": "The logging mechanism of the PwDE MUST be able to record  network events to detect possible security anomalies in \r\r\r\nthe network communication including time, source/target and type of relevant network events."
               }
             ]
           },
