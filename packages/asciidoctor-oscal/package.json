@@ -1,0 +1,29 @@
+{
+  "name": "asciidoctor-oscal",
+  "version": "0.18.1",
+  "description": "Asciidoctor extension to include OSCAL into your Asciidoctor documents",
+  "type": "commonjs",
+  "main": "./src/asciidoctor-oscal.js",
+  "exports": {
+    "node": "./src/asciidoctor-oscal.js",
+    "default": "./dist/browser/asciidoctor-oscal.js"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "test": "mocha test/**.js",
+    "clean": "del-cli -rf dist/**",
+    "dist": "npm run clean && npm run dist:browser && npm run dist:node",
+    "dist:browser": "mkdirp dist/browser && browserify src/asciidoctor-oscal.js --standalone AsciidoctorOSCAL -o dist/browser/asciidoctor-oscal.js",
+    "dist:node": "mkdirp dist/node && copyfiles src/**.js dist/node/",
+    "prepublishOnly": "npm run dist"
+  },
+  "devDependencies": {
+    "browserify": "^17.0.1",
+    "copyfiles": "^2.4.1",
+    "del-cli": "^7.0.0",
+    "mkdirp": "^3.0.1"
+  }
+}

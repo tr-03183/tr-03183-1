@@ -1,0 +1,23 @@
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+.settings
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.bkp
+
+
+# Build Tools
+build/*
+node_modules/*
+tex2pdf*
+
+
+package-lock.json
+node_modules

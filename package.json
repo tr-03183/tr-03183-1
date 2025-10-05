@@ -1,0 +1,42 @@
+{
+  "name": "tr-03183-1",
+  "version": "0.10.0",
+  "scripts": {
+    "build": "gulp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tr-03183/tr-03183-1.git"
+  },
+  "keywords": [],
+  "author": "Federal Office for Information Security",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tr-03183/tr-03183-1/issues"
+  },
+  "homepage": "https://github.com/tr-03183/tr-03183-1#readme",
+  "description": "",
+  "devDependencies": {
+    "@asciidoctor/gulp-asciidoctor": "^2.2.5",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@types/gulp": "^4.0.17",
+    "asciidoctor": "^3.0.4",
+    "asciidoctor-oscal": "file:packages/asciidoctor-oscal",
+    "del": "^8.0.1",
+    "ejs": "^3.1.10",
+    "glob": "^11.0.3",
+    "gulp": "^5.0.1",
+    "gulp-exec": "^5.0.0",
+    "gulp-rename": "^2.1.0",
+    "gulp-zip": "^6.1.0",
+    "jsonpath": "^1.1.1",
+    "madge": "^8.0.0",
+    "pdf-lib": "^1.17.1",
+    "puppeteer": "^24.23.0",
+    "through2": "^4.0.2",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "xlsx-js-style": "^1.2.0"
+  }
+}
