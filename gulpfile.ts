@@ -1,5 +1,5 @@
 import { TaskFunctionCallback, task, src, dest, series } from "gulp";
-import { PDFDocument, PDFPage, PDFFont, Color } from 'pdf-lib'
+import { PDFDocument, PDFPage, PDFFont, rgb } from 'pdf-lib'
 import * as Fontkit from '@pdf-lib/fontkit'
 
 
@@ -18,10 +18,12 @@ import * as backmatter from "./controls/catalog-backmatter.json";
 import { readFileSync } from 'node:fs'
 
 import { Duplex } from "node:stream";
+import { title } from "node:process";
 
 let controlsDir = "controls/";
 let xlsxDir = controlsDir + "xlsx/";
 let oscalDir = controlsDir + "oscal/";
+let schemaDir = controlsDir + "schema/";
 let imagesDir = "images/";
 let stylesDir = "stylesheets/";
 let fontsDir = "fonts/";
@@ -31,6 +33,7 @@ let sourcesDir = buildDir + "sources/";
 let htmlDir = buildDir + "html/";
 let siteDir = buildDir + "site/";
 let pdfDir = buildDir + "pdf/";
+let releaseDir:string = "release/"
 
 const XLSX_SHEET_METADATA = "Metadata";
 const XLSX_SHEET_CONTROLS = "Controls";
@@ -376,7 +379,7 @@ task("clean", (cb: TaskFunctionCallback) => {
 })
 
 task("generate-controls", (cb: Function) => {
-    let srcStream: NodeJS.ReadWriteStream = src(xlsx, { encoding: false });
+    let srcStream: NodeJS.ReadWriteStream = src(sourcesDir + xlsx, { encoding: false });
 
     let files = [];
     let transformStream: NodeJS.ReadWriteStream = obj(
@@ -440,27 +443,40 @@ task("generate-controls", (cb: Function) => {
         }
     );
 
-    return srcStream.pipe(transformStream).pipe(dest(oscalDir));
+    return srcStream.pipe(transformStream).pipe(dest(sourcesDir + oscalDir));
 })
 
 
-task("zip-controls", (cb: Function) => {
-    let xlsxStream: NodeJS.ReadWriteStream = src(xlsxDir + "/**", { encoding: false });
-    let oscalStream: NodeJS.ReadWriteStream = src(oscalDir + "/**", { encoding: false });
-
-    return xlsxStream.pipe(oscalStream).pipe(zip('controls.zip')).pipe(dest(buildDir));
+task("release-controls", (cb: Function) => {
+    let xlsxStream: NodeJS.ReadWriteStream = src(sourcesDir +xlsxDir + "/**", { encoding: false,base: sourcesDir });
+    let oscalStream: NodeJS.ReadWriteStream = src(sourcesDir + oscalDir + "/**", { encoding: false, base: sourcesDir });
+    let schemaStream: NodeJS.ReadWriteStream = src(sourcesDir + schemaDir + "/**", { encoding: false, base: sourcesDir });
+    
+    return xlsxStream.pipe(oscalStream).pipe(schemaStream).pipe(zip('controls.zip')).pipe(dest(releaseDir));
 })
 
-task("copy-resources",
+task("release-site", (cb: Function) => {
+    let siteStream: NodeJS.ReadWriteStream = src(siteDir + "/**", { encoding: false,base: siteDir });
+
+    return siteStream.pipe(zip('site.zip')).pipe(dest(releaseDir));
+})
+
+task("release-pdf", (cb: Function) => {
+
+    return src(pdfDir+"/*.pdf",{ encoding: false}).pipe(dest(releaseDir));
+})
+
+task("copy-sources",
     (cb: Function) => {
         let pages: NodeJS.ReadWriteStream = src("./*.adoc", { encoding: false });
         let docinfo: NodeJS.ReadWriteStream = src("./docinfo/*.html", { encoding: false });
         let images: NodeJS.ReadWriteStream = src([imagesDir + "/*.png", imagesDir + "/*.jpg"], { encoding: false, base: "./" });
-        let oscal: NodeJS.ReadWriteStream = src(oscalDir + "/*.json", { encoding: false, base: "./" });
+        let oscal: NodeJS.ReadWriteStream = src(xlsxDir + "/*.xlsx", { encoding: false, base: "./" });
         let styles: NodeJS.ReadWriteStream = src(stylesDir + "/*.css", { encoding: false, base: "./" });
-        let fonts: NodeJS.ReadWriteStream = src([fontsDir + "/*.woff", fontsDir + "/*.woff2",fontsDir + "/*.ttf"], { encoding: false, base: "./" });
+        let fonts: NodeJS.ReadWriteStream = src([fontsDir + "/*.woff", fontsDir + "/*.woff2", fontsDir + "/*.ttf"], { encoding: false, base: "./" });
+        let schema: NodeJS.ReadWriteStream = src(schemaDir + "/*.json", { encoding: false, base: "./" });
 
-        return pages.pipe(docinfo).pipe(images).pipe(oscal).pipe(styles).pipe(fonts).pipe(dest(sourcesDir));
+        return pages.pipe(docinfo).pipe(images).pipe(oscal).pipe(styles).pipe(fonts).pipe(schema).pipe(dest(sourcesDir));
     }
 
 )
@@ -646,7 +662,7 @@ task("build-pdf",
             const result: PDFDocument = await PDFDocument.load(input);
             result.registerFontkit(Fontkit)
 
-            const fontBytes: Uint8Array = readFileSync(sourcesDir+fontsDir + "./BundesSerifOffice-Regular.ttf");
+            const fontBytes: Uint8Array = readFileSync(sourcesDir + fontsDir + "./BundesSerifOffice-Regular.ttf");
             let font_serif: PDFFont = await result.embedFont(fontBytes)
 
             result.setCreator("");
@@ -672,8 +688,8 @@ task("build-pdf",
             let widthSubtitle: number = font_serif.widthOfTextAtSize(doc.title, fontSize_title);
 
 
-            const offset: number = 13;
-            await coverPage.drawText(doc.title,
+            const offset: number = 11;
+            await coverPage.drawText(`${doc.title}:`,
                 {
                     x: 40,
                     y: height - offset * fontSize_title,
@@ -682,10 +698,10 @@ task("build-pdf",
                 });
 
 
-            await coverPage.drawText(doc.subtitle1 + "\n" + doc.subtitle2,
+            await coverPage.drawText(`${doc.subtitle1}\n${doc.subtitle2}`,
                 {
                     x: 40,
-                    y: height - (offset + 1.2) * fontSize_title,
+                    y: height - (offset + 1.5) * fontSize_title,
                     size: fontSize_title,
                     lineHeight: fontSize_title * 1.2,
                     font: font_serif
@@ -693,10 +709,61 @@ task("build-pdf",
             await coverPage.drawText(doc.parttitle,
                 {
                     x: 40,
-                    y: height - (offset + 4) * fontSize_title,
+                    y: height - (offset + 4.5) * fontSize_title,
                     size: fontSize_part,
                     font: font_serif
                 });
+
+
+            let indices: number[] = result.getPageIndices();
+
+            let margin_y: number = 45;
+            let margin_x: number = 65;
+
+            indices.forEach((pageIdx: number) => {
+                if (pageIdx != 0) {
+                    const page: PDFPage = result.getPage(pageIdx);
+                    page.drawLine({
+                        start: { x: margin_x, y: margin_y },
+                        end: { x: width - margin_x, y: margin_y },
+                        thickness: 1,
+                        color: rgb(0, 0, 0),
+                        opacity: 1
+                    });
+                    page.drawLine({
+                        start: { x: margin_x, y: height - margin_y },
+                        end: { x: width - margin_x, y: height - margin_y },
+                        thickness: 1,
+                        color: rgb(0, 0, 0),
+                        opacity: 1
+                    });
+                    page.drawText(author, {
+                        x: margin_x,
+                        y: margin_y - 12,
+                        size: 8,
+                        font: font_serif
+                    });
+
+                    const pageNumber: string = `${pageIdx}`;
+                    page.drawText(pageNumber, {
+                        x: width - margin_x - font_serif.widthOfTextAtSize(pageNumber, 8),
+                        y: margin_y - 12,
+                        size: 8,
+                        font: font_serif
+                    });
+
+                    let headerTitle: string = `${doc.title} - ${doc.parttitle}`;
+                    page.drawText(headerTitle, {
+                        x: width - margin_x - font_serif.widthOfTextAtSize(headerTitle, 8),
+                        y: height - margin_y + 4,
+                        size: 8,
+                        font: font_serif
+                    });
+
+
+                }
+            });
+
 
             /** const historyPage: PDFPage = pdfDoc.addPage() 
             const toc: PDFPage[] = [];
@@ -776,5 +843,5 @@ function validateIDs(catalog: Catalog): Array<string> {
 }
 
 
-task("default", series(task("clean"), task("generate-controls"), task("copy-resources"), task("build-site"), task("build-pdf")));m
-task("export", series(task("default"), task("zip-controls"), task("build-word")));
+task("default", series(task("clean"), task("copy-sources"), task("generate-controls"), task("build-site"), task("build-pdf")));
+task("release", series(task("default"), task("release-site"), task("release-controls"), task("release-pdf")));
