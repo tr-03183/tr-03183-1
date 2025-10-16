@@ -1,4 +1,3 @@
-
 function includeOSCAL(registry) {
   registry.includeProcessor(function () {
 

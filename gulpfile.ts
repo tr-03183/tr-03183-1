@@ -1,22 +1,22 @@
 import { TaskFunctionCallback, task, src, dest, series } from "gulp";
-import { PDFDocument, PDFPage } from 'pdf-lib'
+import { PDFDocument, PDFPage, PDFFont, Color } from 'pdf-lib'
+import * as Fontkit from '@pdf-lib/fontkit'
+
 
 import * as DelUtil from "del";
 import { obj } from 'through2';
-import * as Vinyl from 'vinyl';
+import * as VinylFile from 'vinyl';
 import zip from 'gulp-zip';
 import * as rename from 'gulp-rename';
-import * as Xlsx from 'xlsx-js-style';
+import * as Xlsx from 'xlsx';
 import * as asciidoctor from '@asciidoctor/core';
 import * as exec from 'gulp-exec';
 import * as includeOSCAL from "asciidoctor-oscal";
 import * as puppeteer from 'puppeteer';
-import * as catalogue_metadata from "./controls/catalog-metadata.json";
+import * as catalog_metadata from "./controls/catalog-metadata.json";
 import * as backmatter from "./controls/catalog-backmatter.json";
-import { readFile, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 
-import * as ejs from "ejs";
-import File = require("vinyl");
 import { Duplex } from "node:stream";
 
 let controlsDir = "controls/";
@@ -31,6 +31,9 @@ let sourcesDir = buildDir + "sources/";
 let htmlDir = buildDir + "html/";
 let siteDir = buildDir + "site/";
 let pdfDir = buildDir + "pdf/";
+
+const XLSX_SHEET_METADATA = "Metadata";
+const XLSX_SHEET_CONTROLS = "Controls";
 
 const author = "Federal Office for Information Security (BSI)";
 
@@ -50,59 +53,318 @@ let documents = [
     }
 ]
 
+class Document {
+    id: string;
+    title: string;
+    subtitle: string;
+    author: string;
+    version: string;
+    date: string;
+    state: string;
 
-
-let xlsx_headers = [
-    "ID",
-    "Title",
-    "Type",
-    "General",
-    "Risk Scenario",
-    "Assets",
-    "Environment - Access Restrictions",
-    "Environment - Interface Restrictions",
-    "Environment - User Capabilities",
-    "Target",
-    "Input",
-    "Control",
-    "Output",
-    "Assessment Guidance",
-    "Implementation Guidance",
-    "CRA",
-    "Documentation",
-    "Related",
-    "Enhancements",
-    "Dependencies",
-    "Remarks"
-]
+    file: VinylFile;
+}
 
 
 class Catalog {
 
-    constructor(id: string = "", title: string = "", uuid: string = "", version: string = "") {
-        this.id = id;
-        this.title = title;
-        this.uuid = uuid;
-        this.version = version;
-        this.groups = [];
+
+
+
+    creator: string;
+    title: string;
+    uuid: string;
+    version: string;
+    groups: ControlGroup[] = [];
+    backmatter: any;
+
+    toOSCAL(): any {
+        let oscal: any = {}
+        oscal["$schema"] = "../schema/oscal_catalog_schema.json";
+        oscal.catalog = {};
+        oscal.catalog.uuid = this.uuid;
+        oscal.catalog.metadata = {};
+        oscal.catalog.metadata.title = this.title;
+        oscal.catalog.metadata["last-modified"] = new Date().toISOString();
+        oscal.catalog.metadata.version = this.version;
+        oscal.catalog.metadata["oscal-version"] = "1.0.4";
+        oscal.catalog.metadata.roles = [{ "id": "author", "title": this.creator }];
+        oscal.catalog.groups = this.groups.map(group => group.toOSCAL())
+        oscal.catalog["back-matter"] = this.backmatter;
+
+        return oscal;
+
+    }
+
+}
+
+
+class ControlGroup {
+    id: string;
+    title: string;
+    controls: Control[];
+
+    toOSCAL(): any {
+        let group: any = {}
+        group.id = this.id;
+        group.title = this.title;
+        group.controls = this.controls.map(control => control.toOSCAL())
+        return group;
+
+    }
+
+}
+
+class Environment {
+    accessRestrictions: string[];
+    interfaceRestrictions: string[];
+    userCapabilities: string[];
+}
+
+const REFERENCE_BACKMATTER_CRA = "#732b808a-c26b-401e-9dee-c654102cceb9";
+class Control {
+    id: string;
+    title: string;
+    type: string;
+    general: string;
+    scenario: string;
+    assets: string[];
+    environment: Environment;
+    input: string;
+    control: string;
+    output: string;
+    assessmentGuidance: string;
+    implementationGuidance: string;
+    cra: string[];
+    documentation: string;
+    related: string;
+    enhancements: string;
+    dependencies: string;
+    remarks: string;
+
+
+    toOSCAL(): any {
+        let control: any = {}
+        control.id = this.id;
+        control.class = (typeof control.Type == 'undefined' || control.Type === '') ? "Control" : control.Type;
+        control.title = this.title;
+
+        let props: any[] = [];
+        if (typeof this.assets !== 'undefined') {
+            this.assets.forEach((asset) => props.push({ name: "marking", class: "asset", value: asset.trim() }));
+        }
+        if (typeof this.environment.accessRestrictions !== 'undefined') {
+            this.environment.accessRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-access", value: asset.trim() }));
+        }
+        if (typeof this.environment.interfaceRestrictions !== 'undefined') {
+            this.environment.interfaceRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-interface", value: asset.trim() }));
+        }
+        if (typeof this.environment.userCapabilities !== 'undefined') {
+            this.environment.userCapabilities.forEach((asset) => props.push({ name: "marking", class: "environment-user", value: asset.trim() }));
+        }
+
+        if (props.length > 0) {
+            control.props = props;
+        }
+
+
+
+        let links: any[] = [];
+
+        if (typeof this.cra !== 'undefined') {
+            this.cra.forEach(reference => links.push(
+                { rel: "reference", href: REFERENCE_BACKMATTER_CRA, "resource-fragment": encodeURI(reference.trim()), text: reference.trim() }));
+        }
+
+
+        if (links.length > 0) {
+            control.links = links;
+        }
+
+
+        let parts: any[] = [];
+        if (typeof this.general !== 'undefined') {
+            let part: any = {};
+            part.name = "overview";
+            part.class = "general"
+            part.title = "General";
+            part.prose = this.general.trim();
+            parts.push(part);
+        }
+        if (typeof this.scenario !== 'undefined') {
+            let part: any = {};
+            part.name = "overview";
+            part.class = "risk"
+            part.title = "Risk Scenario";
+            part.prose = this.scenario.trim();
+            parts.push(part);
+        }
+
+        if (typeof this.input !== 'undefined') {
+            let part: any = {};
+            part.name = "statement";
+            part.class = "input";
+            part.title = "Input";
+            part.prose = this.input.trim();
+            parts.push(part);
+        }
+
+
+        if (typeof this.control !== 'undefined') {
+
+            let part: any = {};
+            part.name = "statement";
+            part.class = "control"
+            part.title = "Control";
+            part.prose = this.control.trim();
+            parts.push(part);
+        }
+
+        if (typeof this.output !== 'undefined') {
+            let part: any = {};
+            part.name = "statement";
+            part.class = "output"
+            part.title = "Output";
+            part.prose = this.output.trim();
+            parts.push(part);
+        }
+
+        if (typeof this.assessmentGuidance !== 'undefined') {
+            let part: any = {};
+            part.name = "guidance";
+            part.class = "assessment-guidance"
+            part.title = "Assessment Guidance";
+            part.prose = this.assessmentGuidance.trim();
+            parts.push(part);
+        }
+
+        if (typeof this.implementationGuidance !== 'undefined') {
+            let part: any = {};
+            part.name = "guidance";
+            part.class = "implementation-guidance"
+            part.title = "Implementation Guidance";
+            part.prose = this.implementationGuidance.trim();
+            parts.push(part);
+        }
+
+        if (parts.length > 0) {
+            control.parts = parts;
+        }
+
+        return control;
+
 
     }
 
 
 
-    id: string;
-    title: string;
-    uuid: string;
-    version: string;
-    groups: Group[];
-    backmatter: any;
 }
 
+const separator = new RegExp('[,\\n]', 'g')
 
-class Group {
-    id: string;
-    title: string;
-    controls: any[];
+const XLSX_COL_ID = "ID";
+const XLSX_COL_TITLE = "Title";
+const XLSX_COL_TYPE = "Type";
+const XLSX_COL_GENERAL = "General";
+const XLSX_COL_SCENARIO = "Risk Scenario";
+const XLSX_COL_ASSETS = "Assets";
+const XLSX_COL_INPUT = "Input";
+const XLSX_COL_CONTROL = "Control";
+const XLSX_COL_OUTPUT = "Output";
+const XLSX_COL_CRA = "CRA";
+const XLSX_COL_DOCUMENTATION = "Documentation";
+const XLSX_COL_RELATED = "Related";
+const XLSX_COL_ENHANCEMENTS = "Enhancements";
+const XLSX_COL_DEPENDENCIES = "Dependencies";
+const XLSX_COL_REMARKS = "Remarks";
+const XLSX_COL_ASSESSMENTGUIDANCE = "Assessment Guidance";
+const XLSX_COL_IMPLEMENTATIONGUIDANCE = "Implementation Guidance";
+const XLSX_COL_ENVIRONMENT_ACCESS = "Environment - Access Restrictions";
+const XLSX_COL_ENVIRONMENT_INTERFACE = "Environment - Interface Restrictions";
+const XLSX_COL_ENVIRONMENT_USER = "Environment - User Capabilities";
+
+function createControl(xlsx: any): Control {
+
+    let control: Control = new Control();
+    control.environment = new Environment();
+
+    for (const entry of Object.entries(xlsx)) {
+        const key: string = entry[0];
+        const value: string = entry[1].toString();
+
+        switch (key) {
+            case XLSX_COL_ID:
+                control.id = value;
+                break;
+            case XLSX_COL_TITLE:
+                control.title = value;
+                break;
+            case XLSX_COL_TYPE:
+                control.type = value;
+                break;
+            case XLSX_COL_GENERAL:
+                control.general = value;
+                break;
+            case XLSX_COL_INPUT:
+                control.input = value;
+                break;
+            case XLSX_COL_CONTROL:
+                control.control = value;
+                break;
+            case XLSX_COL_OUTPUT:
+                control.output = value;
+                break;
+            case XLSX_COL_ASSESSMENTGUIDANCE:
+                control.assessmentGuidance = value;
+                break;
+            case XLSX_COL_IMPLEMENTATIONGUIDANCE:
+                control.implementationGuidance = value;
+                break;
+            case XLSX_COL_CRA:
+                control.cra = parseList(value);
+                break;
+            case XLSX_COL_DOCUMENTATION:
+                control.documentation = value;
+                break;
+            case XLSX_COL_RELATED:
+                control.related = value;
+                break;
+            case XLSX_COL_ENHANCEMENTS:
+                control.enhancements = value;
+                break;
+            case XLSX_COL_DEPENDENCIES:
+                control.dependencies = value;
+                break;
+            case XLSX_COL_REMARKS:
+                control.remarks = value;
+                break;
+            case XLSX_COL_SCENARIO:
+                control.scenario = value;
+                break;
+            case XLSX_COL_ASSETS:
+                control.assets = parseList(value);
+                break;
+            case XLSX_COL_ENVIRONMENT_ACCESS:
+                control.environment.accessRestrictions = parseList(value);
+                break;
+            case XLSX_COL_ENVIRONMENT_INTERFACE:
+                control.environment.interfaceRestrictions = parseList(value);
+                break;
+            case XLSX_COL_ENVIRONMENT_USER:
+                control.environment.userCapabilities = parseList(value);
+                break;
+            default:
+                console.warn("Unknown column found: " + key);
+                break;
+        }
+    }
+
+
+    return control;
+
+    function parseList(value: string): string[] {
+        return (value || "").split(separator).map((s: string) => s.trim()).filter((s: string) => s.length > 0);
+    }
 }
 
 
@@ -116,71 +378,59 @@ task("generate-controls", (cb: Function) => {
 
     let files = [];
     let transformStream: NodeJS.ReadWriteStream = obj(
-        function (file: Vinyl.BufferFile, encoding: String, cb: Function) {
+        function (file: VinylFile.BufferFile, encoding: String, cb: Function) {
             files.push(file);
             cb();
         },
         function (cb: Function) {
 
-            let catalog: Catalog = new Catalog(catalogue_metadata.id, catalogue_metadata.title, catalogue_metadata.uuid, catalogue_metadata.version);
+            let catalog: Catalog = createCatalog();
 
-            files.forEach((file) => {
+            files.forEach((file: VinylFile) => {
 
-                console.info("Processing File: " + file.basename);
                 if (!file.basename.startsWith("~$")) {
+                    console.info("Processing File: " + file.path);
 
 
-                    let workbook: any = {};
                     let xlsx: Xlsx.WorkBook = Xlsx.read(file.contents);
-                    xlsx.SheetNames.forEach((sheet) => {
+
+                    let currentGroup: ControlGroup;
+                    let currentControls: Control[] = [];
+                    xlsx.SheetNames.forEach((sheet: string) => {
                         let json: any = Xlsx.utils.sheet_to_json(xlsx.Sheets[sheet]);
-                        workbook[sheet] = json;
+
+                        if (sheet == XLSX_SHEET_METADATA) {
+                            currentGroup = createGroup(json);
+                            catalog.groups.push(currentGroup);
+                        } else if (sheet == XLSX_SHEET_CONTROLS) {
+                            json.forEach(controlsJson => { currentControls.push(createControl(controlsJson)) })
+                        } else {
+                            console.warn("Unknown sheet found: " + sheet);
+                        }
                     });
 
-                    let metadata: any = workbook["Metadata"];
-                    if (metadata == undefined) {
-                        throw new Error("No metadata-sheet");
+                    if (currentGroup == undefined) {
+                        throw new Error("No Metadata sheet found in " + file.basename);
                     }
 
-                    let controls: any = workbook["Controls"];
+                    currentGroup.controls = currentControls
 
-                    let group: Group = new Group();
-                    group.id = metadata[0].ID
-                    group.title = metadata[0].Title
-                    group.controls = controls;
-                    catalog.groups.push(group);
+
                 }
 
             });
 
-            catalog.backmatter = backmatter;
+
+            let warnings: Array<string> = validateIDs(catalog);
+            warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
 
             const encoder = new TextEncoder();
 
-            let oscalFile: Vinyl;
-
-
-
-            ejs.renderFile("./templates/json2oscal.ejs", catalog, {}, function (err, str) {
-
-                if (err != undefined) {
-                    throw new Error(err);
-                }
-
-                let oscal: any = JSON.parse(str);
-
-                let warnings: Array<string> = validateIDs(oscal);
-
-                warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
-
-
-
-                oscalFile = new Vinyl({
-                    path: catalogue_metadata.id + ".json",
-                    contents: Buffer.from(encoder.encode(JSON.stringify(oscal, null, 2)))
-                });
-
+            let oscalFile: VinylFile = new VinylFile({
+                path: catalog_metadata.id + ".json",
+                contents: Buffer.from(encoder.encode(JSON.stringify(catalog.toOSCAL(), null, 2)))
             });
+
 
             this.push(oscalFile);
             cb();
@@ -237,6 +487,23 @@ task("build-word", (cb: Function) => {
 
 })
 
+
+function createGroup(json: any): ControlGroup {
+    let group: ControlGroup = new ControlGroup();
+    group.id = json[0].ID;
+    group.title = json[0].Title;
+    return group;
+}
+
+function createCatalog(): Catalog {
+    let catalog: Catalog = new Catalog();
+    catalog.creator = catalog_metadata.creator;
+    catalog.title = catalog_metadata.title;
+    catalog.uuid = catalog_metadata.uuid;
+    catalog.version = catalog_metadata.version;
+    catalog.backmatter = backmatter;
+    return catalog;
+}
 
 function createHTMLTransfomer(): Duplex {
     let transform: Duplex = obj(function (file, encoding, callback) {
@@ -312,10 +579,9 @@ task("build-pdf",
         let html: NodeJS.ReadWriteStream = src(siteDir + "/*.html", { encoding: false });
 
 
-        let printSite = obj(async function (file: File, encoding, callback) {
+        let printSite = obj(async function (file: VinylFile, encoding: string, callback) {
 
 
-            let options: any = {}
 
             if (file.isNull()) {
                 callback(null, file)
@@ -333,6 +599,16 @@ task("build-pdf",
                 waitUntil: 'networkidle2',
             });
 
+            let doc: Document = new Document();
+
+
+            doc.author = await page.$eval("head > meta[name='author']", element => element.content);
+            doc.title = await page.$eval("head > meta[name='title']", element => element.content);
+            doc.subtitle = await page.$eval("head > meta[name='subtitle']", element => element.content);
+            doc.version = await page.$eval("head > meta[name='title']", element => element.content);
+            doc.date = await page.$eval("head > meta[name='date']", element => element.content);
+            doc.state = await page.$eval("head > meta[name='state']", element => element.content);
+
             let data: Uint8Array = await page.pdf(pdfOptions);
 
             browser.close();
@@ -340,27 +616,38 @@ task("build-pdf",
             file.contents = Buffer.from(data);
             file.extname = ".pdf";
 
-            callback(null, file)
+            doc.file = file;
+
+            callback(null, doc)
+
         }, function (callback) {
             // just pipe data next, just callback to indicate that the stream's over
             // this.push(something);
             callback()
         })
 
-        let addHeaderAndFooter = obj(async function (file: File, encoding, callback) {
+        let addHeaderAndFooter = obj(async function (doc: Document, encoding, callback) {
 
             let options: any = {}
 
+            let file: VinylFile = doc.file;
+
             if (file.isNull()) {
-                callback(null, file)
+                callback(null, doc)
                 return
             }
 
             const input: Buffer<ArrayBuffer> = <Buffer<ArrayBuffer>>file.contents;
 
             const result: PDFDocument = await PDFDocument.load(input);
+            result.registerFontkit(Fontkit)
+
+            result.embedFont(readFileSync(fontsDir + "./BundesSans.woff" ))
+
+
             result.setCreator("");
-            result.setAuthor(author);
+            result.setAuthor(doc.author);
+            result.setTitle(`${doc.title} - ${doc.subtitle}`);
 
             let idx: number = 0;
 
@@ -373,6 +660,14 @@ task("build-pdf",
                 height: coverPage.getHeight()
             });
 
+            coverPage.drawText(doc.title,
+                {
+                    x: 0, 
+                    y: coverPage.getHeight() - 100,
+                    size: 24,
+                    font: result.get
+                });
+
             /** const historyPage: PDFPage = pdfDoc.addPage() */
             const toc: PDFPage[] = [];
             toc.push(result.insertPage(idx++));
@@ -384,6 +679,7 @@ task("build-pdf",
             file.contents = Buffer.from(data);
 
             callback(null, file)
+
         }, function (callback) {
             // just pipe data next, just callback to indicate that the stream's over
             // this.push(something);
@@ -419,57 +715,15 @@ task("deploy-site", series(
 
 ));
 
-function formatSheet(worksheet: Xlsx.WorkSheet) {
-    const range = Xlsx.utils.decode_range(worksheet["!ref"] ?? "")
-    const rowCount = range.e.r
-    const columnCount = range.e.c
 
-    worksheet["!autofilter"] = { ref: Xlsx.utils.encode_range({ c: 0, r: 0 }, { c: columnCount, r: 0 }) };
-    worksheet["!cols"] = [];
-    for (let i = 0; i <= columnCount; i++) {
-        worksheet["!cols"].push({ wch: 30 })
-    }
-
-    // Add formatting by looping through data in sheet 
-    for (let row = 0; row <= rowCount; row++) {
-        for (let col = 0; col <= columnCount; col++) {
-            const cellRef = Xlsx.utils.encode_cell({ r: row, c: col })
-
-            if (worksheet[cellRef] != undefined) {
-                // Add this format to every cell
-                worksheet[cellRef].s = {
-                    alignment: {
-                        horizontal: "left",
-                        wrapText: true,
-                    },
-                }
-
-                // Format headers bold
-                if (row === 0) {
-
-                    worksheet[cellRef].s = {
-                        //spreads in previous cell settings
-                        ...worksheet[cellRef].s,
-                        font: { bold: true, color: { rgb: "FFFFFF" } },
-                        fill: { fgColor: { rgb: "5B9BD5" } }
-                    }
-                }
-            }
-        }
-
-    }
-
-
-}
-
-function validateIDs(oscal: any): Array<string> {
+function validateIDs(catalog: Catalog): Array<string> {
 
     let results: Array<string> = [];
 
     let controlSet = new Set<string>();
     let groupSet = new Set<string>();
 
-    oscal.catalog.groups.forEach(group => {
+    catalog.groups.forEach(group => {
         if (groupSet.has(group.id)) {
             results.push(`Duplicate group ID found: ${group.id}`);
         } else {

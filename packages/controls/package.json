@@ -1,0 +1,8 @@
+{
+  "name": "control-types",
+  "version": "1.0.0",
+  "description": "OSCAL-Types of TR-03183-1",
+  "author": "Federal Office for Information Security",
+  "main": "index.js",
+  "type": "commonjs"
+}

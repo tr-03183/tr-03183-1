@@ -4,15 +4,20 @@
     "uuid": "9241a9bf-59e0-475c-8624-9aa816f7d795",
     "metadata": {
       "title": "TR-03183-1 Control Catalogue",
-      "last-modified": "2025-07-12T12:00:00Z",
+      "last-modified": "2025-10-12T16:49:11.435Z",
       "version": "0.10.0",
-      "oscal-version": "1.0.4"
+      "oscal-version": "1.0.4",
+      "roles": [
+        {
+          "id": "author",
+          "title": "Federal Office for Information Security (BSI)"
+        }
+      ]
     },
     "groups": [
       {
         "id": "IAC",
         "title": "Identification and Access Control",
-        "class": "control-group",
         "controls": [
           {
             "id": "IAC.1.1",
@@ -43,7 +48,7 @@
           },
           {
             "id": "IAC.2.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Authentication mechanism for human users",
             "links": [
               {
@@ -70,7 +75,7 @@
           },
           {
             "id": "IAC.2.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Authentication mechanism for machine users",
             "links": [
               {
@@ -97,7 +102,7 @@
           },
           {
             "id": "IAC.3.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Network access control for security data",
             "props": [
               {
@@ -157,7 +162,7 @@
           },
           {
             "id": "IAC.3.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Localaccess control for security data",
             "props": [
               {
@@ -217,7 +222,7 @@
           },
           {
             "id": "IAC.3.3",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Network access control",
             "props": [
               {
@@ -277,7 +282,7 @@
           },
           {
             "id": "IAC.3.4",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Local access control",
             "props": [
               {
@@ -337,7 +342,7 @@
           },
           {
             "id": "IAC.4.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Multi user support",
             "props": [
               {
@@ -376,13 +381,13 @@
                 "name": "guidance",
                 "class": "implementation-guidance",
                 "title": "Implementation Guidance",
-                "prose": "This requirement ensures accountability and prevents unauthorized access. Each user must be uniquely identifiable so that actions, configurations, and security events can be traced to an individual account, reducing the risk of shared or anonymous access.\r\r\r\r\r\nThink about: User Identification, Authentication Mechanisms, Session & Access Controls, Audit & Accountability, Scalability Considerations"
+                "prose": "This requirement ensures accountability and prevents unauthorized access. Each user must be uniquely identifiable so that actions, configurations, and security events can be traced to an individual account, reducing the risk of shared or anonymous access.\r\r\r\r\nThink about: User Identification, Authentication Mechanisms, Session & Access Controls, Audit & Accountability, Scalability Considerations"
               }
             ]
           },
           {
             "id": "IAC.5.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Multi factor authentication",
             "props": [
               {
@@ -442,7 +447,7 @@
           },
           {
             "id": "IAC.5.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Multi factor authentication downgrade protection",
             "props": [
               {
@@ -502,7 +507,7 @@
           },
           {
             "id": "IAC.5.3",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Multi factor authentication different factors",
             "props": [
               {
@@ -562,7 +567,7 @@
           },
           {
             "id": "IAC.6.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Account Management",
             "props": [
               {
@@ -622,7 +627,7 @@
           },
           {
             "id": "IAC.7.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Brute force protection",
             "props": [
               {
@@ -682,7 +687,7 @@
           },
           {
             "id": "IAC.8.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Cryptography",
             "props": [
               {
@@ -742,7 +747,7 @@
           },
           {
             "id": "IAC.9.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Limit unsuccessful authentication attempts",
             "props": [
               {
@@ -802,7 +807,7 @@
           },
           {
             "id": "IAC.9.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Notify unsuccessful authentication attempts",
             "props": [
               {
@@ -865,7 +870,6 @@
       {
         "id": "DC",
         "title": "Data Confidentiality",
-        "class": "control-group",
         "controls": [
           {
             "id": "DC_TRANSIT.1.1",
@@ -890,7 +894,7 @@
           },
           {
             "id": "DC_TRANSIT.1.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Confidentialiy Mechanism for Data in Transit",
             "props": [
               {
@@ -944,7 +948,7 @@
           },
           {
             "id": "DC_TRANSIT.1.3",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Enforce Confidentiality Mechanism for Data in Transit",
             "props": [
               {
@@ -1010,7 +1014,7 @@
           },
           {
             "id": "DC_TRANSIT.2.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Cryptographic Confidentialiy Mechanism for Data in Transit",
             "props": [
               {
@@ -1064,7 +1068,7 @@
           },
           {
             "id": "DC_TRANSIT.2.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Known Cryptography for Confidentialiy Mechanism for Data in Transit",
             "props": [
               {
@@ -1124,7 +1128,7 @@
           },
           {
             "id": "DC_REST.1.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Confidentialiy Mechanism for Data at Rest",
             "props": [
               {
@@ -1179,7 +1183,7 @@
           },
           {
             "id": "DC_REST.1.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Confidentialiy Mechanism for Data at Rest by Default",
             "props": [
               {
@@ -1234,7 +1238,7 @@
           },
           {
             "id": "DC_REST.1.3",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Enhanced Confidentialiy Mechanism for Data at Rest",
             "props": [
               {
@@ -1299,7 +1303,7 @@
           },
           {
             "id": "DC_REST.2.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Cryptographic Enhanced Confidentialiy Mechanism for Data at Rest",
             "props": [
               {
@@ -1397,7 +1401,7 @@
           },
           {
             "id": "DC_DEST.1.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Data Destruction",
             "props": [
               {
@@ -1464,7 +1468,7 @@
           },
           {
             "id": "DC_DEST.1.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Easy Data Deletion",
             "props": [
               {
@@ -1514,7 +1518,6 @@
       {
         "id": "ED",
         "title": "Event Detection",
-        "class": "control-group",
         "controls": [
           {
             "id": "EC.1.1",
@@ -1545,7 +1548,7 @@
           },
           {
             "id": "EC.2.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Security logging mechanism",
             "props": [
               {
@@ -1610,7 +1613,7 @@
           },
           {
             "id": "EC.2.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Minimum log data content",
             "props": [
               {
@@ -1681,7 +1684,7 @@
           },
           {
             "id": "EC.2.3",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Unnecessary log data content",
             "props": [
               {
@@ -1742,7 +1745,7 @@
           },
           {
             "id": "EC.2.4",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Log data retention",
             "props": [
               {
@@ -2254,7 +2257,7 @@
                 "name": "statement",
                 "class": "control",
                 "title": "Control",
-                "prose": "The logging mechanism of the PwDE MUST be able to record  network events to detect possible security anomalies in \r\r\r\nthe network communication including time, source/target and type of relevant network events."
+                "prose": "The logging mechanism of the PwDE MUST be able to record  network events to detect possible security anomalies in \r\r\nthe network communication including time, source/target and type of relevant network events."
               }
             ]
           },
@@ -2387,7 +2390,6 @@
       {
         "id": "PA",
         "title": "Product Availability",
-        "class": "control-group",
         "controls": [
           {
             "id": "PA_GEN.1.1",
@@ -2412,7 +2414,7 @@
           },
           {
             "id": "PA_REC.1.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Recovery mechanism",
             "props": [
               {
@@ -2455,7 +2457,7 @@
           },
           {
             "id": "PA_REC.1.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Recovery after loss of network",
             "props": [
               {
@@ -2508,7 +2510,7 @@
           },
           {
             "id": "PA_REC.1.3",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Recovery after loss of power",
             "props": [
               {
@@ -2551,7 +2553,7 @@
           },
           {
             "id": "PA_REC.1.4",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Automatic recovery after loss of power",
             "props": [
               {
@@ -2594,7 +2596,7 @@
           },
           {
             "id": "PA_REC.1.5",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Availability protection",
             "props": [
               {
@@ -2637,7 +2639,7 @@
           },
           {
             "id": "PA_REC.1.6",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Availability protection for local safety functions",
             "props": [
               {
@@ -2696,7 +2698,7 @@
           },
           {
             "id": "PA_REC.1.7",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Availability protection for local essential functions",
             "props": [
               {
@@ -2803,7 +2805,7 @@
           },
           {
             "id": "PA_NET.1.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Network usage",
             "props": [
               {
@@ -2856,7 +2858,7 @@
           },
           {
             "id": "PA_NET.1.3",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Network usage error handling",
             "props": [
               {
@@ -2915,7 +2917,7 @@
           },
           {
             "id": "PA_NET.1.4",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Network usage consideration",
             "props": [
               {
@@ -2974,7 +2976,7 @@
           },
           {
             "id": "PA_NET.1.5",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Network usage limitation",
             "props": [
               {
@@ -3036,7 +3038,6 @@
       {
         "id": "PI",
         "title": "Product Integrity",
-        "class": "control-group",
         "controls": [
           {
             "id": "PI_INT.1.1",
@@ -3067,7 +3068,7 @@
           },
           {
             "id": "PI_UPD.1.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Update Mechanisms",
             "props": [
               {
@@ -3143,7 +3144,7 @@
           },
           {
             "id": "PI_UPD.1.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Update Error Handling",
             "props": [
               {
@@ -3219,7 +3220,7 @@
           },
           {
             "id": "PI_UPD.1.3",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Update Rollback",
             "props": [
               {
@@ -3295,7 +3296,7 @@
           },
           {
             "id": "PI_UPD.2.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Secure Updates",
             "props": [
               {
@@ -3366,7 +3367,7 @@
           },
           {
             "id": "PI_UPD.2.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Deny Untrusted Updates",
             "props": [
               {
@@ -3431,7 +3432,7 @@
           },
           {
             "id": "PI_UPD.2.3",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Secure Updates with Cryptography",
             "props": [
               {
@@ -3496,7 +3497,7 @@
           },
           {
             "id": "SI_UPD.3.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Automatic Update Mechanism",
             "props": [
               {
@@ -3561,7 +3562,7 @@
           },
           {
             "id": "PI_UPD.3.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Automatic Update Check Interval",
             "props": [
               {
@@ -3638,7 +3639,7 @@
           },
           {
             "id": "PI_UPD.3.4",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Automatic Update Notification",
             "props": [
               {
@@ -3703,7 +3704,7 @@
           },
           {
             "id": "PI_UPD.3.5",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Automatic Update Default",
             "props": [
               {
@@ -3768,7 +3769,7 @@
           },
           {
             "id": "PI_UPD.3.6",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Automatic Update Opt-Out",
             "props": [
               {
@@ -3833,7 +3834,7 @@
           },
           {
             "id": "PI_UPD.3.7",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Automatic Update Installation",
             "props": [
               {
@@ -3898,7 +3899,7 @@
           },
           {
             "id": "PI_UPD.3.8",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Automatic Update Postpone",
             "props": [
               {
@@ -3959,7 +3960,7 @@
           },
           {
             "id": "PI_VER.1.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Integrity Verification Mechanism",
             "props": [
               {
@@ -4024,7 +4025,7 @@
           },
           {
             "id": "PI_VER.1.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Integrity Verification Default",
             "props": [
               {
@@ -4095,7 +4096,7 @@
           },
           {
             "id": "PI_VER.1.3",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Integrity Verification Notification",
             "props": [
               {
@@ -4154,7 +4155,7 @@
           },
           {
             "id": "PI_VER.1.4",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Integrity Verification Failure",
             "props": [
               {
@@ -4213,7 +4214,7 @@
           },
           {
             "id": "PI_VER.1.5",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Integrity Verification Cryptography",
             "props": [
               {
@@ -4272,7 +4273,7 @@
           },
           {
             "id": "PI_PROT.1.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Integrity Protection",
             "props": [
               {
@@ -4337,7 +4338,7 @@
           },
           {
             "id": "PI_PROT.1.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Log Integrity Protection",
             "props": [
               {
@@ -4402,7 +4403,7 @@
           },
           {
             "id": "PI_VAL.1.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Input validation",
             "props": [
               {
@@ -4467,7 +4468,7 @@
           },
           {
             "id": "PI_VAL.1.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Handle malicious input",
             "props": [
               {
@@ -4521,11 +4522,10 @@
       {
         "id": "RH",
         "title": "Risk Handling",
-        "class": "control-group",
         "controls": [
           {
             "id": "RH_RA.1.1.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Asset Identification",
             "links": [
               {
@@ -4564,7 +4564,7 @@
           },
           {
             "id": "RH_RA.1.1.2",
-            "class": "Activity",
+            "class": "Control",
             "title": "Threat Modelling",
             "links": [
               {
@@ -4603,7 +4603,7 @@
           },
           {
             "id": "RH_RA.1.2",
-            "class": "Activity",
+            "class": "Control",
             "title": "Risk Analysis",
             "links": [
               {
@@ -4642,7 +4642,7 @@
           },
           {
             "id": "RH_RA.1.3",
-            "class": "Activity",
+            "class": "Control",
             "title": "Risk Evaluation",
             "links": [
               {
@@ -4681,7 +4681,7 @@
           },
           {
             "id": "RH_RT.1.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Select appropriate controls",
             "links": [
               {
@@ -4726,7 +4726,7 @@
           },
           {
             "id": "RH_RT.1.2.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Risk Sharing with Suppliers",
             "links": [
               {
@@ -4765,7 +4765,7 @@
           },
           {
             "id": "RH_RT.1.2.2",
-            "class": "Activity",
+            "class": "Control",
             "title": "Risk Sharing with Users",
             "links": [
               {
@@ -4804,7 +4804,7 @@
           },
           {
             "id": "RH_RT.1.3",
-            "class": "Activity",
+            "class": "Control",
             "title": "Implementation and Verification",
             "links": [
               {
@@ -4843,7 +4843,7 @@
           },
           {
             "id": "RH_DOC.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Documentation of the risk assessment ",
             "links": [
               {
@@ -4882,7 +4882,7 @@
           },
           {
             "id": "RH_UPD.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Update Risk Assessment",
             "parts": [
               {
@@ -4916,7 +4916,6 @@
       {
         "id": "SC",
         "title": "Secure Configuration",
-        "class": "control-group",
         "controls": [
           {
             "id": "SC_SMF.1.1",
@@ -5487,7 +5486,6 @@
       {
         "id": "UC",
         "title": "Use Control",
-        "class": "control-group",
         "controls": [
           {
             "id": "UC.1.1",
@@ -5512,7 +5510,7 @@
           },
           {
             "id": "UC.2.1",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Permission mechanism",
             "props": [
               {
@@ -5572,7 +5570,7 @@
           },
           {
             "id": "UC.2.2",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Permission granularity",
             "props": [
               {
@@ -5632,7 +5630,7 @@
           },
           {
             "id": "UC.2.3",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Read and write permissions",
             "props": [
               {
@@ -5692,7 +5690,7 @@
           },
           {
             "id": "UC.2.4",
-            "class": "Mechanism",
+            "class": "Control",
             "title": "Enforce permissions",
             "props": [
               {
@@ -5815,11 +5813,10 @@
       {
         "id": "UD",
         "title": "User Documentation",
-        "class": "control-group",
         "controls": [
           {
             "id": "UD.1.1",
-            "class": "Documentation",
+            "class": "Control",
             "title": "Identification of the Manufacturer",
             "parts": [
               {
@@ -5832,7 +5829,7 @@
           },
           {
             "id": "UD.1.2",
-            "class": "Documentation",
+            "class": "Control",
             "title": "Identification of the PwDE",
             "parts": [
               {
@@ -5845,7 +5842,7 @@
           },
           {
             "id": "UD.1.3",
-            "class": "Documentation",
+            "class": "Control",
             "title": "Support Period",
             "parts": [
               {
@@ -5858,7 +5855,7 @@
           },
           {
             "id": "UD.1.4",
-            "class": "Documentation",
+            "class": "Control",
             "title": "Secure Setup",
             "parts": [
               {
@@ -5871,7 +5868,7 @@
           },
           {
             "id": "UD.1.5",
-            "class": "Documentation",
+            "class": "Control",
             "title": "Consequences of modifications",
             "parts": [
               {
@@ -5884,7 +5881,7 @@
           },
           {
             "id": "UD.1.6",
-            "class": "Documentation",
+            "class": "Control",
             "title": "Installation of Updates",
             "parts": [
               {
@@ -5897,7 +5894,7 @@
           },
           {
             "id": "UD.1.7",
-            "class": "Documentation",
+            "class": "Control",
             "title": "Secure Decommissioning",
             "parts": [
               {
@@ -5910,7 +5907,7 @@
           },
           {
             "id": "UD.1.8",
-            "class": "Documentation",
+            "class": "Control",
             "title": "Automatic-Updates Opt-Out",
             "parts": [
               {
@@ -5923,7 +5920,7 @@
           },
           {
             "id": "UD.1.9",
-            "class": "Documentation",
+            "class": "Control",
             "title": "Secure Integration",
             "parts": [
               {
@@ -5939,11 +5936,10 @@
       {
         "id": "VH",
         "title": "Vulnerability Handling",
-        "class": "control-group",
         "controls": [
           {
             "id": "VH_PRE.1.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Fix known exploitable vulnerabilities",
             "links": [
               {
@@ -5970,7 +5966,7 @@
           },
           {
             "id": "VH_PRE.1.2",
-            "class": "Activity",
+            "class": "Control",
             "title": "Fix known vulnerabilities exploitable through network interfaces",
             "props": [
               {
@@ -6030,7 +6026,7 @@
           },
           {
             "id": "VH_PRE.1.3",
-            "class": "Activity",
+            "class": "Control",
             "title": "Fix known vulnerabilities exploitable through local interfaces",
             "props": [
               {
@@ -6095,7 +6091,7 @@
           },
           {
             "id": "VH_PRE.2.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Pre-market vulnerability assessment",
             "props": [
               {
@@ -6156,7 +6152,7 @@
           },
           {
             "id": "VH_PRE.2.2",
-            "class": "Activity",
+            "class": "Control",
             "title": "Pre-market penetration testing",
             "props": [
               {
@@ -6211,7 +6207,7 @@
           },
           {
             "id": "VH_INV.1.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Inventory of Software Components",
             "props": [
               {
@@ -6266,7 +6262,7 @@
           },
           {
             "id": "VH_INV.1.2",
-            "class": "Activity",
+            "class": "Control",
             "title": "Enhanced Inventory of Software Components",
             "props": [
               {
@@ -6321,7 +6317,7 @@
           },
           {
             "id": "VH_INV.1.3",
-            "class": "Activity",
+            "class": "Control",
             "title": "Inventory of Hardware Components",
             "props": [
               {
@@ -6382,7 +6378,7 @@
           },
           {
             "id": "VH_SUP.1.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Post-market vulnerability identification",
             "links": [
               {
@@ -6415,7 +6411,7 @@
           },
           {
             "id": "VH_SUP.2.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Post-market vulnerability analysis",
             "links": [
               {
@@ -6448,7 +6444,7 @@
           },
           {
             "id": "VH_SUP.3.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Post-market vulnerability mitigation",
             "links": [
               {
@@ -6481,7 +6477,7 @@
           },
           {
             "id": "VH_SUP.3.2",
-            "class": "Activity",
+            "class": "Control",
             "title": "Post-market vulnerability mitigation with updates",
             "props": [
               {
@@ -6536,7 +6532,7 @@
           },
           {
             "id": "VH_UPD.1.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Separation of functional and security updates",
             "props": [
               {
@@ -6591,7 +6587,7 @@
           },
           {
             "id": "VH_SUP.4.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Post-market security reviews",
             "links": [
               {
@@ -6630,7 +6626,7 @@
           },
           {
             "id": "VH_SUP.4.2",
-            "class": "Activity",
+            "class": "Control",
             "title": "Post-market vulnerability assessment",
             "props": [
               {
@@ -6697,7 +6693,7 @@
           },
           {
             "id": "VH_SUP.4.3",
-            "class": "Activity",
+            "class": "Control",
             "title": "Post-market security testing",
             "props": [
               {
@@ -6758,7 +6754,7 @@
           },
           {
             "id": "VH_INF.1.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Disclosure of adressed vulnerabilities",
             "links": [
               {
@@ -6785,7 +6781,7 @@
           },
           {
             "id": "VH_INF.1.2",
-            "class": "Activity",
+            "class": "Control",
             "title": "Timely Disclosure of adressed vulnerabilities",
             "links": [
               {
@@ -6818,7 +6814,7 @@
           },
           {
             "id": "VH_INF.1.3",
-            "class": "Activity",
+            "class": "Control",
             "title": "Instant Disclosure of adressed vulnerabilities",
             "links": [
               {
@@ -6851,7 +6847,7 @@
           },
           {
             "id": "VH_INF.1.4",
-            "class": "Activity",
+            "class": "Control",
             "title": "Vulnerability information",
             "links": [
               {
@@ -6878,7 +6874,7 @@
           },
           {
             "id": "VH_INF.1.5",
-            "class": "Activity",
+            "class": "Control",
             "title": "Easy to understand vulnerability information",
             "props": [
               {
@@ -6933,7 +6929,7 @@
           },
           {
             "id": "VH_INF.1.6",
-            "class": "Activity",
+            "class": "Control",
             "title": "Machine readable security advisories",
             "props": [
               {
@@ -6998,7 +6994,7 @@
           },
           {
             "id": "VH_CVD.1.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Coordinated Vulnerability Disclosure",
             "links": [
               {
@@ -7031,7 +7027,7 @@
           },
           {
             "id": "VH_UPD.2.1",
-            "class": "Activity",
+            "class": "Control",
             "title": "Dissemination of Updates",
             "links": [
               {
@@ -7058,7 +7054,7 @@
           },
           {
             "id": "VH_UPD.2.2",
-            "class": "Activity",
+            "class": "Control",
             "title": "Update Release Notes",
             "links": [
               {
