@@ -1,7 +1,9 @@
-= Technical Guideline TR-03183-1 - Cyber Resilience Requirements for Manufacturers and Products: General requirements
+= {title}: {subtitle-1} {subtitle-2} - {parttitle}
 :doctype: book
-:title: Technical Guideline TR-03183-1 - Cyber Resilience Requirements for Manufacturers and Products
-:subtitle: General requirements
+:title: Technical Guideline TR-03183-1
+:subtitle-1: Cyber Resilience Requirements
+:subtitle-2: for Manufacturers and Products
+:parttitle: General requirements
 :author: Federal Office for Information Security (BSI)
 :revnumber: 0.10.0
 :revdate: {localdate}

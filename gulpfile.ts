@@ -56,7 +56,9 @@ let documents = [
 class Document {
     id: string;
     title: string;
-    subtitle: string;
+    subtitle1: string;
+    subtitle2: string;
+    parttitle: string;
     author: string;
     version: string;
     date: string;
@@ -456,7 +458,7 @@ task("copy-resources",
         let images: NodeJS.ReadWriteStream = src([imagesDir + "/*.png", imagesDir + "/*.jpg"], { encoding: false, base: "./" });
         let oscal: NodeJS.ReadWriteStream = src(oscalDir + "/*.json", { encoding: false, base: "./" });
         let styles: NodeJS.ReadWriteStream = src(stylesDir + "/*.css", { encoding: false, base: "./" });
-        let fonts: NodeJS.ReadWriteStream = src([fontsDir + "/*.woff", fontsDir + "/*.woff2"], { encoding: false, base: "./" });
+        let fonts: NodeJS.ReadWriteStream = src([fontsDir + "/*.woff", fontsDir + "/*.woff2",fontsDir + "/*.ttf"], { encoding: false, base: "./" });
 
         return pages.pipe(docinfo).pipe(images).pipe(oscal).pipe(styles).pipe(fonts).pipe(dest(sourcesDir));
     }
@@ -604,7 +606,9 @@ task("build-pdf",
 
             doc.author = await page.$eval("head > meta[name='author']", element => element.content);
             doc.title = await page.$eval("head > meta[name='title']", element => element.content);
-            doc.subtitle = await page.$eval("head > meta[name='subtitle']", element => element.content);
+            doc.subtitle1 = await page.$eval("head > meta[name='subtitle-1']", element => element.content);
+            doc.subtitle2 = await page.$eval("head > meta[name='subtitle-2']", element => element.content);
+            doc.parttitle = await page.$eval("head > meta[name='parttitle']", element => element.content);
             doc.version = await page.$eval("head > meta[name='title']", element => element.content);
             doc.date = await page.$eval("head > meta[name='date']", element => element.content);
             doc.state = await page.$eval("head > meta[name='state']", element => element.content);
@@ -642,36 +646,63 @@ task("build-pdf",
             const result: PDFDocument = await PDFDocument.load(input);
             result.registerFontkit(Fontkit)
 
-            result.embedFont(readFileSync(fontsDir + "./BundesSans.woff" ))
-
+            const fontBytes: Uint8Array = readFileSync(sourcesDir+fontsDir + "./BundesSerifOffice-Regular.ttf");
+            let font_serif: PDFFont = await result.embedFont(fontBytes)
 
             result.setCreator("");
             result.setAuthor(doc.author);
-            result.setTitle(`${doc.title} - ${doc.subtitle}`);
+            result.setTitle(`${doc.title} - ${doc.subtitle1} ${doc.subtitle2}`);
 
             let idx: number = 0;
 
             const coverPage: PDFPage = result.insertPage(idx++);
             let coverImage: Buffer<ArrayBuffer> = readFileSync(sourcesDir + imagesDir + "/CoverPage.png");
-            coverPage.drawImage(await result.embedPng(coverImage), {
+            const { width, height } = coverPage.getSize()
+            const fontSize_title: number = 30
+            const fontSize_part: number = 24
+
+            await coverPage.drawImage(await result.embedPng(coverImage), {
                 x: 0,
                 y: 0,
-                width: coverPage.getWidth(),
-                height: coverPage.getHeight()
+                width: width,
+                height: height
             });
 
-            coverPage.drawText(doc.title,
+            let widthTitle: number = font_serif.widthOfTextAtSize(doc.title, fontSize_title);
+            let widthSubtitle: number = font_serif.widthOfTextAtSize(doc.title, fontSize_title);
+
+
+            const offset: number = 13;
+            await coverPage.drawText(doc.title,
                 {
-                    x: 0, 
-                    y: coverPage.getHeight() - 100,
-                    size: 24,
-                    font: result.get
+                    x: 40,
+                    y: height - offset * fontSize_title,
+                    size: fontSize_title,
+                    font: font_serif
                 });
 
-            /** const historyPage: PDFPage = pdfDoc.addPage() */
+
+            await coverPage.drawText(doc.subtitle1 + "\n" + doc.subtitle2,
+                {
+                    x: 40,
+                    y: height - (offset + 1.2) * fontSize_title,
+                    size: fontSize_title,
+                    lineHeight: fontSize_title * 1.2,
+                    font: font_serif
+                });
+            await coverPage.drawText(doc.parttitle,
+                {
+                    x: 40,
+                    y: height - (offset + 4) * fontSize_title,
+                    size: fontSize_part,
+                    font: font_serif
+                });
+
+            /** const historyPage: PDFPage = pdfDoc.addPage() 
             const toc: PDFPage[] = [];
             toc.push(result.insertPage(idx++));
             toc.push(result.insertPage(idx++));
+            */
 
             const data: Uint8Array = await result.save();
 
