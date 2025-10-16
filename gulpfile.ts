@@ -776,5 +776,5 @@ function validateIDs(catalog: Catalog): Array<string> {
 }
 
 
-task("default", series(task("clean"), task("generate-controls"), task("copy-resources"), task("build-site"), task("build-pdf")));
+task("default", series(task("clean"), task("generate-controls"), task("copy-resources"), task("build-site"), task("build-pdf")));m
 task("export", series(task("default"), task("zip-controls"), task("build-word")));

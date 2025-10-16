@@ -8,7 +8,8 @@ This project is intended as a platform for cooperation and feedback on the upcom
 
 == Quickstart
 
-To view the complete guideline follow this link: https://github.com/tr-03183/tr-03183-1_internal/releases/download/0.10.0/TR-03183-1_Complete.pdf
+To view the complete guideline follow this link: link:./export/TR-03183-1_Complete.pdf[TR-03183-1 Complete] or link:./export/TR-03183-1.docx[TR-03183-1 Framework only]
+
 == Respository Structure
 
 The repository is structured in the following manner:
