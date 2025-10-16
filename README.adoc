@@ -8,8 +8,7 @@ This project is intended as a platform for cooperation and feedback on the upcom
 
 == Quickstart
 
-To view the complete guideline follow this link: link:sites/TR-03183-1_Complete.html[TR-03183-1 - Cyber Resilience Requirements for Manufacturers - General Requirements (Complete)]
-
+To view the complete guideline follow this link: link:releases/download/0.10.0/TR-03183-1_Complete.pdf
 == Respository Structure
 
 The repository is structured in the following manner:
