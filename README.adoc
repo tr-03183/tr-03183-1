@@ -37,8 +37,6 @@ This project is intended to be taylored and newly generated to needs of the user
 
 Building the project requires Node.js(R) and git. Download and install under https://nodejs.org and https://git-scm.com/.
 
-For exporting the generated documents to Word or PDF a local installation of pandoc (https://pandoc.org/) is needed.
-
 To setup the repository for local development run the following commands in a project folder:
  
  git clone tr-03183/tr-03183-1
@@ -49,10 +47,14 @@ To build to project run:
 
  gulp
 
-To export the documents to word and pdf as well as a zip of the controls run:  
+To export the documents as pdf and website as well as a zip of the controls run:  
 
  gulp export
 
-Note: The documents do not include the Federal Office of Informations Security Logo and Layout, as this hat to be changed to the entity customizing the document.
+For easier sharing and commenting an (unformated) word export can be generated using
+
+ gulp build-word
+
+For exporting the generated documents to Word or PDF a local installation of pandoc (https://pandoc.org/) is needed.
 
 
