@@ -613,6 +613,7 @@ task("build-pdf",
 
             const browser = await puppeteer.launch();
             const page = await browser.newPage();
+            console.info("Printing: " + file.path)
             await page.goto(file.path, {
                 waitUntil: 'networkidle2',
             });
