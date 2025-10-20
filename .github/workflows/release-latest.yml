@@ -45,5 +45,8 @@ jobs:
         prerelease: true
         tag: v${{ steps.tag-commit.outputs.version }}
 
+    - name: Upload PDF
+      id: upload-release
+      run: echo ${{steps.create-release.outputs.upload_url}}
 
    
