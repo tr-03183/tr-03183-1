@@ -48,8 +48,11 @@ jobs:
     - name: Upload PDF
       id: upload-release
       run: | 
-        curl \
-          -H "Authorization: token $${{github.token}}" \
+        echo Upload ${{steps.create-release.outputs.upload_url}}=TR-03183-1.pdf
+        curl -L \
+          -X POST \
+          -H "Accept: application/vnd.github+json" \
+          -H "Authorization: Bearer ${{github.token}}" \
           -H "Content-Type: application/pdf" \
           --data-binary ./build/pdf/TR-03183-1_Complete.pdf \
           ${{steps.create-release.outputs.upload_url}}=TR-03183-1.pdf
