@@ -453,6 +453,7 @@ task("release-controls", (cb: Function) => {
     let schemaStream: NodeJS.ReadWriteStream = src(sourcesDir + schemaDir + "/**", { encoding: false, base: sourcesDir });
 
 
+
     return xlsxStream.pipe(oscalStream).pipe(schemaStream).pipe(zip('controls.zip')).pipe(dest(releaseDir));
 })
 
@@ -464,6 +465,7 @@ task("release-site", (cb: Function) => {
 
 task("release-pdf", (cb: Function) => {
 
+    return src(pdfDir + "/*.pdf", { encoding: false }).pipe(dest(releaseDir));
     return src(pdfDir + "/*.pdf", { encoding: false }).pipe(dest(releaseDir));
     return src(pdfDir + "/*.pdf", { encoding: false }).pipe(dest(releaseDir));
 })
@@ -612,6 +614,7 @@ task("build-pdf",
                 preferCSSPageSize: true,
                 outline: true
             }
+
 
 
 
