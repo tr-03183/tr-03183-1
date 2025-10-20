@@ -448,9 +448,10 @@ task("generate-controls", (cb: Function) => {
 
 
 task("release-controls", (cb: Function) => {
-    let xlsxStream: NodeJS.ReadWriteStream = src(sourcesDir + xlsxDir + "/**", { encoding: false, base: sourcesDir });
+     let xlsxStream: NodeJS.ReadWriteStream = src(sourcesDir + xlsxDir + "/**", { encoding: false, base: sourcesDir });
     let oscalStream: NodeJS.ReadWriteStream = src(sourcesDir + oscalDir + "/**", { encoding: false, base: sourcesDir });
     let schemaStream: NodeJS.ReadWriteStream = src(sourcesDir + schemaDir + "/**", { encoding: false, base: sourcesDir });
+
 
     return xlsxStream.pipe(oscalStream).pipe(schemaStream).pipe(zip('controls.zip')).pipe(dest(releaseDir));
 })
@@ -463,6 +464,7 @@ task("release-site", (cb: Function) => {
 
 task("release-pdf", (cb: Function) => {
 
+    return src(pdfDir + "/*.pdf", { encoding: false }).pipe(dest(releaseDir));
     return src(pdfDir + "/*.pdf", { encoding: false }).pipe(dest(releaseDir));
 })
 
@@ -610,6 +612,7 @@ task("build-pdf",
                 preferCSSPageSize: true,
                 outline: true
             }
+
 
 
             const browser = await puppeteer.launch();
