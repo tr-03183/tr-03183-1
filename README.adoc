@@ -8,7 +8,7 @@ This project is intended as a platform for cooperation and feedback on the upcom
 
 == Quickstart
 
-To view the complete guideline follow this link: link:./release/TR-03183-1_Complete.pdf[TR-03183-1 Complete] or link:./release/TR-03183-1.docx[TR-03183-1 Framework only]
+To view the complete guideline follow this link: link:./releases/download/v0.11.0-SNAPSHOT/TR-03183-1.pdf[TR-03183-1 ]
 
 == Respository Structure
 
