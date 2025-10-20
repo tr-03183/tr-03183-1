@@ -34,6 +34,7 @@ jobs:
       id: tag-commit
       uses: issue-ops/semver@v2.6.0
       with:
+        overwrite: true
         manifest-path: package.json
         workspace: ${{ github.workspace }}
         ref: main
