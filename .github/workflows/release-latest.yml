@@ -32,10 +32,10 @@ jobs:
       id: create_release
       with:
         draft: false
-        prerelease: false
-        release_name: ${{ steps.version.outputs.version }}
+        prerelease: true
+        release_name: latest
         tag_name: ${{ github.ref }}
-        body_path: CHANGELOG.md
+        body: Latest version
       env:
         GITHUB_TOKEN: ${{ github.token }}
         
@@ -46,6 +46,6 @@ jobs:
       with:
         upload_url: ${{ steps.release.outputs.upload_url }}
         asset_path: ./build/TR-03183-1_Complete.pdf
-        asset_name: TR-03183-1_Complete.pdf
+        asset_name: TR-03183-1.pdf
         asset_content_type: application/pdf
     
