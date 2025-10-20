@@ -47,6 +47,11 @@ jobs:
 
     - name: Upload PDF
       id: upload-release
-      run: echo ${{steps.create-release.outputs.upload_url}}
+      run: | 
+        curl \
+          -H "Authorization: token $${{github.token}}" \
+          -H "Content-Type: application/pdf" \
+          --data-binary ./build/pdf/TR-03183-1_Complete.pdf \
+          ${{github.api_url}}/releases/${{steps.create-release.outputs.id}}/assets?name=TR-03183-1.pdf
 
    
