@@ -29,35 +29,18 @@ jobs:
   
     - name: Tag Commit
       id: tag-commit
-      uses: issue-ops/semver@vX.X.X
+      uses: issue-ops/semver@v2.6.0
       with:
         manifest-path: package.json
         workspace: ${{ github.workspace }}
         ref: main
 
-    - name: Print version
-      run: echo ${{ steps.tag-commit.outputs.version }}
-
-
-    - name: release
-      uses: actions/create-release@v1
-      id: create_release
+    - name: Create Release
+      id: create-release
+      uses: issue-ops/releaser@v2.2.0
       with:
-        draft: false
         prerelease: true
-        release_name: latest
-        tag_name: ${{ github.ref }}
-        body: Latest version
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
-        
-    - name: upload pdf
-      uses: actions/upload-release-asset@v1
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
-      with:
-        upload_url: ${{ steps.release.outputs.upload_url }}
-        asset_path: ./build/TR-03183-1_Complete.pdf
-        asset_name: TR-03183-1.pdf
-        asset_content_type: application/pdf
-    
+        tag: v${{ steps.tag-commit.outputs.version }}
+
+
+   
