@@ -54,7 +54,7 @@ jobs:
           -H "Accept: application/vnd.github+json" \
           -H "Authorization: Bearer ${{github.token}}" \
           -H "Content-Type: application/pdf" \
-          --data-binary ${{github.workspace}}/build/pdf/TR-03183-1_Complete.pdf \
+          --data-binary @${{github.workspace}}/build/pdf/TR-03183-1_Complete.pdf \
           ${{steps.create-release.outputs.upload_url}}=TR-03183-1.pdf&label=TR-03183-1
 
    
