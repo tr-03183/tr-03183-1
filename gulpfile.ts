@@ -34,6 +34,7 @@ let htmlDir = buildDir + "html/";
 let siteDir = buildDir + "site/";
 let pdfDir = buildDir + "pdf/";
 let releaseDir: string = "release/"
+let releaseDir: string = "release/"
 
 const XLSX_SHEET_METADATA = "Metadata";
 const XLSX_SHEET_CONTROLS = "Controls";
@@ -449,13 +450,16 @@ task("generate-controls", (cb: Function) => {
 
 task("release-controls", (cb: Function) => {
     let xlsxStream: NodeJS.ReadWriteStream = src(sourcesDir + xlsxDir + "/**", { encoding: false, base: sourcesDir });
+    let xlsxStream: NodeJS.ReadWriteStream = src(sourcesDir + xlsxDir + "/**", { encoding: false, base: sourcesDir });
     let oscalStream: NodeJS.ReadWriteStream = src(sourcesDir + oscalDir + "/**", { encoding: false, base: sourcesDir });
     let schemaStream: NodeJS.ReadWriteStream = src(sourcesDir + schemaDir + "/**", { encoding: false, base: sourcesDir });
+
 
     return xlsxStream.pipe(oscalStream).pipe(schemaStream).pipe(zip('controls.zip')).pipe(dest(releaseDir));
 })
 
 task("release-site", (cb: Function) => {
+    let siteStream: NodeJS.ReadWriteStream = src(siteDir + "/**", { encoding: false, base: siteDir });
     let siteStream: NodeJS.ReadWriteStream = src(siteDir + "/**", { encoding: false, base: siteDir });
 
     return siteStream.pipe(zip('site.zip')).pipe(dest(releaseDir));
@@ -463,6 +467,7 @@ task("release-site", (cb: Function) => {
 
 task("release-pdf", (cb: Function) => {
 
+    return src(pdfDir + "/*.pdf", { encoding: false }).pipe(dest(releaseDir));
     return src(pdfDir + "/*.pdf", { encoding: false }).pipe(dest(releaseDir));
 })
 
@@ -610,6 +615,7 @@ task("build-pdf",
                 preferCSSPageSize: true,
                 outline: true
             }
+
 
 
             const browser = await puppeteer.launch();
