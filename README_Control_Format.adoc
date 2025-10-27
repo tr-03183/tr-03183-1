@@ -1,0 +1,5 @@
+== Control Format
+
+The control format is defined in link:controls/schema/control_schema.json[]
+
+TODO: Add annotated example control.

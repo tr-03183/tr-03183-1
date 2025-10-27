@@ -7,7 +7,7 @@ class Environment {
 const REFERENCE_BACKMATTER_CRA = "#732b808a-c26b-401e-9dee-c654102cceb9";
 const separator = new RegExp('[,\\n]', 'g')
 
-enum XLSX_COL {
+export enum XLSX_COL {
     ID = "ID",
     TITLE = "Title",
     TYPE = "Type",
@@ -19,18 +19,40 @@ enum XLSX_COL {
     OUTPUT = "Output",
     CRA = "CRA",
     DOCUMENTATION = "Documentation",
-    RELATED = "Related",
     ENHANCEMENTS = "Enhancements",
-    DEPENDENCIES = "Dependencies",
     REMARKS = "Remarks",
     ASSESSMENTGUIDANCE = "Assessment Guidance",
     IMPLEMENTATIONGUIDANCE = "Implementation Guidance",
     ENVIRONMENT_ACCESS = "Environment - Access Restrictions",
     ENVIRONMENT_INTERFACE = "Environment - Interface Restrictions",
     ENVIRONMENT_USER = "Environment - User Capabilities"
+
+
 }
 
+export const XLSX_ORDER: XLSX_COL[] = [
+    XLSX_COL.ID,
+    XLSX_COL.TITLE,
+    XLSX_COL.TYPE,
+    XLSX_COL.GENERAL,
+    XLSX_COL.SCENARIO,
+    XLSX_COL.ASSETS,
+    XLSX_COL.ENVIRONMENT_ACCESS,
+    XLSX_COL.ENVIRONMENT_INTERFACE,
+    XLSX_COL.ENVIRONMENT_USER,
+    XLSX_COL.INPUT,
+    XLSX_COL.CONTROL,
+    XLSX_COL.OUTPUT,
+    XLSX_COL.IMPLEMENTATIONGUIDANCE,
+    XLSX_COL.ASSESSMENTGUIDANCE,
+    XLSX_COL.DOCUMENTATION,
+    XLSX_COL.CRA,
+    XLSX_COL.ENHANCEMENTS,
+    XLSX_COL.REMARKS
+];
+
 export class Control {
+
 
     id!: string;
     title!: string;
@@ -46,11 +68,16 @@ export class Control {
     implementationGuidance!: string;
     cra!: string[];
     documentation!: string;
-    related!: string;
-    enhancements!: string;
-    dependencies!: string;
+    enhancements!: string[];
     remarks!: string;
 
+
+    static fromObject(obj: any): Control {
+        let control: Control = new Control();
+
+        Object.assign(control, obj)
+        return control;
+    }
 
 
     static fromExcel(xlsx: any): Control {
@@ -91,19 +118,13 @@ export class Control {
                     control.implementationGuidance = value;
                     break;
                 case XLSX_COL.CRA:
-                    control.cra = parseList(value);
+                    control.cra = Control.parseList(value);
                     break;
                 case XLSX_COL.DOCUMENTATION:
                     control.documentation = value;
                     break;
-                case XLSX_COL.RELATED:
-                    control.related = value;
-                    break;
                 case XLSX_COL.ENHANCEMENTS:
-                    control.enhancements = value;
-                    break;
-                case XLSX_COL.DEPENDENCIES:
-                    control.dependencies = value;
+                    control.enhancements = Control.parseList(value);
                     break;
                 case XLSX_COL.REMARKS:
                     control.remarks = value;
@@ -112,16 +133,16 @@ export class Control {
                     control.scenario = value;
                     break;
                 case XLSX_COL.ASSETS:
-                    control.assets = parseList(value);
+                    control.assets = Control.parseList(value);
                     break;
                 case XLSX_COL.ENVIRONMENT_ACCESS:
-                    control.environment.accessRestrictions = parseList(value);
+                    control.environment.accessRestrictions = Control.parseList(value);
                     break;
                 case XLSX_COL.ENVIRONMENT_INTERFACE:
-                    control.environment.interfaceRestrictions = parseList(value);
+                    control.environment.interfaceRestrictions = Control.parseList(value);
                     break;
                 case XLSX_COL.ENVIRONMENT_USER:
-                    control.environment.userCapabilities = parseList(value);
+                    control.environment.userCapabilities = Control.parseList(value);
                     break;
                 default:
                     console.warn("Unknown column found: " + key);
@@ -129,12 +150,7 @@ export class Control {
             }
         }
 
-
         return control;
-
-        function parseList(value: string): string[] {
-            return (value || "").split(separator).map((s: string) => s.trim()).filter((s: string) => s.length > 0);
-        }
     }
 
 
@@ -191,6 +207,9 @@ export class Control {
         return control;
     }
 
+    static parseList(value: string): string[] {
+        return (value || "").split(separator).map((s: string) => s.trim()).filter((s: string) => s.length > 0);
+    }
 
     toOSCAL(): any {
         let control: any = {}
@@ -302,12 +321,41 @@ export class Control {
 
         return control;
 
+    }
+
+    toExcel(): any {
+
+        let row: any = {}
+
+        row[XLSX_COL.ASSESSMENTGUIDANCE] = this.assessmentGuidance || "";
+        row[XLSX_COL.ASSETS] = this.assets?.join(", ") || "";
+        row[XLSX_COL.CONTROL] = this.control || "";
+        row[XLSX_COL.CRA] = this.cra?.join(", ") || "";
+        row[XLSX_COL.DOCUMENTATION] = this.documentation || "";
+        row[XLSX_COL.ENHANCEMENTS] = this.enhancements?.join(", ") || "";
+        row[XLSX_COL.ENVIRONMENT_ACCESS] = this.environment?.accessRestrictions?.join(", ") || "";
+        row[XLSX_COL.ENVIRONMENT_INTERFACE] = this.environment?.interfaceRestrictions?.join(", ") || "";
+        row[XLSX_COL.ENVIRONMENT_USER] = this.environment?.userCapabilities?.join(", ") || "";
+        row[XLSX_COL.GENERAL] = this.general || "";
+        row[XLSX_COL.ID] = this.id || "";
+        row[XLSX_COL.IMPLEMENTATIONGUIDANCE] = this.implementationGuidance || "";
+        row[XLSX_COL.INPUT] = this.input || "";
+        row[XLSX_COL.OUTPUT] = this.output || "";
+        row[XLSX_COL.REMARKS] = this.remarks || "";
+        row[XLSX_COL.SCENARIO] = this.scenario || "";
+        row[XLSX_COL.TITLE] = this.title || "";
+        row[XLSX_COL.TYPE] = this.type || ""
+
+
+        return row;
+
 
     }
 
+
+
     toAsciiDoc(level: number): string;
     toAsciiDoc(level: number, buffer: string[]): void;
-
     toAsciiDoc(level: number = 0, buffer?: string[]): string | void {
         let content: string[];
 
@@ -425,7 +473,7 @@ export class Control {
         this.cra?.filter((e: string) => e !== undefined && e.length > 0)
             ?.forEach((e: string, idx: number) => {
                 if (idx == 0) {
-                    content.push(`=== ${"=".repeat(level)}  Reference CRA`);
+                    content.push(`==${"=".repeat(level)}  Reference CRA`);
                     content.push("");
                 }
                 content.push(`- ${e} `);

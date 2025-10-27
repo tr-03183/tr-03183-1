@@ -26,10 +26,9 @@ The complete version (link:./00_tr-03183-1_complete.adoc[]) including all produc
 
 The "link:./images[images]"-directory includes images included in the document as well as source files for diagrams. The diagrams can be edited with link:https://www.drawio.com/[draw.io]
 
-The "link:./controls[controls]"-directory includes controls included in the document. These controls are present in two formats - an inital excel format and a generated OSCAL format. OSCAL is a structured format to describe security controls as well as document their implementation and assessment. See https://pages.nist.gov/OSCAL/
+The "link:./controls[controls]"-directory includes controls included in the document. These controls are present in a yaml format which will be used to generate an OSCAL catalog.  OSCAL is a structured format to describe security controls as well as document their implementation and assessment. See https://pages.nist.gov/OSCAL/
 
-The primary format to define controls is currently the Excel format as described link:./README_Control_Format.adoc[here]
-
+The yaml format used is described link:./README_control_format.adoc[here]
 
 == How to build your own version
 
@@ -43,18 +42,30 @@ To setup the repository for local development run the following commands in a pr
  
  npm install
 
-To build to project run:
-
- gulp
-
-To export the documents as pdf and website as well as a zip of the controls run:  
+To build the project run:
 
  gulp export
 
-For easier sharing and commenting an (unformated) word export can be generated using
+This will generate the folder dist/export containing:
 
- gulp build-word
+ * Complete TR-03183-1 with all controls (PDF)
+ * Reduced TR-03183-1 containing only the Framework (PDF)
+ * ZIP with all controls (OSCAL, ASCIIDOC, XSLX and YAML)
+ * TR-03183-1 for website deployment (HTML)
 
-For exporting the generated documents to Word or PDF a local installation of pandoc (https://pandoc.org/) is needed.
+=== Working with Spread Sheets
+
+For easier cooperation this Guideline supports working with spread sheets.
+
+*gulp export* will generate a control set as xslx files: link:./dist/export/controls.zip[Export Archive]
+
+These xslx files can be edited and imported again by placing the files in link:./controls/import[] and running:
+
+ gulp import
+
+The corresponding yaml controls will be updated accordingly.
+
+Newly imported xlsx files have to match the template in link:./controls/import/template/Controls_Template.xlsx[]
+
 
 
