@@ -3,6 +3,19 @@ import { ControlGroup } from "./controlGroup";
 export class Catalog {
 
 
+
+
+
+
+    creator!: string;
+    title!: string;
+    uuid!: string;
+    version!: string;
+    groups: ControlGroup[] = [];
+    backmatter: any;
+
+
+
     static fromOSCAL(oscal: any): Catalog {
 
         let catalog: Catalog = new Catalog();
@@ -20,16 +33,6 @@ export class Catalog {
 
     }
 
-
-
-
-    creator!: string;
-    title!: string;
-    uuid!: string;
-    version!: string;
-    groups: ControlGroup[] = [];
-    backmatter: any;
-
     toOSCAL(): any {
         let oscal: any = {}
         oscal["$schema"] = "../schema/oscal_catalog_schema.json";
@@ -41,7 +44,7 @@ export class Catalog {
         oscal.catalog.metadata.version = this.version;
         oscal.catalog.metadata["oscal-version"] = "1.0.4";
         oscal.catalog.metadata.roles = [{ "id": "author", "title": this.creator }];
-        oscal.catalog.groups = this.groups.map(group => group.toOSCAL())
+        oscal.catalog.groups = this.groups.map((group: ControlGroup) => group.toOSCAL())
         oscal.catalog["back-matter"] = this.backmatter;
 
         return oscal;
@@ -61,7 +64,7 @@ export class Catalog {
 
         this.groups.forEach((group: ControlGroup) => {
             if (filterGroup == undefined || group.id == filterGroup) {
-                group.toAsciiDoc(flat,filterControl, level, content);
+                group.toAsciiDoc(flat, filterControl, level, content);
 
             }
         });

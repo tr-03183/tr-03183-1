@@ -1,6 +1,7 @@
 
 # Editor directories and files
-.vscode/*
+.vscode/**
+.vscode
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -19,8 +20,9 @@
 build/*
 dist/*
 node_modules/*
-tex2pdf*
-
-
 package-lock.json
-node_modules
+
+#Import Files
+controls/import/**/*.xlsx
+!controls/import/template/Controls_Template.xlsx
+
