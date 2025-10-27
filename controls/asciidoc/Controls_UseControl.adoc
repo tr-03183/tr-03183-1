@@ -1,0 +1,178 @@
+== UC - Use Control
+
+===  UC.1.1 - Use controls (Control)
+
+====  Control
+
+The PwDE MUST protect the access to it's ressources and functions with use controls, suitable for the corresponding intended purpose and foreseeable use.
+
+=== ==  Reference CRA
+
+- CRA Annex I (2) point (d) 
+
+
+===  UC.2.1 - Permission mechanism (Mechanism)
+
+====  Risk Scenario
+
+Assets with moderate or higher impact can be accessed by potentially malicious actors without sufficient permissions.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The product use controls of the PwDE MUST include a permission mechanism to control the access to ressources of the PwDE.
+
+====  Implementation Guidance
+
+Typical examples are a discretionary access control for file system and a a role-based access control for APIs.
+
+=== ==  Reference CRA
+
+- CRA Annex I (2) point (d) 
+
+
+===  UC.2.2 - Permission granularity (Mechanism)
+
+====  Risk Scenario
+
+Assets with moderate or higher impact can be accessed by potentially malicious actors which are not intended to access these assets but have the permissions because the permission system is not granular enough.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The permission mechanism of the PwDE MUST be granular enough to appropriately control the access to ressources of the PwDE.
+
+====  Implementation Guidance
+
+For file systems a common discretionary access control is sufficient for most use case. For APIs which are not file based a role or attribute based access control should be implemented differentiating between different kinds of users and use cases.
+
+=== ==  Reference CRA
+
+- CRA Annex I (2) point (d) 
+
+
+===  UC.2.3 - Read and write permissions (Mechanism)
+
+====  Risk Scenario
+
+Assets with moderate or higher impact can be read and modified by potentially malicious actors which are only intended to either read or modify these assets.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The permission mechanism of the PwDE MUST at least differentiate between read and write access.
+
+====  Implementation Guidance
+
+For file systems a common discretionary access control is sufficient for most use cases. APIs have to be able to differentiate between read and write access and act accordingly.
+
+=== ==  Reference CRA
+
+- CRA Annex I (2) point (d) 
+
+
+===  UC.2.4 - Enforce permissions (Mechanism)
+
+====  Risk Scenario
+
+Assets with moderate or higher impact can be accessed by potentially malicious actors because the permission policy is not enforced.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The permission mechanism of the PwDE MUST be enforced for every access.
+
+====  Implementation Guidance
+
+Generally this is achieved by the implementation of a policy enforcement point, which is controlling the access to ressources. In case of file access this is normally handled by the operating system .
+
+=== ==  Reference CRA
+
+- CRA Annex I (2) point (d) 
+
+
+===  UC.3.1 - Least privileges (Control)
+
+====  Risk Scenario
+
+Assets with moderate or higher impact can be accessed by potentially malicious actors which have been granted too extensive permissions. The PwDE is used by a layman not capable of appropriatly managing permissions of software and users.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  Layman
+
+====  Control
+
+The use controls of the PwDE MUST ensure that all users and third-party software installed by the user operates with the least necessary privileges by default.
+
+====  Implementation Guidance
+
+The least necessary privilige principle is a tradeoff between flexibility and security during the design of a PwDE and can generally not be realised perfectly. Permissions of a user or software should only include an appropriate set of permissions required for the normal operation. Extensive system permissions have to be granted only with a sufficient reason.
+
+=== ==  Reference CRA
+
+- CRA Annex I (2) point (k) 
+
+

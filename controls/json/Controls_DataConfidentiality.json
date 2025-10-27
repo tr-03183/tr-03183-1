@@ -1,0 +1,284 @@
+{
+  "id": "DC",
+  "title": "Data Confidentiality",
+  "controls": [
+    {
+      "environment": {},
+      "id": "DC_TRANSIT.1.1",
+      "title": "Protect Confidentiality",
+      "type": "Control",
+      "control": "The PwDE MUST protect the confidentiality of data at rest and in transit with confidetiality control, suitable for the intended purpose and foresseable use.",
+      "cra": [
+        "CRA Annex I Part I (2) point (e)"
+      ]
+    },
+    {
+      "environment": {
+        "accessRestrictions": [
+          "*"
+        ],
+        "interfaceRestrictions": [
+          "Known Network",
+          "Network"
+        ],
+        "userCapabilities": [
+          "*"
+        ]
+      },
+      "id": "DC_TRANSIT.1.2",
+      "title": "Confidentialiy Mechanism for Data in Transit",
+      "type": "Mechanism",
+      "scenario": "The PwDE transmits Assets with moderate or higher impact on confidentiality over a network which might be subject to access to malicious actors.",
+      "assets": [
+        "C(3)"
+      ],
+      "control": "The PwDE MUST provide confidentiality mechanism to protect the confidentiality of data in transit.",
+      "cra": [
+        "CRA Annex I Part I (2) point (e)"
+      ]
+    },
+    {
+      "environment": {
+        "accessRestrictions": [
+          "*"
+        ],
+        "interfaceRestrictions": [
+          "Known Network",
+          "Network"
+        ],
+        "userCapabilities": [
+          "Laymen"
+        ]
+      },
+      "id": "DC_TRANSIT.1.3",
+      "title": "Enforce Confidentiality Mechanism for Data in Transit",
+      "type": "Mechanism",
+      "scenario": "The PwDE transmits Assets with moderate or higher impact on confidentiality over a network which might be subject to access to malicious actors. The user is a laymen and might be prone to not appropraitly use the confidentiality controls of the PwDE.",
+      "assets": [
+        "C(3)"
+      ],
+      "control": "The PwDE MUST always use the  confidentiality mechanism to protect data in transit.",
+      "assessmentGuidance": "QTI: It's common to provide legacy protocols (SMB, FTP, Telnet,...) for integration reasons. How does this fit in this requirement? ",
+      "cra": [
+        "CRA Annex I Part I (2) point (b)",
+        "CRA Annex I (2) point (e)"
+      ]
+    },
+    {
+      "environment": {
+        "accessRestrictions": [
+          "*"
+        ],
+        "interfaceRestrictions": [
+          "Known Network",
+          "Network"
+        ],
+        "userCapabilities": [
+          "*"
+        ]
+      },
+      "id": "DC_TRANSIT.2.1",
+      "title": "Cryptographic Confidentialiy Mechanism for Data in Transit",
+      "type": "Mechanism",
+      "scenario": "The PwDE transmits Assets with moderate or higher impact on confidentiality over a network which might be subject to access to malicious actors. The used confidentitality mechanism might be subject to cryptographic attacks.",
+      "assets": [
+        "C(3)"
+      ],
+      "control": "The confidentiality mechanism of the PwDE MUST use generally acknowledged state of the art cryptography to protect data in transit.",
+      "cra": [
+        "CRA Annex I Part I (2) point (e)"
+      ]
+    },
+    {
+      "environment": {
+        "accessRestrictions": [
+          "*"
+        ],
+        "interfaceRestrictions": [
+          "Known Network",
+          "Network"
+        ],
+        "userCapabilities": [
+          "*"
+        ]
+      },
+      "id": "DC_TRANSIT.2.2",
+      "title": "Known Cryptography for Confidentialiy Mechanism for Data in Transit",
+      "type": "Mechanism",
+      "scenario": "The PwDE transmits Assets with moderate or higher impact on confidentiality over a network which might be subject to access to malicious actors. The used confidentitality mechanism might be subject to cryptographic attacks based on implementation flaws.",
+      "assets": [
+        "C(3)"
+      ],
+      "control": "The confidentiality mechanism of the PwDE MUST use known and trustworthy cryptrographic implementations to deliver network and security functionalities which are actively maintained, if such a implementation is available for the corresponding use case.",
+      "assessmentGuidance": "The implementation has to be well known in the industry and actively used by multiple vendors and meet the current technical standards. The general idea behind this requirement is: Don't write your own cryptographic implementations if not completly necessary.",
+      "cra": [
+        "CRA Annex I Part I (2) point (e)"
+      ]
+    },
+    {
+      "environment": {
+        "accessRestrictions": [
+          "*"
+        ],
+        "interfaceRestrictions": [
+          "*"
+        ],
+        "userCapabilities": [
+          "*"
+        ]
+      },
+      "id": "DC_REST.1.1",
+      "title": "Confidentialiy Mechanism for Data at Rest",
+      "type": "Mechanism",
+      "scenario": "The PwDE stores or processes Assets with moderate or higher impact on confidentiality and might be subject to access from malicious actors.",
+      "assets": [
+        "C(3)"
+      ],
+      "control": "The confidetiality controls of the PwDE MUST  implement a mechanism to protect the confidentiality of data at rest processed by the PwDE, suitable for the corresponding use case.\r\r\r\r\r\r\r\n",
+      "implementationGuidance": "The confidentiality of data at rest is protected by an user authorization and enforced permission system, granting only access to authorized users.",
+      "cra": [
+        "CRA Annex I Part I  (2) point (e)"
+      ]
+    },
+    {
+      "environment": {
+        "accessRestrictions": [
+          "*"
+        ],
+        "interfaceRestrictions": [
+          "*"
+        ],
+        "userCapabilities": [
+          "Laymen"
+        ]
+      },
+      "id": "DC_REST.1.2",
+      "title": "Confidentialiy Mechanism for Data at Rest by Default",
+      "type": "Mechanism",
+      "scenario": "The PwDE stores or processes Assets with moderate or higher impact on confidentiality and might be subject to access from malicious actors. The user is a laymen and might be prone to not appropraitly use the confidentiality controls of the PwDE.",
+      "assets": [
+        "C(3)"
+      ],
+      "control": "The PwDE MUST by default use the confidentiality mechanism to protect the confidentiality of data at rest, suitable for the corresponding use case.\r\r\r\r\r\r\r\n",
+      "cra": [
+        "CRA Annex I (2) point (b)",
+        "CRA Annex I (2) point (e)"
+      ]
+    },
+    {
+      "environment": {
+        "accessRestrictions": [
+          "Public Restricted",
+          "Movable",
+          "Non-Restricted"
+        ],
+        "interfaceRestrictions": [
+          "*"
+        ],
+        "userCapabilities": [
+          "*"
+        ]
+      },
+      "id": "DC_REST.1.3",
+      "title": "Enhanced Confidentialiy Mechanism for Data at Rest",
+      "type": "Mechanism",
+      "scenario": "The PwDE stores or processes Assets with high or very high impact on confidentiality and might be subject to access from malicious actors locally accessing the storage of the PwDE bypassing the authentication.",
+      "assets": [
+        "C(4)"
+      ],
+      "control": "The confidetiality mechanism of the PwDE MUST implement a mechanism to protect the confidentiality of data at rest against physical attacks bypassing the authentication mechanism.\r\r\r\r\r\r\r\n",
+      "implementationGuidance": "The confidentiality of data at rest is protected by encrypting the user data at rest using a device unique key and password of the authorized user.",
+      "cra": [
+        "CRA Annex I Part I (2) point (e)"
+      ]
+    },
+    {
+      "environment": {
+        "accessRestrictions": [
+          "Public Restricted",
+          "Movable",
+          "Non-Restricted"
+        ],
+        "interfaceRestrictions": [
+          "*"
+        ],
+        "userCapabilities": [
+          "*"
+        ]
+      },
+      "id": "DC_REST.2.1",
+      "title": "Cryptographic Enhanced Confidentialiy Mechanism for Data at Rest",
+      "type": "Mechanism",
+      "scenario": "The PwDE stores or processes data assets with high or very high impact on confidentiality and might be subject to access from malicious actors locally accessing the storage of the PwDE bypassing the authentication. The used confidentitality mechanism might be subject to cryptographic attacks",
+      "assets": [
+        "C(4)"
+      ],
+      "control": "The confidentiality mechanism of the PwDE MUST use generally acknowledged state of the art cryptography to protect the confidentiality of data at rest.",
+      "cra": [
+        "CRA Annex I Part I (2) point (e)"
+      ]
+    },
+    {
+      "environment": {},
+      "id": "DC_DM.1.1",
+      "title": "Data Minimisation",
+      "type": "Control",
+      "control": "The confidentiality controls of the PwDE MUST reduce the impact of a loss of confidentiality by ensuring that only data is processed, which is adequate, relevant and limited to what is necessary to fulfil its intended purpose and reasonably foreseeable use.",
+      "assessmentGuidance": "QTI: Generally data minimisation is a process requirement and can not be provided by a security mechanism. What is better: This approach of including data minimisation as a product requirement under the guise of confidentiality or handle it as a risk minimisation activity in risk handling?",
+      "implementationGuidance": "The manufacturer applies the GDPR concept of data minimisation according to the purpose of data processed and stored by the part of the PwDE placed on the market.",
+      "cra": [
+        "CRA Annex I (2) point (e)",
+        "CRA Annex I (2) point (g)"
+      ]
+    },
+    {
+      "environment": {
+        "accessRestrictions": [
+          "*"
+        ],
+        "interfaceRestrictions": [
+          "*"
+        ],
+        "userCapabilities": [
+          "*"
+        ]
+      },
+      "id": "DC_DEST.1.1",
+      "title": "Data Destruction",
+      "type": "Mechanism",
+      "scenario": "The PwDE stores data assets with moderate or higher impact on confidentiality. This data might be read from an malicious actor after the PwDE decomissioned.",
+      "assets": [
+        "C(3)"
+      ],
+      "control": "The confidentiality controls of the PwDE MUST include a data destruction mechanism which can be used to render all confidential data on the PwDE unreadable or otherwise indefinitely protected from unauthorised access.",
+      "assessmentGuidance": "Hardcoded secrets can generally not be deleted, but are in the case of decommision not considered confidential anymore.\r\r\r\r\n\r\r\r\r\nThis also include data on RDPS components. As that is generally not feasible to directly delete all personal data on a RDPS, it is also sufficient to mark the data as deleted, block access to the data and delete it after the existing data retention rate following other regulations, like GDPR or Tax-Codes.",
+      "implementationGuidance": "The user of the PwDE can delete his personal data.",
+      "cra": [
+        "CRA Annex I (2) point (e)",
+        "CRA Annex I (2) point (m)"
+      ]
+    },
+    {
+      "environment": {
+        "accessRestrictions": [
+          "*"
+        ],
+        "interfaceRestrictions": [
+          "*"
+        ],
+        "userCapabilities": [
+          "*"
+        ]
+      },
+      "id": "DC_DEST.1.2",
+      "title": "Easy Data Deletion",
+      "type": "Mechanism",
+      "scenario": "The PwDE stores data assets with moderate or higher impact on confidentiality. This data might be read from an malicious actor after the PwDE decomissioned. The user of the PwDE is a laymen and can not be expected to detect and destroy all relevant confidential data himself.",
+      "assets": [
+        "C(3)"
+      ],
+      "control": "The data destruction mechanism of the PwDE MUST enable the user to easily delete all confidential data on the PwDE.",
+      "implementationGuidance": "The user of the PwDE can delete all his personal data with one action."
+    }
+  ]
+}

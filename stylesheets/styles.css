@@ -3,68 +3,9 @@
 @import url('fonts.css');
 @import url('asciidoctor.css');
 
-
-@page { 
-    margin: 2cm;
-    size: A4;
-}
-
-/**
-@page:first{
-  @top-right {
-    content: "";
-    border: 0px;
-  };
-  @bottom-right {
-    content: "";
-    border: 0px;
-  };
-  @bottom-left {
-    content:  "";
-    border: 0px;
-  };
-}
-
-
-
-@page{
-  @top-right {
-    font-family: "BundesSerif";
-    font-size: 8pt;
-    line-height: 8pt;
-    padding-bottom: 4pt;
-    margin-bottom: 1em;
-    vertical-align: bottom;
-    content: "TR-03183-1 - Cyber Resilience Requirements for Manufacturers and Products";
-    border-bottom: 0.5px solid black;
-  };
-  @bottom-right {
-    font-family: "BundesSerif";
-    font-size: 8pt;
-    line-height: 8pt;
-    vertical-align: top;
-    padding-top: 4pt;
-    margin-top: 1em;
-    content: counter(page);
-    border-top: 0.5px solid black;
-  };
-  @bottom-left {
-    font-family: "BundesSerif";
-    font-size: 8pt;
-    line-height: 8pt;
-    vertical-align: top;
-    padding-top: 4pt;
-    margin-top: 1em;
-    content:  "Federal Office for Information Security";
-    border-top: 0.5px solid black;
-  };
-}
-
-*/
-
 body {
-    font-family: "BundesSerif";
-    font-size: 10.5pt;
+  font-family: "BundesSerif";
+  font-size: 10.5pt;
 }
 
 p,
@@ -77,13 +18,13 @@ summary,
 ul,
 ol,
 #toc ul {
-    font-family: "BundesSerif";
-    font-size: 10.5pt;
+  font-family: "BundesSerif";
+  font-size: 10.5pt;
 }
 
 p,
 summary {
-    text-align: justify;
+  text-align: justify;
 }
 
 
@@ -97,9 +38,9 @@ th,
 #toctitle,
 .title,
 thead {
-    font-family: "BundesSans";
-    color: black;
-    break-after: avoid;
+  font-family: "BundesSans";
+  color: black;
+  break-after: avoid;
 
 }
 
@@ -110,21 +51,20 @@ thead {
 }
 
 .imageblock .title,
-table.tableblock > .title,
-.admonitionblock td.content > .title,
-.admonitionblock > table td.icon .title,
+table.tableblock>.title,
+.admonitionblock td.content>.title,
+.admonitionblock>table td.icon .title,
 code,
 kbd,
 pre {
-    font-family: "BundesSans";
-    color: black;
+  font-family: "BundesSans";
+  color: black;
 }
 
-@media print {
-    #footer, #header {
-      display: none;
-    }
-    #content::before{
-        counter-set: page 3;
-    }
+#cover-page,
+#info-page,
+#toc-page {
+  display: hidden;
 }
+
+

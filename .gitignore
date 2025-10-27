@@ -14,8 +14,10 @@
 .project
 
 
+
 # Build Tools
 build/*
+dist/*
 node_modules/*
 tex2pdf*
 

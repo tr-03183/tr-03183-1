@@ -1,0 +1,780 @@
+== PI - Product Integrity
+
+===  PI_INT.1.1 - Integrity Control (Control)
+
+====  Control
+
+The PwDE MUST protect the integrity of the product with product integrity controls, suitable for the intended purpose and foresseable use.
+
+====  Assessment Guidance
+
+Product integrity includes the integrity of the product software and functions in general as well as the integrity of security functions/controls'  effectiveness
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (f) 
+
+
+===  PI_UPD.1.1 - Update Mechanisms (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The product security mechanisms lost integrity   which can only be mitigated with an update and can not be isolated from shared known networks or external networks.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Known Network
+
+- Interface Restriction:  Network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The product integrity controls of PwDE MUST include an update mechanism for all software components of the PwDE except components which can not be updated because of valid technical limitations or security reasons.
+
+====  Assessment Guidance
+
+If a security mechanism can not be updated a valid justification based on the intended purpose and foreseeable use as well as the associated risk has to be provided. This includes technical limitations, making an update unfeasible in comparison to other plausible mitigation measures, e.g. replacement or additional mitigation which can be expected by the environment. As an update mechanism might also impose a security risk which can not be accepted, a risk based justification has to be given.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_UPD.1.2 - Update Error Handling (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. A necessary update could not be installed, making human intervention necessary.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Known Network
+
+- Interface Restriction:  Network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The update mechanism of the PwDE MUST provide the user with sufficient information if an update cannot be installed
+
+====  Assessment Guidance
+
+Sufficient information entails at least the information that the update could not be installed as well as the reason for the failed installation
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_UPD.1.3 - Update Rollback (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. A necessary update could not be installed and leaves the PwDE in an undefined and potentially insecure state.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Known Network
+
+- Interface Restriction:  Network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The update mechanism of the PwDE MUST restore potentially affected software after a failed update.
+
+====  Assessment Guidance
+
+Possible restoration options are for example the rollback of a failed update, the repeated installation of the update  or a reset to a stable product software by the user
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_UPD.2.1 - Secure Updates (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The update mechanism can be used to disturb the integrity of the PwDE via an external network.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The update mechanism of the PwDE MUST protect the PwDE from updates from untrusted sources
+
+====  Assessment Guidance
+
+Trusted update sources are the manufacturer of the PwDE or part there of as well as any update source defined as trustworthy by an authorized user. Ever update whose source can not be verified as trusted, is untrusted.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_UPD.2.2 - Deny Untrusted Updates (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The update mechanism can be used to disturb the integrity of the PwDE  via an external network.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The update mechanism of the PwDE MUST deny the installation of updates from untrusted sources by default.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_UPD.2.3 - Secure Updates with Cryptography (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The update mechanism can be used to disturb the integrity of the PwDE via an external network.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The update mechanism of the PwDE MUST protect the PwDE from updates from untrusted sources by ensuring that the update is from a trusted source and was not changed by a third party using cryptography according to the generally acknowledged state of the art.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  SI_UPD.3.1 - Automatic Update Mechanism (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Network
+
+- Access Restriction:  *
+
+- User Capabilites:  Layman
+
+====  Control
+
+The update mechanism of the PwDE MUST include an automatic update mechanism able to check for new updates automatically.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_UPD.3.2 - Automatic Update Check Interval (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Network
+
+- Access Restriction:  *
+
+- User Capabilites:  Layman
+
+====  Control
+
+The automatic update mechanism of the PwDE MUST check for new updates in appropriate intervals.
+
+====  Assessment Guidance
+
+An interval is appropriate if the frequency of update checks is sufficient to install a provided update in a timely manner to mitigate a vulnerability.
+
+====  Implementation Guidance
+
+The automatic update mechanism of the PwDE checks for new updates at least once a day.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_UPD.3.4 - Automatic Update Notification (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Network
+
+- Access Restriction:  *
+
+- User Capabilites:  Layman
+
+====  Control
+
+The automatic update mechanism of the PwDE MUST notify the user if new updates are available.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_UPD.3.5 - Automatic Update Default (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Network
+
+- Access Restriction:  *
+
+- User Capabilites:  Layman
+
+====  Control
+
+The automatic update mechanism of the PwDE MUST be enabled by default.
+
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_UPD.3.6 - Automatic Update Opt-Out (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact  on availability which can be lost during or after the installation of an update.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The automatic update mechanism of the PwDE MUST provide an easy-to-use opt-out mechanism for the user to deactivate automatic update checks and installation.
+
+
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_UPD.3.7 - Automatic Update Installation (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks.
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Network
+
+- Access Restriction:  *
+
+- User Capabilites:  Layman
+
+====  Control
+
+The automatic update mechanism of the PwDE MUST install new updates automatically or provide an authorized user with an easy-to-use mechanism to install the new update.
+
+
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_UPD.3.8 - Automatic Update Postpone (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact  on availability which can be lost during or after the installation of an update.
+
+====  Assets
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The automatic update mechanism of the PwDE MUST notify an authorized user that a new update will be installed and give the user the option and sufficient opportunity to postpone the update, before the new update is installed automatically.
+
+
+
+====  Assessment Guidance
+
+The time given before an automatic update is performed must be appropriate to the expected impact on availability and function of the update. Generally an update requiring a restart of the PwDE with a potential temporary loss of function or data as well as major impact on functionality can only be automatically installed after a substantial waiting time and several notifications to the user.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (c) 
+
+- CRA Annex I Part II (2) 
+
+
+===  PI_VER.1.1 - Integrity Verification Mechanism (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken. 
+
+====  Assets
+
+- C(4)
+
+- I(4)
+
+- A(4)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The product integrity controls of the PwDE MUST include integrity verification mechanism be able to verify its own integrity, to prevent unauthorized tampering with security properties of the PwDE
+
+====  Assessment Guidance
+
+There is typically an external or internal component required for the verification which cannot be verified itself and has to be otherwise protected against unwanted tampering, e.g. boat loader or external verification service.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (f) 
+
+
+===  PI_VER.1.2 - Integrity Verification Default (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken. The user is a layman and is not likely to enable appropriate security mechanisms.
+
+====  Assets
+
+- C(4)
+
+- I(4)
+
+- A(4)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  Layman
+
+====  Control
+
+The integrity verification mechanism of the PwDE MUST be performed before product usage by default.
+
+====  Assessment Guidance
+
+There is typically an external or internal component required for the verification which cannot be verified itself and has to be otherwise protected against unwanted tampering, e.g. boat loader or external verification service.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (b) 
+
+- CRA Annex I Part I (2) point (c) 
+
+
+===  PI_VER.1.3 - Integrity Verification Notification (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken. 
+
+====  Assets
+
+- C(4)
+
+- I(4)
+
+- A(4)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+If integrity verification mechanism fails, the PwDE MUST notify the user.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (f) 
+
+
+===  PI_VER.1.4 - Integrity Verification Failure (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken. The user is a layman and prone to ignore warnings.
+
+====  Assets
+
+- C(4)
+
+- I(4)
+
+- A(4)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  Layman
+
+====  Control
+
+If integrity verification mechanism fails, the PwDE MUST restrict functionality of the product to a minimum required to notify the user and restore the integrity of the PwDE by default.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (f) 
+
+
+===  PI_VER.1.5 - Integrity Verification Cryptography (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with high or higher impact which can not be protected if product integrity is lost and no counter measures are taken. 
+
+====  Assets
+
+- C(4)
+
+- I(4)
+
+- A(4)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The integrity verification mechanism of the PwDE MUST use generally acknowledged state of the art cryptography.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (f) 
+
+
+===  PI_PROT.1.1 - Integrity Protection (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost and no counter measures are taken. 
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The product integrity controls of the PwDE MUST include a integrity protection mechanism to protect it's own integrity during normal operation by handling security relevant system resources in an ordered manner to prevent unwanted system states or system modifications.
+
+====  Assessment Guidance
+
+Possible integrity protection mechanisms are transactions/exclusive access when writing security relevant data, usage of memory access protection, freeing up unused resources, protection against reading undefined memory blocks or other mechanisms used to protect the PwDE against unforeseen behaviour
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (f) 
+
+
+===  PI_PROT.1.2 - Log Integrity Protection (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles Assets with high or very high impact and produces security log data necessary to detect security relevant events. This log data might be changed to hide security relevant events.
+
+====  Assets
+
+- C(5)
+
+- I(5)
+
+- A(5)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The product integrity controls of the PwDE MUST include a log integrity protection mechanism to protect the integrity of security logs.
+
+====  Assessment Guidance
+
+This is usally handled by only allowing read access to log data. This does not affect the availability of log data, as deletion of log data by the user or the product is still possible as log as the deletion is clearly recognisable.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (f) 
+
+
+===  PI_VAL.1.1 - Input validation (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles assets with moderate or higher impact which can not be protected if product integrity is lost. The PwDE is subject to potentially malicious input able to endanger the integrity of the PwDE. 
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The product integrity controls of the PwDE MUST include a input validation mechanism able to recognise and handle potentially malicious input.
+
+====  Assessment Guidance
+
+Possible integrity protection mechanisms are transactions/exclusive access when writing security relevant data, usage of memory access protection, freeing up unused resources, protection against reading undefined memory blocks or other mechanisms used to protect the PwDE against unforeseen behaviour
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (f) 
+
+
+===  PI_VAL.1.2 - Handle malicious input (Mechanism)
+
+====  Risk Scenario
+
+The PwDE handles assets with moderate or higher impact which can not be protected if product integrity is lost. The PwDE is subject to potentially malicious input able to endanger the integrity of the PwDE. 
+
+====  Assets
+
+- C(3)
+
+- I(3)
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The input validation mechanism of the PwDE MUST either reject or sanatize potentially malicous input.
+
+

@@ -1,0 +1,167 @@
+import Vinyl from 'vinyl';
+import puppeteer, { Page } from 'puppeteer';
+import express, { Application } from 'express';
+import { Server } from 'http';
+import { setTimeout } from "timers/promises";
+
+const PORT = 3000;
+
+
+export async function printPdf(file: Vinyl): Promise<Vinyl> {
+
+
+  let pdfOptions: any = {
+    preferCSSPageSize: true,
+    outline: true
+  }
+
+
+
+  console.info("Printing: file:///" + file.path)
+  let app: Application = express();
+
+  app.use(express.static(file.dirname));
+
+  const serverURL = `http://localhost:${PORT}`;
+
+  let server: Server = app.listen(PORT, () => {
+    console.log(`Running print server ${serverURL}/${file.basename}`);
+  });
+
+  const browser = await puppeteer.launch({ headless: true });
+  const page = await browser.newPage();
+  await page.setCacheEnabled(false);
+
+  // page.on('console', msg => console.log('PAGE LOG:', msg.text()));
+
+
+  await page.goto("http://localhost:3000/" + file.basename, {
+    waitUntil: 'networkidle2',
+  });
+
+
+  let window: any;
+
+  await page.evaluate(() => {
+
+    //Deactivate automatic preview
+    window.PagedConfig = {
+      auto: false
+    };
+
+    //Clean Styles
+    document.querySelectorAll("head link").forEach(e => e.remove());
+
+    // Prepare TOC
+    let toc = document.querySelector("#toc");
+    document.querySelector("#toc-page")?.appendChild((toc as Node));
+
+  });
+
+
+
+  await page.addStyleTag({ url: `./stylesheets/print.css` });
+  await page.addScriptTag({ url: `./tslib/tslib.js` });
+  await page.addScriptTag({ url: `./pagedjs/dist/paged.polyfill.js` });
+
+  let Paged: any;
+
+
+
+
+
+  await page.evaluate(() => {
+    // Fix Headings - Remove trailing dots and colons
+    const regExHeading = new RegExp("^([\\dA-Z]+)" + "\\.?(\\d*)" + "\\.?(\\d*)" + "\\.?(\\d*)" + "\\.?(\\d*)" + "[\\.:]\\s+(.*)$");
+
+    function refactorHeading(e: Element) {
+
+      let matches = e.textContent.match(regExHeading);
+      let headingNumbering: String[] = [];
+      matches?.forEach((e: string, idx: number) => {
+        if (idx > 0 && idx < matches.length - 1 && e !== undefined && e.length > 0) {
+          headingNumbering.push(e);
+        }
+      });
+
+      if (matches != undefined) {
+        let number = document.createElement("span") as HTMLSpanElement;
+        let caption = document.createElement("span") as HTMLSpanElement;
+
+        number.textContent = `${headingNumbering.join(".")}`;
+        number.className = "heading-number";
+        caption.textContent = `${matches[matches.length - 1]}`;
+        caption.className = "heading-caption"
+
+        e.textContent = "";
+        e.appendChild(number);
+        e.appendChild(caption);
+      }
+    }
+
+    document.querySelectorAll("h2, h3, h4, h5, h6").forEach(e => refactorHeading(e));
+
+    document.querySelectorAll(".toc2 a").forEach(e => {
+      refactorHeading(e);
+
+
+      let padding = document.createElement("span");
+      padding.className = "toc-padding"
+      e.appendChild(padding);
+
+
+      let pageRef = document.createElement("span");
+      pageRef.className = "toc-ref"
+      pageRef.setAttribute("ref", e.getAttribute("href") || "");
+
+      e.appendChild(pageRef)
+    });
+
+  });
+
+  await page.evaluate(() => {
+
+    let previewer: any = new Paged.Previewer();
+    return previewer.preview()
+
+  });
+
+  await page.evaluate(() => {
+
+    let tocPage = document.querySelector("#toc-page")
+    if (tocPage != undefined) {
+
+      const dot = document.createElement("a");
+      dot.textContent = ".";
+      tocPage.appendChild(dot);
+      let dotWidth = dot.getBoundingClientRect().width;
+      dot.remove();
+
+
+
+      tocPage.querySelectorAll("#toc a .toc-padding").forEach((e) => {
+
+        let numDots = e.getBoundingClientRect().width / dotWidth;
+
+        e.textContent = ".".repeat(numDots)
+
+      });
+    }
+  });
+
+  //await setTimeout(600000);
+
+  let data: Uint8Array = await page.pdf(pdfOptions);
+
+  await browser.close();
+
+  await server.close();
+
+  let result: Vinyl = new Vinyl({
+    path: file.basename.replace('.html', '.pdf'),
+    contents: Buffer.from(data)
+  });
+
+  return result;
+}
+

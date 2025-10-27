@@ -1,0 +1,242 @@
+id: SC
+title: Secure Configuration
+controls:
+  - environment:
+      userCapabilities:
+        - '*'
+    id: SC_SMF.1.1
+    title: Secure Configuration
+    control: >-
+      The PwDE MUST establish and protect the secure and orderly behavior of the
+      PwDE according to product configuration controls, suitable for the
+      corresponding intended purpose and foreseeable use.
+    cra:
+      - CRA Annex I (2) point (b)
+  - environment:
+      accessRestrictions:
+        - '*'
+      interfaceRestrictions:
+        - '*'
+      userCapabilities:
+        - '*'
+    id: SC_SMF.1.2
+    title: Security Configuration Mechanism
+    scenario: >-
+      The configuration required for secure usage of the PwDE is not applied
+      leaving the PwDE vulnerable to attacks with a moderate impact on
+      confidentiality, integrity and/or availability.
+    assets:
+      - '*.C(2) or *.I(2) or *.A(2)'
+    control: >-
+      The product configuration controls of the PwDE MUST include a security
+      configuration mechanism to enforce a security configuration. 
+    cra:
+      - CRA Annex I (2) point (b)
+  - environment:
+      accessRestrictions:
+        - '*'
+      interfaceRestrictions:
+        - '*'
+      userCapabilities:
+        - '*'
+    id: SC_SMF.1.3
+    title: Enforce Security Configuration
+    scenario: >-
+      The configuration required for secure usage of the PwDE is not applied
+      leaving the PwDE vulnerable to attacks with a moderate impact on
+      confidentiality, integrity and/or availability.
+    assets:
+      - '*.C(2) or *.I(2) or *.A(2)'
+    control: >-
+      The security configuration mechanism of the PwDE MUST always enable the
+      mechanism to apply the security configuration. 
+    cra:
+      - CRA Annex I (2) point (b)
+  - environment:
+      accessRestrictions:
+        - '*'
+      interfaceRestrictions:
+        - '*'
+      userCapabilities:
+        - '*'
+    id: SC_SMF.1.4
+    title: Default values for non-user specified security properties
+    scenario: >-
+      The PwDE is not securely configured without additional user configuration
+      and thus vulnerable to attacks with a moderate impact on confidentiality,
+      integrity and/or availability.
+    assets:
+      - '*.C(2) or *.I(2) or *.A(2)'
+    control: >-
+      The security configuration mechanism of the PwDE MUST provide secure
+      default values for properties which can not be changed by the user. 
+    cra:
+      - CRA Annex I (2) point (b)
+  - environment:
+      accessRestrictions:
+        - '*'
+      interfaceRestrictions:
+        - '*'
+      userCapabilities:
+        - '*'
+    id: SC_SMF.1.5
+    title: 'Editable Security Configuration '
+    scenario: >-
+      The PwDE is not securely configured without additional user configuration
+      and thus vulnerable to attacks with a moderate impact on confidentiality,
+      integrity and/or availability.
+    assets:
+      - '*.C(2) or *.I(2) or *.A(2)'
+    control: >-
+      The security configuration mechanism of the PwDE MUST give authorised
+      users the option to change the security configuration of the PwDE, unless
+      a property is not intended to be configurable by an user.
+    cra:
+      - CRA Annex I (2) point (b)
+  - environment:
+      accessRestrictions:
+        - '*'
+      interfaceRestrictions:
+        - '*'
+      userCapabilities:
+        - '*'
+    id: SC_SMF.1.6
+    title: No undefined security properties
+    scenario: >-
+      The PwDE is not securely configured without additional user configuration
+      and thus vulnerable to attacks with a moderate impact on confidentiality,
+      integrity and/or availability.
+    assets:
+      - '*.C(2) or *.I(2) or *.A(2)'
+    control: >-
+      The security configuration mechanism of the PwDE MUST require the user to
+      set all necessary but not yet defined security properties required for
+      secure operation before the use of the PwDE or the function secured by the
+      configuration.
+    cra:
+      - CRA Annex I (2) point (b)
+  - environment:
+      accessRestrictions:
+        - '*'
+      interfaceRestrictions:
+        - '*'
+      userCapabilities:
+        - Layman
+    id: SC_SMF.1.7
+    title: Simple Security Configuration
+    scenario: >-
+      The product is not securely configured without additional user
+      configuration. The user is a layman and is prone to misconfiguration
+      potentially leaving the PwDE vulnerable to attacks with a moderate impact
+      on confidentiality, integrity and/or availability.
+    assets:
+      - '*.C(2) or *.I(2) or *.A(2)'
+    control: >-
+      The security configuration mechanism of the PwDE MUST require minimal
+      decissions from the user for the secure installation and maintenance of
+      the PwDE
+    cra:
+      - CRA Annex I (2) point (b)
+  - environment:
+      accessRestrictions:
+        - '*'
+      interfaceRestrictions:
+        - '*'
+      userCapabilities:
+        - Layman
+    id: SC_SMF.1.8
+    title: Default values for user specified security properties
+    scenario: >-
+      The product is not securely configured without additional user
+      configuration. The user is a layman and is prone to misconfiguration
+      potentially leaving the PwDE vulnerable to attacks with a moderate impact
+      on confidentiality, integrity and/or availability.
+    assets:
+      - '*.C(2) or *.I(2) or *.A(2)'
+    control: >-
+      The security configuration mechanism of the PwDE MUST provide secure
+      default values  for all non confidential security properties even if they
+      can be changed by the user.
+    cra:
+      - CRA Annex I (2) point (b)
+  - environment:
+      accessRestrictions:
+        - '*'
+      interfaceRestrictions:
+        - '*'
+      userCapabilities:
+        - Layman
+    id: SC_SMF.1.9
+    title: Restore security configuration
+    scenario: >-
+      The product is not securely configured without additional user
+      configuration. The user is a layman and is prone to misconfiguration and
+      requires means to revert a misconfiguration as well as deletion of secrets
+      and other sensitive security configuration before decomissioning of the
+      PwDE.
+    assets:
+      - '*.C(2) or *.I(2) or *.A(2)'
+    control: >-
+      The security configuration mechanism of the PwDE MUST provide a simple to
+      use mechanism to reset the security configuration to secure default values
+      and revert perfomed user configuration.  
+    cra:
+      - CRA Annex I (2) point (b)
+  - environment:
+      accessRestrictions:
+        - '*'
+      interfaceRestrictions:
+        - '*'
+      userCapabilities:
+        - '*'
+    id: SC_SMF.1.10
+    title: No hard-coded secrets
+    scenario: >-
+      Security assets with a moderate impact on Loss of Confidentiality can be
+      reconstructed using another instance of the PwDE or public available
+      ressources thus making the PwDE vulnerable to attacks using the known
+      security assets.
+    assets:
+      - Security.PrivateConfiguration.C(3)
+      - Security.Secrets.C(3)
+    control: >-
+      Confidential security values provided for the security configuration
+      mechanism of the PwDE MUST must be specific and unique to the PwDE, if not
+      set by an authorized user.
+    cra:
+      - CRA Annex I (2) point (b)
+  - environment:
+      accessRestrictions:
+        - '*'
+      interfaceRestrictions:
+        - Network
+      userCapabilities:
+        - '*'
+    id: SC_SMF.1.11
+    title: Secure Management
+    assets:
+      - Security.PrivateConfiguration.C(3)
+      - Security.Secrets.C(3)
+    control: >-
+      Confidential security values provided for the security configuration
+      mechanism of the PwDE MUST be generated and distributed according to
+      generally acknowledged state of the art key/secret management, to protect
+      the confidentiality of the security values as well as the effectiveness of
+      the security mechanism using the security values.
+    cra:
+      - CRA Annex I (2) point (b)
+  - environment: {}
+    id: SC_MF.1.1
+    title: No unnecessary attack surface
+    control: "The product configuration controls of the PwDE MUST ensure that interfaces and services not required for the intended purpose are deactivated by default.\r\r\r\n"
+    cra:
+      - CRA Annex I (2) point (j)
+  - environment: {}
+    id: SC_MF.1.2
+    title: Disable debug interface
+    control: >-
+      The product configuration controls of the PwDE MUST ensure that  debug
+      interfaces and functions, which can be used to bypass the security
+      functions of the TOE are disabled by default.
+    cra:
+      - CRA Annex I (2) point (j)

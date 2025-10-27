@@ -1,0 +1,339 @@
+== PA - Product Availability
+
+===  PA_GEN.1.1 - Product availability (Control)
+
+====  Control
+
+The PwDE MUST protect the availability of essential and basic function according according to product availability controls, suitable for the corresponding intended purpose and foreseeable use.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (h) 
+
+
+===  PA_REC.1.1 - Recovery mechanism (Mechanism)
+
+====  Assets
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The product availability controls of the PwDE MUST include a availability recovery mechanism able to restore secure operations after a temporay interruption.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (h) 
+
+
+===  PA_REC.1.2 - Recovery after loss of network (Mechanism)
+
+====  Assets
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  Dedicated known Network
+
+- Interface Restriction:  known network
+
+- Interface Restriction:  external network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The availability recovery mechanism of the PwDE MUST be able to restore secure operations automatically after a temporary loss of network or network ressources.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (h) 
+
+
+===  PA_REC.1.3 - Recovery after loss of power (Mechanism)
+
+====  Assets
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The availability recovery mechanism of the PwDE MUST be able to restore secure operations after a temporay loss of power.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (h) 
+
+
+===  PA_REC.1.4 - Automatic recovery after loss of power (Mechanism)
+
+====  Assets
+
+- A(4)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The availability recovery mechanism of the PwDE MUST be able to restore secure operations automatically after a temporay loss of power.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (h) 
+
+
+===  PA_REC.1.5 - Availability protection (Mechanism)
+
+====  Assets
+
+- A(3)
+
+====  Environment
+
+- Interface Restriction:  *
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The product availability controls of the PwDE MUST include a availability protection mechanism able to protect secure operations during a temporay interruption.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (h) 
+
+
+===  PA_REC.1.6 - Availability protection for local safety functions (Mechanism)
+
+====  Assets
+
+- Functions.Safety.A(5)
+
+====  Environment
+
+- Interface Restriction:  Dedicated known Network
+
+- Interface Restriction:  known network
+
+- Interface Restriction:  external network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The  availability protection mechanism of the PwDE MUST maintain the availability of local safety functions during a loss of network or network ressources.
+
+====  Implementation Guidance
+
+Local safety functions are functions with a potential impact on the safety of a person which can be provided by PwDE or part thereof without additional network communciation. Local safety functions have to be designed and implemented to handle even long term loss of network.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (h) 
+
+
+===  PA_REC.1.7 - Availability protection for local essential functions (Mechanism)
+
+====  Assets
+
+- Functions.Essential.A(3)
+
+====  Environment
+
+- Interface Restriction:  Dedicated known Network
+
+- Interface Restriction:  known network
+
+- Interface Restriction:  external network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The  availability protection mechanism of the PwDE MUST maintain local essential and basic functions during temporary loss of network or network ressources.
+
+====  Implementation Guidance
+
+Local essential and basic functions are functions necessary for the intended purpose of the which can be provided by PwDE or part thereof without additional network communciation.
+
+This control only handles a temporary loss of connectivity, manufacturers should also strive for local availability of the PwDE after retirement of an RDPS. Following the principles of the eco-design regulation the durability of products has to be taken into account during product development, thus a PwDE with an artificially shortened lifespan because of a retired RDPS might violate eco design principles.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (h) 
+
+
+===  PA_NET.1.1 - Network Availability (Control)
+
+====  Environment
+
+- Interface Restriction:  Dedicated known Network
+
+- Interface Restriction:  known network
+
+- Interface Restriction:  external network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The PwDE MUST protect the the availability of networks or network ressources according according to network availability controls, suitable for the corresponding intended purpose and foreseeable use.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (i) 
+
+
+===  PA_NET.1.2 - Network usage (Mechanism)
+
+====  Assets
+
+- Functions.CommunicationNetwork.A(3)
+
+====  Environment
+
+- Interface Restriction:  Dedicated known Network
+
+- Interface Restriction:  known network
+
+- Interface Restriction:  external network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The network availability controls of the PwDE MUST include a network usage mechanism to handle network resources in an ordered manner during normal operation, with regard to the expected capabilites of the network or ressources.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (i) 
+
+
+===  PA_NET.1.3 - Network usage error handling (Mechanism)
+
+====  Assets
+
+- Functions.CommunicationNetwork.A(3)
+
+====  Environment
+
+- Interface Restriction:  Dedicated known Network
+
+- Interface Restriction:  known network
+
+- Interface Restriction:  external network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The network usage mechanism of the PwDE MUST communicate in an orderly fashion and enables the other products to react to errors.
+
+====  Assessment Guidance
+
+A PwDE communicates in an orderly fashion if it adheres to structured communication protocols without undefined behaviour and sufficient error handling.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (i) 
+
+
+===  PA_NET.1.4 - Network usage consideration (Mechanism)
+
+====  Assets
+
+- Functions.CommunicationNetwork.A(3)
+
+====  Environment
+
+- Interface Restriction:  Dedicated known Network
+
+- Interface Restriction:  known network
+
+- Interface Restriction:  external network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The network usage mechanism of the PwDE MUST take into account the capabilities of known network resources.
+
+====  Assessment Guidance
+
+Known network ressources are ressources which are known to the manufacturer and can be taken into account when designing the PwDE. This view also includes the strain of multiple instances of the PwDE on central components such as the RPDS.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (i) 
+
+
+===  PA_NET.1.5 - Network usage limitation (Mechanism)
+
+====  Assets
+
+- Functions.CommunicationNetwork.A(4)
+
+====  Environment
+
+- Interface Restriction:  Dedicated known Network
+
+- Interface Restriction:  known network
+
+- Interface Restriction:  external network
+
+- Access Restriction:  *
+
+- User Capabilites:  *
+
+====  Control
+
+The network usage mechanism of the PwDE MUST prevent load spikes surpassing the capabilites of the expected network capabilites.
+
+====  Assessment Guidance
+
+The manufacturer has to take into account the number of active PwDE instances placed on the market as well as the load generated by the affected PwDE functions to prevent an accidental DoS of the PwDE. Commonly used prevention mechanisms are caching of results as well as randomisation of network operations with a heavy load, e.g. download of updates.
+
+=== ==  Reference CRA
+
+- CRA Annex I Part I (2) point (i) 
+
+
