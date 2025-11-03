@@ -54,7 +54,9 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
 
     // Prepare TOC
     let toc = document.querySelector("#toc");
-    document.querySelector("#toc-page")?.appendChild((toc as Node));
+    if (toc !== null) {
+      document.querySelector(".toc-page")?.appendChild(toc);
+    }
 
   });
 
@@ -101,7 +103,7 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
 
     document.querySelectorAll("h2, h3, h4, h5, h6").forEach(e => refactorHeading(e));
 
-    document.querySelectorAll(".toc2 a").forEach(e => {
+    document.querySelectorAll(".toc-page a").forEach(e => {
       refactorHeading(e);
 
 
@@ -128,7 +130,7 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
 
   await page.evaluate(() => {
 
-    let tocPage = document.querySelector("#toc-page")
+    let tocPage = document.querySelector(".toc-page")
     if (tocPage != undefined) {
 
       const dot = document.createElement("a");
@@ -139,7 +141,7 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
 
 
 
-      tocPage.querySelectorAll("#toc a .toc-padding").forEach((e) => {
+      document.querySelectorAll(".toc-page a .toc-padding").forEach((e) => {
 
         let numDots = e.getBoundingClientRect().width / dotWidth;
 
@@ -149,7 +151,10 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
     }
   });
 
-  //await setTimeout(600000);
+  let fs = await require('fs')
+
+  await fs.writeFile("./dist/out.log", "" + await page.content(), () => { });
+
 
   let data: Uint8Array = await page.pdf(pdfOptions);
 

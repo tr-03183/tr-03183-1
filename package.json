@@ -1,9 +1,11 @@
 {
   "name": "tr-03183-1",
   "version": "0.11.0-SNAPSHOT",
+  "type": "commonjs",
   "scripts": {
-    "clean": "npx del-cli dist -f",
-    "build": "npm run clean && npx tsc && gulp"
+    "clean": "gulp clean",
+    "build": "gulp",
+    "release": "gulp release"
   },
   "repository": {
     "type": "git",
@@ -21,6 +23,7 @@
     "@types/express": "^5.0.4",
     "@types/gulp": "^4.0.18",
     "@types/gulp-rename": "^2.0.7",
+    "@types/gulp-typescript": "^0.0.33",
     "@types/gulp-zip": "^4.0.4",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^24.9.1",
@@ -39,8 +42,8 @@
     "pagedjs": "^0.4.3",
     "puppeteer": "^24.23.0",
     "through2": "^4.0.2",
+    "ts-node": "^10.9.2",
     "tslib": "^2.8.1",
-    "tsx": "^4.20.5",
     "typescript": "^5.9.3",
     "xlsx-js-style": "^1.2.0"
   }

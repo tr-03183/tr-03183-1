@@ -1,4 +1,11 @@
 = TR-03183-1 - Cyber Resilience Requirements for Manufacturers - General Requirements
+ifdef::env-github[]
+:release-path: ./../../releases/download/0.11.0-SNAPSHOT/TR-03183-1.pdf
+endif::[]
+ifndef::env-github[]
+:release-path: ./dist/export/TR-03183-1.pdf
+endif::[]
+
 
 == About
 
@@ -8,7 +15,7 @@ This project is intended as a platform for cooperation and feedback on the upcom
 
 == Quickstart
 
-To view the complete guideline follow this link: link:https://github.com/tr-03183/tr-03183-1/releases/download/v0.11.0-SNAPSHOT/TR-03183-1.pdf[TR-03183-1 ]
+To view the complete guideline follow this link: link:{release-path}[TR-03183-1]. {env-github}
 
 == Respository Structure
 
@@ -20,9 +27,9 @@ More about Asciidoc: https://asciidoctor.org/.
 
 There are two versions of this technical guideline:
 
-A reduced version (link:./00_tr-03183-1.adoc[]) containing only the necessary information about the CRA, risk handling and usage of the Technical Guideline but not the product or vunerability handling controls. 
+The complete version (link:./00_tr-03183-1.adoc[]) including all product and vulnerability handling controls
 
-The complete version (link:./00_tr-03183-1_complete.adoc[]) including all product and vulnerability handling controls
+A reduced version (link:./00_tr-03183-1_framework.adoc[]) containing only the necessary information about the CRA, risk handling and usage of the Technical Guideline but not the product or vulnerability handling controls. 
 
 The "link:./images[images]"-directory includes images included in the document as well as source files for diagrams. The diagrams can be edited with link:https://www.drawio.com/[draw.io]
 
