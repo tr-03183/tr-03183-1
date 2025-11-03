@@ -5,12 +5,18 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+    types: [closed]
+
+env:
+  BUILD_VERSION: Latest
+  BUILD_DATE: Unknown
 
 permissions:
   contents: write
 
 jobs:
   build:
+    if: github.event.pull_request.merged == true || github.event_name == 'push'
     runs-on: ubuntu-latest
 
     strategy:
@@ -18,43 +24,54 @@ jobs:
         node-version: [22.x]
 
     steps:
-    - uses: actions/checkout@v4
+    - name: Checkout
+      uses: actions/checkout@v4
 
     - name: Fix App Armor
       run: sh .github/workflows/fixAppArmor.sh
     
-    - name: Use Node.js ${{ matrix.node-version }}
+    - name: Get current date
+      id: date
+      run: echo "BUILD_DATE=$(date +'%Y-%m-%d')" >> "$GITHUB_ENV"
+
+
+    - name: Load package.json 
+      id: loadPackage
+      run: |
+        {
+        echo 'PACKAGE_JSON<<EOF'
+        cat ./package.json
+        echo EOF
+        } >> "$GITHUB_OUTPUT"
+    
+    - name: Read Version 
+      id: readVersion
+      run: echo "BUILD_VERSION=${{fromJson(steps.loadPackage.outputs.PACKAGE_JSON).version}}" >> "$GITHUB_ENV"
+    
+    - name: "Tagging ${{env.BUILD_VERSION}}"
+      run: |
+        git config user.name "TR-03183-1 Automatic Release"
+        git config user.email "<>"
+        git tag -a ${{env.BUILD_VERSION}} -m "Latest Snapshot-Release: ${{env.BUILD_VERSION}} - ${{env.BUILD_DATE}}"
+        git push --delete origin ${{env.BUILD_VERSION}} || true
+        git push  origin tag ${{env.BUILD_VERSION}}
+
+    - name: Build - Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@v4
       with:
         node-version: ${{ matrix.node-version }}
     - run: npm ci
     - run: npm run build --if-present
-  
-    - name: Tag Commit
-      id: tag-commit
-      uses: issue-ops/semver@v2.6.0
-      with:
-        manifest-path: package.json
-        workspace: ${{ github.workspace }}
-        ref: main
 
     - name: Create Release
-      id: create-release
-      uses: issue-ops/releaser@v2.2.0
-      with:
-        prerelease: true
-        tag: v${{ steps.tag-commit.outputs.version }}
+      run: |
+        gh release delete ${{env.BUILD_VERSION}} -y || true
+        gh release create ${{env.BUILD_VERSION}} --notes-from-tag -p
+        gh release upload ${{env.BUILD_VERSION}} "./dist/export/TR-03183-1_Framework.pdf#TR-03183-1 (Framework only)"
+        gh release upload ${{env.BUILD_VERSION}} "./dist/export/controls.zip#TR-03183-1 Controls"
+        gh release upload ${{env.BUILD_VERSION}} "./dist/export/TR-03183-1.pdf#TR-03183-1"
+      env:
+        GH_TOKEN: ${{ github.token }}
 
-    - name: Upload PDF
-      id: upload-release
-      run: | 
-        echo Upload ${{steps.create-release.outputs.upload_url}}=TR-03183-1.pdf
-        curl -L \
-          -X POST \
-          -H "Accept: application/vnd.github+json" \
-          -H "Authorization: Bearer ${{github.token}}" \
-          -H "Content-Type: application/pdf" \
-          --data-binary @${{github.workspace}}/build/pdf/TR-03183-1_Complete.pdf \
-          ${{steps.create-release.outputs.upload_url}}=TR-03183-1.pdf&label=TR-03183-1
 
    

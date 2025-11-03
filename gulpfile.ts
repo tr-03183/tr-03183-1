@@ -410,7 +410,6 @@ task("import-xlsx", (cb: Function) => {
     return src(importDir + "/*.xlsx", { encoding: false }).pipe(transformStream).pipe(dest(controlsDir));
 })
 
-
 task("import", series("import-xlsx"));
 task("export", series("clean", "compile", "copy-resources", "build-controls", "build-site", "build-pdf", "export"));
 task("default", series("export"));

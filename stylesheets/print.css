@@ -130,6 +130,33 @@ pagedjs-ignore {
 @page {
     margin: 3.5cm 2.5cm 3.5cm 2.5cm;
     size: A4;
+
+    @top-center {
+        border-bottom: black 1px;
+    }
+
+    @top-right {
+        border-bottom: black 1px;
+        content: string(title);
+
+    }
+
+    @bottom-left {
+        border-top: black 1px;
+        content: "Federal Office for Information Security";
+    }
+
+    @bottom-center {
+        border-top: black 1px;
+    }
+
+    @bottom-right {
+        border-top: black 1px;
+        content: counter(page);
+    }
+
+
+
 }
 
 .h1 {
@@ -140,7 +167,7 @@ pagedjs-ignore {
     display: none;
 }
 
-#toc .toc-ref {
+.toc-ref::after {
     content: target-counter(attr(ref url), page);
     text-align: right;
 }
@@ -160,7 +187,7 @@ pagedjs-ignore {
     display: none;
 }
 
-#cover-page {
+.cover-page {
 
     page: cover-page;
     padding: 3.5cm 2.5cm 3.5cm 2.5cm;
@@ -176,6 +203,7 @@ pagedjs-ignore {
     font-size: 32pt;
     font-weight: bold;
     top: 10cm;
+    string-set: title content(text);
 }
 
 #subtitle {
@@ -191,7 +219,7 @@ pagedjs-ignore {
     top: 15cm;
 }
 
-#version-info {
+.version-info {
     position: absolute;
     width: fit-content;
     font-size: 12pt;
@@ -199,20 +227,20 @@ pagedjs-ignore {
     right: 2.5cm;
 }
 
-#contact {
+.contact {
     position: absolute;
     left: 0cm;
     bottom: 0cm;
 }
 
-#toc-page {
+.toc-page {
     page: toc-page;
     width: 100%;
 }
 
 
 
-#info-page {
+.info-page {
     page: info-page;
 }
 
