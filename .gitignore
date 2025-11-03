@@ -21,6 +21,10 @@ dist/*
 node_modules/*
 
 #Import Files
-controls/import/**/*.xlsx
+
+controls/import/**/*
 !controls/import/template/Controls_Template.xlsx
 
+controls/xlsx
+controls/asciidoc
+controls/oscal

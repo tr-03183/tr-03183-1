@@ -62,7 +62,7 @@ export class ControlGroup {
             throw new Error("No 'Controls' sheet found");
         }
 
-
+        group.controls = controls;
         return group;
     }
 

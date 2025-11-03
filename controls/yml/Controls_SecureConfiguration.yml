@@ -1,113 +1,176 @@
-id: SC
-title: Secure Configuration
 controls:
-  - environment:
-      userCapabilities:
-        - '*'
-    id: SC_SMF.1.1
-    title: Secure Configuration
+  - assessmentGuidance: >-
+      Verify that it maintains secure and orderly behavior aligned with its
+      product configuration controls. This behavior must be appropriate for the
+      product’s intended purpose and foreseeable use. The assessment should
+      confirm that the configuration controls are correctly implemented,
+      actively enforced, and capable of preventing unauthorized changes or
+      unsafe states. Additionally, ensure that the product reacts predictably
+      and securely under normal and foreseeable conditions, including misuse
+      scenarios, without compromising its integrity or safety.
+    assets: []
     control: >-
       The PwDE MUST establish and protect the secure and orderly behavior of the
       PwDE according to product configuration controls, suitable for the
       corresponding intended purpose and foreseeable use.
     cra:
       - CRA Annex I (2) point (b)
-  - environment:
-      accessRestrictions:
-        - '*'
-      interfaceRestrictions:
-        - '*'
-      userCapabilities:
-        - '*'
-    id: SC_SMF.1.2
-    title: Security Configuration Mechanism
-    scenario: >-
-      The configuration required for secure usage of the PwDE is not applied
-      leaving the PwDE vulnerable to attacks with a moderate impact on
-      confidentiality, integrity and/or availability.
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
+      userCapabilities: []
+    id: SC_SMF.1.1
+    implementationGuidance: >-
+      Ensure the product is configured to behave securely and predictably in
+      line with its intended use. Protect configuration settings from
+      unauthorized changes and validate that the product maintains integrity and
+      stability under both expected and foreseeable conditions. Include
+      safeguards that detect and respond to abnormal behavior, and confirm that
+      the configuration supports secure operation throughout the product’s
+      lifecycle.
+    title: Secure Configuration
+    type: Control
+  - assessmentGuidance: >-
+      verify that the product includes a mechanism that actively enforces its
+      defined security configuration. This mechanism should reliably apply the
+      intended security settings and prevent unauthorized modifications. The
+      assessment should confirm that the configuration controls are functional,
+      consistently enforced, and aligned with the product’s security objectives
+      and operational context.
     assets:
-      - '*.C(2) or *.I(2) or *.A(2)'
+      - C(2)
+      - I(2)
+      - A(2)
     control: >-
       The product configuration controls of the PwDE MUST include a security
       configuration mechanism to enforce a security configuration. 
     cra:
       - CRA Annex I (2) point (b)
-  - environment:
-      accessRestrictions:
-        - '*'
-      interfaceRestrictions:
-        - '*'
-      userCapabilities:
-        - '*'
-    id: SC_SMF.1.3
-    title: Enforce Security Configuration
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
+      userCapabilities: []
+    id: SC_SMF.1.2
+    implementationGuidance: ' integrate a mechanism within the product configuration controls that reliably enforces the defined security settings. This mechanism should automatically apply the intended configuration during setup or operation, prevent unauthorized changes, and ensure the product maintains its secure state across updates and usage scenarios. It must be robust enough to support consistent enforcement without manual intervention and adaptable to the product’s operational context.'
     scenario: >-
       The configuration required for secure usage of the PwDE is not applied
       leaving the PwDE vulnerable to attacks with a moderate impact on
       confidentiality, integrity and/or availability.
+    title: Security Configuration Mechanism
+    type: Control
+  - assessmentGuidance: >-
+      confirm that the security configuration mechanism is consistently active
+      and capable of applying the defined security settings at all times. The
+      evaluation should verify that the mechanism cannot be disabled or
+      bypassed, and that it reliably enforces the intended configuration across
+      all operational states, including startup, updates, and recovery
+      scenarios.
     assets:
-      - '*.C(2) or *.I(2) or *.A(2)'
+      - C(2)
+      - I(2)
+      - A(2)
     control: >-
       The security configuration mechanism of the PwDE MUST always enable the
       mechanism to apply the security configuration. 
     cra:
       - CRA Annex I (2) point (b)
-  - environment:
-      accessRestrictions:
-        - '*'
-      interfaceRestrictions:
-        - '*'
-      userCapabilities:
-        - '*'
-    id: SC_SMF.1.4
-    title: Default values for non-user specified security properties
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
+      userCapabilities: []
+    id: SC_SMF.1.3
+    implementationGuidance: >-
+      Ensure the security configuration mechanism is always active and capable
+      of applying the defined security settings without user intervention. The
+      mechanism must be embedded in the product’s core functionality,
+      automatically enforcing the configuration during initialization,
+      operation, and updates, and preventing it from being disabled or bypassed.
     scenario: >-
-      The PwDE is not securely configured without additional user configuration
-      and thus vulnerable to attacks with a moderate impact on confidentiality,
-      integrity and/or availability.
+      The configuration required for secure usage of the PwDE is not applied
+      leaving the PwDE vulnerable to attacks with a moderate impact on
+      confidentiality, integrity and/or availability.
+    title: Enforce Security Configuration
+    type: Control
+  - assessmentGuidance: >-
+      confirm that the security configuration mechanism sets secure default
+      values for all properties that users cannot modify. These defaults must be
+      appropriate to maintain the product’s security posture without relying on
+      user input. The evaluation should verify that these values are
+      consistently applied, documented, and resistant to tampering or unintended
+      override.
     assets:
-      - '*.C(2) or *.I(2) or *.A(2)'
+      - C(2)
+      - I(2)
+      - A(2)'
     control: >-
       The security configuration mechanism of the PwDE MUST provide secure
       default values for properties which can not be changed by the user. 
     cra:
       - CRA Annex I (2) point (b)
-  - environment:
-      accessRestrictions:
-        - '*'
-      interfaceRestrictions:
-        - '*'
-      userCapabilities:
-        - '*'
-    id: SC_SMF.1.5
-    title: 'Editable Security Configuration '
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
+      userCapabilities: []
+    id: SC_SMF.1.4
+    implementationGuidance: >-
+      configure the security mechanism to automatically assign secure default
+      values to all non-user-modifiable properties. These defaults must be
+      embedded in the product’s design and applied consistently during
+      initialization and operation, ensuring that critical security parameters
+      remain protected and aligned with best practices without relying on user
+      input.
     scenario: >-
       The PwDE is not securely configured without additional user configuration
       and thus vulnerable to attacks with a moderate impact on confidentiality,
       integrity and/or availability.
+    title: Default values for non-user specified security properties
+    type: Control
+  - assessmentGuidance: >-
+      verify that the security configuration mechanism allows only authorized
+      users to modify the security settings, and that properties not intended to
+      be user-configurable remain inaccessible. The evaluation should confirm
+      that access controls are properly implemented, changes are traceable, and
+      the mechanism behaves consistently with the product’s intended security
+      model.
     assets:
-      - '*.C(2) or *.I(2) or *.A(2)'
+      - C(2)
+      - I(2)
+      - A(2)
     control: >-
       The security configuration mechanism of the PwDE MUST give authorised
       users the option to change the security configuration of the PwDE, unless
       a property is not intended to be configurable by an user.
     cra:
       - CRA Annex I (2) point (b)
-  - environment:
-      accessRestrictions:
-        - '*'
-      interfaceRestrictions:
-        - '*'
-      userCapabilities:
-        - '*'
-    id: SC_SMF.1.6
-    title: No undefined security properties
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
+      userCapabilities: []
+    id: SC_SMF.1.5
+    implementationGuidance: >-
+      design the security configuration mechanism so that only authorized users
+      can modify configurable security properties, while non-configurable
+      properties remain protected and inaccessible. The mechanism should enforce
+      access control, clearly distinguish between configurable and fixed
+      settings, and ensure that changes made by authorized users are securely
+      applied and logged.
     scenario: >-
       The PwDE is not securely configured without additional user configuration
       and thus vulnerable to attacks with a moderate impact on confidentiality,
       integrity and/or availability.
+    title: 'Editable Security Configuration '
+    type: Control
+  - assessmentGuidance: >-
+      verify that the security configuration mechanism guides users through
+      installation and maintenance with minimal decision-making required to
+      achieve a secure setup. The evaluation should confirm that default
+      settings are secure, prompts are limited to essential choices, and the
+      process avoids overwhelming or confusing the user while maintaining the
+      product’s security integrity.
     assets:
-      - '*.C(2) or *.I(2) or *.A(2)'
+      - C(2)
+      - I(2)
+      - A(2)
     control: >-
       The security configuration mechanism of the PwDE MUST require the user to
       set all necessary but not yet defined security properties required for
@@ -115,88 +178,102 @@ controls:
       configuration.
     cra:
       - CRA Annex I (2) point (b)
-  - environment:
-      accessRestrictions:
-        - '*'
-      interfaceRestrictions:
-        - '*'
-      userCapabilities:
-        - Layman
-    id: SC_SMF.1.7
-    title: Simple Security Configuration
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
+      userCapabilities: []
+    id: SC_SMF.1.6
+    implementationGuidance: >-
+      design the security configuration mechanism to prompt the user to define
+      all necessary security properties before the product or its secured
+      functions can be used. The mechanism must detect any undefined but
+      required settings and prevent operation until they are securely
+      configured, ensuring that no critical security gaps remain at startup or
+      during activation.
     scenario: >-
-      The product is not securely configured without additional user
-      configuration. The user is a layman and is prone to misconfiguration
-      potentially leaving the PwDE vulnerable to attacks with a moderate impact
-      on confidentiality, integrity and/or availability.
+      The PwDE is not securely configured without additional user configuration
+      and thus vulnerable to attacks with a moderate impact on confidentiality,
+      integrity and/or availability.
+    title: No undefined security properties
+    type: Control
+  - assessmentGuidance: >-
+      Confirm that the security configuration mechanism guides users through
+      installation and maintenance with minimal decision-making while still
+      ensuring a secure setup. The evaluation should verify that secure defaults
+      are applied automatically, that user prompts are limited to essential
+      inputs, and that the overall process avoids unnecessary complexity without
+      compromising the product’s security.
     assets:
-      - '*.C(2) or *.I(2) or *.A(2)'
+      - C(2)
+      - I(2)
+      - A(2)
     control: >-
       The security configuration mechanism of the PwDE MUST require minimal
-      decissions from the user for the secure installation and maintenance of
+      decisions from the user for the secure installation and maintenance of
       the PwDE
     cra:
       - CRA Annex I (2) point (b)
-  - environment:
-      accessRestrictions:
-        - '*'
-      interfaceRestrictions:
-        - '*'
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
       userCapabilities:
         - Layman
-    id: SC_SMF.1.8
-    title: Default values for user specified security properties
+    id: SC_SMF.1.7
     scenario: >-
       The product is not securely configured without additional user
       configuration. The user is a layman and is prone to misconfiguration
       potentially leaving the PwDE vulnerable to attacks with a moderate impact
       on confidentiality, integrity and/or availability.
-    assets:
-      - '*.C(2) or *.I(2) or *.A(2)'
+    title: Simple Security Configuration
+    type: Control
+  - assets:
+      - C(2)
+      - I(2)
+      - A(2)'
     control: >-
       The security configuration mechanism of the PwDE MUST provide secure
       default values  for all non confidential security properties even if they
       can be changed by the user.
     cra:
       - CRA Annex I (2) point (b)
-  - environment:
-      accessRestrictions:
-        - '*'
-      interfaceRestrictions:
-        - '*'
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
       userCapabilities:
         - Layman
-    id: SC_SMF.1.9
-    title: Restore security configuration
+    id: SC_SMF.1.8
     scenario: >-
       The product is not securely configured without additional user
-      configuration. The user is a layman and is prone to misconfiguration and
-      requires means to revert a misconfiguration as well as deletion of secrets
-      and other sensitive security configuration before decomissioning of the
-      PwDE.
-    assets:
-      - '*.C(2) or *.I(2) or *.A(2)'
+      configuration. The user is a layman and is prone to misconfiguration
+      potentially leaving the PwDE vulnerable to attacks with a moderate impact
+      on confidentiality, integrity and/or availability.
+    title: Default values for user specified security properties
+    type: Control
+  - assets:
+      - C(2)
+      - I(2)
+      - A(2)
     control: >-
       The security configuration mechanism of the PwDE MUST provide a simple to
       use mechanism to reset the security configuration to secure default values
       and revert perfomed user configuration.  
     cra:
       - CRA Annex I (2) point (b)
-  - environment:
-      accessRestrictions:
-        - '*'
-      interfaceRestrictions:
-        - '*'
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
       userCapabilities:
-        - '*'
-    id: SC_SMF.1.10
-    title: No hard-coded secrets
+        - Layman
+    id: SC_SMF.1.9
     scenario: >-
-      Security assets with a moderate impact on Loss of Confidentiality can be
-      reconstructed using another instance of the PwDE or public available
-      ressources thus making the PwDE vulnerable to attacks using the known
-      security assets.
-    assets:
+      The product is not securely configured without additional user
+      configuration. The user is a layman and is prone to misconfiguration and
+      requires means to revert a misconfiguration as well as deletion of secrets
+      and other sensitive security configuration before decomissioning of the
+      PwDE.
+    title: Restore security configuration
+    type: Control
+  - assets:
       - Security.PrivateConfiguration.C(3)
       - Security.Secrets.C(3)
     control: >-
@@ -205,16 +282,19 @@ controls:
       set by an authorized user.
     cra:
       - CRA Annex I (2) point (b)
-  - environment:
-      accessRestrictions:
-        - '*'
-      interfaceRestrictions:
-        - Network
-      userCapabilities:
-        - '*'
-    id: SC_SMF.1.11
-    title: Secure Management
-    assets:
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
+      userCapabilities: []
+    id: SC_SMF.1.10
+    scenario: >-
+      Security assets with a moderate impact on Loss of Confidentiality can be
+      reconstructed using another instance of the PwDE or public available
+      resources thus making the PwDE vulnerable to attacks using the known
+      security assets.
+    title: No hard-coded secrets
+    type: Control
+  - assets:
       - Security.PrivateConfiguration.C(3)
       - Security.Secrets.C(3)
     control: >-
@@ -225,18 +305,38 @@ controls:
       the security mechanism using the security values.
     cra:
       - CRA Annex I (2) point (b)
-  - environment: {}
-    id: SC_MF.1.1
-    title: No unnecessary attack surface
-    control: "The product configuration controls of the PwDE MUST ensure that interfaces and services not required for the intended purpose are deactivated by default.\r\r\r\n"
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions:
+        - Network
+      userCapabilities: []
+    id: SC_SMF.1.11
+    title: Secure Management
+    type: Control
+  - assets: []
+    control: "The product configuration controls of the PwDE MUST ensure that interfaces and services not required for the intended purpose are deactivated by default.\r\r\r\r\n"
     cra:
       - CRA Annex I (2) point (j)
-  - environment: {}
-    id: SC_MF.1.2
-    title: Disable debug interface
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
+      userCapabilities: []
+    id: SC_MF.1.1
+    title: No unnecessary attack surface
+    type: Control
+  - assets: []
     control: >-
       The product configuration controls of the PwDE MUST ensure that  debug
       interfaces and functions, which can be used to bypass the security
       functions of the TOE are disabled by default.
     cra:
       - CRA Annex I (2) point (j)
+    environment:
+      accessRestrictions: []
+      interfaceRestrictions: []
+      userCapabilities: []
+    id: SC_MF.1.2
+    title: Disable debug interface
+    type: Control
+id: SC
+title: Secure Configuration

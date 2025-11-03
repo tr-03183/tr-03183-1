@@ -90,7 +90,7 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
         let number = document.createElement("span") as HTMLSpanElement;
         let caption = document.createElement("span") as HTMLSpanElement;
 
-        number.textContent = `${headingNumbering.join(".")}`;
+        number.textContent = `${headingNumbering.join(".")} `;
         number.className = "heading-number";
         caption.textContent = `${matches[matches.length - 1]}`;
         caption.className = "heading-caption"
@@ -153,7 +153,7 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
 
   let fs = await require('fs')
 
-  await fs.writeFile("./dist/out.log", "" + await page.content(), () => { });
+  await fs.writeFile("./dist/out.html", "" + await page.content(), () => { });
 
 
   let data: Uint8Array = await page.pdf(pdfOptions);

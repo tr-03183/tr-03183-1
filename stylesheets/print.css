@@ -132,27 +132,38 @@ pagedjs-ignore {
     size: A4;
 
     @top-center {
-        border-bottom: black 1px;
+        padding-bottom: 5mm;
+        border-bottom: 1px solid black;
     }
 
     @top-right {
-        border-bottom: black 1px;
+        padding-bottom: 5mm;
+        border-bottom: 1px solid black;
+        margin-bottom: 2mm;
         content: string(title);
+        vertical-align: bottom;
 
     }
 
     @bottom-left {
-        border-top: black 1px;
+        padding-top: 5mm;
+        border-top: 1px solid black;
+        margin-top: 2mm;
         content: "Federal Office for Information Security";
+        vertical-align: top;
     }
 
     @bottom-center {
-        border-top: black 1px;
+        padding-top: 5mm;
+        border-top: 1px solid black;
     }
 
     @bottom-right {
-        border-top: black 1px;
+        padding-top: 5mm;
+        border-top: 1px solid black;
+        margin-top: 2mm;
         content: counter(page);
+        vertical-align: top;
     }
 
 
@@ -289,6 +300,35 @@ summary {
     text-align: justify;
 }
 
+.imageblock {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+.imageblock img {
+    max-width: calc( 0.6 * var(--pagedjs-pagebox-width));
+    
+}
+
+.admonitionblock table, th, td {
+    border: none
+}
+
+.admonitionblock table td:first {
+    border-right: 1px solid black;
+}
+
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+table th {
+    background-color: lightgray;
+}
 
 .imageblock .title,
 table.tableblock>.title,
@@ -299,10 +339,6 @@ kbd,
 pre {
     font-family: "BundesSans";
     color: black;
-}
-
-table {
-    border: 1px black;
 }
 
 .heading-number {

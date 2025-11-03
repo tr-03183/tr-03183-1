@@ -67,39 +67,6 @@ task("clean", async (cb: TaskFunctionCallback) => {
     return del.deleteAsync(buildDir);
 })
 
-task("import-xlsx", (cb: Function) => {
-    let srcStream: NodeJS.ReadWriteStream = src(resourcesDir + ymlDir + "*.yml", { encoding: false });
-
-    let files: Vinyl[] = [];
-    let transformStream: NodeJS.ReadWriteStream = obj(
-        function (file: Vinyl, encoding: String, cb: Function) {
-            files.push(file);
-            cb();
-        },
-        function (cb: Function) {
-
-            let catalog: Catalog = new Catalog();
-            catalog.backmatter = backmatter;
-            catalog.creator = catalog_metadata.creator;
-            catalog.title = catalog_metadata.title;
-            catalog.uuid = catalog_metadata.uuid;
-            catalog.version = catalog_metadata.version;
-            catalog.groups = [];
-
-            files.forEach((file: Vinyl) => {
-
-                if (!file.basename.startsWith("~$")) {
-
-                    console.info("Processing File: " + file.path);
-                    let xlsx: WorkBook = read(file.contents);
-                    catalog.groups.push(ControlGroup.fromExcel(xlsx));
-
-                }
-
-            });
-        });
-});
-
 task("build-controls", (cb: Function) => {
     let srcStream: NodeJS.ReadWriteStream = src(resourcesDir + ymlDir + "*.yml", { encoding: false });
 
@@ -154,15 +121,6 @@ task("build-controls", (cb: Function) => {
                 this.push(asciidocFile)
             });
 
-            catalog.groups.forEach((group) => {
-
-                let ymlFile: Vinyl = new Vinyl({
-                    path: controlsDir + "./yml/Controls_" + group.title.replace(/\s+/, "") + ".yml",
-                    contents: Buffer.from(encoder.encode(yaml.dump(group)))
-                });
-                this.push(ymlFile)
-            });
-
 
             catalog.groups.forEach((group) => {
 
@@ -178,7 +136,42 @@ task("build-controls", (cb: Function) => {
         }
     );
 
-    return srcStream.pipe(transformStream).pipe(dest(resourcesDir)).pipe(dest(buildDir));
+    return srcStream.pipe(transformStream).pipe(dest(resourcesDir)).pipe(dest("."));
+})
+
+
+task("format-controls", (cb: Function) => {
+    let srcStream: NodeJS.ReadWriteStream = src(ymlDir + "*.yml", { encoding: false });
+
+    let files: Vinyl[] = [];
+    let transformStream: NodeJS.ReadWriteStream = obj(
+        function (file: Vinyl, encoding: String, cb: Function) {
+
+
+            let content = file.contents?.toString("utf-8")
+            if (content == undefined) {
+                throw new Error("Can't read file: " + file.path);
+            }
+
+            let group = ControlGroup.fromObject(yaml.load(content));
+
+            group.controls?.forEach(control => {
+                control.environment.accessRestrictions = control.environment.accessRestrictions?.map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
+                control.environment.interfaceRestrictions = control.environment.interfaceRestrictions?.map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
+                control.environment.userCapabilities = control.environment.userCapabilities?.map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
+
+            });
+
+
+
+            file.contents = Buffer.from(yaml.dump(group, { sortKeys: true, }));
+
+            cb(null, file)
+
+
+        });
+
+    return srcStream.pipe(transformStream).pipe(dest(ymlDir));
 })
 
 
@@ -397,8 +390,8 @@ task("import-xlsx", (cb: Function) => {
             let group = ControlGroup.fromExcel(read(file.contents, { type: "buffer" }));
 
             let ymlFile: Vinyl = new Vinyl({
-                path: controlsDir + "./yml/Controls_" + group.title.replace(/\s+/, "") + ".yml",
-                contents: Buffer.from(yaml.dump(group), "utf-8")
+                path: ymlDir + "./Controls_" + group.title.replace(/\s+/g, "") + ".yml",
+                contents: Buffer.from(yaml.dump(group, { sortKeys: true }), "utf-8")
             });
             this.push(ymlFile);
 
@@ -407,11 +400,12 @@ task("import-xlsx", (cb: Function) => {
     );
 
 
-    return src(importDir + "/*.xlsx", { encoding: false }).pipe(transformStream).pipe(dest(controlsDir));
+    return src(importDir + "/*.xlsx", { encoding: false }).pipe(transformStream).pipe(dest("."));
 })
 
 task("import", series("import-xlsx"));
 task("export", series("clean", "compile", "copy-resources", "build-controls", "build-site", "build-pdf", "export"));
+task("format", series("format-controls"))
 task("default", series("export"));
 
 

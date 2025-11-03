@@ -7,7 +7,7 @@ class Environment {
 const REFERENCE_BACKMATTER_CRA = "#732b808a-c26b-401e-9dee-c654102cceb9";
 const separator = new RegExp('[,\\n]', 'g')
 
-export enum XLSX_COL {
+export const enum XLSX_COL {
     ID = "ID",
     TITLE = "Title",
     TYPE = "Type",
@@ -51,12 +51,20 @@ export const XLSX_ORDER: XLSX_COL[] = [
     XLSX_COL.REMARKS
 ];
 
+
+
+export const enum ControlType {
+    CONTROL = "Control",
+    MECHANISM = "Mechanism",
+    ACTIVITY = "Activity"
+}
+
 export class Control {
 
 
     id!: string;
     title!: string;
-    type!: string;
+    type: ControlType = ControlType.CONTROL;
     general!: string;
     scenario!: string;
     assets!: string[];
@@ -88,65 +96,67 @@ export class Control {
         for (const entry of Object.entries<any>(xlsx)) {
             const key: string = entry[0];
             const value: string = entry[1].toString();
+            if (value !== undefined && value.trim().length > 0) {
 
-            switch (key) {
-                case XLSX_COL.ID:
-                    control.id = value;
-                    break;
-                case XLSX_COL.TITLE:
-                    control.title = value;
-                    break;
-                case XLSX_COL.TYPE:
-                    control.type = value;
-                    break;
-                case XLSX_COL.GENERAL:
-                    control.general = value;
-                    break;
-                case XLSX_COL.INPUT:
-                    control.input = value;
-                    break;
-                case XLSX_COL.CONTROL:
-                    control.control = value;
-                    break;
-                case XLSX_COL.OUTPUT:
-                    control.output = value;
-                    break;
-                case XLSX_COL.ASSESSMENTGUIDANCE:
-                    control.assessmentGuidance = value;
-                    break;
-                case XLSX_COL.IMPLEMENTATIONGUIDANCE:
-                    control.implementationGuidance = value;
-                    break;
-                case XLSX_COL.CRA:
-                    control.cra = Control.parseList(value);
-                    break;
-                case XLSX_COL.DOCUMENTATION:
-                    control.documentation = value;
-                    break;
-                case XLSX_COL.ENHANCEMENTS:
-                    control.enhancements = Control.parseList(value);
-                    break;
-                case XLSX_COL.REMARKS:
-                    control.remarks = value;
-                    break;
-                case XLSX_COL.SCENARIO:
-                    control.scenario = value;
-                    break;
-                case XLSX_COL.ASSETS:
-                    control.assets = Control.parseList(value);
-                    break;
-                case XLSX_COL.ENVIRONMENT_ACCESS:
-                    control.environment.accessRestrictions = Control.parseList(value);
-                    break;
-                case XLSX_COL.ENVIRONMENT_INTERFACE:
-                    control.environment.interfaceRestrictions = Control.parseList(value);
-                    break;
-                case XLSX_COL.ENVIRONMENT_USER:
-                    control.environment.userCapabilities = Control.parseList(value);
-                    break;
-                default:
-                    console.warn("Unknown column found: " + key);
-                    break;
+                switch (key) {
+                    case XLSX_COL.ID:
+                        control.id = value;
+                        break;
+                    case XLSX_COL.TITLE:
+                        control.title = value;
+                        break;
+                    case XLSX_COL.TYPE:
+                        control.type = value == undefined || value == "" ? ControlType.CONTROL : value as ControlType;
+                        break;
+                    case XLSX_COL.GENERAL:
+                        control.general = value;
+                        break;
+                    case XLSX_COL.INPUT:
+                        control.input = value;
+                        break;
+                    case XLSX_COL.CONTROL:
+                        control.control = value;
+                        break;
+                    case XLSX_COL.OUTPUT:
+                        control.output = value;
+                        break;
+                    case XLSX_COL.ASSESSMENTGUIDANCE:
+                        control.assessmentGuidance = value;
+                        break;
+                    case XLSX_COL.IMPLEMENTATIONGUIDANCE:
+                        control.implementationGuidance = value;
+                        break;
+                    case XLSX_COL.CRA:
+                        control.cra = Control.parseList(value);
+                        break;
+                    case XLSX_COL.DOCUMENTATION:
+                        control.documentation = value;
+                        break;
+                    case XLSX_COL.ENHANCEMENTS:
+                        control.enhancements = Control.parseList(value);
+                        break;
+                    case XLSX_COL.REMARKS:
+                        control.remarks = value;
+                        break;
+                    case XLSX_COL.SCENARIO:
+                        control.scenario = value;
+                        break;
+                    case XLSX_COL.ASSETS:
+                        control.assets = Control.parseList(value);
+                        break;
+                    case XLSX_COL.ENVIRONMENT_ACCESS:
+                        control.environment.accessRestrictions = Control.parseList(value);
+                        break;
+                    case XLSX_COL.ENVIRONMENT_INTERFACE:
+                        control.environment.interfaceRestrictions = Control.parseList(value);
+                        break;
+                    case XLSX_COL.ENVIRONMENT_USER:
+                        control.environment.userCapabilities = Control.parseList(value);
+                        break;
+                    default:
+                        console.warn("Unknown column found: " + key);
+                        break;
+                }
             }
         }
 
@@ -208,7 +218,7 @@ export class Control {
     }
 
     static parseList(value: string): string[] {
-        return (value || "").split(separator).map((s: string) => s.trim()).filter((s: string) => s.length > 0);
+        return (value || "").split(separator).map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
     }
 
     toOSCAL(): any {
@@ -328,14 +338,14 @@ export class Control {
         let row: any = {}
 
         row[XLSX_COL.ASSESSMENTGUIDANCE] = this.assessmentGuidance || "";
-        row[XLSX_COL.ASSETS] = this.assets?.join(", ") || "";
+        row[XLSX_COL.ASSETS] = this.assets?.join(", ") || "*";
         row[XLSX_COL.CONTROL] = this.control || "";
         row[XLSX_COL.CRA] = this.cra?.join(", ") || "";
         row[XLSX_COL.DOCUMENTATION] = this.documentation || "";
         row[XLSX_COL.ENHANCEMENTS] = this.enhancements?.join(", ") || "";
-        row[XLSX_COL.ENVIRONMENT_ACCESS] = this.environment?.accessRestrictions?.join(", ") || "";
-        row[XLSX_COL.ENVIRONMENT_INTERFACE] = this.environment?.interfaceRestrictions?.join(", ") || "";
-        row[XLSX_COL.ENVIRONMENT_USER] = this.environment?.userCapabilities?.join(", ") || "";
+        row[XLSX_COL.ENVIRONMENT_ACCESS] = this.environment?.accessRestrictions?.join(", ") || "*";
+        row[XLSX_COL.ENVIRONMENT_INTERFACE] = this.environment?.interfaceRestrictions?.join(", ") || "*";
+        row[XLSX_COL.ENVIRONMENT_USER] = this.environment?.userCapabilities?.join(", ") || "*";
         row[XLSX_COL.GENERAL] = this.general || "";
         row[XLSX_COL.ID] = this.id || "";
         row[XLSX_COL.IMPLEMENTATIONGUIDANCE] = this.implementationGuidance || "";
@@ -442,10 +452,14 @@ export class Control {
         }
 
 
-        content.push(`==${"=".repeat(level)}  Control`);
-        content.push("");
-        this.control.toString().split('\n').forEach((e: string) => content.push(e.trim()));
-        content.push("");
+        if (this.control !== undefined && this.control.length > 0) {
+            content.push(`==${"=".repeat(level)}  Control`);
+            content.push("");
+            this.control.toString().split('\n').forEach((e: string) => content.push(e.trim()));
+            content.push("");
+        }else{
+            console.error(`Warning: Control [${this.id}] empty`)
+        }
 
         if (this.output !== undefined && this.output.length > 0) {
             content.push(`==${"=".repeat(level)} Output`);
