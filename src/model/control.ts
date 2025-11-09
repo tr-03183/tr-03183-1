@@ -438,7 +438,7 @@ export class Control {
                     content.push("");
                     env = true;
                 }
-                let prefix = "User Capabilites: ";
+                let prefix = "User Capabilities: ";
                 content.push(`- ${prefix} ${e}`);
                 content.push("");
             });

@@ -238,7 +238,7 @@ For assets handled in the known network environment (3) the following parameters
 
 Based on the impact and likelihood the risks can be evaluated in regards to their acceptance following the acceptance criteria in <<ACCEPTANCE_CRITERIA>>.
 
-In the given example has generally assets with a moderate impact at best with an outliner of the WPA-Key with a high impact on confidentiality.
+In the given example has generally assets with a moderate impact at best with the exception of the WPA-Key with a high impact on confidentiality.
 
 Local Threats to data assets with moderate impact can be accepted, as they are mitigated by the local access restriction. There are no threats with high or very high impact in the local environment.
 
@@ -264,7 +264,7 @@ Risks mitigated by these controls have to be re-evaluated in the updated risk as
 
 Following the implementation of the controls the risk assessment has to be updated to reflect the changed situation. This includes an update of the assets as the implementation of authentication and encryption made additional security asset necessary.
 
-The encryption of the web and streaming interface is based on public and private keys provided by the manufacturer and stored on the PwDE. The public key
+The encryption of the web and streaming interface is based on public and private keys provided by the manufacturer and stored on the PwDE. The public key is not confidential and regarded public configuration.
 
 The HTTPS Key will protect the confidentiality of video and audio streams as well as configuration data in transit against eavesdropping, like the WPA-Key during set up. The WPA-Key has the highest confidentiality impact and will be used to calculate the impact of the HTTPS-keys:
 
@@ -295,7 +295,7 @@ Besides the data assets the PwDE also has some new security relevant functions, 
 
 These new assets result in additional threats, which have to be evaluated in the updated risk assessment and mitigated accordingly.
 
-To reduce the number of these iterations
+To reduce the number of these iterations a sensible subset of controls might be implemented without rationalising via assets. For example encryption of communications and consequently the confidentiality protection for secrets is always advisable from a security perspective even if not deemed necessary.  
 
 
 
