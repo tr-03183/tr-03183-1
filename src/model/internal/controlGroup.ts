@@ -1,5 +1,6 @@
 import { Control, XLSX_ORDER } from "./control";
 import { type WorkSheet, type WorkBook, read, write, utils } from 'xlsx-js-style';
+// TODO: FIXME Move generated code to separate build
 // @ts-ignore
 import { ControlGroup as ControlGroupV1 } from "model/v1/controls"
 
@@ -17,7 +18,9 @@ export class ControlGroup {
         let result = new ControlGroup();
         result.id = controlGroup.id;
         result.title = controlGroup.title;
-        result.controls = controlGroup.controls?.map(e => Control.fromModelV1(e));
+        // TODO: FIXME Move generated code to separate build
+        // @ts-ignore
+        result.controls = controlGroup.controls.map(e => Control.fromModelV1(e));
 
         return result;
     }
