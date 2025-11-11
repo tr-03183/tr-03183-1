@@ -1,7 +1,5 @@
-import { task, src, dest, series, type TaskFunction, type TaskFunctionCallback } from "gulp";
+import { task, src, dest, series, type TaskFunctionCallback } from "gulp";
 import Vinyl from 'vinyl';
-
-
 
 import { obj } from 'through2';
 
@@ -9,39 +7,53 @@ import zip from 'gulp-zip';
 import rename from 'gulp-rename';
 import ts from 'gulp-typescript';
 import yaml from 'js-yaml';
-import { type WorkBook, read, write } from 'xlsx-js-style';
+import { read, stream, write } from 'xlsx-js-style';
 import { exec } from 'gulp-exec';
+import { JSONSchemaInput, FetchingJSONSchemaStore, InputData, quicktype } from 'quicktype-core'
 import { registerOSCALInclude } from "./src/oscal";
 import { printPdf } from "./src/pdf";
 import catalog_metadata from "./controls/catalog-metadata.json";
 import backmatter from "./controls/catalog-backmatter.json";
+import { Catalog } from "model/internal/catalog";
+import { ControlGroup } from "model/internal/controlGroup";
 
 
-import Stream, { Duplex } from "node:stream";
-import { Catalog } from "./src/model/catalog";
-import { ControlGroup } from "./src/model/controlGroup";
-
-let controlsDir = "controls/";
-let oscalDir = controlsDir + "oscal/";
-let schemaDir = controlsDir + "schema/";
-let ymlDir = controlsDir + "yml/";
-let imagesDir = "images/";
-let stylesDir = "stylesheets/";
-let fontsDir = "fonts/";
-let importDir = controlsDir + "import/"
-let buildDir = "./dist/";
-let resourcesDir = buildDir + "resources/";
-let htmlDir = buildDir + "html/";
-let siteDir = buildDir + "site/";
-
-let pdfDir = buildDir + "pdf/";
-let exportDir = buildDir + "export/"
+import { Duplex } from "node:stream";
+import os from "os";
 
 
-const author = "Federal Office for Information Security (BSI)";
-var tsProject = ts.createProject("tsconfig.json");
 
-let documents = [
+import { readFileSync, rm } from "node:fs";
+import { CONTROLSV1Class } from "model/v1/controls";
+
+const controlsDir = "controls/";
+const oscalDir = controlsDir + "oscal/";
+const schemaDir = controlsDir + "schema/";
+const ymlDir = controlsDir + "yml/";
+const imagesDir = "images/";
+const stylesDir = "stylesheets/";
+const fontsDir = "fonts/";
+const importDir = controlsDir + "import/"
+const buildDir = "./dist/";
+const resourcesDir = buildDir + "resources/";
+const htmlDir = buildDir + "html/";
+const siteDir = buildDir + "site/";
+const pdfDir = buildDir + "pdf/";
+const exportDir = buildDir + "export/"
+
+const ENCODING = "utf-8"
+
+
+const tsProject = ts.createProject("tsconfig.json");
+
+
+
+interface Document {
+    id: string;
+    document: string;
+}
+
+const documents: Document[] = [
     {
         id: "00_tr-03183-1",
         document: "TR-03183-1"
@@ -58,13 +70,70 @@ let documents = [
 
 
 
+interface Schema {
+    id: string;
+    path: string;
+}
+
+const schemas: Schema[] = [
+
+    {
+        id: "v1",
+        path: `${schemaDir}/tr03183_controls_v1.json`
+
+
+    }, {
+        id: "oscal",
+        path: `${schemaDir}/oscal_catalog_schema.json`
+    }
+]
 
 
 
-task("clean", async (cb: TaskFunctionCallback) => {
-    let del = await import("del");
-    del.deleteAsync("tex2pdf*");
-    return del.deleteAsync(buildDir);
+
+task("clean", (cb) => {
+
+    return rm(buildDir, { recursive: true, force: true }, cb);
+
+
+})
+
+task("generate-model", (cb: TaskFunctionCallback) => {
+
+
+    const schemaStream = Duplex.from(schemas);
+
+    let generatorStream = obj(async function (schema: Schema, encoding: String, cb: Function) {
+
+        const schemaInput = new JSONSchemaInput(new FetchingJSONSchemaStore());
+
+        let schemaData = readFileSync(schema.path, { encoding: `${ENCODING}` });
+
+        await schemaInput.addSource({ name: `CONTROLS_${schema.id.toUpperCase()}`, schema: schemaData });
+
+        const inputData = new InputData();
+        inputData.addInput(schemaInput);
+
+        let result = await quicktype({
+            inputData,
+            lang: "ts",
+            rendererOptions: { "nice-property-names": true }
+        })
+
+        const file = new Vinyl({
+            path: `./model/${schema.id}/controls.ts`,
+            contents: Buffer.from(result.lines.join(os.EOL), ENCODING)
+        });
+
+        this.push(file);
+        cb()
+
+
+    }
+    )
+
+    return schemaStream.pipe(generatorStream).pipe(dest(`${buildDir}/generated/src`))
+
 })
 
 task("build-controls", (cb: Function) => {
@@ -76,7 +145,7 @@ task("build-controls", (cb: Function) => {
             files.push(file);
             cb();
         },
-        function (cb: Function) {
+        async function (cb: Function) {
 
             let catalog: Catalog = new Catalog();
             catalog.backmatter = backmatter;
@@ -88,35 +157,34 @@ task("build-controls", (cb: Function) => {
 
             files.forEach((file: Vinyl) => {
 
-                let content = file.contents?.toString("utf-8")
+                let content = file.contents?.toString(ENCODING)
                 if (content == undefined) {
                     throw new Error("Can't read file: " + file.path);
                 }
 
-                catalog.groups.push(ControlGroup.fromObject(yaml.load(content)));
-
+                let group = yaml.load(content) as CONTROLSV1Class;
+                if (group.controlGroup !== undefined) {
+                    catalog.groups.push(ControlGroup.fromModelV1(group.controlGroup));
+                }
             });
 
 
             let warnings: Array<string> = validateOSCAL(catalog);
             warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
 
-            const encoder = new TextEncoder();
-
             let oscalFile: Vinyl = new Vinyl({
                 path: oscalDir + catalog_metadata.id + ".json",
-                contents: Buffer.from(encoder.encode(JSON.stringify(catalog.toOSCAL(), null, 2)))
+                contents: Buffer.from(JSON.stringify(catalog.toOSCAL(), null, 2), ENCODING)
             });
-
 
             this.push(oscalFile);
 
 
-            catalog.groups.forEach((group) => {
+            catalog.groups?.forEach((group) => {
 
                 let asciidocFile: Vinyl = new Vinyl({
                     path: controlsDir + "./asciidoc/Controls_" + group.title.replace(/\s+/, "") + ".adoc",
-                    contents: Buffer.from(encoder.encode(group.toAsciiDoc()))
+                    contents: Buffer.from(group.toAsciiDoc(), ENCODING)
                 });
                 this.push(asciidocFile)
             });
@@ -148,7 +216,7 @@ task("format-controls", (cb: Function) => {
         function (file: Vinyl, encoding: String, cb: Function) {
 
 
-            let content = file.contents?.toString("utf-8")
+            let content = file.contents?.toString(ENCODING)
             if (content == undefined) {
                 throw new Error("Can't read file: " + file.path);
             }
@@ -163,10 +231,33 @@ task("format-controls", (cb: Function) => {
             });
 
 
+            let preamble = "# yaml-language-server: $schema=../schema/tr03183_controls_v1.json"
 
-            file.contents = Buffer.from(yaml.dump(group, { sortKeys: true, }));
+            let order = ["id", "title", "type", "general", "input", "statements", "output", "documentation", "cra"]
 
-            cb(null, file)
+
+
+            this.push(new Vinyl({
+                path: file.basename,
+                contents: Buffer.from(preamble + os.EOL + yaml.dump({ schemaVersion: "v1", controlGroup: group.toModelV1() }, {
+                    sortKeys: function (a, b): number {
+                        let indexA = order.findIndex(e => e == `${a}`);
+                        let indexB = order.findIndex(e => e == `${b}`);
+                        if (indexA < 0) {
+                            indexA = Number.MAX_VALUE;
+                        }
+                        if (indexB < 0) {
+                            indexB = Number.MAX_VALUE;
+                        }
+                        return indexA - indexB;
+
+
+                    }
+                }))
+            }));
+
+
+            cb()
 
 
         });
@@ -361,13 +452,13 @@ function validateOSCAL(catalog: Catalog): Array<string> {
     let controlSet = new Set<string>();
     let groupSet = new Set<string>();
 
-    catalog.groups.forEach(group => {
+    catalog.groups?.forEach(group => {
         if (groupSet.has(group.id)) {
             results.push(`Duplicate group ID found: ${group.id}`);
         } else {
             groupSet.add(group.id)
         }
-        group.controls.forEach(control => {
+        group.controls?.forEach(control => {
             if (controlSet.has(control.id)) {
                 results.push(`Duplicate control ID found: ${control.id}`);
             } else {
@@ -391,8 +482,10 @@ task("import-xlsx", (cb: Function) => {
 
             let ymlFile: Vinyl = new Vinyl({
                 path: ymlDir + "./Controls_" + group.title.replace(/\s+/g, "") + ".yml",
-                contents: Buffer.from(yaml.dump(group, { sortKeys: true }), "utf-8")
+                contents: Buffer.from(yaml.dump(group, { sortKeys: true }), ENCODING)
             });
+
+
             this.push(ymlFile);
 
             cb();
@@ -404,8 +497,9 @@ task("import-xlsx", (cb: Function) => {
 })
 
 task("import", series("import-xlsx"));
-task("export", series("clean", "compile", "copy-resources", "build-controls", "build-site", "build-pdf", "export"));
-task("format", series("format-controls"))
+task("build", series("clean", "generate-model", "compile"));
+task("export", series("build", "copy-resources", "build-controls", "build-site", "build-pdf", "export"));
+task("format", series("format-controls"));
 task("default", series("export"));
 
 

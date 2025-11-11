@@ -1,360 +1,270 @@
-controls:
-  - assessmentGuidance: >-
-      Confirm that the PwDE includes a confidentiality mechanism designed to
-      protect data at rest from physical attacks that bypass authentication,
-      such as full disk encryption or hardware-backed security. Verify that the
-      solution is appropriate for the intended purpose and foreseeable use, and
-      that it relies on actively maintained, trustworthy technologies.
-    assets: []
-    control: >-
-      The PwDE MUST protect the availability of essential and basic function
-      according according to product availability controls, suitable for the
-      corresponding intended purpose and foreseeable use.
-    cra:
-      - CRA Annex I Part I (2) point (h)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions: []
-      userCapabilities: []
-    id: PA_GEN.1.1
-    implementationGuidance: >-
-      The PwDE must ensure that essential and basic functions remain available
-      by implementing availability controls appropriate to the intended purpose
-      and foreseeable use. This includes using redundancy, failover mechanisms,
-      and resource management strategies to prevent single points of failure and
-      maintain service continuity under normal and adverse conditions.
-    title: Product availability
-    type: Control
-  - assessmentGuidance: >-
-      Verify that the PwDE includes an availability recovery mechanism capable
-      of restoring secure operations after a temporary interruption. Confirm
-      that the mechanism is documented, tested, and appropriate for the system’s
-      criticality, ensuring recovery does not compromise security controls.
-    assets:
-      - A(3)
-    control: >-
-      The product availability controls of the PwDE MUST include a availability
-      recovery mechanism able to restore secure operations after a temporary
-      interruption.
-    cra:
-      - CRA Annex I Part I (2) point (h)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions: []
-      userCapabilities: []
-    id: PA_REC.1.1
-    implementationGuidance: >-
-      The PwDE must include an availability recovery mechanism able to restore
-      secure operations after a temporary interruption. This mechanism should be
-      integrated into the product’s availability controls and designed to
-      maintain the integrity and confidentiality of data and processes during
-      and after recovery, using reliable and tested methods appropriate for the
-      system’s use case.
-    title: Recovery mechanism
-    type: Mechanism
-  - assessmentGuidance: >-
-      Confirm that the availability recovery mechanism of the PwDE can
-      automatically restore secure operations after a temporary loss of network
-      or network resources. Review system behavior during simulated
-      interruptions to ensure recovery is reliable, does not require manual
-      intervention, and maintains all security controls.
-    assets:
-      - A(3)
-    control: >-
-      The availability recovery mechanism of the PwDE MUST be able to restore
-      secure operations automatically after a temporary loss of network or
-      network resources.
-    cra:
-      - CRA Annex I Part I (2) point (h)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions:
-        - Dedicated known Network
-        - Known network
-        - External network
-      userCapabilities: []
-    id: PA_REC.1.2
-    implementationGuidance: ' The PwDE must include an availability recovery mechanism that automatically restores secure operations after a temporary loss of network or network resources. This mechanism should ensure that security controls remain effective during recovery and that reconnection processes do not expose sensitive data or compromise system integrity.'
-    title: Recovery after loss of network
-    type: Mechanism
-  - assessmentGuidance: >-
-      Verify that the availability recovery mechanism can restore secure
-      operations after a temporary power loss. Confirm that recovery procedures
-      are automated, tested, and ensure that security controls and data
-      integrity remain intact during and after the restoration process.
-    assets:
-      - A(3)
-    control: >-
-      The availability recovery mechanism of the PwDE MUST be able to restore
-      secure operations after a temporary loss of power.
-    cra:
-      - CRA Annex I Part I (2) point (h)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions: []
-      userCapabilities: []
-    id: PA_REC.1.3
-    implementationGuidance: >-
-      The PwDE must include an availability recovery mechanism that
-      automatically restores secure operations after a temporary power loss.
-      This mechanism should ensure that all security controls remain enforced
-      during recovery, prevent data corruption, and use tested procedures or
-      technologies appropriate for the system’s criticality.
-    title: Recovery after loss of power
-    type: Mechanism
-  - assets:
-      - A(4)
-    control: >-
-      The availability recovery mechanism of the PwDE MUST be able to restore
-      secure operations automatically after a temporary loss of power.
-    cra:
-      - CRA Annex I Part I (2) point (h)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions: []
-      userCapabilities: []
-    id: PA_REC.1.4
-    title: Automatic recovery after loss of power
-    type: Mechanism
-  - assessmentGuidance: >-
-      Confirm that the PwDE includes an availability protection mechanism
-      capable of maintaining secure operations during a temporary interruption.
-      Verify that the mechanism is appropriate for the system’s criticality,
-      prevents loss of integrity or confidentiality, and ensures continuity of
-      essential security functions throughout the disruption
-    assets:
-      - A(3)
-    control: >-
-      The product availability controls of the PwDE MUST include a availability
-      protection mechanism able to protect secure operations during a temporary
-      interruption.
-    cra:
-      - CRA Annex I Part I (2) point (h)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions: []
-      userCapabilities: []
-    id: PA_REC.1.5
-    implementationGuidance: >-
-      The PwDE must include an availability protection mechanism that maintains
-      secure operations during a temporary interruption, such as power or
-      network loss. This mechanism should ensure continuity of critical security
-      functions and prevent data loss or compromise, using reliable and tested
-      technologies appropriate for the system’s operational context.
-    title: Availability protection
-    type: Mechanism
-  - assessmentGuidance: >-
-      Local safety functions are functions with a potential impact on the safety
-      of a person which can be provided by PwDE or part thereof without
-      additional network communication
-    assets:
-      - Functions.Safety.A(5)
-    control: >-
-      The  availability protection mechanism of the PwDE MUST maintain the
-      availability of local safety functions during a temporary loss of network
-      or network resources.
-    cra:
-      - CRA Annex I Part I (2) point (h)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions:
-        - Dedicated known Network
-        - Known network
-        - External network
-      userCapabilities: []
-    id: PA_REC.1.6
-    implementationGuidance: >-
-      The PwDE must implement an availability protection mechanism that ensures
-      local safety functions remain operational during a temporary loss of
-      network or network resources. This mechanism should be designed to operate
-      independently of external connectivity and maintain secure and reliable
-      performance appropriate to the system’s safety requirements.
-    title: Availability protection for local safety functions
-    type: Mechanism
-  - assessmentGuidance: "Local essential and basic functions are functions necessary for the intended purpose of the which can be provided by PwDE or part thereof without additional network communication.\r\r\r\nAdditional Consideration: This requirement only handles a temporary loss of connectivity, manufacturers should also strive for local availability of the PwDE after retirement of an RDPS. Following the principles of the eco-design regulation the durability of products has to be taken into account during product development, thus a PwDE with an artificially shortened lifespan because of a retired RDPS might violate eco design principles."
-    assets:
-      - Functions.Essential.A(3)
-    control: >-
-      The  availability protection mechanism of the PwDE MUST maintain local
-      essential and basic functions during temporary loss of network or network
-      resources.
-    cra:
-      - CRA Annex I Part I (2) point (h)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions:
-        - Dedicated known Network
-        - Known network
-        - External network
-      userCapabilities: []
-    id: PA_REC.1.7
-    implementationGuidance: >-
-      The PwDE must implement an availability protection mechanism that ensures
-      local essential and basic functions remain operational during a temporary
-      loss of network or network resources. This mechanism should be designed to
-      maintain secure operations without relying on external connectivity, using
-      reliable and context-appropriate technologies.
-    title: Availability protection for local essential functions
-    type: Mechanism
-  - assessmentGuidance: >-
-      Confirm that the PwDE includes mechanisms to protect the availability of
-      networks and network resources in line with defined availability controls.
-      Verify that these mechanisms are appropriate for the intended purpose and
-      foreseeable use, and that they ensure secure operations are maintained
-      during network-related disruptions or resource constraints
-    assets: []
-    control: >-
-      The PwDE MUST protect the the availability of networks or network
-      resources according according to network availability controls, suitable
-      for the corresponding intended purpose and foreseeable use.
-    cra:
-      - CRA Annex I Part I (2) point (i)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions:
-        - Dedicated known Network
-        - Known network
-        - External network
-      userCapabilities: []
-    id: PA_NET.1.1
-    implementationGuidance: >-
-      The PwDE must implement network availability controls that protect the
-      availability of networks and network resources in a manner suitable for
-      the intended purpose and foreseeable use. This includes using resilient
-      architectures, monitoring systems, and mitigation strategies to ensure
-      secure and continuous operation during network disruptions or resource
-      constraints.
-    title: Network Availability
-    type: Control
-  - assessmentGuidance: >-
-      The network availability controls of the PwDE should demonstrate a
-      structured approach to managing network resources during normal
-      operations. This includes implementing a mechanism that prioritizes and
-      allocates network usage in alignment with the expected capabilities and
-      limitations of the network infrastructure. The assessment should verify
-      that the mechanism ensures orderly access to network resources, avoids
-      congestion, and supports consistent performance under typical operating
-      conditions.
-    assets:
-      - Functions.CommunicationNetwork.A(3)
-    control: >-
-      The network availability controls of the PwDE MUST include a network usage
-      mechanism to handle network resources in an ordered manner during normal
-      operation, with regard to the expected capabilities of the network or
-      resources.
-    cra:
-      - CRA Annex I Part I (2) point (i)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions:
-        - Dedicated known Network
-        - Known network
-        - External network
-      userCapabilities: []
-    id: PA_NET.1.2
-    implementationGuidance: >-
-      To meet this requirement, the PwDE should implement a network usage
-      mechanism that actively monitors and manages the allocation of network
-      resources based on predefined priorities and the known capacity of the
-      network. This mechanism should ensure that during normal operations,
-      traffic is handled in a predictable and efficient manner, avoiding
-      resource contention and maintaining service quality. The implementation
-      should reflect an understanding of the network’s performance
-      characteristics and include safeguards to prevent overuse or misallocation
-      of bandwidth and connectivity.
-    title: Network usage
-    type: Mechanism
-  - assessmentGuidance: >-
-      A PwDE communicates in an orderly fashion if it adheres to structured
-      communication protocols without undefined behaviour and sufficient error
-      handling.
-    assets:
-      - Functions.CommunicationNetwork.A(3)
-    control: >-
-      The network usage mechanism of the PwDE MUST communicate in an orderly
-      fashion and enables the other products to react to errors.
-    cra:
-      - CRA Annex I Part I (2) point (i)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions:
-        - Dedicated known Network
-        - Known network
-        - External network
-      userCapabilities: []
-    id: PA_NET.1.3
-    implementationGuidance: >-
-      The network usage mechanism of the PwDE should be designed to ensure
-      structured and predictable communication patterns, allowing for consistent
-      interaction with other products. It must include error-handling
-      capabilities that enable connected systems to detect, interpret, and
-      respond appropriately to faults or disruptions. This can be achieved
-      through standardized signalling, status reporting, and fallback procedures
-      that maintain operational integrity and support coordinated recovery
-      actions.
-    title: Network usage error handling
-    type: Mechanism
-  - assessmentGuidance: >-
-      Known network resources are resources which are known to the manufacturer
-      and can be taken into account when designing the PwDE. This view also
-      includes the strain of multiple instances of the PwDE on central
-      components such as the RPDS.
-    assets:
-      - Functions.CommunicationNetwork.A(3)
-    control: >-
-      The network usage mechanism of the PwDE MUST take into account the
-      capabilities of known network resources.
-    cra:
-      - CRA Annex I Part I (2) point (i)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions:
-        - Dedicated known Network
-        - Known network
-        - External network
-      userCapabilities: []
-    id: PA_NET.1.4
-    implementationGuidance: >-
-      The network usage mechanism of the PwDE should be designed to actively
-      recognize and adapt to the known capabilities of the network resources it
-      relies on. This involves configuring the mechanism to monitor bandwidth,
-      latency, and other relevant performance indicators, and to adjust usage
-      patterns accordingly. The implementation should ensure that resource
-      allocation remains within the operational limits of the network,
-      preventing overload and maintaining service quality.
-    title: Network usage consideration
-    type: Mechanism
-  - assessmentGuidance: >-
-      The manufacturer has to take into account the number of active PwDE
-      instances placed on the market as well as the load generated by the
-      affected PwDE functions to prevent an accidental DoS of the PwDE. Commonly
-      used prevention mechanisms are caching of results as well as randomisation
-      of network operations with a heavy load, e.g. download of updates.
-    assets:
-      - Functions.CommunicationNetwork.A(4)
-    control: >-
-      The network usage mechanism of the PwDE MUST prevent load spikes
-      surpassing the capabilities of the expected network capabilities.
-    cra:
-      - CRA Annex I Part I (2) point (i)
-    environment:
-      accessRestrictions: []
-      interfaceRestrictions:
-        - Dedicated known Network
-        - Known network
-        - External network
-      userCapabilities: []
-    id: PA_NET.1.5
-    implementationGuidance: >-
-      The network usage mechanism of the PwDE should be configured to monitor
-      and regulate traffic patterns in real time, ensuring that the load remains
-      within the thresholds defined by the expected network capabilities. This
-      involves implementing safeguards that detect and mitigate potential spikes
-      in demand before they exceed the network’s capacity, such as rate
-      limiting, traffic shaping, or dynamic resource allocation. The goal is to
-      maintain stable performance and prevent service degradation due to sudden
-      surges in network usage.
-    title: Network usage limitation
-    type: Mechanism
-id: PA
-title: Product Availability
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.json
+schemaVersion: v1
+controlGroup:
+  id: PA
+  title: Product Availability
+  controls:
+    - id: PA_GEN.1.1
+      title: Product availability
+      statements:
+        - >-
+          The PwDE MUST protect the availability of essential and basic function
+          according according to product availability controls, suitable for the
+          corresponding intended purpose and foreseeable use.
+      cra:
+        - CRA Annex I Part I (2) point (h)
+      assessmentGuidance: >-
+        Confirm that the PwDE includes a confidentiality mechanism designed to
+        protect data at rest from physical attacks that bypass authentication,
+        such as full disk encryption or hardware-backed security. Verify that
+        the solution is appropriate for the intended purpose and foreseeable
+        use, and that it relies on actively maintained, trustworthy
+        technologies.
+      implementationGuidance: >-
+        The PwDE must ensure that essential and basic functions remain available
+        by implementing availability controls appropriate to the intended
+        purpose and foreseeable use. This includes using redundancy, failover
+        mechanisms, and resource management strategies to prevent single points
+        of failure and maintain service continuity under normal and adverse
+        conditions.
+    - id: PA_REC.1.1
+      title: Recovery mechanism
+      statements:
+        - >-
+          The product availability controls of the PwDE MUST include a
+          availability recovery mechanism able to restore secure operations
+          after a temporary interruption.
+      cra:
+        - CRA Annex I Part I (2) point (h)
+      assessmentGuidance: >-
+        Verify that the PwDE includes an availability recovery mechanism capable
+        of restoring secure operations after a temporary interruption. Confirm
+        that the mechanism is documented, tested, and appropriate for the
+        system’s criticality, ensuring recovery does not compromise security
+        controls.
+      implementationGuidance: >-
+        The PwDE must include an availability recovery mechanism able to restore
+        secure operations after a temporary interruption. This mechanism should
+        be integrated into the product’s availability controls and designed to
+        maintain the integrity and confidentiality of data and processes during
+        and after recovery, using reliable and tested methods appropriate for
+        the system’s use case.
+    - id: PA_REC.1.2
+      title: Recovery after loss of network
+      statements:
+        - >-
+          The availability recovery mechanism of the PwDE MUST be able to
+          restore secure operations automatically after a temporary loss of
+          network or network resources.
+      cra:
+        - CRA Annex I Part I (2) point (h)
+      assessmentGuidance: >-
+        Confirm that the availability recovery mechanism of the PwDE can
+        automatically restore secure operations after a temporary loss of
+        network or network resources. Review system behavior during simulated
+        interruptions to ensure recovery is reliable, does not require manual
+        intervention, and maintains all security controls.
+      implementationGuidance: ' The PwDE must include an availability recovery mechanism that automatically restores secure operations after a temporary loss of network or network resources. This mechanism should ensure that security controls remain effective during recovery and that reconnection processes do not expose sensitive data or compromise system integrity.'
+    - id: PA_REC.1.3
+      title: Recovery after loss of power
+      statements:
+        - >-
+          The availability recovery mechanism of the PwDE MUST be able to
+          restore secure operations after a temporary loss of power.
+      cra:
+        - CRA Annex I Part I (2) point (h)
+      assessmentGuidance: >-
+        Verify that the availability recovery mechanism can restore secure
+        operations after a temporary power loss. Confirm that recovery
+        procedures are automated, tested, and ensure that security controls and
+        data integrity remain intact during and after the restoration process.
+      implementationGuidance: >-
+        The PwDE must include an availability recovery mechanism that
+        automatically restores secure operations after a temporary power loss.
+        This mechanism should ensure that all security controls remain enforced
+        during recovery, prevent data corruption, and use tested procedures or
+        technologies appropriate for the system’s criticality.
+    - id: PA_REC.1.4
+      title: Automatic recovery after loss of power
+      statements:
+        - >-
+          The availability recovery mechanism of the PwDE MUST be able to
+          restore secure operations automatically after a temporary loss of
+          power.
+      cra:
+        - CRA Annex I Part I (2) point (h)
+    - id: PA_REC.1.5
+      title: Availability protection
+      statements:
+        - >-
+          The product availability controls of the PwDE MUST include a
+          availability protection mechanism able to protect secure operations
+          during a temporary interruption.
+      cra:
+        - CRA Annex I Part I (2) point (h)
+      assessmentGuidance: >-
+        Confirm that the PwDE includes an availability protection mechanism
+        capable of maintaining secure operations during a temporary
+        interruption. Verify that the mechanism is appropriate for the system’s
+        criticality, prevents loss of integrity or confidentiality, and ensures
+        continuity of essential security functions throughout the disruption
+      implementationGuidance: >-
+        The PwDE must include an availability protection mechanism that
+        maintains secure operations during a temporary interruption, such as
+        power or network loss. This mechanism should ensure continuity of
+        critical security functions and prevent data loss or compromise, using
+        reliable and tested technologies appropriate for the system’s
+        operational context.
+    - id: PA_REC.1.6
+      title: Availability protection for local safety functions
+      statements:
+        - >-
+          The  availability protection mechanism of the PwDE MUST maintain the
+          availability of local safety functions during a temporary loss of
+          network or network resources.
+      cra:
+        - CRA Annex I Part I (2) point (h)
+      assessmentGuidance: >-
+        Local safety functions are functions with a potential impact on the
+        safety of a person which can be provided by PwDE or part thereof without
+        additional network communication
+      implementationGuidance: >-
+        The PwDE must implement an availability protection mechanism that
+        ensures local safety functions remain operational during a temporary
+        loss of network or network resources. This mechanism should be designed
+        to operate independently of external connectivity and maintain secure
+        and reliable performance appropriate to the system’s safety
+        requirements.
+    - id: PA_REC.1.7
+      title: Availability protection for local essential functions
+      statements:
+        - >-
+          The  availability protection mechanism of the PwDE MUST maintain local
+          essential and basic functions during temporary loss of network or
+          network resources.
+      cra:
+        - CRA Annex I Part I (2) point (h)
+      assessmentGuidance: "Local essential and basic functions are functions necessary for the intended purpose of the which can be provided by PwDE or part thereof without additional network communication.\r\r\r\nAdditional Consideration: This requirement only handles a temporary loss of connectivity, manufacturers should also strive for local availability of the PwDE after retirement of an RDPS. Following the principles of the eco-design regulation the durability of products has to be taken into account during product development, thus a PwDE with an artificially shortened lifespan because of a retired RDPS might violate eco design principles."
+      implementationGuidance: >-
+        The PwDE must implement an availability protection mechanism that
+        ensures local essential and basic functions remain operational during a
+        temporary loss of network or network resources. This mechanism should be
+        designed to maintain secure operations without relying on external
+        connectivity, using reliable and context-appropriate technologies.
+    - id: PA_NET.1.1
+      title: Network Availability
+      statements:
+        - >-
+          The PwDE MUST protect the the availability of networks or network
+          resources according according to network availability controls,
+          suitable for the corresponding intended purpose and foreseeable use.
+      cra:
+        - CRA Annex I Part I (2) point (i)
+      assessmentGuidance: >-
+        Confirm that the PwDE includes mechanisms to protect the availability of
+        networks and network resources in line with defined availability
+        controls. Verify that these mechanisms are appropriate for the intended
+        purpose and foreseeable use, and that they ensure secure operations are
+        maintained during network-related disruptions or resource constraints
+      implementationGuidance: >-
+        The PwDE must implement network availability controls that protect the
+        availability of networks and network resources in a manner suitable for
+        the intended purpose and foreseeable use. This includes using resilient
+        architectures, monitoring systems, and mitigation strategies to ensure
+        secure and continuous operation during network disruptions or resource
+        constraints.
+    - id: PA_NET.1.2
+      title: Network usage
+      statements:
+        - >-
+          The network availability controls of the PwDE MUST include a network
+          usage mechanism to handle network resources in an ordered manner
+          during normal operation, with regard to the expected capabilities of
+          the network or resources.
+      cra:
+        - CRA Annex I Part I (2) point (i)
+      assessmentGuidance: >-
+        The network availability controls of the PwDE should demonstrate a
+        structured approach to managing network resources during normal
+        operations. This includes implementing a mechanism that prioritizes and
+        allocates network usage in alignment with the expected capabilities and
+        limitations of the network infrastructure. The assessment should verify
+        that the mechanism ensures orderly access to network resources, avoids
+        congestion, and supports consistent performance under typical operating
+        conditions.
+      implementationGuidance: >-
+        To meet this requirement, the PwDE should implement a network usage
+        mechanism that actively monitors and manages the allocation of network
+        resources based on predefined priorities and the known capacity of the
+        network. This mechanism should ensure that during normal operations,
+        traffic is handled in a predictable and efficient manner, avoiding
+        resource contention and maintaining service quality. The implementation
+        should reflect an understanding of the network’s performance
+        characteristics and include safeguards to prevent overuse or
+        misallocation of bandwidth and connectivity.
+    - id: PA_NET.1.3
+      title: Network usage error handling
+      statements:
+        - >-
+          The network usage mechanism of the PwDE MUST communicate in an orderly
+          fashion and enables the other products to react to errors.
+      cra:
+        - CRA Annex I Part I (2) point (i)
+      assessmentGuidance: >-
+        A PwDE communicates in an orderly fashion if it adheres to structured
+        communication protocols without undefined behaviour and sufficient error
+        handling.
+      implementationGuidance: >-
+        The network usage mechanism of the PwDE should be designed to ensure
+        structured and predictable communication patterns, allowing for
+        consistent interaction with other products. It must include
+        error-handling capabilities that enable connected systems to detect,
+        interpret, and respond appropriately to faults or disruptions. This can
+        be achieved through standardized signalling, status reporting, and
+        fallback procedures that maintain operational integrity and support
+        coordinated recovery actions.
+    - id: PA_NET.1.4
+      title: Network usage consideration
+      statements:
+        - >-
+          The network usage mechanism of the PwDE MUST take into account the
+          capabilities of known network resources.
+      cra:
+        - CRA Annex I Part I (2) point (i)
+      assessmentGuidance: >-
+        Known network resources are resources which are known to the
+        manufacturer and can be taken into account when designing the PwDE. This
+        view also includes the strain of multiple instances of the PwDE on
+        central components such as the RPDS.
+      implementationGuidance: >-
+        The network usage mechanism of the PwDE should be designed to actively
+        recognize and adapt to the known capabilities of the network resources
+        it relies on. This involves configuring the mechanism to monitor
+        bandwidth, latency, and other relevant performance indicators, and to
+        adjust usage patterns accordingly. The implementation should ensure that
+        resource allocation remains within the operational limits of the
+        network, preventing overload and maintaining service quality.
+    - id: PA_NET.1.5
+      title: Network usage limitation
+      statements:
+        - >-
+          The network usage mechanism of the PwDE MUST prevent load spikes
+          surpassing the capabilities of the expected network capabilities.
+      cra:
+        - CRA Annex I Part I (2) point (i)
+      assessmentGuidance: >-
+        The manufacturer has to take into account the number of active PwDE
+        instances placed on the market as well as the load generated by the
+        affected PwDE functions to prevent an accidental DoS of the PwDE.
+        Commonly used prevention mechanisms are caching of results as well as
+        randomisation of network operations with a heavy load, e.g. download of
+        updates.
+      implementationGuidance: >-
+        The network usage mechanism of the PwDE should be configured to monitor
+        and regulate traffic patterns in real time, ensuring that the load
+        remains within the thresholds defined by the expected network
+        capabilities. This involves implementing safeguards that detect and
+        mitigate potential spikes in demand before they exceed the network’s
+        capacity, such as rate limiting, traffic shaping, or dynamic resource
+        allocation. The goal is to maintain stable performance and prevent
+        service degradation due to sudden surges in network usage.

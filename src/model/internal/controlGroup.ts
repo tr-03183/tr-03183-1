@@ -1,5 +1,7 @@
 import { Control, XLSX_ORDER } from "./control";
 import { type WorkSheet, type WorkBook, read, write, utils } from 'xlsx-js-style';
+// @ts-ignore
+import { ControlGroup as ControlGroupV1 } from "model/v1/controls"
 
 
 enum XLSX_COL {
@@ -11,6 +13,14 @@ const XLSX_SHEET_METADATA = "Metadata";
 const XLSX_SHEET_CONTROLS = "Controls";
 
 export class ControlGroup {
+    static fromModelV1(controlGroup: ControlGroupV1): ControlGroup {
+        let result = new ControlGroup();
+        result.id = controlGroup.id;
+        result.title = controlGroup.title;
+        result.controls = controlGroup.controls?.map(e => Control.fromModelV1(e));
+
+        return result;
+    }
 
 
     static fromObject(obj: any): ControlGroup {
@@ -18,7 +28,7 @@ export class ControlGroup {
 
         group.id = obj.id;
         group.title = obj.title;
-        group.controls = obj.controls.map((e: any) => Control.fromObject(e))
+        group.controls = obj.controls?.map((e: any) => Control.fromObject(e))
 
         return group;
     }
@@ -79,7 +89,7 @@ export class ControlGroup {
 
     id!: string;
     title!: string;
-    controls!: Control[];
+    controls: Control[] | undefined;
 
 
 
@@ -96,13 +106,17 @@ export class ControlGroup {
 
 
         let metadataSheet = utils.json_to_sheet([metadata], { header: [XLSX_COL.ID, XLSX_COL.TITLE] });
-        let controlsSheet = utils.json_to_sheet(this.controls.map(e => e.toExcel()), { header: XLSX_ORDER });
-
         this.formatSheet(metadataSheet);
-        this.formatSheet(controlsSheet);
-
         utils.book_append_sheet(xlsx, metadataSheet, XLSX_SHEET_METADATA);
-        utils.book_append_sheet(xlsx, controlsSheet, XLSX_SHEET_CONTROLS);
+
+        if (this.controls !== undefined) {
+            let controlsSheet = utils.json_to_sheet(this.controls.map(e => e.toExcel()), { header: XLSX_ORDER });
+            this.formatSheet(controlsSheet);
+            utils.book_append_sheet(xlsx, controlsSheet, XLSX_SHEET_CONTROLS);
+
+        }
+
+
 
         return xlsx;
 
@@ -159,7 +173,7 @@ export class ControlGroup {
         let group: any = {}
         group.id = this.id;
         group.title = this.title;
-        group.controls = this.controls.map(control => control.toOSCAL())
+        group.controls = this.controls?.map(control => control.toOSCAL())
         return group;
 
     }
@@ -176,15 +190,15 @@ export class ControlGroup {
             content = [];
         }
 
-        let controls: Control[] = this.controls.filter((control: Control) => filterControl == undefined || control.id == filterControl);
+        let controls: Control[] | undefined = this.controls?.filter((control: Control) => filterControl == undefined || control.id == filterControl);
 
-        if (controls.length > 0) {
+        if (controls !== undefined && controls.length > 0) {
             if (!flat) {
                 content.push(`==${"=".repeat(level)} ${this.id} - ${this.title}`);
                 level++;
                 content.push("");
             }
-            controls.forEach((control: Control) => control.toAsciiDoc(level, content));
+            controls?.forEach((control: Control) => control.toAsciiDoc(level, content));
         }
         content.push("");
 
@@ -193,4 +207,18 @@ export class ControlGroup {
         }
     }
 
+
+    toModelV1(): ControlGroupV1 {
+
+        let result: ControlGroupV1 = {
+            id: this.id,
+            title: this.title
+
+        };
+        if (this.controls !== undefined) {
+            result.controls = this.controls?.map(e => e.toModelV1())
+        }
+        return result;
+
+    }
 }

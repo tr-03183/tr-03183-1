@@ -1,3 +1,6 @@
+// @ts-ignore
+import { Control as ControlV1 } from "model/v1/controls"
+
 class Environment {
     accessRestrictions!: string[];
     interfaceRestrictions!: string[];
@@ -5,7 +8,7 @@ class Environment {
 }
 
 const REFERENCE_BACKMATTER_CRA = "#732b808a-c26b-401e-9dee-c654102cceb9";
-const separator = new RegExp('[,\\n]', 'g')
+const separator = new RegExp('[;\\n]', 'g')
 
 export const enum XLSX_COL {
     ID = "ID",
@@ -53,13 +56,76 @@ export const XLSX_ORDER: XLSX_COL[] = [
 
 
 
-export const enum ControlType {
+export enum ControlType {
     CONTROL = "Control",
     MECHANISM = "Mechanism",
     ACTIVITY = "Activity"
 }
 
 export class Control {
+
+    static fromModelV1(control: ControlV1): Control {
+        let result: Control = new Control();
+        if (control.assessmentGuidance !== undefined) {
+            result.assessmentGuidance = control.assessmentGuidance;
+        }
+
+        if (control.risk !== undefined && control.risk.assets !== undefined) {
+            result.assets = control.risk.assets;
+        }
+
+        if (control.cra !== undefined) {
+            result.cra = control.cra;
+        }
+        if (control.documentation !== undefined) {
+            result.documentation = control.documentation;
+        }
+
+        if (control.enhancements !== undefined) {
+            result.enhancements = control.enhancements;
+        }
+
+        if (control.risk !== undefined && control.risk.environment !== undefined) {
+            result.environment = new Environment();
+            result.environment.accessRestrictions = control.risk.environment.accessRestrictions || [];
+            result.environment.interfaceRestrictions = control.risk.environment.interfaceRestrictions || [];
+            result.environment.userCapabilities = control.risk.environment.userCapabilities || [];
+
+        }
+
+        if (control.general !== undefined) {
+            result.general = control.general
+        }
+
+        result.id = control.id
+
+        if (control.implementationGuidance !== undefined) {
+            result.implementationGuidance = control.implementationGuidance
+        }
+        if (control.input !== undefined) {
+            result.input = control.input
+        }
+        if (control.output !== undefined) {
+            result.output = control.output
+        }
+        if (control.remarks !== undefined) {
+            result.remarks = control.remarks
+        }
+        if (control.risk?.scenario !== undefined) {
+            result.scenario = control.risk?.scenario
+        }
+        if (control.statements !== undefined) {
+            result.statements = control.statements
+        }
+        result.title = control.title
+        if (control.type !== undefined) {
+            let value = control.type;
+            result.type = ControlType[value.valueOf() as keyof typeof ControlType]
+        }
+
+        return result;
+    }
+
 
 
     id!: string;
@@ -70,10 +136,10 @@ export class Control {
     assets!: string[];
     environment: Environment = new Environment();
     input!: string;
-    control!: string;
+    statements!: string[];
     output!: string;
-    assessmentGuidance!: string;
-    implementationGuidance!: string;
+    assessmentGuidance?: string;
+    implementationGuidance?: string;
     cra!: string[];
     documentation!: string;
     enhancements!: string[];
@@ -84,6 +150,7 @@ export class Control {
         let control: Control = new Control();
 
         Object.assign(control, obj)
+        control.statements = [obj.control];
         return control;
     }
 
@@ -115,7 +182,7 @@ export class Control {
                         control.input = value;
                         break;
                     case XLSX_COL.CONTROL:
-                        control.control = value;
+                        control.statements = Control.parseList(value);
                         break;
                     case XLSX_COL.OUTPUT:
                         control.output = value;
@@ -204,7 +271,7 @@ export class Control {
 
         control.input = oscalControl.parts?.filter((part: any) => part.class == "input")
             .map((part: any) => part.prose.trim());
-        control.control = oscalControl.parts?.filter((part: any) => part.class == "control")
+        control.statements = oscalControl.parts?.filter((part: any) => part.class == "control")
             .map((part: any) => part.prose.trim());
         control.output = oscalControl.parts?.filter((part: any) => part.class == "output")
             .map((part: any) => part.prose.trim());
@@ -288,15 +355,17 @@ export class Control {
         }
 
 
-        if (typeof this.control !== 'undefined') {
+        this.statements?.forEach(statement => {
 
             let part: any = {};
             part.name = "statement";
             part.class = "control"
             part.title = "Control";
-            part.prose = this.control.trim();
+            part.prose = statement.trim();
             parts.push(part);
         }
+
+        )
 
         if (typeof this.output !== 'undefined') {
             let part: any = {};
@@ -333,19 +402,60 @@ export class Control {
 
     }
 
+    toModelV1(): ControlV1 {
+        const result: ControlV1 = {
+            id: this.id,
+            title: this.title
+        };
+
+        if (this.assessmentGuidance !== undefined) {
+            result.assessmentGuidance = this.assessmentGuidance;
+        }
+        result.statements = this.statements;
+        result.cra = this.cra;
+        result.documentation = this.documentation;
+        result.enhancements = this.enhancements;
+        result.general = this.general;
+        if (this.implementationGuidance !== undefined) {
+            result.implementationGuidance = this.implementationGuidance;
+        }
+        result.input = this.input;
+        result.output = this.output;
+        result.remarks = this.remarks
+        result.statements = this.statements
+
+        if (this.scenario?.length > 0) {
+            result.risk = {
+                scenario: this.scenario,
+                assets: this.assets,
+
+            }
+            if (this.environment.accessRestrictions?.length > 0
+                || this.environment.interfaceRestrictions?.length > 0
+                || this.environment.userCapabilities?.length > 0) {
+                result.risk.environment = {
+                    accessRestrictions: this.environment.accessRestrictions,
+                    interfaceRestrictions: this.environment.interfaceRestrictions,
+                    userCapabilities: this.environment.userCapabilities
+                }
+            }
+        }
+        return result
+    }
+
     toExcel(): any {
 
         let row: any = {}
 
         row[XLSX_COL.ASSESSMENTGUIDANCE] = this.assessmentGuidance || "";
-        row[XLSX_COL.ASSETS] = this.assets?.join(", ") || "*";
-        row[XLSX_COL.CONTROL] = this.control || "";
-        row[XLSX_COL.CRA] = this.cra?.join(", ") || "";
+        row[XLSX_COL.ASSETS] = this.assets?.join("\n") || "*";
+        row[XLSX_COL.CONTROL] = this.statements?.join("\n") || "";
+        row[XLSX_COL.CRA] = this.cra?.join("\n") || "";
         row[XLSX_COL.DOCUMENTATION] = this.documentation || "";
-        row[XLSX_COL.ENHANCEMENTS] = this.enhancements?.join(", ") || "";
-        row[XLSX_COL.ENVIRONMENT_ACCESS] = this.environment?.accessRestrictions?.join(", ") || "*";
-        row[XLSX_COL.ENVIRONMENT_INTERFACE] = this.environment?.interfaceRestrictions?.join(", ") || "*";
-        row[XLSX_COL.ENVIRONMENT_USER] = this.environment?.userCapabilities?.join(", ") || "*";
+        row[XLSX_COL.ENHANCEMENTS] = this.enhancements?.join("\n") || "";
+        row[XLSX_COL.ENVIRONMENT_ACCESS] = this.environment?.accessRestrictions?.join("\n") || "*";
+        row[XLSX_COL.ENVIRONMENT_INTERFACE] = this.environment?.interfaceRestrictions?.join("\n") || "*";
+        row[XLSX_COL.ENVIRONMENT_USER] = this.environment?.userCapabilities?.join("\n") || "*";
         row[XLSX_COL.GENERAL] = this.general || "";
         row[XLSX_COL.ID] = this.id || "";
         row[XLSX_COL.IMPLEMENTATIONGUIDANCE] = this.implementationGuidance || "";
@@ -452,12 +562,14 @@ export class Control {
         }
 
 
-        if (this.control !== undefined && this.control.length > 0) {
+        if (this.statements !== undefined && this.statements.length > 0) {
             content.push(`==${"=".repeat(level)}  Control`);
             content.push("");
-            this.control.toString().split('\n').forEach((e: string) => content.push(e.trim()));
-            content.push("");
-        }else{
+            this.statements.forEach(statement => {
+                statement.split('\n').forEach(e => content.push(e.trim()));
+                content.push("");
+            })
+        } else {
             console.error(`Warning: Control [${this.id}] empty`)
         }
 

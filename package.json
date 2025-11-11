@@ -4,7 +4,8 @@
   "type": "commonjs",
   "scripts": {
     "clean": "gulp clean",
-    "build": "gulp",
+    "build": "gulp build",
+    "export": "gulp export",
     "release": "gulp release"
   },
   "repository": {
@@ -29,7 +30,6 @@
     "@types/node": "^24.9.1",
     "@types/through2": "^2.0.41",
     "asciidoctor": "^3.0.4",
-    "del": "^8.0.1",
     "del-cli": "^7.0.0",
     "express": "^5.1.0",
     "glob": "^11.0.3",
@@ -41,8 +41,10 @@
     "js-yaml": "^4.1.0",
     "pagedjs": "^0.4.3",
     "puppeteer": "^24.23.0",
+    "quicktype-core": "^23.2.6",
     "through2": "^4.0.2",
     "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
     "tslib": "^2.8.1",
     "typescript": "^5.9.3",
     "xlsx-js-style": "^1.2.0"
