@@ -24,6 +24,7 @@ import os from "os";
 
 
 import { readFileSync, rm } from "node:fs";
+// @ts-ignore
 import { CONTROLSV1Class } from "model/v1/controls";
 
 const controlsDir = "controls/";
