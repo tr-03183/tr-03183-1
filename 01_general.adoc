@@ -28,7 +28,9 @@ This document does NOT
 - always reflect the current state of standardisation contents;
 - describe the only way to be address the CRA.
 
+== Additional statement on Github
 
+something something
 
 
 
