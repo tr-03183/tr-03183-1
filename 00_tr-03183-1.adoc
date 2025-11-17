@@ -39,4 +39,3 @@ include::A2_example.adoc[]
 
 include::A3_risk_scoring.adoc[]
 
-include::Test_Johan.adoc[]
