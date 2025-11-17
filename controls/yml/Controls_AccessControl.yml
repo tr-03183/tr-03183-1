@@ -14,7 +14,7 @@ controlGroup:
       cra:
         - CRA Annex I Part I (2) point (d)
       implementationGuidance: >-
-        the PwDE must implement identification and authentication controls that
+        The PwDE must implement identification and authentication controls that
         are appropriate to its intended purpose and foreseeable use. These
         controls must protect against unauthorized access across all interfaces
         and usage scenarios, ensuring secure and accountable operation.
