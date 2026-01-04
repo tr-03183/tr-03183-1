@@ -55,19 +55,19 @@ Risk handling processes are individual based on the specific organisational need
 
 - Risk handling is iterative: It is not possible to handle all relevant risks in one go, as even with the most rigorous risk assessment there will still very likely still be risks not evaluated before as reality is complex and external factors can change often and risk mitigation measures will introduce new or affect existing interactions inside the PwDE, that have to be reassessed. Thus it is important to stay flexible by implementing usable and structured processes able to react to change and uncertainty. This applies to pre- as well as post-market.
 
-- Risk handling is multi-layered: Risk handling is part of every part of a PwDEs lifecycle with different layers of granularity, based on the relevant stakeholders from governance, design, development, production and operations. This multi-layered approach will ensure an appropriate stakeholder engagement as well as multiple viewpoints necessary to get a good result. This guideline will stay on a level of granularity fit for product design as it is intended to help technical experts preparing for the CRA while simultaneously giving them the freedom for specific implementations.
+* Risk handling is multi-layered: Risk handling is part of every part of a PwDEs lifecycle with different layers of granularity, based on the relevant stakeholders from governance, design, development, production and operations. This multi-layered approach will ensure an appropriate stakeholder engagement as well as multiple viewpoints necessary to get a good result. This guideline will stay on a level of granularity fit for product design as it is intended to help technical experts preparing for the CRA while simultaneously giving them the freedom for specific implementations.
 
-- Risk handling is communication: The key to successful risk handling is communication as everyone involved in the PwDE is able to contribute with valuable insights and information necessary to handle risks appropriately. Thus it is important to be transparent on risks and communicate them with the relevant stakeholders.
+* Risk handling is communication: The key to successful risk handling is communication as everyone involved in the PwDE is able to contribute with valuable insights and information necessary to handle risks appropriately. Thus it is important to be transparent on risks and communicate them with the relevant stakeholders.
 
 === Perspectives for risk handling
 
 Risk handling is based on the expertise of the people involved as well as their perspective. Risk handling has to find an appropriate balance between the different perspectives. Common perspectives for risk handling are: 
 
-- Cyber Security perspective: The PwDE has to be protect the user or other stakeholders. Cybersecurity tries to assess what aspects of the PwDE are valuable and how to protect them. This perspective tries to represent the cybersecurity needs of the user or other entities affected by the PwDE and to reduce cybersecurity risks as much as possible.
+* Cyber Security perspective: The PwDE has to be protect the user or other stakeholders. Cybersecurity tries to assess what aspects of the PwDE are valuable and how to protect them. This perspective tries to represent the cybersecurity needs of the user or other entities affected by the PwDE and to reduce cybersecurity risks as much as possible.
 
-- Developer perspective: The PwDE has to provide a function for the user. A developer has primarily the function in mind and thus risks have to be assessed and treated in harmony with the intended purpose of the PwDE. This perspective is needed to ensure that the PwDE stays usable and functional for the user. 
+* Developer perspective: The PwDE has to provide a function for the user. A developer has primarily the function in mind and thus risks have to be assessed and treated in harmony with the intended purpose of the PwDE. This perspective is needed to ensure that the PwDE stays usable and functional for the user. 
 
-- Attacker perspective: The PwDE is subject to potential attackers. An attacker tries to assess if a PwDE is worth attacking and how to do so. This perspective is important for the balance as it actively works against the interests of the user. Normally there is no real attacker involved in product development, consequently this can be emulated by internal expertise in offensive security, e.g. penetration testers or other cybersecurity experts.
+* Attacker perspective: The PwDE is subject to potential attackers. An attacker tries to assess if a PwDE is worth attacking and how to do so. This perspective is important for the balance as it actively works against the interests of the user. Normally there is no real attacker involved in product development, consequently this can be emulated by internal expertise in offensive security, e.g. penetration testers or other cybersecurity experts.
 
 === Risk Context
 
@@ -129,7 +129,7 @@ For the risk assessment described in this document three types of criteria will 
 
 - Acceptance criteria define which risks are acceptable, based on the potential impact and likelihood of the risk.
 
-A strategy on using these decision criteria as well as an initial set of criteria will be provided at the end of the chapter and can be tailored by the manufacturer for his specific use case based on its specific processes.
+A strategy on using these decision criteria as well as an initial set of criteria will be provided at the end of this chapter and can be tailored by the manufacturer for his specific use case based on its specific processes.
 
 === RH_RA.1 - Risk Assessment
 
@@ -137,14 +137,14 @@ Based on the context of the PwDE it is possible to identify and analyse potentia
 
 ==== RH_RA.1.1 - Risk Identification 
 
-include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.1.1,level=3]
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_RA.1.1.1,level=3]
 
 [#RH_RA_1_1_2]
-include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.1.2,level=3]
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_RA.1.1.2,level=3]
 
-include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.2,level=2]
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_RA.1.2,level=1]
 
-include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RA.1.3,level=2]
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_RA.1.3,level=1]
 
 
 
@@ -159,19 +159,19 @@ The first essential cybersecurity requirement Part I (1) of Annex I states that 
 
 The treatment of risks is in the responsibility of the manufacturer and up to the process and used standard of the manufacturer. This document will define a strategy for selecting requirements and appropriate controls later on, which can be combined with existing standards and processes.
 
-include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RT.1.1,level=2]
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_RT.1.1,level=2]
 
 ==== RH_RT.1.2 - Risk Sharing
 
-include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RT.1.2.1,level=3]
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_RT.1.2.1,level=3]
 
-include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RT.1.2.2,level=3]
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_RT.1.2.2,level=3]
 
-include::controls/oscal/TR-03183-1.json[group=RH,control=RH_RT.1.3,level=2]
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_RT.1.3,level=2]
 
-include::controls/oscal/TR-03183-1.json[group=RH,control=RH_DOC.1,level=1]
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_DOC.1,level=1]
 
-include::controls/oscal/TR-03183-1.json[group=RH,control=RH_UPD.1,level=1]
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_UPD.1,level=1]
 
 === Decision Criteria
 
@@ -215,8 +215,8 @@ The impact of security assets is equal to impact the assets they protect, this w
 
 
 
-**Data Assets**
-[cols="20%,10%,10%,10%,50%"] 
+.Data Assets
+[cols="20%,10%,10%,10%,50%",options="header",caption='{table-caption} {counter:table-number}: '] 
 |===
 | Asset                  
 | Confidentiality 
@@ -256,9 +256,15 @@ The impact of security assets is equal to impact the assets they protect, this w
 |===
 
 
-**Functional Assets**
-[cols="20%,10%,10%,10%,50%"]
+.Functional Assets
+[cols="20%,10%,10%,10%,50%",options="header",caption='{table-caption} {counter:table-number}: ']
 |===
+| Asset                  
+| Confidentiality 
+| Integrity 
+| Availability
+| Rationale
+
 | Functions.Essential    
 | -               
 | -         
@@ -292,8 +298,8 @@ The impact of security assets is equal to impact the assets they protect, this w
 |===
 
  
-**Security Assets**
-[cols="20%,10%,10%,10%,50%"] 
+.Security Assets
+[cols="20%,10%,10%,10%,50%",options="header",caption='{table-caption} {counter:table-number}: '] 
 |===
 | Asset                         
 | Confidentiality 
@@ -358,27 +364,24 @@ This guideline will use "environment" indicators for the likelihood of an incide
 
 NOTE: The environment indicators can be tailored to the specific use case including more sophisticated approaches. The initially defined indicators are not including the consideration of attack chains or granular defence in depth strategies, as this would require assumptions of potentially broken environments or environment sensitive changes to asset impacts.
 
-*Indicators**
-
-[cols="1,1"] 
+.Indicators
+[cols="1,1",options="header",caption='{table-caption} {counter:table-number}: '] 
 |===
 | Indicator             
 | Rationale
 
- | Interface Restriction 
- | Restriction on interfaces decrease the likelihood for an attack. This indicator shows the maximal assumed accessibility of the PwDE.
+| Interface Restriction 
+| Restriction on interfaces decrease the likelihood for an attack. This indicator shows the maximal assumed accessibility of the PwDE.
  
- | Access Restriction    
- | Access restrictions have an impact on the number of potential attackers and the possible attack windows, lessening the likelihood of a successful attack.
+| Access Restriction    
+| Access restrictions have an impact on the number of potential attackers and the possible attack windows, lessening the likelihood of a successful attack.
 
- | User capabilities     
- | Unskilled users have a higher likelihood to handle the product incorrectly or are more vulnerable too social engineering attacks. This indicator is only used, if the treatment of a risk depends on a user.
-
+| User capabilities     
+| Unskilled users have a higher likelihood to handle the product incorrectly or are more vulnerable too social engineering attacks. This indicator is only used, if the treatment of a risk depends on a user.
 |===
  
-**Interface Restriction**
-
-[cols="1,1"]
+.Interface Restriction
+[cols="1,1",options="header"]
 |===
 | Value            | Rationale
 
@@ -394,9 +397,8 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 |===
 
 
-**Access Restrictions**
-
-[cols="1,1"]
+.Access Restrictions
+[cols="1,1",options="header",caption='{table-caption} {counter:table-number}: ']
 |===
 | Value             | Rationale 
 
@@ -409,9 +411,8 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 | Non Restricted    | No particular access restriction, there is no limitation on potential attacker and attack window. This also applies if the local access is restricted, but the attack can be executed without local access.
 |===
 
-**User Capability**
-
-[cols="1,1"]
+.User Capability
+[cols="1,1",options="header", caption='{table-caption} {counter:table-number}: ']
 |====
 | Value
 | Rationale 

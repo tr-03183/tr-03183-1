@@ -1,4 +1,4 @@
-== Overview Cyber Resilience
+== Overview Cyber Resilience Act
 
 The Cyber Resilience Act (CRA) refers to the Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 and is the first horizontal European regulation to set a mandatory level of cybersecurity for products with digital elements available on the EU market. It applies to both hardware and software products that can connect directly or indirectly to a device or network, such as smartphones, laptops, smart home devices, IoT products, software applications, and even components like microprocessors and firewalls. Manufacturers need to take responsibility for cybersecurity during the entire support period of the product. On the other hand, Users will be supported in the appropriate selection of products with respect to cybersecurity properties and their secure usage. The new regulation applies in all EU member states and will be implemented gradually.
 

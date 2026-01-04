@@ -1,5 +1,5 @@
-[#RISK_SCORING]
 [appendix]
+[#RISK_SCORING]
 == Risk Scoring
 
 Instead of the binary acceptance criteria in <<ACCEPTANCE_CRITERIA>> the acceptance of a risk can also be evaluated by using a scoring scheme and a risk matrix, as shown in this annex. This approach is highly experimental and will be developed further based on collected experience. 

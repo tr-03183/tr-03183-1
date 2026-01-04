@@ -1,0 +1,350 @@
+@import url('fonts.css');
+
+
+:root {
+    --color-background: whitesmoke;
+    --color-pageSheet: #cfcfcf;
+    --color-pageBox: violet;
+    --color-paper: white;
+    --color-marginBox: transparent;
+    --pagedjs-crop-color: black;
+    --pagedjs-crop-shadow: white;
+    --pagedjs-crop-stroke: 1px;
+}
+
+/* To define how the book look on the screen: */
+@media screen,
+pagedjs-ignore {
+    body {
+        background-color: var(--color-background);
+    }
+
+    .pagedjs_pages {
+        display: flex;
+        width: calc(var(--pagedjs-width) * 2);
+        flex: 0;
+        flex-wrap: wrap;
+        margin: 0 auto;
+    }
+
+    .pagedjs_page {
+        background-color: var(--color-paper);
+        box-shadow: 0 0 0 1px var(--color-pageSheet);
+        margin: 0;
+        flex-shrink: 0;
+        flex-grow: 0;
+        margin-top: 10mm;
+    }
+
+    .pagedjs_first_page {
+        margin-left: var(--pagedjs-width);
+    }
+
+    .pagedjs_page:last-of-type {
+        margin-bottom: 10mm;
+    }
+
+    .pagedjs_pagebox {
+        box-shadow: 0 0 0 1px var(--color-pageBox);
+    }
+
+    .pagedjs_left_page {
+        z-index: 20;
+        width: calc(var(--pagedjs-bleed-left) + var(--pagedjs-pagebox-width)) !important;
+    }
+
+    .pagedjs_left_page .pagedjs_bleed-right .pagedjs_marks-crop {
+        border-color: transparent;
+    }
+
+    .pagedjs_left_page .pagedjs_bleed-right .pagedjs_marks-middle {
+        width: 0;
+    }
+
+    .pagedjs_right_page {
+        z-index: 10;
+        position: relative;
+        left: calc(var(--pagedjs-bleed-left)*-1);
+    }
+
+    /* show the margin-box */
+
+    .pagedjs_margin-top-left-corner-holder,
+    .pagedjs_margin-top,
+    .pagedjs_margin-top-left,
+    .pagedjs_margin-top-center,
+    .pagedjs_margin-top-right,
+    .pagedjs_margin-top-right-corner-holder,
+    .pagedjs_margin-bottom-left-corner-holder,
+    .pagedjs_margin-bottom,
+    .pagedjs_margin-bottom-left,
+    .pagedjs_margin-bottom-center,
+    .pagedjs_margin-bottom-right,
+    .pagedjs_margin-bottom-right-corner-holder,
+    .pagedjs_margin-right,
+    .pagedjs_margin-right-top,
+    .pagedjs_margin-right-middle,
+    .pagedjs_margin-right-bottom,
+    .pagedjs_margin-left,
+    .pagedjs_margin-left-top,
+    .pagedjs_margin-left-middle,
+    .pagedjs_margin-left-bottom {
+        box-shadow: 0 0 0 1px inset var(--color-marginBox);
+    }
+
+
+}
+
+
+
+
+
+/* Marks (to delete when merge in paged.js) */
+
+.pagedjs_marks-crop {
+    z-index: 999999999999;
+
+}
+
+.pagedjs_bleed-top .pagedjs_marks-crop,
+.pagedjs_bleed-bottom .pagedjs_marks-crop {
+    box-shadow: 1px 0px 0px 0px var(--pagedjs-crop-shadow);
+}
+
+.pagedjs_bleed-top .pagedjs_marks-crop:last-child,
+.pagedjs_bleed-bottom .pagedjs_marks-crop:last-child {
+    box-shadow: -1px 0px 0px 0px var(--pagedjs-crop-shadow);
+}
+
+.pagedjs_bleed-left .pagedjs_marks-crop,
+.pagedjs_bleed-right .pagedjs_marks-crop {
+    box-shadow: 0px 1px 0px 0px var(--pagedjs-crop-shadow);
+}
+
+.pagedjs_bleed-left .pagedjs_marks-crop:last-child,
+.pagedjs_bleed-right .pagedjs_marks-crop:last-child {
+    box-shadow: 0px -1px 0px 0px var(--pagedjs-crop-shadow);
+}
+
+
+@page {
+    margin: 3.5cm 2.5cm 3.5cm 2.5cm;
+    size: A4;
+
+    @top-center {
+        padding-bottom: 5mm;
+        border-bottom: 1px solid black;
+    }
+
+    @top-right {
+        padding-bottom: 5mm;
+        border-bottom: 1px solid black;
+        margin-bottom: 2mm;
+        content: string(title);
+        vertical-align: bottom;
+
+    }
+
+    @bottom-left {
+        padding-top: 5mm;
+        border-top: 1px solid black;
+        margin-top: 2mm;
+        content: "Federal Office for Information Security";
+        vertical-align: top;
+    }
+
+    @bottom-center {
+        padding-top: 5mm;
+        border-top: 1px solid black;
+    }
+
+    @bottom-right {
+        padding-top: 5mm;
+        border-top: 1px solid black;
+        margin-top: 2mm;
+        content: counter(page);
+        vertical-align: top;
+    }
+
+
+
+}
+
+.h1 {
+    display: none;
+}
+
+#details {
+    display: none;
+}
+
+.toc-ref::after {
+    content: target-counter(attr(ref url), page);
+    text-align: right;
+}
+
+
+
+
+
+
+
+#toc ul {
+    list-style-type: none;
+}
+
+
+#header {
+    display: none;
+}
+
+.cover-page {
+
+    page: cover-page;
+    padding: 3.5cm 2.5cm 3.5cm 2.5cm;
+    background-image: url("../images/CoverPage.png");
+    background-size: cover;
+    height: var(--pagedjs-pagebox-height);
+
+}
+
+#title {
+
+    position: absolute;
+    font-size: 32pt;
+    font-weight: bold;
+    top: 10cm;
+    string-set: title content(text);
+}
+
+#subtitle {
+    position: absolute;
+    font-size: 24pt;
+    font-weight: bold;
+    top: calc(10cm + 44pt);
+}
+
+#parttitle {
+    position: absolute;
+    font-size: 24pt;
+    top: 15cm;
+}
+
+.version-info {
+    position: absolute;
+    width: fit-content;
+    font-size: 12pt;
+    bottom: 10.2cm;
+    right: 2.5cm;
+}
+
+.contact {
+    position: absolute;
+    left: 0cm;
+    bottom: 0cm;
+}
+
+.toc-page {
+    page: toc-page;
+    width: 100%;
+}
+
+
+
+.info-page {
+    page: info-page;
+}
+
+
+@page cover-page {
+    margin: 0cm;
+}
+
+
+
+
+@page info-page {}
+
+@page toc-page {}
+
+
+/** CSS-File for site and PDF generation of the technical guideline TR-03183-1*/
+
+
+
+body {
+    font-family: "BundesSerif";
+    color: black;
+    font-size: 10.5pt;
+}
+
+
+a,
+a:link,
+a:visited {
+    text-decoration: none;
+    color: black;
+}
+
+#toc a {
+
+    text-wrap: nowrap;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+p,
+summary {
+    text-align: justify;
+}
+
+.imageblock {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+.imageblock img {
+    max-width: calc( 0.6 * var(--pagedjs-pagebox-width));
+    
+}
+
+.admonitionblock table, th, td {
+    border: none
+}
+
+.admonitionblock table td:first {
+    border-right: 1px solid black;
+}
+
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+table th {
+    background-color: lightgray;
+}
+
+.imageblock .title,
+table.tableblock>.title,
+.admonitionblock td.content>.title,
+.admonitionblock>table td.icon .title,
+code,
+kbd,
+pre {
+    font-family: "BundesSans";
+    color: black;
+}
+
+.heading-number {
+    padding-right: 1em;
+}
+
+.toc-padding {
+    flex-grow: 1;
+}

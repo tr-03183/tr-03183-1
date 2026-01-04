@@ -1,0 +1,70 @@
+/** CSS-File for site and PDF generation of the technical guideline TR-03183-1*/
+
+@import url('fonts.css');
+@import url('asciidoctor.css');
+
+body {
+  font-family: "BundesSerif";
+  font-size: 10.5pt;
+}
+
+p,
+blockquote,
+dt,
+td.content,
+td.hdlist1,
+span.alt,
+summary,
+ul,
+ol,
+#toc ul {
+  font-family: "BundesSerif";
+  font-size: 10.5pt;
+}
+
+p,
+summary {
+  text-align: justify;
+}
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+th,
+#toctitle,
+.title,
+thead {
+  font-family: "BundesSans";
+  color: black;
+  break-after: avoid;
+
+}
+
+.imageblock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.imageblock .title,
+table.tableblock>.title,
+.admonitionblock td.content>.title,
+.admonitionblock>table td.icon .title,
+code,
+kbd,
+pre {
+  font-family: "BundesSans";
+  color: black;
+}
+
+#cover-page,
+#info-page,
+#toc-page {
+  display: hidden;
+}
+
+

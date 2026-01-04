@@ -1,0 +1,607 @@
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.json
+schemaVersion: v1
+controlGroup:
+  id: RH
+  title: Risk Handling
+  controls:
+    - id: RH_RA.1.1.1
+      title: Asset Identification
+      general: >+
+        To identify potential risks to a product it is necessary to identify the
+        assets of the PwDE potentially affected by the realization of a risk.
+        Assets are everything of the PwDE worth protecting.
+
+
+        This includes among others:
+
+
+        * The PwDE, its components and its functions
+
+        * Data assets collected, stored or otherwise processed by the PwDE
+
+
+        The list of asset should not include objects outside of the PwDE, as
+        those can not be directly protected by the PwDE and will be unnecessary
+        redundant, as everything outside of the PwDE which can be affected by
+        the PwDE has a corresponding asset in the PwDE. 
+
+
+        To keep the list of identified assets manageable it is advisable to
+        group assets into categories based on the use case and general type of
+        asset based on an asset catalogue. The list of assets in the impact
+        criteria may be used as a base for the asset management.
+
+      input: >+
+        * Functionality of the product with digital elements based on the
+        intended purpose and reasonable foreseeable use
+
+        * Recommended: Catalogue of common assets and asset categories
+
+      statements:
+        - >-
+          Functional Alignment Control,Maintain a catalogue of common assets and
+          asset categories, and ensure each asset’s functionality is aligned
+          with the PwDE’s intended purpose and foreseeable use. Regularly review
+          and validate that all components behave securely and reliably in
+          expected scenarios.
+      output: |
+        * (Categorized) List of Assets of the PwDE
+      cra:
+        - CRA Annex I Part I (1)
+      assessmentGuidance: >-
+        Evaluate whether the functionality of the product with digital elements
+        (PwDE) aligns with its intended purpose and reasonably foreseeable use.
+        This involves reviewing the product’s documented use cases, user
+        environment, and expected interactions to ensure that its features and
+        behavior are appropriate and secure under normal and expected
+        conditions. It is recommended to use a catalogue of common assets and
+        asset categories to identify relevant components, data types, and usage
+        scenarios that may influence the assessment. This helps ensure that the
+        product’s design and implementation adequately address the needs and
+        risks associated with its practical deployment.
+      implementationGuidance: >-
+        Begin by clearly defining the intended purpose of the product with
+        digital elements (PwDE) and identifying the contexts in which it is
+        reasonably expected to be used. This includes considering typical user
+        behavior, environmental conditions, and potential misuse that could
+        realistically occur. Based on this understanding, ensure that the
+        product’s functionality supports safe, reliable, and secure operation
+        under those conditions. It is recommended to use a catalogue of common
+        assets and asset categories to systematically identify and evaluate the
+        digital components, data types, and system interactions involved. This
+        helps guide design decisions, risk assessments, and validation
+        activities to ensure the product behaves as expected in its operational
+        context.
+    - id: RH_RA.1.1.2
+      title: Threat Modelling
+      general: >
+        It is possible to identify the potential risks to the PwDE resulting
+        from cyber threats to the previously identified assets.This includes all
+        threats with potential adverse impact to the assets of the PwDE. This is
+        independent of the likeliness or impact of an incident resulting from
+        the cyber threat as this will be considered when the to be identified
+        cyber risk are analysed and evaluated.
+
+        Generally cyber threats are dependent on the intended purpose and
+        reasonable foreseeable use of the PwDE without regards to a specific
+        threat actor.It is generally advisable to use a structured approach for
+        threat identification based on an existing threat catalogue.As threats
+        can affect different components of PwDE and there relations the threat
+        identification can be supplemented by a data flow model for easier
+        location of the affected components of the PwDE.
+
+        If components or RDPS of the PwDE are reused for other PwDEs, e.g. a
+        companion app used for multiple IoT devices or a RDPS of the
+        manufacturer used for multiple PwDE it is generally advisable to split
+        threat modelling and the consequent risk assessment into components for
+        easier reuse. This way the risk handling for a common component can be
+        done in one place and only has to be updated for each new related
+        product if necessary.
+      input: >+
+        * Intended purpose and reasonable foreseeable use  * Product
+        architecture  * List of assets(Optional: Threat catalogue)
+
+      statements:
+        - >
+          The manufacturer MUST identify the threats to the assets and the
+          potentially affected components of the PwDE.
+      output: >
+        * List of identified risks resulting from threats and potentially
+        affected assets and components of the PwDE
+      cra:
+        - CRA Annex I Part I (1)
+      assessmentGuidance: >-
+        Verify that the manufacturer has conducted a structured threat analysis
+        identifying which assets within the PwDE are exposed to potential
+        threats and which components could be affected. This includes reviewing
+        documentation or evidence of a risk assessment process that maps threats
+        to specific assets and components, considering both technical
+        vulnerabilities and foreseeable misuse. The assessment should confirm
+        that the manufacturer has taken steps to understand and document how
+        threats could impact the product’s functionality, security, and safety.
+      implementationGuidance: >-
+        The manufacturer should establish a threat identification process that
+        systematically analyses the assets and components of the PwDE. This
+        process must consider how each asset could be exposed to threats and
+        which components might be affected. It should be based on the product’s
+        intended purpose and foreseeable use, and include documentation that
+        links threats to specific technical elements. The outcome should support
+        risk management decisions and guide the implementation of appropriate
+        security measures.
+    - id: RH_RA.1.2
+      title: Risk Analysis
+      general: >+
+        The Analysis of an identified risks is necessary for the evaluation of
+        the risk and includes the magnitude of the loss or disruption caused by
+        an incident (impact) and the likelihood of occurrence of the incident.
+        The impact is primarily defined through the value of the affected assets
+        as an incident with a negative influence on an important asset has a
+        higher impact than a incident affecting assets of lower importance.
+
+
+        The impact can be determined based on impact criteria for the affected
+        assets and additional amplifying factors, which can include the amount
+        of affected assets and the duration of the adverse effect.  Generally
+        the value and consequently the potential impact on an assets is
+        dependent on the usage of the product and the interests of the involved
+        stakeholders, as businesses might have other priorities as a consumer.
+
+
+        The likelihood of an incident is influenced by several factors, which
+        can include
+
+
+        * Attacker Motivation (Valuable assets raise the likelihood of an
+        incident as there is a higher motivation for more qualified attackers)
+
+        * Communicative capabilities and communicative relations of the PwDE (
+        Depending on the communicative capabilities and functionality
+        communication which can be accessed by external actors, the products
+        might be more likely to experience an incident) 
+
+        * Potential exposure of the PwDE through existing vulnerabilities
+
+        * Potential exposure of the PwDE through the operational environment
+         Implemented or designed security controls
+
+        Generally, determining the likelihood of risks requires existing
+        specific experience as well as applicable statistics and threat
+        intelligence. To keep the estimation of likelihood comprehensible
+        appropriate likelihood criteria have to be established.
+
+        If the impact or likelihood of an identified risk can not be assessed,
+        because it depends on additional parameters, e.g. attacker potential,
+        duration of the incident, number of affected products, the identified
+        risk should be split into multiple risks depending on the parameters.
+        This will result in additional identified risks extending the list
+        generated in REQ_RA 1.1.2.
+
+
+        [NOTE]
+
+
+        .Rationale on impact and likelihood 
+
+
+        ====
+
+
+        The assessment of likelihood and impact can be performed using
+        quantitative or qualitative methods or a mix of both. It is generally
+        advisable to use sectorial appropriate methods for the risk analysis,
+        fitting for the specific use case.  Generally, the analysis of risks is
+        subjective and based on the experience of the person performing the risk
+        analysis.  Additional information to qualify or quantify the impact or
+        likelihood of a risk enhance the reliability of the risk analysis, but
+        rise the complexity and effort required for the risk analysis.  
+
+
+        As it's generally not possible to completely, precisely and objectively
+        assess the likelihood and impact of risks, the effort used for the risk
+        analysis should be put into perspective to the effort of treating a
+        potential risk. The result of the risk analysis is the decision, if a
+        risk has to be treated - Yes or No.
+
+
+        Consequently it might be more reliable and easier to handle a potential
+        risk, instead of taking the effort to precisely assess the impact and
+        likelihood.  To support this statement and not give a false sense of
+        numerical accuracy, this Technical Guideline does not use a quantitative
+        approach. Instead a qualitative approach  using parametrized risk
+        scenarios will be used based on asset categories and operational
+        environments. 
+
+
+        ====
+
+      input: >
+        * List of identified risksLikelihood of an incident based on Likelihood
+        criteriaImpact of a potential incident based on impact criteria
+      statements:
+        - >-
+          The manufacturer MUST analyse the risks of the PwDE in regard to their
+          likelihood and potential impact.
+      output: |
+        * List of (analysed) risks including impact and likelihood
+      cra:
+        - CRA Annex I Part I (1)
+      assessmentGuidance: >-
+        Verify that the manufacturer has performed a documented risk analysis
+        for the PwDE, evaluating both the likelihood and potential impact of
+        identified risks. This includes confirming that the analysis considers
+        realistic threat scenarios, asset exposure, and the consequences of
+        failure or compromise. The assessment should ensure that the
+        manufacturer has used a structured method to prioritize risks and inform
+        decisions about necessary safeguards and design choices.
+      implementationGuidance: >-
+        The manufacturer should carry out a structured risk analysis that
+        evaluates each identified threat in terms of how likely it is to occur
+        and the potential impact it could have on the PwDE. This involves using
+        a consistent methodology, such as a risk matrix or scoring system, to
+        prioritize risks and guide decisions on mitigation measures. The
+        analysis should be documented and regularly updated to reflect changes
+        in the product, its environment, or emerging threats.
+    - id: RH_RA.1.3
+      title: Risk Evaluation
+      general: >+
+        After the risk have been analysed, the manufacturer needs to evaluate if
+        the analysed risks have to be treated or can be accepted. This activity
+        relies on acceptance criteria containing rules for the acceptance of a
+        risk. As with other decision criteria these can be general, sector,
+        organisation or product specific.
+
+
+        [NOTE]
+
+
+        .Rationale on Acceptance
+
+
+        ====
+
+
+        It is generally possible to include additional parameters in the
+        acceptance criteria and to define risk acceptance levels for different
+        use cases. It might be useful to establish risk acceptance levels for
+        separate usage scenarios, e.g. consumer, business, government to handle
+        multiple scenarios with one set of identified risk and for easier
+        communication of the intended use of the product.This approach is not
+        used in this guideline in order to keep the risk assessment flexible and
+        generally applicable. Conceptually there is no difference as every
+        additional parameter used to evaluate the risk acceptance can be reduced
+        to impact and likelihood.
+
+
+        ====
+
+      input: |
+        * List of analysed risks
+
+        * Acceptance criteria
+      statements:
+        - >-
+          The manufacturer MUST evaluate whether the analysed risks of the PwDE
+          can be accepted or not.
+      output: >
+        * List of (evaluated risk), which have to be treated or have been
+        accepted
+      cra:
+        - CRA Annex I Part I (1)
+      assessmentGuidance: >-
+        Verify that the manufacturer has evaluated each identified risk to
+        determine whether it is acceptable or requires mitigation. This includes
+        checking for documented criteria or thresholds used to judge risk
+        acceptability, such as impact severity, likelihood, and regulatory or
+        safety standards. The assessment should confirm that decisions on risk
+        acceptance are justified, traceable, and integrated into the overall
+        risk management process.
+      implementationGuidance: >-
+        The manufacturer should define clear criteria for evaluating whether
+        each analysed risk is acceptable based on its likelihood and potential
+        impact. This involves applying a risk acceptance policy or threshold,
+        such as a risk matrix or scoring system, and documenting the rationale
+        behind each decision. The evaluation must be integrated into the broader
+        risk management process to ensure that only acceptable risks remain
+        unmitigated and that unacceptable risks are addressed through
+        appropriate controls or design changes.
+    - id: RH_RT.1.1
+      title: Select appropriate controls
+      general: >-
+        The manufacturer has to meet the applicable requirements of Annex I Part
+        I (2) on the basis of the cybersecurity risk assessment. This requires
+        an initial selection of the corresponding requirements based on the
+        risks to be treated. If a risk can not be effectively treated by the
+        manufacturer on his one, risk sharing can be used.Generally, the risk
+        treatment can initially be performed independent of the essential
+        cybersecurity requirements set out in Annex I Part I (2) as a product
+        has to ensure an appropriate level of cybersecurity based on the risks
+        according to Annex I Part I 1. Nevertheless the PwDE has to fulfil the
+        applicable essential requirements to be compliant with the CRA.A
+        specific way to select the appropriate controls used in this guideline
+        will be discussed in <<Product_Controls>>
+      input: >
+        * List of evaluated risk, which have to be treatedEssential
+        cybersecurity requirements of Annex I Part I
+      statements:
+        - >-
+          The manufacturer MUST select applicable essential cybersecurity
+          requirements of Annex I Part I and appropriate controls to treat the
+          evaluated risks and to reduce them to an acceptable level and include
+          the selected controls in the design of the product.
+      output: >-
+        * List of selected controls and associated risks to be included in the
+        design of the product
+      cra:
+        - CRA Annex I Part I (1)
+        - CRA Annex I Part I (2)
+      assessmentGuidance: >-
+        verify that the manufacturer has selected relevant essential
+        cybersecurity requirements from Annex I Part I and matched them to the
+        evaluated risks of the PwDE. Confirm that appropriate controls have been
+        chosen to reduce those risks to an acceptable level and that these
+        controls are integrated into the product’s design. The assessment should
+        ensure traceability between risks, selected requirements, and
+        implemented controls, demonstrating a structured and risk-based approach
+        to cybersecurity.
+      implementationGuidance: >-
+        the manufacturer should use the results of the risk evaluation to select
+        relevant cybersecurity requirements from Annex I Part I that directly
+        address the identified risks. Appropriate technical and organizational
+        controls must then be chosen to reduce those risks to an acceptable
+        level. These controls should be integrated into the product’s design
+        from the outset, ensuring that cybersecurity is embedded in the
+        architecture, development, and operational behavior of the PwDE.
+    - id: RH_RT.1.2.1
+      title: Risk Sharing with Suppliers
+      general: >
+        If the manufacturer is not able to effectively lower the risk on his own
+        he can use risk sharing to reduce the risk to a acceptable level. The
+        term risk transfer can be used synonymously, but will be avoided as it
+        is generally not possible to transfer a risk completely to a third-party
+        as the manufacturer is still responsible for addressing the risks of the
+        PwDE and has to exercise due diligence according to CRA Article 13 (5)
+        when integrating components. Generally there a several way to share risk
+        with suppliers:
+
+
+        * Sharing through compliance (with CRA): If the third-party component is
+        subject to the CRA, the manufacturer can share risks if the intended
+        purpose and foreseeable use as well as the associated handled risks of
+        the component are sufficient for the integration in the PwDE. Other
+        legislation with regard to cyber security, may also be suitable for risk
+        sharing. 
+
+
+        * Sharing through contract: If no regulation ensures that the shared
+        risk are handled by the other party, the manufacturer can enforce the
+        appropriate handling of risks by establishing a contract with the
+        third-party manufacturer of the component or provider of the RDPS to
+        meet the requirements of the CRA. This approach can be combined with
+        existing contractual frameworks like service level agreements,
+        underpinning contracts or data processing agreements.
+
+
+        Financial risk sharing in the context of an insurance for cyber security
+        related incident can also be additionally applied, but is generally not
+        a valid approach to meet cyber security requirements.
+
+
+        Note: The sharing of risks when integrating free open source software
+        (FOSS) is uncommon, as these software projects often neither have the
+        capacity, resources and legal obligations to meet the requirements of
+        the CRA. If the manufacturer is not able to treat the risk in relation
+        to a FOSS component appropriately, he may rely on a third party acting
+        as an open-source software steward providing support for the component.
+        This will benefit the development of FOSS and can be a way to make FOSS
+        viable for commercial usage.
+      input: |
+        * List of selected risks to share
+      statements:
+        - >-
+          If sharing risks with a third-party supplier, the manufacturer MUST
+          exercise due diligence by ensuring that the manufacturer of the
+          integrated component is legally obliged, contractually required or
+          otherwise able and willing to treat the risk accordingly.
+      output: >
+        * List of shared risks including the actions taken by the manufacturer
+        to exercise due diligence
+      cra:
+        - CRA Annex I Part I (1)
+      assessmentGuidance: >-
+        Verify that the manufacturer has taken appropriate steps to ensure that
+        any third-party supplier responsible for managing shared risks is
+        legally or contractually bound to treat those risks. This includes
+        reviewing supplier agreements, procurement policies, or other
+        documentation that demonstrates due diligence in confirming the
+        supplier’s capability and willingness to implement necessary risk
+        controls. The assessment should confirm that the manufacturer has not
+        only identified shared risks but also established enforceable mechanisms
+        to ensure they are properly addressed by the supplier.
+      implementationGuidance: >
+        The manufacturer should establish a supplier assurance process that
+        verifies whether third-party suppliers responsible for shared risks are
+        legally or contractually committed to treating those risks
+        appropriately. This involves including cybersecurity and risk management
+        obligations in supplier agreements, assessing the supplier’s
+        capabilities, and maintaining documentation that confirms their
+        willingness and ability to manage the risks. The process should ensure
+        that shared responsibilities are clearly defined and enforceable.
+    - id: RH_RT.1.2.2
+      title: Risk Sharing with Users
+      general: >
+        Risks can also be shared with the user by providing sufficient guidance
+        for setting up and maintaining the product. In this case the
+        manufacturer has to take into account the capabilities of the user and
+        the infrastructure of the user. This can only be done if the shared risk
+        meets the foreseeable expectations of the user, as the user is neither
+        legally nor contractually obliged to share the risk. 
+
+        A common expectation for the end consumer context is that the PwDE is
+        secure by default and the secure configuration and operation of the PwDE
+        needs minimal user interaction. For other cases assuming a professional
+        integrator or administrator more risks might be transferred if within
+        the expectation of the user. This also includes providing PwDEs for
+        integration in other PwDEs.
+
+        It is also possible to extend risk sharing through several steps of the
+        supply chain, e.g. if the product integrates a third-party software
+        using a third party RDPS which has to be explicitly enabled and agreed
+        upon by the user in the third-party software, the manufacturer of the
+        third-party application is able to perform risk-sharing directly with
+        the user independent of the integrating manufacturer. This way the
+        integrating manufacturer has to exercise due diligence when integrating
+        the third-party software, but the usage of the third-party RDPS is
+        purely between the user and the provider of the third-party application.
+      input: |
+        * List of selected risks to share
+      statements:
+        - >-
+          If sharing the risk with the user, the manufacturer MUST ensure that
+          the shared risks are within the foreseeable expectations of the user
+          and that sufficient guidance documenting the risks and the expected
+          mitigation by the user according to <<USER_DOCUMENTATION>> is
+          provided.
+      output: >
+        * List of shared risks including the actions taken by the manufacturer
+        to document shared risks
+      cra:
+        - CRA Annex I Part I (1)
+      assessmentGuidance: >-
+        Verify that the manufacturer has clearly documented which risks are
+        shared with the user and that these risks fall within what a typical
+        user can reasonably be expected to understand and manage. Confirm that
+        the manufacturer provides sufficient guidance in the user documentation,
+        explaining the nature of the risks and the actions the user is expected
+        to take to mitigate them. The assessment should ensure that the
+        communication is clear, accessible, and tailored to the user's
+        capabilities and context of use.
+      implementationGuidance: >-
+        The manufacturer should identify which risks are shared with the user
+        and confirm that these risks fall within what a typical user can
+        reasonably be expected to understand and manage. The manufacturer must
+        then provide clear and accessible guidance in the user documentation,
+        describing the nature of the risks and the specific actions the user
+        should take to mitigate them. This guidance should be tailored to the
+        user's technical capabilities and usage context to ensure it is
+        practical and effective.
+    - id: RH_RT.1.3
+      title: Implementation and Verification
+      general: >-
+        The selected controls which were incorporated into the product design
+        have to be implemented accordingly to be effective. This includes all
+        measures necessary to perform the development and production according
+        to the design of the product as well as the verification that the
+        designs effective against the assessed risks and the implementation
+        correct according to specification. The verification is part of the
+        conformity assessment required for the CRA and depends on the used
+        module  and the associated risk of the implemented control.The
+        verification of effectiveness should at least be done on a conceptual
+        level supported by a development process showing that the manufacturer
+        develops and produces the PwDE correctly following the design. Generally
+        higher risks might require additional or in depth verification.
+      input: >
+        * List of selected controls and associated risks to be included in the
+        design of the PwDE
+      statements:
+        - >-
+          The manufacturer MUST implement the selected controls and verify their
+          effectiveness and correctness, in accordance with the associated risk.
+      output: |
+        * List of implemented controls and performed verification
+      cra:
+        - CRA Annex I Part I (1)
+      assessmentGuidance: >-
+        Verify that the manufacturer has implemented the selected cybersecurity
+        controls within the PwDE and has conducted appropriate verification
+        activities to confirm their effectiveness and correctness. This includes
+        reviewing test reports, validation procedures, or other evidence showing
+        that the controls perform as intended and adequately reduce the
+        associated risks to an acceptable level. The assessment should ensure
+        that the verification process is proportionate to the severity and
+        likelihood of the risks being addressed.
+      implementationGuidance: >-
+        The manufacturer should ensure that the selected controls are properly
+        implemented, taking into account the level of risk associated with each.
+        Once implemented, the controls must be verified for both effectiveness
+        and correctness. This verification process should be documented and
+        aligned with the risk assessment to confirm that the controls adequately
+        mitigate the identified risks.
+    - id: RH_DOC.1
+      title: Documentation of the risk assessment
+      general: >
+        Following Article 13 (3) and (4) the cybersecurity risk assessment shall
+        be documented and included in the technical documentation required
+        pursuant to Article 31 and Annex VII.
+
+        Besides that, the documentation of the risk assessment is in the
+        interest of the manufacturer as a well structured and comprehensive
+        documentation can be reused as basis for an update of the risk
+        assessment. The usage of tools or templates for the documentation of the
+        risk assessment is advisable.
+      input: >
+        * Risk contextEvaluated risksShared risksImplemented controlsApplicable
+        essential cybersecurity requirements
+      statements:
+        - >-
+          The manufacturer MUST document the results of the risk assessment in a
+          comprehensive manner. This includes the risk context, the evaluated
+          risks including the corresponding implemented controls and shared
+          risks as well as the applicable essential cybersecurity requirements.
+      output: |
+        * Documentation of the risk assessment
+      cra:
+        - CRA Article 13 (3) & (4)
+      assessmentGuidance: >-
+        The manufacturer should ensure that the documentation of the risk
+        assessment is complete and clearly structured. It must include the
+        context in which the risks were identified, a detailed evaluation of
+        each risk, and the corresponding controls that have been implemented.
+        Any risks that are shared or transferred must be explicitly noted.
+        Additionally, the documentation should reference the essential
+        cybersecurity requirements that apply, demonstrating how each has been
+        addressed within the assessment.
+      implementationGuidance: >-
+        The manufacturer must clearly document the risk assessment, including
+        the context, evaluated risks, implemented and shared controls, and the
+        relevant cybersecurity requirements, ensuring completeness and
+        traceability.
+    - id: RH_UPD.1
+      title: Update Risk Assessment
+      general: >-
+        The cybersecurity risk assessment has to be updated as appropriate
+        during a defined support period according to Article 13 (3). An update
+        is appropriate every time the existing risk assessment gets deprecated
+        by an external or internal change in the threat context. 
+
+        This is at least the case in the following events:
+
+        * Update to the product with security implications
+
+        * New vulnerability becomes known
+
+        * New threats become known, e.g. new attack methods with potential
+        impact on the product.
+
+        Additionally, as not all relevant events can be monitored in all cases
+        it is generally advisable to update the risk assessment in
+        regularintervals.
+      input: |
+        * Risk Assessment- Optional: Event influencing the risk context
+      statements:
+        - >-
+          The manufacturer MUST update the risk assessment when the risk context
+          of the PwDE changes and treat new unaccepted risks accordingly.
+      output: |
+        * Updated risk assessment
+      assessmentGuidance: >-
+        The manufacturer must revise the risk assessment whenever the risk
+        context of the PwDE changes, ensuring that any newly identified
+        unaccepted risks are appropriately addressed and treated.
+      implementationGuidance: >-
+        The manufacturer must promptly update the risk assessment when the
+        PwDE’s risk context changes, ensuring that any newly identified
+        unaccepted risks are effectively addressed through appropriate control
+        measures. These may include technical safeguards such as encryption,
+        access control, secure boot, or intrusion detection systems, as well as
+        organizational measures like incident response planning, staff training,
+        or supplier risk management.

@@ -1,6 +1,7 @@
 
 # Editor directories and files
-.vscode/*
+.vscode/**
+.vscode
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -11,13 +12,19 @@
 *.sln
 *.sw?
 *.bkp
+.project
+
 
 
 # Build Tools
-build/*
+dist/*
 node_modules/*
-tex2pdf*
 
+#Import Files
 
-package-lock.json
-node_modules
+controls/import/**/*
+!controls/import/template/Controls_Template.xlsx
+
+controls/xlsx
+controls/asciidoc
+controls/oscal

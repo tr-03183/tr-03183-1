@@ -1,31 +1,60 @@
-import { TaskFunctionCallback, task, src, dest, series } from "gulp";
-import * as Crypto from "crypto";
+import { task, src, dest, series, type TaskFunctionCallback } from "gulp";
+import Vinyl from 'vinyl';
 
-import * as DelUtil from "del";
 import { obj } from 'through2';
-import * as Vinyl from 'vinyl';
+
 import zip from 'gulp-zip';
-import * as rename from 'gulp-rename';
-import * as Xlsx from 'xlsx-js-style';
-import * as asciidoctor from '@asciidoctor/core';
-import * as exec from 'gulp-exec';
-import * as includeOSCAL from "asciidoctor-oscal";
-import * as catalogue_metadata from "./controls/catalog-metadata.json";
-import * as backmatter from "./controls/catalog-backmatter.json";
+import rename from 'gulp-rename';
+import ts from 'gulp-typescript';
+import yaml from 'js-yaml';
+import { read, stream, write } from 'xlsx-js-style';
+import { exec } from 'gulp-exec';
+import { JSONSchemaInput, FetchingJSONSchemaStore, InputData, quicktype } from 'quicktype-core'
+import { registerOSCALInclude } from "./src/oscal";
+import { printPdf } from "./src/pdf";
+import catalog_metadata from "./controls/catalog-metadata.json";
+import backmatter from "./controls/catalog-backmatter.json";
+import { Catalog } from "model/internal/catalog";
+import { ControlGroup } from "model/internal/controlGroup";
 
-import * as ejs from "ejs";
 
-let controlsDir = "controls/";
-let xlsxDir = controlsDir + "xlsx/";
-let oscalDir = controlsDir + "oscal/";
-let imagesDir = "images/";
-let xlsx = xlsxDir + "*.xlsx";
-let buildDir = "./build/";
-let sourcesDir = buildDir + "sources/";
-let htmlDir = buildDir + "html/";
-let deployDir = "sites/";
+import { Duplex } from "node:stream";
+import os from "os";
 
-let documents = [
+
+
+import { readFileSync, rm } from "node:fs";
+// @ts-ignore
+import { CONTROLSV1Class } from "model/v1/controls";
+
+const controlsDir = "controls/";
+const oscalDir = controlsDir + "oscal/";
+const schemaDir = controlsDir + "schema/";
+const ymlDir = controlsDir + "yml/";
+const imagesDir = "images/";
+const stylesDir = "stylesheets/";
+const fontsDir = "fonts/";
+const importDir = controlsDir + "import/"
+const buildDir = "./dist/";
+const resourcesDir = buildDir + "resources/";
+const htmlDir = buildDir + "html/";
+const siteDir = buildDir + "site/";
+const pdfDir = buildDir + "pdf/";
+const exportDir = buildDir + "export/"
+
+const ENCODING = "utf-8"
+
+
+const tsProject = ts.createProject("tsconfig.json");
+
+
+
+interface Document {
+    id: string;
+    document: string;
+}
+
+const documents: Document[] = [
     {
         id: "00_tr-03183-1",
         document: "TR-03183-1"
@@ -33,393 +62,404 @@ let documents = [
 
     },
     {
-        id: "00_tr-03183-1_complete",
-        document: "TR-03183-1_Complete"
+        id: "00_tr-03183-1_framework",
+        document: "TR-03183-1_Framework"
 
 
     }
 ]
-let xlsx_headers = [
-    "ID",
-    "Title",
-    "Type",
-    "General",
-    "Risk Scenario",
-    "Assets",
-    "Environment - Access Restrictions",
-    "Environment - Interface Restrictions",
-    "Environment - User Capabilities",
-    "Target",
-    "Input",
-    "Control",
-    "Output",
-    "Assessment Guidance",
-    "Implementation Guidance",
-    "CRA",
-    "Documentation",
-    "Related",
-    "Enhancements",
-    "Dependencies",
-    "Remarks"
+
+
+
+interface Schema {
+    id: string;
+    path: string;
+}
+
+const schemas: Schema[] = [
+
+    {
+        id: "v1",
+        path: `${schemaDir}/tr03183_controls_v1.json`
+
+
+    }, {
+        id: "oscal",
+        path: `${schemaDir}/oscal_catalog_schema.json`
+    }
 ]
 
 
-class Catalog {
-
-    constructor(id: string = "", title: string = "", uuid: string = "", version: string = "") {
-        this.id = id;
-        this.title = title;
-        this.uuid = uuid;
-        this.version = version;
-        this.groups = [];
-
-    }
 
 
+task("clean", (cb) => {
 
-    id: string;
-    title: string;
-    uuid: string;
-    version: string;
-    groups: Group[];
-    backmatter: any;
-}
+    return rm(buildDir, { recursive: true, force: true }, cb);
 
 
-class Group {
-    id: string;
-    title: string;
-    controls: any[];
-}
-
-
-task("clean", (cb: TaskFunctionCallback) => {
-    DelUtil.deleteAsync("tex2pdf*");
-    return DelUtil.deleteAsync(buildDir);
 })
 
-task("generate-controls", (cb: Function) => {
-    let srcStream: NodeJS.ReadWriteStream = src(xlsx, { encoding: false });
+task("generate-model", (cb: TaskFunctionCallback) => {
 
-    var files = [];
+
+    const schemaStream = Duplex.from(schemas);
+
+    let generatorStream = obj(async function (schema: Schema, encoding: String, cb: Function) {
+
+        const schemaInput = new JSONSchemaInput(new FetchingJSONSchemaStore());
+
+        let schemaData = readFileSync(schema.path, { encoding: `${ENCODING}` });
+
+        await schemaInput.addSource({ name: `CONTROLS_${schema.id.toUpperCase()}`, schema: schemaData });
+
+        const inputData = new InputData();
+        inputData.addInput(schemaInput);
+
+        let result = await quicktype({
+            inputData,
+            lang: "ts",
+            rendererOptions: { "nice-property-names": true }
+        })
+
+        const file = new Vinyl({
+            path: `./model/${schema.id}/controls.ts`,
+            contents: Buffer.from(result.lines.join(os.EOL), ENCODING)
+        });
+
+        this.push(file);
+        cb()
+
+
+    }
+    )
+
+    return schemaStream.pipe(generatorStream).pipe(dest(`${buildDir}/generated/src`))
+
+})
+
+task("build-controls", (cb: Function) => {
+    let srcStream: NodeJS.ReadWriteStream = src(resourcesDir + ymlDir + "*.yml", { encoding: false });
+
+    let files: Vinyl[] = [];
     let transformStream: NodeJS.ReadWriteStream = obj(
-        function (file: Vinyl.BufferFile, encoding: String, cb: Function) {
+        function (file: Vinyl, encoding: String, cb: Function) {
             files.push(file);
             cb();
         },
-        function (cb: Function) {
+        async function (cb: Function) {
 
-            let catalog: Catalog = new Catalog(catalogue_metadata.id, catalogue_metadata.title, catalogue_metadata.uuid, catalogue_metadata.version);
+            let catalog: Catalog = new Catalog();
+            catalog.backmatter = backmatter;
+            catalog.creator = catalog_metadata.creator;
+            catalog.title = catalog_metadata.title;
+            catalog.uuid = catalog_metadata.uuid;
+            catalog.version = catalog_metadata.version;
+            catalog.groups = [];
 
-            files.forEach((file) => {
+            files.forEach((file: Vinyl) => {
 
-                console.info("Processing File: " + file.basename);
-                if (!file.basename.startsWith("~$")) {
-
-
-                    let workbook: any = {};
-                    let xlsx: Xlsx.WorkBook = Xlsx.read(file.contents);
-                    xlsx.SheetNames.forEach((sheet) => {
-                        let json: any = Xlsx.utils.sheet_to_json(xlsx.Sheets[sheet]);
-                        workbook[sheet] = json;
-                    });
-
-                    let metadata: any = workbook["Metadata"];
-                    if (metadata == undefined) {
-                        throw new Error("No metadata-sheet");
-                    }
-
-                    let controls: any = workbook["Controls"];
-
-                    let group: Group = new Group();
-                    group.id = metadata[0].ID
-                    group.title = metadata[0].Title
-                    group.controls = controls;
-                    catalog.groups.push(group);
+                let content = file.contents?.toString(ENCODING)
+                if (content == undefined) {
+                    throw new Error("Can't read file: " + file.path);
                 }
 
+                let group = yaml.load(content) as CONTROLSV1Class;
+                if (group.controlGroup !== undefined) {
+                    catalog.groups.push(ControlGroup.fromModelV1(group.controlGroup));
+                }
             });
 
-            catalog.backmatter = backmatter;
 
-            const encoder = new TextEncoder();
+            let warnings: Array<string> = validateOSCAL(catalog);
+            warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
 
-            let oscalFile: Vinyl;
-
-
-
-            ejs.renderFile("./templates/json2oscal.ejs", catalog, {}, function (err, str) {
-
-                if (err != undefined) {
-                    throw new Error(err);
-                }
-
-                let oscal: any = JSON.parse(str);
-
-                let warnings: Array<string> = validateIDs(oscal);
-
-                warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
-
-
-
-                oscalFile = new Vinyl({
-                    path: catalogue_metadata.id + ".json",
-                    contents: Buffer.from(encoder.encode(JSON.stringify(oscal, null, 2)))
-                });
-
+            let oscalFile: Vinyl = new Vinyl({
+                path: oscalDir + catalog_metadata.id + ".json",
+                contents: Buffer.from(JSON.stringify(catalog.toOSCAL(), null, 2), ENCODING)
             });
 
             this.push(oscalFile);
+
+
+            catalog.groups?.forEach((group) => {
+
+                let asciidocFile: Vinyl = new Vinyl({
+                    path: controlsDir + "./asciidoc/Controls_" + group.title.replace(/\s+/, "") + ".adoc",
+                    contents: Buffer.from(group.toAsciiDoc(), ENCODING)
+                });
+                this.push(asciidocFile)
+            });
+
+
+            catalog.groups.forEach((group) => {
+
+                let jsonFile: Vinyl = new Vinyl({
+                    path: controlsDir + "./xlsx/Controls_" + group.title.replace(/\s+/, "") + ".xlsx",
+                    contents: write(group.toExcel(), { type: "buffer" })
+                });
+                this.push(jsonFile)
+            });
+
             cb();
 
         }
     );
 
-    return srcStream.pipe(transformStream).pipe(dest(oscalDir));
+    return srcStream.pipe(transformStream).pipe(dest(resourcesDir)).pipe(dest("."));
 })
 
 
-task("zip-controls", (cb: Function) => {
-    let xlsxStream: NodeJS.ReadWriteStream = src(xlsxDir + "/**", { encoding: false });
-    let oscalStream: NodeJS.ReadWriteStream = src(oscalDir + "/**", { encoding: false });
+task("format-controls", (cb: Function) => {
+    let srcStream: NodeJS.ReadWriteStream = src(ymlDir + "*.yml", { encoding: false });
 
-    return xlsxStream.pipe(oscalStream).pipe(zip('controls.zip')).pipe(dest(buildDir));
+    let files: Vinyl[] = [];
+    let transformStream: NodeJS.ReadWriteStream = obj(
+        function (file: Vinyl, encoding: String, cb: Function) {
+
+
+            let content = file.contents?.toString(ENCODING)
+            if (content == undefined) {
+                throw new Error("Can't read file: " + file.path);
+            }
+
+            let group = ControlGroup.fromObject(yaml.load(content));
+
+            group.controls?.forEach(control => {
+                control.environment.accessRestrictions = control.environment.accessRestrictions?.map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
+                control.environment.interfaceRestrictions = control.environment.interfaceRestrictions?.map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
+                control.environment.userCapabilities = control.environment.userCapabilities?.map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
+
+            });
+
+
+            let preamble = "# yaml-language-server: $schema=../schema/tr03183_controls_v1.json"
+
+            let order = ["id", "title", "type", "general", "input", "statements", "output", "documentation", "cra"]
+
+
+
+            this.push(new Vinyl({
+                path: file.basename,
+                contents: Buffer.from(preamble + os.EOL + yaml.dump({ schemaVersion: "v1", controlGroup: group.toModelV1() }, {
+                    sortKeys: function (a, b): number {
+                        let indexA = order.findIndex(e => e == `${a}`);
+                        let indexB = order.findIndex(e => e == `${b}`);
+                        if (indexA < 0) {
+                            indexA = Number.MAX_VALUE;
+                        }
+                        if (indexB < 0) {
+                            indexB = Number.MAX_VALUE;
+                        }
+                        return indexA - indexB;
+
+
+                    }
+                }))
+            }));
+
+
+            cb()
+
+
+        });
+
+    return srcStream.pipe(transformStream).pipe(dest(ymlDir));
 })
 
-task("copy-resources", series(
+
+task("export", series(
+    cb => src(resourcesDir + controlsDir + "/**", { encoding: false, base: resourcesDir }).pipe(zip('controls.zip')).pipe(dest(exportDir)),
+    cb => src(siteDir + "/**", { encoding: false, base: siteDir }).pipe(zip('site.zip')).pipe(dest(exportDir)),
+    cb => src(pdfDir + "/*.pdf", { encoding: false }).pipe(dest(exportDir))
+));
+
+
+
+
+task("build-pdf", (cb: Function) => {
+
+    let transformStream: NodeJS.ReadWriteStream = obj(
+        async function (file: Vinyl, encoding: String, cb: Function) {
+
+
+            this.push(await printPdf(file));
+
+            cb();
+        }
+    );
+
+
+    return src(siteDir + "/*.html", { encoding: false }).pipe(transformStream).pipe(dest(pdfDir));
+})
+
+task("compile",
     (cb: Function) => {
-        let images: NodeJS.ReadWriteStream = src([imagesDir + "/*.png", imagesDir + "/*.jpg"], { encoding: false });
+        return tsProject.src().pipe(tsProject()).js.pipe(dest("dist"));
+    }
+);
 
-        return images.pipe(dest(buildDir + "sources/images"));
-    },
+
+task("copy-resources",
     (cb: Function) => {
         let pages: NodeJS.ReadWriteStream = src("./*.adoc", { encoding: false });
+        let docinfo: NodeJS.ReadWriteStream = src("./docinfo/*.html", { encoding: false });
+        let images: NodeJS.ReadWriteStream = src([imagesDir + "/*.png", imagesDir + "/*.jpg"], { encoding: false, base: "./" });
+        let controls: NodeJS.ReadWriteStream = src(ymlDir + "/*.yml", { encoding: false, base: "./" });
+        let styles: NodeJS.ReadWriteStream = src(stylesDir + "/*.css", { encoding: false, base: "./" });
+        let fonts: NodeJS.ReadWriteStream = src([fontsDir + "/*.woff", fontsDir + "/*.woff2", fontsDir + "/*.ttf"], { encoding: false, base: "./" });
+        let schema: NodeJS.ReadWriteStream = src(schemaDir + "/*.json", { encoding: false, base: "./" });
 
-        return pages.pipe(dest(buildDir + "sources/"));
-    },
-    (cb: Function) => {
-        let oscal: NodeJS.ReadWriteStream = src(oscalDir + "/*.json", { encoding: false });
-
-        return oscal.pipe(dest(buildDir + "sources/" + oscalDir));
+        return pages.pipe(docinfo).pipe(images).pipe(controls).pipe(styles).pipe(fonts).pipe(schema).pipe(dest(resourcesDir));
     }
 
-
 )
 
-)
-
-task("build-documents", (cb: Function) => {
+task("build-word", (cb: Function) => {
 
 
 
-    var options = {
+    const options = {
         continueOnError: false, // default = false, true means don't emit error event
         pipeStdout: false, // default = false, true means stdout is written to file.contents
     };
-    var reportOptions = {
+    const reportOptions = {
         err: true, // default = true, false means don't write err
         stderr: true, // default = true, false means don't write stderr
         stdout: true // default = true, false means don't write stdout
     };
-
-
 
     let srcStream: NodeJS.ReadWriteStream = src(htmlDir + "/*.html", { encoding: false });
 
     let command: string = `pandoc -f html -t docx `
     console.info(command);
 
-    return srcStream.pipe(exec(file => `${command} -o "${buildDir + file.stem}_${new Date().toISOString().substring(0, 10)}.docx" ${file.path}`, options));
+
+    return srcStream.pipe(exec((file: Vinyl) => `${command} -o "${buildDir + file.stem}_${new Date().toISOString().substring(0, 10)}.docx" ${file.path}`, options));
 
 
 })
 
 
 
-task("build-html", (cb: Function) => {
 
-    let srcStream: NodeJS.ReadWriteStream = src(documents.map(e => sourcesDir + e.id + ".adoc"))
+function createHTMLTransfomer(): Duplex {
+    let transform: Duplex = obj(async function (file, encoding, callback) {
 
-    var transform = obj(function (file, encoding, callback) {
+        let options: any = {}
+        let attributes: any = {}
 
-        var options: any = {}
         // do whatever necessary to process the file
         if (file.isNull()) {
             callback(null, file)
             return
         }
 
-        let registry = asciidoctor.default().Extensions.create();
-        includeOSCAL.register(registry)
+        // Ugly fix for dynamic import of asciidoctor
+        let asciidoctor: any = (await import('asciidoctor'));
+        let proc = asciidoctor.default();
 
-        options.base_dir = file.dirname
+        let registry = proc.Extensions.create();
+
+        registerOSCALInclude(registry)
+
+        options.base_dir = resourcesDir
         options.extension = ".html"
-        options.safe = 'unsafe' 
-        options.doctype = 'book' 
+        options.safe = 'safe'
+        options.doctype = 'book'
         options.attributes = ['showtitle']
-        options.backend = 'xhtml5' 
+        options.backend = 'xhtml5'
         options.extension_registry = registry
         options.standalone = true
 
+        attributes.stylesdir = 'stylesheets/'
+        attributes.stylesheet = 'styles.css'
+        attributes.webfonts = undefined
+        attributes.linkcss = true
+        attributes.docinfo = 'shared'
+        options.attributes = attributes
 
 
 
-        // just pipe data next, or just do nothing to process file later in flushFunction
-        // never forget callback to indicate that the file has been processed.
-        let data: any = asciidoctor.default().convert(file.contents.toString(),
+        let data: any = proc.convert(file.contents.toString(),
             options)
 
         file.contents = Buffer.from(data)
 
         callback(null, file)
     }, function (callback) {
-        // just pipe data next, just callback to indicate that the stream's over
-        // this.push(something);
         callback()
     })
+    return transform;
+}
+
+task("build-site",
+    (cb: Function) => {
+        let adoc = src(documents.map(e => resourcesDir + e.id + ".adoc"));
+
+        let html: NodeJS.ReadWriteStream = adoc.pipe(createHTMLTransfomer()).pipe(
+            rename(
+                path => {
+                    path.basename = getDocument(path).document;
+                    path.extname = ".html";
+                }
+            )).pipe(dest(siteDir));
+        let images: NodeJS.ReadWriteStream = src([resourcesDir + imagesDir + "/*.png", resourcesDir + imagesDir + "/*.jpg"], { encoding: false, base: resourcesDir });
+        let styles: NodeJS.ReadWriteStream = src(resourcesDir + stylesDir + "/*.css", { encoding: false, base: resourcesDir });
+        let fonts: NodeJS.ReadWriteStream = src([resourcesDir + fontsDir + "/*.woff", resourcesDir + fontsDir + "/*.woff2"], { encoding: false, base: resourcesDir });
+        let pagedjs: NodeJS.ReadWriteStream = src("./node_modules/tslib/tslib.js", { encoding: false, base: "./node_modules" });
+        let tslib: NodeJS.ReadWriteStream = src("./node_modules/pagedjs/dist/paged.polyfill.js", { encoding: false, base: "./node_modules" });
+
+        return html.pipe(pagedjs).pipe(tslib).pipe(images).pipe(styles).pipe(fonts).pipe(dest(siteDir));
+    }
 
 
-
-
-    return srcStream.pipe(transform).pipe(
-        rename(
-            path => {
-                path.basename = documents.find(e => e.id == path.basename).document;
-                path.extname = ".html";
-            }
-        )).pipe(dest(htmlDir));
-
-
-    // return srcStream.pipe(asciidoctor({ backend: "docbook5" })).pipe(dest(buildDir)) ;
-
-})
-
+)
 
 task("deploy-site", series(
     (cb: Function) => {
-        let images: NodeJS.ReadWriteStream = src([sourcesDir + imagesDir + "/*.png", sourcesDir + imagesDir + "/*.jpg"], { encoding: false });
+        let adoc = src(documents.map(e => resourcesDir + e.id + ".adoc"));
 
-        return images.pipe(dest(deployDir + imagesDir));
-    },
-    (cb: Function) => {
-        let oscal: NodeJS.ReadWriteStream = src(htmlDir + "/*.html", { encoding: false });
+        let html: NodeJS.ReadWriteStream = adoc.pipe(createHTMLTransfomer()).pipe(
+            rename(
+                (path: rename.ParsedPath) => {
+                    const document = getDocument(path);
 
-        return oscal.pipe(dest(deployDir));
+                    path.basename = document.document;
+                    path.extname = ".html";
+                }
+            )).pipe(dest(siteDir));
+        let images: NodeJS.ReadWriteStream = src([resourcesDir + imagesDir + "/*.png", resourcesDir + imagesDir + "/*.jpg"], { encoding: false, base: resourcesDir });
+        let styles: NodeJS.ReadWriteStream = src(resourcesDir + stylesDir + "/*.css", { encoding: false, base: resourcesDir });
+        let fonts: NodeJS.ReadWriteStream = src([resourcesDir + fontsDir + "/*.woff", resourcesDir + fontsDir + "/*.woff2"], { encoding: false, base: resourcesDir });
+        return html.pipe(images).pipe(styles).pipe(fonts).pipe(dest(siteDir));
     }
 
 
-)
-
-)
-
-task("prepare-sources", (cb: Function) => {
-    let srcStream: NodeJS.ReadWriteStream = src(xlsx, { encoding: false });
-
-    let transformStream: NodeJS.ReadWriteStream = obj(
-        function (file: Vinyl.BufferFile, encoding: String, cb: Function) {
-
-            console.info("Processing File: " + file.basename);
-            if (!file.basename.startsWith("~$")) {
-
-                let metadata: any;
-                let controls: any;
-                let workbook: Xlsx.WorkBook = Xlsx.read(file.contents, { cellStyles: true });
-
-                metadata = Xlsx.utils.sheet_to_json(workbook.Sheets["Metadata"]);
-
-                controls = Xlsx.utils.sheet_to_json(workbook.Sheets["Controls"]);
-
-                if (metadata == undefined) {
-                    throw new Error("No metadata sheet found");
-                }
-
-                if (metadata == undefined) {
-                    throw new Error("No controls sheet found");
-                }
-
-                controls.forEach((control, index) => {
-                    if (typeof control.ID == "undefined") {
-                        control.ID = metadata[0].ID + "_" + index;
-                    }
-                })
-
-                workbook.Sheets["Controls"] = Xlsx.utils.json_to_sheet(controls, { cellStyles: true, header: xlsx_headers.slice() });
+));
 
 
-
-                formatSheet(workbook.Sheets["Controls"]);
-                formatSheet(workbook.Sheets["Metadata"]);
-
-
-
-
-                file.contents = Xlsx.write(workbook, { type: "buffer", bookType: "xlsx", cellStyles: true })
-
-                cb(null, file);
-            } else {
-                cb();
-            }
-        });
-    return srcStream.pipe(transformStream).pipe(dest(xlsxDir));
-});
-
-function formatSheet(worksheet: Xlsx.WorkSheet) {
-    const range = Xlsx.utils.decode_range(worksheet["!ref"] ?? "")
-    const rowCount = range.e.r
-    const columnCount = range.e.c
-
-    worksheet["!autofilter"] = { ref: Xlsx.utils.encode_range({ c: 0, r: 0 }, { c: columnCount, r: 0 }) };
-    worksheet["!cols"] = [];
-    for (let i = 0; i <= columnCount; i++) {
-        worksheet["!cols"].push({ wch: 30 })
+function getDocument(path: rename.ParsedPath) {
+    const document = documents.find((e: any) => e.id == path.basename);
+    if (document == undefined) {
+        throw new Error(`Document mapping not found for ${path.basename}`);
     }
-
-    // Add formatting by looping through data in sheet 
-    for (let row = 0; row <= rowCount; row++) {
-        for (let col = 0; col <= columnCount; col++) {
-            const cellRef = Xlsx.utils.encode_cell({ r: row, c: col })
-
-            if (worksheet[cellRef] != undefined) {
-                // Add this format to every cell
-                worksheet[cellRef].s = {
-                    alignment: {
-                        horizontal: "left",
-                        wrapText: true,
-                    },
-                }
-
-                // Format headers bold
-                if (row === 0) {
-
-                    worksheet[cellRef].s = {
-                        //spreads in previous cell settings
-                        ...worksheet[cellRef].s,
-                        font: { bold: true, color: { rgb: "FFFFFF" } },
-                        fill: { fgColor: { rgb: "5B9BD5" } }
-                    }
-                }
-            }
-        }
-
-    }
-
-
+    return document;
 }
 
-function validateIDs(oscal: any): Array<string> {
+function validateOSCAL(catalog: Catalog): Array<string> {
 
     let results: Array<string> = [];
 
     let controlSet = new Set<string>();
     let groupSet = new Set<string>();
 
-    oscal.catalog.groups.forEach(group => {
+    catalog.groups?.forEach(group => {
         if (groupSet.has(group.id)) {
             results.push(`Duplicate group ID found: ${group.id}`);
         } else {
             groupSet.add(group.id)
         }
-        group.controls.forEach(control => {
+        group.controls?.forEach(control => {
             if (controlSet.has(control.id)) {
                 results.push(`Duplicate control ID found: ${control.id}`);
             } else {
@@ -434,5 +474,33 @@ function validateIDs(oscal: any): Array<string> {
     return results;
 }
 
-task("default", series(task("clean"), task("generate-controls"), task("copy-resources"), task("build-html"), task("deploy-site")));
-task("export", series(task("default"), task("zip-controls"), task("build-documents")));
+task("import-xlsx", (cb: Function) => {
+
+    let transformStream: NodeJS.ReadWriteStream = obj(
+        async function (file: Vinyl, encoding: String, cb: Function) {
+
+            let group = ControlGroup.fromExcel(read(file.contents, { type: "buffer" }));
+
+            let ymlFile: Vinyl = new Vinyl({
+                path: ymlDir + "./Controls_" + group.title.replace(/\s+/g, "") + ".yml",
+                contents: Buffer.from(yaml.dump(group, { sortKeys: true }), ENCODING)
+            });
+
+
+            this.push(ymlFile);
+
+            cb();
+        }
+    );
+
+
+    return src(importDir + "/*.xlsx", { encoding: false }).pipe(transformStream).pipe(dest("."));
+})
+
+task("import", series("import-xlsx"));
+task("build", series("clean", "generate-model", "compile"));
+task("export", series("build", "copy-resources", "build-controls", "build-site", "build-pdf", "export"));
+task("format", series("format-controls"));
+task("default", series("export"));
+
+

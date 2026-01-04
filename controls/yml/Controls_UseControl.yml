@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.json
+schemaVersion: v1
+controlGroup:
+  id: UC
+  title: Use Control
+  controls:
+    - id: UC.1.1
+      title: Use controls
+      statements:
+        - >-
+          The PwDE MUST protect the access to it's resources and functions with
+          use controls, suitable for the corresponding intended purpose and
+          foreseeable use.
+      cra:
+        - CRA Annex I (2) point (d)
+    - id: UC.2.1
+      title: Permission mechanism
+      statements:
+        - >-
+          The product use controls of the PwDE MUST include a permission
+          mechanism to control the access to resources of the PwDE.
+      cra:
+        - CRA Annex I (2) point (d)
+      implementationGuidance: >-
+        Typical examples are a discretionary access control for file system and
+        a a role-based access control for APIs.
+      risk:
+        scenario: >-
+          Assets with moderate or higher impact can be accessed by potentially
+          malicious actors without sufficient permissions.
+        assets:
+          - C(3)
+          - I(3)
+    - id: UC.2.2
+      title: Permission granularity
+      statements:
+        - >-
+          The permission mechanism of the PwDE MUST be granular enough to
+          appropriately control the access to resources of the PwDE.
+      cra:
+        - CRA Annex I (2) point (d)
+      implementationGuidance: >-
+        For file systems a common discretionary access control is sufficient for
+        most use case. For APIs which are not file based a role or attribute
+        based access control should be implemented differentiating between
+        different kinds of users and use cases.
+      risk:
+        scenario: >-
+          Assets with moderate or higher impact can be accessed by potentially
+          malicious actors which are not intended to access these assets but
+          have the permissions because the permission system is not granular
+          enough.
+        assets:
+          - C(3)
+          - I(3)
+    - id: UC.2.3
+      title: Read and write permissions
+      statements:
+        - >-
+          The permission mechanism of the PwDE MUST at least differentiate
+          between read and write access.
+      cra:
+        - CRA Annex I (2) point (d)
+      implementationGuidance: >-
+        For file systems a common discretionary access control is sufficient for
+        most use cases. APIs have to be able to differentiate between read and
+        write access and act accordingly. 
+      risk:
+        scenario: >-
+          Assets with moderate or higher impact can be read and modified by
+          potentially malicious actors which are only intended to either read or
+          modify these assets.
+        assets:
+          - C(3)
+          - I(3)
+    - id: UC.2.4
+      title: Enforce permissions
+      statements:
+        - >-
+          The permission mechanism of the PwDE MUST be enforced for every
+          access.
+      cra:
+        - CRA Annex I (2) point (d)
+      implementationGuidance: >-
+        Generally this is achieved by the implementation of a policy enforcement
+        point, which is controlling the access to resources. In case of file
+        access this is normally handled by the operating system .
+      risk:
+        scenario: >-
+          Assets with moderate or higher impact can be accessed by potentially
+          malicious actors because the permission policy is not enforced.
+        assets:
+          - C(3)
+          - I(3)
+    - id: UC.3.1
+      title: Least privileges
+      statements:
+        - >-
+          The use controls of the PwDE MUST ensure that all users and
+          third-party software installed by the user operates with the least
+          necessary privileges by default.
+      cra:
+        - CRA Annex I (2) point (k)
+      implementationGuidance: >-
+        The least necessary privilege principle is a trade-off between
+        flexibility and security during the design of a PwDE and can generally
+        not be realised perfectly. Permissions of a user or software should only
+        include an appropriate set of permissions required for the normal
+        operation. Extensive system permissions have to be granted only with a
+        sufficient reason.
+      risk:
+        scenario: >-
+          Assets with moderate or higher impact can be accessed by potentially
+          malicious actors which have been granted too extensive permissions.
+          The PwDE is used by a layman not capable of appropriately managing
+          permissions of software and users.
+        assets:
+          - C(3)
+          - I(3)
+        environment:
+          userCapabilities:
+            - Layman

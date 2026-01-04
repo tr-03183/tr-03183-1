@@ -1,0 +1,77 @@
+name: Build as Latest-Release
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+    types: [closed]
+
+env:
+  BUILD_VERSION: Latest
+  BUILD_DATE: Unknown
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.event.pull_request.merged == true || github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [22.x]
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Fix App Armor
+      run: sh .github/workflows/fixAppArmor.sh
+    
+    - name: Get current date
+      id: date
+      run: echo "BUILD_DATE=$(date +'%Y-%m-%d')" >> "$GITHUB_ENV"
+
+
+    - name: Load package.json 
+      id: loadPackage
+      run: |
+        {
+        echo 'PACKAGE_JSON<<EOF'
+        cat ./package.json
+        echo EOF
+        } >> "$GITHUB_OUTPUT"
+    
+    - name: Read Version 
+      id: readVersion
+      run: echo "BUILD_VERSION=${{fromJson(steps.loadPackage.outputs.PACKAGE_JSON).version}}" >> "$GITHUB_ENV"
+    
+    - name: "Tagging ${{env.BUILD_VERSION}}"
+      run: |
+        git config user.name "TR-03183-1 Automatic Release"
+        git config user.email "<>"
+        git tag -a ${{env.BUILD_VERSION}} -m "Latest Snapshot-Release: ${{env.BUILD_VERSION}} - ${{env.BUILD_DATE}}"
+        git push --delete origin ${{env.BUILD_VERSION}} || true
+        git push  origin tag ${{env.BUILD_VERSION}}
+
+    - name: Build - Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+    - run: npm ci
+    - run: npm run export --if-present
+
+    - name: Create Release
+      run: |
+        gh release delete ${{env.BUILD_VERSION}} -y || true
+        gh release create ${{env.BUILD_VERSION}} --notes-from-tag -p
+        gh release upload ${{env.BUILD_VERSION}} "./dist/export/TR-03183-1_Framework.pdf#TR-03183-1 (Framework only)"
+        gh release upload ${{env.BUILD_VERSION}} "./dist/export/controls.zip#TR-03183-1 Controls"
+        gh release upload ${{env.BUILD_VERSION}} "./dist/export/TR-03183-1.pdf#TR-03183-1"
+      env:
+        GH_TOKEN: ${{ github.token }}
+
+
+   

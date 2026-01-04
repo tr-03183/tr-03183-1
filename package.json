@@ -1,8 +1,12 @@
 {
   "name": "tr-03183-1",
-  "version": "0.10.0",
+  "version": "0.11.0-SNAPSHOT",
+  "type": "commonjs",
   "scripts": {
-    "build": "gulp"
+    "clean": "gulp clean",
+    "build": "gulp build",
+    "export": "gulp export",
+    "release": "gulp release"
   },
   "repository": {
     "type": "git",
@@ -17,24 +21,32 @@
   "homepage": "https://github.com/tr-03183/tr-03183-1#readme",
   "description": "",
   "devDependencies": {
-    "@asciidoctor/gulp-asciidoctor": "^2.2.5",
-    "@types/gulp": "^4.0.17",
+    "@types/express": "^5.0.4",
+    "@types/gulp": "^4.0.18",
+    "@types/gulp-rename": "^2.0.7",
+    "@types/gulp-typescript": "^0.0.33",
+    "@types/gulp-zip": "^4.0.4",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^24.9.1",
+    "@types/through2": "^2.0.41",
     "asciidoctor": "^3.0.4",
-    "asciidoctor-oscal": "file:packages/asciidoctor-oscal",
-    "del": "^8.0.1",
-    "ejs": "^3.1.10",
+    "del-cli": "^7.0.0",
+    "express": "^5.1.0",
     "glob": "^11.0.3",
     "gulp": "^5.0.1",
     "gulp-exec": "^5.0.0",
     "gulp-rename": "^2.1.0",
+    "gulp-typescript": "^6.0.0-alpha.1",
     "gulp-zip": "^6.1.0",
-    "jsonpath": "^1.1.1",
-    "madge": "^8.0.0",
-    "sheetjs-style": "^0.15.8",
+    "js-yaml": "^4.1.0",
+    "pagedjs": "^0.4.3",
+    "puppeteer": "^24.23.0",
+    "quicktype-core": "^23.2.6",
     "through2": "^4.0.2",
     "ts-node": "^10.9.2",
-    "tsx": "^4.20.5",
-    "typescript": "^5.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3",
     "xlsx-js-style": "^1.2.0"
   }
 }

@@ -1,0 +1,14 @@
+[bibliography]
+[appendix]
+== References
+
+[bibliography]
+* [[[CRA,1]]]  REGULATION (EU) 2024/2847 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) No 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act). Available:
+https://www.europarl.europa.eu/RegData/etudes/BRIE/2022/739259/EPRS_BRI(2022)739259_EN.pdf.
+* [[[EPRS,2]]] European Parliamentary Research Service, EU Cyber Resilience Act - Briefing. Available:
+https://www.europarl.europa.eu/RegData/etudes/BRIE/2022/739259/EPRS_BRI(2022)739259_EN.pdf.
+* [[[BLUE,3]]] European Commission, The ‘Blue Guide’ on the implementation of EU product rules 2022. Available: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2022.247.01.0001.01.ENG.
+* [[[NLF,4]]] European Commission, New legislative framework. Available: https://single-market-economy.ec.europa.eu/single-market/goods/new-legislative-framework_en
+* [[[COM,5]]] European Commission, Technical description of important and critical products with digital elements. Available: https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14449-Technical-description-of-important-and-critical-products-with-digital-elements_en.
+* [[[OSC,6]]] NIST, OSCAL: the Open Security Controls Assessment Language. Available: https://pages.nist.gov/OSCAL/.
+
