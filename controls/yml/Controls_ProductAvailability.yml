@@ -1,11 +1,12 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.json
-schemaVersion: v1
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
+schemaVersion: 1.0.0
 controlGroup:
   id: PA
   title: Product Availability
   controls:
     - id: PA_GEN.1.1
       title: Product availability
+      type: Control
       statements:
         - >-
           The PwDE MUST protect the availability of essential and basic function
@@ -29,6 +30,7 @@ controlGroup:
         conditions.
     - id: PA_REC.1.1
       title: Recovery mechanism
+      type: Control
       statements:
         - >-
           The product availability controls of the PwDE MUST include a
@@ -51,6 +53,7 @@ controlGroup:
         the system’s use case.
     - id: PA_REC.1.2
       title: Recovery after loss of network
+      type: Control
       statements:
         - >-
           The availability recovery mechanism of the PwDE MUST be able to
@@ -67,6 +70,7 @@ controlGroup:
       implementationGuidance: ' The PwDE must include an availability recovery mechanism that automatically restores secure operations after a temporary loss of network or network resources. This mechanism should ensure that security controls remain effective during recovery and that reconnection processes do not expose sensitive data or compromise system integrity.'
     - id: PA_REC.1.3
       title: Recovery after loss of power
+      type: Control
       statements:
         - >-
           The availability recovery mechanism of the PwDE MUST be able to
@@ -86,6 +90,7 @@ controlGroup:
         technologies appropriate for the system’s criticality.
     - id: PA_REC.1.4
       title: Automatic recovery after loss of power
+      type: Control
       statements:
         - >-
           The availability recovery mechanism of the PwDE MUST be able to
@@ -95,6 +100,7 @@ controlGroup:
         - CRA Annex I Part I (2) point (h)
     - id: PA_REC.1.5
       title: Availability protection
+      type: Control
       statements:
         - >-
           The product availability controls of the PwDE MUST include a
@@ -117,6 +123,7 @@ controlGroup:
         operational context.
     - id: PA_REC.1.6
       title: Availability protection for local safety functions
+      type: Control
       statements:
         - >-
           The  availability protection mechanism of the PwDE MUST maintain the
@@ -137,6 +144,7 @@ controlGroup:
         requirements.
     - id: PA_REC.1.7
       title: Availability protection for local essential functions
+      type: Control
       statements:
         - >-
           The  availability protection mechanism of the PwDE MUST maintain local
@@ -153,6 +161,7 @@ controlGroup:
         connectivity, using reliable and context-appropriate technologies.
     - id: PA_NET.1.1
       title: Network Availability
+      type: Control
       statements:
         - >-
           The PwDE MUST protect the the availability of networks or network
@@ -175,6 +184,7 @@ controlGroup:
         constraints.
     - id: PA_NET.1.2
       title: Network usage
+      type: Control
       statements:
         - >-
           The network availability controls of the PwDE MUST include a network
@@ -204,6 +214,7 @@ controlGroup:
         misallocation of bandwidth and connectivity.
     - id: PA_NET.1.3
       title: Network usage error handling
+      type: Control
       statements:
         - >-
           The network usage mechanism of the PwDE MUST communicate in an orderly
@@ -225,6 +236,7 @@ controlGroup:
         coordinated recovery actions.
     - id: PA_NET.1.4
       title: Network usage consideration
+      type: Control
       statements:
         - >-
           The network usage mechanism of the PwDE MUST take into account the
@@ -246,6 +258,7 @@ controlGroup:
         network, preventing overload and maintaining service quality.
     - id: PA_NET.1.5
       title: Network usage limitation
+      type: Control
       statements:
         - >-
           The network usage mechanism of the PwDE MUST prevent load spikes

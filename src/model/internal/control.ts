@@ -1,5 +1,5 @@
 // @ts-ignore
-import { Control as ControlV1 } from "model/v1/controls"
+import { Control as ControlV100, Type } from "model/v1.0.0/controls"
 
 class Environment {
     accessRestrictions!: string[];
@@ -60,11 +60,27 @@ export enum ControlType {
     CONTROL = "Control",
     MECHANISM = "Mechanism",
     ACTIVITY = "Activity"
+
+
 }
 
 export class Control {
 
-    static fromModelV1(control: ControlV1): Control {
+    static fromTypeV1(type: Type): ControlType {
+        switch (type) {
+            case "Control":
+                return ControlType.CONTROL;
+            case "Mechanism":
+                return ControlType.MECHANISM;
+            case "Activity":
+                return ControlType.ACTIVITY;
+            default:
+                throw new Error("Unknown control type");
+        }
+    }
+
+
+    static fromModelV1(control: ControlV100): Control {
         let result: Control = new Control();
         if (control.assessmentGuidance !== undefined) {
             result.assessmentGuidance = control.assessmentGuidance;
@@ -118,9 +134,9 @@ export class Control {
             result.statements = control.statements
         }
         result.title = control.title
+
         if (control.type !== undefined) {
-            let value = control.type;
-            result.type = ControlType[value.valueOf() as keyof typeof ControlType]
+            result.type = Control.fromTypeV1(control.type);
         }
 
         return result;
@@ -236,7 +252,7 @@ export class Control {
 
 
         control.id = oscalControl.id;
-        control.type = oscalControl.class
+        control.type = oscalControl.class;
         control.title = oscalControl.title;
 
         control.assets = oscalControl.props?.filter((prop: any) => prop.name == "marking" && prop.class == "asset")
@@ -291,7 +307,7 @@ export class Control {
     toOSCAL(): any {
         let control: any = {}
         control.id = this.id;
-        control.class = (typeof control.Type == 'undefined' || control.Type === '') ? "Control" : control.Type;
+        control.class = this.type;
         control.title = this.title;
 
         let props: any[] = [];
@@ -402,8 +418,8 @@ export class Control {
 
     }
 
-    toModelV1(): ControlV1 {
-        const result: ControlV1 = {
+    toModelV1(): ControlV100 {
+        const result: ControlV100 = {
             id: this.id,
             title: this.title
         };

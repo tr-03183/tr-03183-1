@@ -8,6 +8,7 @@
 :revdate: {localdate}
 :toc: left
 :sectnums:
+:sectnumlevels: 5
 :stem:
 :xrefstyle: short
 :!section-refsig:

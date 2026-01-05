@@ -31,15 +31,17 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
   let browser;
   try {
     browser = await puppeteer.launch({
-      headless: true });
-  } catch(e) {
+      headless: true
+    });
+  } catch (e) {
     // On Ubuntu 24.04 it does not seem to be able to auto-detect the browser,
     // so I added this as a fix without impacting people where it does work.
     // Run `apt install chromium-browser` first.
     console.error("Error launching browser, re-trying with explicit path")
     browser = await puppeteer.launch({
       executablePath: "/usr/bin/chromium-browser",
-      headless: true });
+      headless: true
+    });
   }
   const page = await browser.newPage();
   await page.setCacheEnabled(false);
@@ -165,10 +167,10 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
 
   let fs = await require('fs')
 
+  let data: Uint8Array = await page.pdf(pdfOptions);
+
   await fs.writeFile("./dist/out.html", "" + await page.content(), () => { });
 
-
-  let data: Uint8Array = await page.pdf(pdfOptions);
 
   await browser.close();
 

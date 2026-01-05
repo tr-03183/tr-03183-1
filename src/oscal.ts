@@ -16,8 +16,6 @@ export function registerOSCALInclude(registry: any) {
     include.process(
       function (this: Extensions.IncludeProcessor, doc: Document, reader: Reader, target: string, attrs: any): Reader {
 
-
-
         let catalog: Catalog = readCatalog(doc, target);
         let filterGroup = attrs['group'];
         let filterControl = attrs['control'];

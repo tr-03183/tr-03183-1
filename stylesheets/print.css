@@ -126,42 +126,64 @@ pagedjs-ignore {
     box-shadow: 0px -1px 0px 0px var(--pagedjs-crop-shadow);
 }
 
+h2 {
+    break-before: always;
+}
+
+.admonitionblock table,
+.admonitionblock th,
+.admonitionblock td {
+    border: none;
+}
+
+.admonitionblock .icon .title {
+    text-transform: uppercase;
+}
+
+.admonitionblock .icon .title {
+    padding-right: 0.5em;
+}
+
+.admonitionblock .content {
+    border-left: 1px solid black;
+    padding-left: 0.5em;
+}
 
 @page {
     margin: 3.5cm 2.5cm 3.5cm 2.5cm;
     size: A4;
 
     @top-center {
-        padding-bottom: 5mm;
+        padding-bottom: 1mm;
         border-bottom: 1px solid black;
     }
 
     @top-right {
-        padding-bottom: 5mm;
+        padding-bottom: 2mm;
         border-bottom: 1px solid black;
-        margin-bottom: 2mm;
+        margin-bottom: 1mm;
         content: string(title);
         vertical-align: bottom;
 
     }
 
     @bottom-left {
-        padding-top: 5mm;
+        padding-top: 2mm;
         border-top: 1px solid black;
-        margin-top: 2mm;
+        margin-top: 1mm;
         content: "Federal Office for Information Security";
         vertical-align: top;
     }
 
     @bottom-center {
-        padding-top: 5mm;
+        padding-top: 2mm;
         border-top: 1px solid black;
     }
 
     @bottom-right {
-        padding-top: 5mm;
+        padding-top: 2mm;
         border-top: 1px solid black;
-        margin-top: 2mm;
+        margin-top: 1mm;
         content: counter(page);
         vertical-align: top;
     }
@@ -186,7 +208,9 @@ pagedjs-ignore {
 
 
 
-
+.changelog-table {
+    width: 100%;
+}
 
 
 #toc ul {
@@ -300,6 +324,13 @@ summary {
     text-align: justify;
 }
 
+p {
+    widows: 3;
+    /* At least 3 lines at the top of a page */
+    orphans: 4;
+    /* At least 4 lines at the bottom of a page */
+}
+
 .imageblock {
     display: flex;
     flex-wrap: nowrap;
@@ -309,11 +340,13 @@ summary {
 }
 
 .imageblock img {
-    max-width: calc( 0.6 * var(--pagedjs-pagebox-width));
-    
+    max-width: calc(0.8 * var(--pagedjs-pagebox-width));
+
 }
 
-.admonitionblock table, th, td {
+.admonitionblock table,
+th,
+td {
     border: none
 }
 
@@ -321,7 +354,9 @@ summary {
     border-right: 1px solid black;
 }
 
-table, th, td {
+table,
+th,
+td {
     border: 1px solid black;
     border-collapse: collapse;
 }
@@ -347,4 +382,35 @@ pre {
 
 .toc-padding {
     flex-grow: 1;
+}
+
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+    break-after: avoid;
+    margin-top: 12pt;
+    margin-bottom: 6pt;
+}
+
+h6 {
+    font-size: 11.5pt !important;
+}
+
+h5 {
+    font-size: 11.5pt !important;
+}
+
+h4 {
+    font-size: 12pt !important;
+}
+
+h3{
+    font-size: 13pt !important;
+}
+
+h2 {
+    font-size: 14pt !important;
 }

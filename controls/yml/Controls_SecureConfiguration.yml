@@ -1,11 +1,12 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.json
-schemaVersion: v1
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
+schemaVersion: 1.0.0
 controlGroup:
   id: SC
   title: Secure Configuration
   controls:
     - id: SC_SMF.1.1
       title: Secure Configuration
+      type: Control
       statements:
         - >-
           The PwDE MUST establish and protect the secure and orderly behavior of
@@ -33,6 +34,7 @@ controlGroup:
         product’s lifecycle.
     - id: SC_SMF.1.2
       title: Security Configuration Mechanism
+      type: Control
       statements:
         - >-
           The product configuration controls of the PwDE MUST include a security
@@ -48,16 +50,17 @@ controlGroup:
         security objectives and operational context.
       implementationGuidance: ' integrate a mechanism within the product configuration controls that reliably enforces the defined security settings. This mechanism should automatically apply the intended configuration during setup or operation, prevent unauthorized changes, and ensure the product maintains its secure state across updates and usage scenarios. It must be robust enough to support consistent enforcement without manual intervention and adaptable to the product’s operational context.'
       risk:
-        scenario: >-
-          The configuration required for secure usage of the PwDE is not applied
-          leaving the PwDE vulnerable to attacks with a moderate impact on
-          confidentiality, integrity and/or availability.
         assets:
           - C(2)
           - I(2)
           - A(2)
+        scenario: >-
+          The configuration required for secure usage of the PwDE is not applied
+          leaving the PwDE vulnerable to attacks with a moderate impact on
+          confidentiality, integrity and/or availability.
     - id: SC_SMF.1.3
       title: Enforce Security Configuration
+      type: Control
       statements:
         - >-
           The security configuration mechanism of the PwDE MUST always enable
@@ -79,16 +82,17 @@ controlGroup:
         operation, and updates, and preventing it from being disabled or
         bypassed.
       risk:
-        scenario: >-
-          The configuration required for secure usage of the PwDE is not applied
-          leaving the PwDE vulnerable to attacks with a moderate impact on
-          confidentiality, integrity and/or availability.
         assets:
           - C(2)
           - I(2)
           - A(2)
+        scenario: >-
+          The configuration required for secure usage of the PwDE is not applied
+          leaving the PwDE vulnerable to attacks with a moderate impact on
+          confidentiality, integrity and/or availability.
     - id: SC_SMF.1.4
       title: Default values for non-user specified security properties
+      type: Control
       statements:
         - >-
           The security configuration mechanism of the PwDE MUST provide secure
@@ -110,16 +114,17 @@ controlGroup:
         remain protected and aligned with best practices without relying on user
         input.
       risk:
-        scenario: >-
-          The PwDE is not securely configured without additional user
-          configuration and thus vulnerable to attacks with a moderate impact on
-          confidentiality, integrity and/or availability.
         assets:
           - C(2)
           - I(2)
           - A(2)'
+        scenario: >-
+          The PwDE is not securely configured without additional user
+          configuration and thus vulnerable to attacks with a moderate impact on
+          confidentiality, integrity and/or availability.
     - id: SC_SMF.1.5
       title: 'Editable Security Configuration '
+      type: Control
       statements:
         - >-
           The security configuration mechanism of the PwDE MUST give authorised
@@ -142,16 +147,17 @@ controlGroup:
         configurable and fixed settings, and ensure that changes made by
         authorized users are securely applied and logged.
       risk:
-        scenario: >-
-          The PwDE is not securely configured without additional user
-          configuration and thus vulnerable to attacks with a moderate impact on
-          confidentiality, integrity and/or availability.
         assets:
           - C(2)
           - I(2)
           - A(2)
+        scenario: >-
+          The PwDE is not securely configured without additional user
+          configuration and thus vulnerable to attacks with a moderate impact on
+          confidentiality, integrity and/or availability.
     - id: SC_SMF.1.6
       title: No undefined security properties
+      type: Control
       statements:
         - >-
           The security configuration mechanism of the PwDE MUST require the user
@@ -175,16 +181,17 @@ controlGroup:
         configured, ensuring that no critical security gaps remain at startup or
         during activation.
       risk:
-        scenario: >-
-          The PwDE is not securely configured without additional user
-          configuration and thus vulnerable to attacks with a moderate impact on
-          confidentiality, integrity and/or availability.
         assets:
           - C(2)
           - I(2)
           - A(2)
+        scenario: >-
+          The PwDE is not securely configured without additional user
+          configuration and thus vulnerable to attacks with a moderate impact on
+          confidentiality, integrity and/or availability.
     - id: SC_SMF.1.7
       title: Simple Security Configuration
+      type: Control
       statements:
         - >-
           The security configuration mechanism of the PwDE MUST require minimal
@@ -200,11 +207,6 @@ controlGroup:
         essential inputs, and that the overall process avoids unnecessary
         complexity without compromising the product’s security.
       risk:
-        scenario: >-
-          The product is not securely configured without additional user
-          configuration. The user is a layman and is prone to misconfiguration
-          potentially leaving the PwDE vulnerable to attacks with a moderate
-          impact on confidentiality, integrity and/or availability.
         assets:
           - C(2)
           - I(2)
@@ -214,8 +216,14 @@ controlGroup:
           interfaceRestrictions: []
           userCapabilities:
             - Layman
+        scenario: >-
+          The product is not securely configured without additional user
+          configuration. The user is a layman and is prone to misconfiguration
+          potentially leaving the PwDE vulnerable to attacks with a moderate
+          impact on confidentiality, integrity and/or availability.
     - id: SC_SMF.1.8
       title: Default values for user specified security properties
+      type: Control
       statements:
         - >-
           The security configuration mechanism of the PwDE MUST provide secure
@@ -224,11 +232,6 @@ controlGroup:
       cra:
         - CRA Annex I (2) point (b)
       risk:
-        scenario: >-
-          The product is not securely configured without additional user
-          configuration. The user is a layman and is prone to misconfiguration
-          potentially leaving the PwDE vulnerable to attacks with a moderate
-          impact on confidentiality, integrity and/or availability.
         assets:
           - C(2)
           - I(2)
@@ -238,8 +241,14 @@ controlGroup:
           interfaceRestrictions: []
           userCapabilities:
             - Layman
+        scenario: >-
+          The product is not securely configured without additional user
+          configuration. The user is a layman and is prone to misconfiguration
+          potentially leaving the PwDE vulnerable to attacks with a moderate
+          impact on confidentiality, integrity and/or availability.
     - id: SC_SMF.1.9
       title: Restore security configuration
+      type: Control
       statements:
         - >-
           The security configuration mechanism of the PwDE MUST provide a simple
@@ -248,12 +257,6 @@ controlGroup:
       cra:
         - CRA Annex I (2) point (b)
       risk:
-        scenario: >-
-          The product is not securely configured without additional user
-          configuration. The user is a layman and is prone to misconfiguration
-          and requires means to revert a misconfiguration as well as deletion of
-          secrets and other sensitive security configuration before
-          decomissioning of the PwDE.
         assets:
           - C(2)
           - I(2)
@@ -263,8 +266,15 @@ controlGroup:
           interfaceRestrictions: []
           userCapabilities:
             - Layman
+        scenario: >-
+          The product is not securely configured without additional user
+          configuration. The user is a layman and is prone to misconfiguration
+          and requires means to revert a misconfiguration as well as deletion of
+          secrets and other sensitive security configuration before
+          decomissioning of the PwDE.
     - id: SC_SMF.1.10
       title: No hard-coded secrets
+      type: Control
       statements:
         - >-
           Confidential security values provided for the security configuration
@@ -273,16 +283,17 @@ controlGroup:
       cra:
         - CRA Annex I (2) point (b)
       risk:
+        assets:
+          - Security.PrivateConfiguration.C(3)
+          - Security.Secrets.C(3)
         scenario: >-
           Security assets with a moderate impact on Loss of Confidentiality can
           be reconstructed using another instance of the PwDE or public
           available resources thus making the PwDE vulnerable to attacks using
           the known security assets.
-        assets:
-          - Security.PrivateConfiguration.C(3)
-          - Security.Secrets.C(3)
     - id: SC_SMF.1.11
       title: Secure Management
+      type: Control
       statements:
         - >-
           Confidential security values provided for the security configuration
@@ -294,12 +305,14 @@ controlGroup:
         - CRA Annex I (2) point (b)
     - id: SC_MF.1.1
       title: No unnecessary attack surface
+      type: Control
       statements:
         - "The product configuration controls of the PwDE MUST ensure that interfaces and services not required for the intended purpose are deactivated by default.\r\r\r\r\n"
       cra:
         - CRA Annex I (2) point (j)
     - id: SC_MF.1.2
       title: Disable debug interface
+      type: Control
       statements:
         - >-
           The product configuration controls of the PwDE MUST ensure that  debug

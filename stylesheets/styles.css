@@ -66,5 +66,9 @@ pre {
 #toc-page {
   display: hidden;
 }
-
-
+#info-page {
+  display: hidden;
+}
+#cover-page {
+  display: hidden;
+}
