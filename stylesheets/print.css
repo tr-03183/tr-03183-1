@@ -340,7 +340,7 @@ p {
 }
 
 .imageblock img {
-    max-width: calc(0.8 * var(--pagedjs-pagebox-width));
+    max-width: calc(0.6 * var(--pagedjs-pagebox-width));
 
 }
 
@@ -413,4 +413,26 @@ h3{
 
 h2 {
     font-size: 14pt !important;
+}
+
+.tableblock {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.imageblock caption {
+  font-family: "BundesSans";
+  break-before: avoid;
+  padding-top: 6pt;
+}
+
+.tableblock caption {
+  font-family: "BundesSans";
+  break-after: avoid;
+  padding-bottom: 6pt;
+}
+
+.tableblock thead {
+  break-after: avoid;
+
 }

@@ -345,8 +345,7 @@ The impact of security assets is equal to impact the assets they protect, this w
 
 ==== Likelihood Criteria 
 
-To estimate the likelihood of an incident the following scale will be
-used:
+To estimate the likelihood of an incident the following scale will be used:
 
 **Legend Likelihood:**
 
@@ -366,6 +365,7 @@ This guideline will use "environment" indicators for the likelihood of an incide
 
 NOTE: The environment indicators can be tailored to the specific use case including more sophisticated approaches. The initially defined indicators are not including the consideration of attack chains or granular defence in depth strategies, as this would require assumptions of potentially broken environments or environment sensitive changes to asset impacts.
 
+
 .Indicators
 [cols="1,1",options="header",caption='{table-caption} {counter:table-number}: '] 
 |===
@@ -383,7 +383,7 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 |===
  
 .Interface Restriction
-[cols="1,1",options="header"]
+[cols="1,1",options="header",caption='{table-caption} {counter:table-number}: ']
 |===
 | Value            | Rationale
 

@@ -142,6 +142,8 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
 
   });
 
+
+  // Add TOC-Padding
   await page.evaluate(() => {
 
     let tocPage = document.querySelector(".toc-page")
@@ -164,6 +166,52 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
       });
     }
   });
+
+  await page.evaluate(() => {
+
+    let tables = document.querySelectorAll('table[data-split-original="true"]')
+    if (tables != undefined) {
+      tables.forEach((table) => {
+
+        let data_ref = table.getAttribute("data-ref");
+        let tables_split = document.querySelectorAll('table[data-ref="' + data_ref + '"]');
+
+
+        let thead = table.querySelector("thead");
+
+        let cols: number[] = [];
+        
+        let firstRow = table.querySelector("tr");
+
+        firstRow?.querySelectorAll("th,td").forEach(
+          cell => {
+            cols.push(cell.getBoundingClientRect().width);
+          }
+        )
+
+        tables_split.forEach(table_split => {
+          if (table_split !== table) {
+
+            if (thead !== null) {
+              table_split.insertBefore(thead.cloneNode(true), table_split.querySelector("tbody"));
+            }
+
+            table_split.querySelectorAll("tr").forEach(tr => {
+              tr.querySelectorAll("td").forEach((td, idx) => {
+                td.style.width = cols[idx] + "px";
+              });
+
+            });
+
+          }
+        });
+
+
+      });
+
+    }
+  });
+
 
   let fs = await require('fs')
 
