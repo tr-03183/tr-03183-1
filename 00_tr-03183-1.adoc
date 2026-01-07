@@ -26,16 +26,16 @@ include::04_risk_handling.adoc[]
 
 include::05_risk_based_controls.adoc[]
 
-include::06_cybersecurity_controls.adoc[]
+include::06-1_product_controls.adoc[]
 
-include::07_product_controls.adoc[]
+include::07_vulnerability_handling.adoc[]
 
-include::08_vulnerability_handling.adoc[]
-
-include::09_user_documentation.adoc[]
+include::08_user_documentation.adoc[]
 
 include::A1_bibliography.adoc[]
 
-include::A2_example.adoc[]
+include::A2_essential_cybersecurity_requirements.adoc[]
 
-include::A3_risk_scoring.adoc[]
+include::A3_example.adoc[]
+
+include::A4_risk_scoring.adoc[]

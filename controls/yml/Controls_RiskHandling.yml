@@ -308,29 +308,24 @@ controlGroup:
         risk management process to ensure that only acceptable risks remain
         unmitigated and that unacceptable risks are addressed through
         appropriate controls or design changes.
-    - id: RH_RT.1.1
+    - id: RH_RT.1.1.1
       title: Select appropriate controls
       type: Activity
       general: >-
-        The manufacturer has to meet the applicable requirements of Annex I Part
-        I (2) on the basis of the cybersecurity risk assessment. This requires
-        an initial selection of the corresponding requirements based on the
+        The manufacturer has to meet the requirement Annex I Part I (1) by designing, developing and producing PwDEs in such a way that they ensure an appropriate level of cybersecurity based on the risks. 
+
+        This requires an initial selection of appropriate controls based on the
         risks to be treated. If a risk can not be effectively treated by the
-        manufacturer on his one, risk sharing can be used.Generally, the risk
+        manufacturer on his one, risk sharing can be used. Generally, the risk
         treatment can initially be performed independent of the essential
-        cybersecurity requirements set out in Annex I Part I (2) as a product
-        has to ensure an appropriate level of cybersecurity based on the risks
-        according to Annex I Part I 1. Nevertheless the PwDE has to fulfil the
-        applicable essential requirements to be compliant with the CRA.A
-        specific way to select the appropriate controls used in this guideline
-        will be discussed in <<Product_Controls>>
+        cybersecurity requirements set out in Annex I Part I (2).
+
+        A possible way to select an initial set of controls used in this guideline will be discussed in <<Product_Controls>>
       input: >
-        * List of evaluated risk, which have to be treatedEssential
-        cybersecurity requirements of Annex I Part I
+        * List of evaluated risk, which have to be treated
       statements:
         - >-
-          The manufacturer MUST select applicable essential cybersecurity
-          requirements of Annex I Part I and appropriate controls to treat the
+          The manufacturer MUST select appropriate controls to treat the
           evaluated risks and to reduce them to an acceptable level and include
           the selected controls in the design of the product.
       output: >-
@@ -338,15 +333,43 @@ controlGroup:
         design of the product
       cra:
         - CRA Annex I Part I (1)
+      assessmentGuidance: >-
+        Verify that the manufacturer has to select appropriate controls and matched them to the evaluated risks of the PwDE. Confirm that appropriate controls have been chosen to reduce those risks to an acceptable level and that these controls are integrated into the product’s design. The assessment should ensure traceability between risks, selected and implemented controls, demonstrating a structured and risk-based approach to cybersecurity.
+      implementationGuidance: >-
+        The manufacturer should use the results of the risk evaluation to select
+        appropriate controls that directly address the identified risks. Appropriate technical and organizational controls must then be chosen to reduce those risks to an acceptable level. These controls should be integrated into the product’s design from the outset, ensuring that cybersecurity is embedded in the architecture, development, and operational behavior of the PwDE.
+    - id: RH_RT.1.1.2
+      title: Select Applicable Essential Cybersecurity Requirements
+      type: Activity
+      general: >-
+        The manufacturer also has to meet and document the applicable requirements of Annex I Part I (2) on the basis of the cybersecurity risk assessment. 
+
+        This can be achieved by mapping the selected controls to the essential cybersecurity requirements of Annex I Part I (2). If a selected control addresses an essential cybersecurity requirement, this requirement is applicable.
+
+        If is not addressed by any selected control, the manufacturer has to document and justify why the essential cybersecurity requirement is not applicable based on the associated risks.
+
+        This guideline will not contain explicit criteria when an essential cybersecurity requirement can not be applied. Nevertheless the controls set out in <<Product_Controls>> are mapped to associated risks as well as to the corresponding essential cybersecurity requirements of Annex I Part I (2). Consequently not implemented controls from this set can be used to extrapolate a justification for non-applicable essential cybersecurity requirements.
+
+        <<Annex_ECR>> contains the list of essential cybersecurity requirements and subrequirements from Annex I Part I (2) for reference and can be used to generate an applicability statement.
+
+      input: >
+        * List of selected controls and associated risks to be included in the
+        design of the product
+      statements:
+        - >-
+          The manufacturer MUST select and document applicable essential cybersecurity requirements from Annex I Part I (2) based on the selected controls
+        - >-
+          The manufacturer MUST document and justify any non-applicable
+          essential cybersecurity requirements from Annex I Part I (2) based on the associated risks.
+      output: >-
+        * List of applicable and non-applicable essential cybersecurity requirements from Annex I Part I (2)
+      cra:
         - CRA Annex I Part I (2)
       assessmentGuidance: >-
-        verify that the manufacturer has selected relevant essential
-        cybersecurity requirements from Annex I Part I and matched them to the
-        evaluated risks of the PwDE. Confirm that appropriate controls have been
-        chosen to reduce those risks to an acceptable level and that these
-        controls are integrated into the product’s design. The assessment should
-        ensure traceability between risks, selected requirements, and
-        implemented controls, demonstrating a structured and risk-based approach
+        Verify that the manufacturer has selected applicable essential
+        cybersecurity requirements from Annex I Part I (2) and matched them to the controls selected in RH_TR.1.1.1 as well
+        
+        The assessment should ensure traceability between risks, selected requirements, and implemented controls, demonstrating a structured and risk-based approach
         to cybersecurity.
       implementationGuidance: >-
         the manufacturer should use the results of the risk evaluation to select
@@ -547,9 +570,12 @@ controlGroup:
         documentation can be reused as basis for an update of the risk
         assessment. The usage of tools or templates for the documentation of the
         risk assessment is advisable.
-      input: >
-        * Risk contextEvaluated risksShared risksImplemented controlsApplicable
-        essential cybersecurity requirements
+      input: >-
+        * Risk context
+        * Evaluated risks
+        * Shared risks
+        * Implemented controls
+        * Applicable essential cybersecurity requirements
       statements:
         - >-
           The manufacturer MUST document the results of the risk assessment in a
@@ -594,7 +620,7 @@ controlGroup:
 
         Additionally, as not all relevant events can be monitored in all cases
         it is generally advisable to update the risk assessment in
-        regularintervals.
+        regular intervals.
       input: |
         * Risk Assessment- Optional: Event influencing the risk context
       statements:

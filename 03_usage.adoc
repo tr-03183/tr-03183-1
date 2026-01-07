@@ -107,7 +107,7 @@ The assessment is performed by evaluating the applicability and fulfilment of ev
 
 * a referenced compensation is fulfilled instead,
 * the target mechanism of the control does not exist in the PwDE,
-* a "if" condition in the control statement does not apply, 
+* an "if" condition in the control statement does not apply, 
 * or the control is in conflict with other regulations. 
 
 Generally controls are specific enough for evaluation, if not the control will be supplemented by additional guidance which has to be used for assessing the control. Controls have to be at least assessed on a conceptional level based on the documentation of the PwDE. A functional assessment based on the behaviour of the PwDE or the manufacturer is recommended for additional assurance if possible, but not required. 
@@ -174,7 +174,8 @@ Using this Technical Guideline a test report can be generated to document the as
 
 * Design Documentation
 ** Architecture of the PwDE, including hardware and software components with digital elements as well as network and physical interfaces
-** Applicable controls including mitigated risk and corresponding essential cybersecurity requirements
+** Selected controls including mitigated risk and corresponding applicable essential cybersecurity requirements
+** Non-applicable essential cybersecurity requirements and justification
 ** Description of implementation of selected controls
 ** Verification processes for the selected controls
 

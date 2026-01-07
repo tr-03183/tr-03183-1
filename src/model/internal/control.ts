@@ -510,15 +510,13 @@ export class Control {
 
             content.push(`==${"=".repeat(level)}  General`);
             content.push("");
-            this.general.toString().split('\n').forEach((e: any) => content.push(e));
-            content.push("");
+            this.pushMultiline(this.general, content);
         }
 
         if (this.scenario !== undefined && this.scenario.length > 0) {
             content.push(`==${"=".repeat(level)}  Risk Scenario`);
             content.push("");
-            this.scenario.toString().split('\n').forEach((e: any) => content.push(e));
-            content.push("");
+            this.pushMultiline(this.scenario, content);
         }
 
         this.assets?.filter((e: string) => e !== undefined && e.length > 0)?.forEach((e: any, idx: number) => {
@@ -573,7 +571,7 @@ export class Control {
         if (this.input !== undefined && this.input.length > 0) {
             content.push(`==${"=".repeat(level)}  Input`);
             content.push("");
-            this.input.toString().split('\n').forEach((e: string) => content.push(e.trim()));
+            this.pushMultiline(this.input, content);
             content.push("");
         }
 
@@ -582,7 +580,7 @@ export class Control {
             content.push(`==${"=".repeat(level)}  Control`);
             content.push("");
             this.statements.forEach(statement => {
-                statement.split('\n').forEach(e => content.push(e.trim()));
+                content.push(`* ${statement.trim()}`);
                 content.push("");
             })
         } else {
@@ -592,21 +590,21 @@ export class Control {
         if (this.output !== undefined && this.output.length > 0) {
             content.push(`==${"=".repeat(level)} Output`);
             content.push("");
-            this.output.toString().split('\n').forEach((e: string) => content.push(e.trim()));
+            this.pushMultiline(this.output, content);
             content.push("");
         }
 
         if (this.assessmentGuidance !== undefined && this.assessmentGuidance.length > 0) {
             content.push(`==${"=".repeat(level)}  Assessment Guidance`);
             content.push("");
-            this.assessmentGuidance.toString().split('\n').forEach((e: string) => content.push(e.trim()));
+            this.pushMultiline(this.assessmentGuidance, content);
             content.push("");
         }
 
         if (this.implementationGuidance !== undefined && this.implementationGuidance.length > 0) {
             content.push(`==${"=".repeat(level)}  Implementation Guidance`);
             content.push("");
-            this.implementationGuidance.toString().split('\n').forEach((e: string) => content.push(e.trim()));
+            this.pushMultiline(this.implementationGuidance, content);
             content.push("");
         }
 
@@ -618,7 +616,7 @@ export class Control {
                     content.push(`==${"=".repeat(level)}  Reference CRA`);
                     content.push("");
                 }
-                content.push(`- ${e} `);
+                content.push(`* ${e} `);
                 content.push("");
             });
 
@@ -631,4 +629,12 @@ export class Control {
 
 
 
+
+    private pushMultiline(prose: string, content: string[]) {
+        prose.toString().split('\n').forEach((e: any) => {
+            content.push(e);
+            content.push("");
+        });
+
+    }
 }

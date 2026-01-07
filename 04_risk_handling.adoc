@@ -159,7 +159,9 @@ The first essential cybersecurity requirement Part I (1) of Annex I states that 
 
 The treatment of risks is in the responsibility of the manufacturer and up to the process and used standard of the manufacturer. This document will define a strategy for selecting requirements and appropriate controls later on, which can be combined with existing standards and processes.
 
-include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_RT.1.1,level=2]
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_RT.1.1.1,level=2]
+
+include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_RT.1.1.2,level=2]
 
 ==== RH_RT.1.2 - Risk Sharing
 

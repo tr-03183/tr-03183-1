@@ -1,4 +1,8 @@
-﻿== Cybersecurity Controls
+﻿
+[#Product_Controls]
+== Product Controls
+
+== General
 
 This guideline defines an initial set of controls for product security and vulnerability handling that are commonly used in order to ensure the cybersecurity of a PwDE. 
 
@@ -12,6 +16,20 @@ The cybersecurity controls of this technical guideline are defined in the machin
 
 The OSCAL controls are provided via the Github-Repository: https://github.com/tr-03183/tr-03183-1
 
-Access in conjunction with additional information on the usage of the repository and OSCAL will be provided upon request to mailto:tr-03183@bsi.bund.de[]. 
+Access to the newest version in conjunction with additional information on the usage of the repository and OSCAL will be provided upon request to mailto:tr-03183@bsi.bund.de[]. 
+
+include::controls/oscal/TR-03183-1.json[group=SC,level=1]
+
+include::controls/oscal/TR-03183-1.json[group=IAC,level=1]
+
+include::controls/oscal/TR-03183-1.json[group=UC,level=1]
+
+include::controls/oscal/TR-03183-1.json[group=DC,level=1]
+
+include::controls/oscal/TR-03183-1.json[group=PI,level=1]
+
+include::controls/oscal/TR-03183-1.json[group=PA,level=1]
+
+include::controls/oscal/TR-03183-1.json[group=ED,level=1]
 
 
