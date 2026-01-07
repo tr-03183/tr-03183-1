@@ -1,0 +1,18 @@
+﻿[#Product_Controls]
+== Product Controls
+
+This guideline defines an initial set of controls for product security and vulnerability handling that are commonly used in order to ensure the cybersecurity of a PwDE. 
+
+These controls are generic and designed to be applicable for a wide range of products and are consequently rather high-level with the intent for further specification by the manufacturer depending on the use case and the specific type of PwDE.
+
+The cybersecurity controls of this technical guideline are defined in the machine-readable format OSCAL in order to
+
+- provide the capability for filtering of the appropriate controls for depending use cases
+- simplify the reuse of existing controls and definition of custom control catalogs
+- establish a structured format for documentation and assessment of the implemented controls
+
+The OSCAL controls are provided via the Github-Repository: https://github.com/tr-03183/tr-03183-1
+
+Access in conjunction with additional information on the usage of the repository and OSCAL will be provided upon request to mailto:tr-03183@bsi.bund.de[]. 
+
+

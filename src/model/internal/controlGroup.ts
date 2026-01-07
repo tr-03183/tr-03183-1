@@ -289,7 +289,7 @@ export class ControlGroup {
                 level++;
 
                 if (this.description !== undefined && this.description.length > 0) {
-                    this.description.toString().split('\n').forEach((e: any) => content.push(e));
+                    this.pushMultiline(this.description, content);
                     content.push("");
                 }
 
@@ -297,7 +297,7 @@ export class ControlGroup {
 
                     content.push(`==${"=".repeat(level)}  General`);
                     content.push("");
-                    this.general.toString().split('\n').forEach((e: any) => content.push(e));
+                    this.pushMultiline(this.general, content);
                     content.push("");
                 }
             }
@@ -336,6 +336,14 @@ export class ControlGroup {
             result.controls = this.controls?.map(e => e.toModelV1())
         }
         return result;
+
+    }
+
+    private pushMultiline(prose: string, content: string[]) {
+        prose.toString().split('\n').forEach((e: any) => {
+            content.push(e);
+            content.push("");
+        });
 
     }
 }

@@ -1,0 +1,103 @@
+[appendix]
+[#Annex_ECR]
+== Essential Cybersecurity Requirements
+
+=== A.1 Essential Cybersecurity Requirements Part I
+
+[cols="1,1,1", options="header"]
+|====
+| Requirement ID | CRA Reference | Requirement 
+
+| ER.0 | Annex I Part I 1 | Products with digital elements shall be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks.
+
+|====
+
+On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall: 
+
+[cols="1,1,1", options="header"]
+|====
+| Requirement ID | CRA Reference | Requirement
+	
+| ER.1 | Annex I Part I 2 Point a | be made available on the market without known exploitable vulnerabilities; 
+
+| ER.2 | Annex I Part I 2 Point b | be made available on the market with a secure by default configuration, unless otherwise agreed between manufacturer and business user in relation to a tailor-made product with digital elements
+
+| ER.3a | Annex I Part I 2 Point b | including the possibility to reset the product to its original state;
+
+| ER.4 | Annex I Part I 2 Point c | ensure that vulnerabilities can be addressed through security updates,
+
+| ER.4a | Annex I Part I 2 Point c | including, where applicable, through automatic security updates that are installed within an appropriate timeframe enabled as a default setting,
+
+| ER.4b | Annex I Part I 2 Point c | with a clear and easy-to-use opt-out mechanism,
+
+| ER.4c | Annex I Part I 2 Point c | through the notification of available updates to users, 
+
+| ER.4d | Annex I Part I 2 Point c | and the option to temporarily postpone them;
+
+| ER.5 | Annex I Part I 2 Point d | ensure protection from unauthorised access by appropriate control mechanisms,
+
+| ER.5a | Annex I Part I 2 Point d | including but not limited to authentication, identity or access management systems, 
+
+| ER.5b | Annex I Part I 2 Point d | and report on possible unauthorised access;
+
+| ER.6 | Annex I Part I 2 Point e | protect the confidentiality of stored, transmitted or otherwise processed data, personal or other, such as by encrypting relevant data at rest or in transit by state of the art mechanisms, and by using other technical means;
+
+| ER.7 | Annex I Part I 2 Point f | protect the integrity of stored, transmitted or otherwise processed data, personal or other, commands, programs and configuration against any manipulation or modification not authorised by the user, and report on corruptions;
+
+| ER.8 | Annex I Part I 2 Point g | process only data, personal or other, that are adequate, relevant and limited to what is necessary in relation to the intended purpose of the product with digital elements (data minimisation);
+
+| ER.9 | Annex I Part I 2 Point h | protect the availability of essential and basic functions, also after an incident,
+
+| ER.9a | Annex I Part I 2 Point h | including through resilience and mitigation measures against denial-of-service attacks;
+
+| ER.10 | Annex I Part I 2 Point i | minimise the negative impact by the products themselves or connected devices on the availability of services provided by other devices or networks;
+
+| ER.11 | Annex I Part I 2 Point j | be designed, developed and produced to limit attack surfaces,
+
+| ER.11a | Annex I Part I 2 Point j | including external interfaces;
+
+| ER.12 | Annex I Part I 2 Point k | be designed, developed and produced to reduce the impact of an incident using appropriate exploitation mitigation mechanisms and techniques;
+
+| ER.13 | Annex I Part I 2 Point l | provide security related information by recording and monitoring relevant internal activity, 
+
+| ER.13a | Annex I Part I 2 Point l | including the access to or modification of data, services or functions,
+
+| ER.13b | Annex I Part I 2 Point l | with an opt-out mechanism for the user;
+
+| ER.14 | Annex I Part I 2 Point m | provide the possibility for users to securely and easily remove on a permanent basis all data and settings and,.
+
+| ER.14a | Annex I Part I 2 Point m | where such data can be transferred to other products or systems, ensure that this is done in a secure manner
+
+|====
+
+Manufacturers of products with digital elements shall:
+
+[cols="1,1,1", options="header"]
+|====
+| Requirement ID | CRA Reference | Requirement
+	
+| VH.1 | Annex I Part II 1 | identify and document vulnerabilities and components contained in products with digital elements, 
+
+| VH.1a | Annex I Part II 1 | including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies of the products;
+
+| VH.2a | Annex I Part II 2 | in relation to the risks posed to products with digital elements, address and remediate vulnerabilities without delay, including by providing security updates; where technically feasible, new security updates shall be provided separately from functionality updates;
+
+| VH.3 | Annex I Part II 3 | apply effective and regular tests and reviews of the security of the product with digital elements;
+
+| VH.4 | Annex I Part II 4 | once a security update has been made available, share and publicly disclose information about fixed vulnerabilities, including a description of the vulnerabilities, information allowing users to identify the product with digital elements affected, the impacts of the vulnerabilities, their severity and clear and accessible information helping users to remediate the vulnerabilities; in duly justified cases, where manufacturers consider the security risks of publication to outweigh the security benefits, they may delay making public information regarding a fixed vulnerability until after users have been given the possibility to apply the relevant patch;
+
+
+| VH.5 | Annex I Part II 5 | put in place and enforce a policy on coordinated vulnerability disclosure;
+
+| VH.6 | Annex I Part II 6 | take measures to facilitate the sharing of information about potential vulnerabilities in their product with digital elements as well as in third-party components contained in that product,
+
+| VH.6a | Annex I Part II 4 | including by providing a contact address for the reporting of the vulnerabilities discovered in the product with digital elements;
+
+| VH.7 | Annex I Part II 7 | provide for mechanisms to securely distribute updates for products with digital elements to ensure that vulnerabilities are fixed or mitigated in a timely manner and,
+
+| VH.7a | Annex I Part II 7 | where applicable for security updates, in an automatic manner;
+
+| VH.8 | Annex I Part II 8 | ensure that, where security updates are available to address identified security issues, they are disseminated without delay and, 
+| VH.8a | Annex I Part II 8 | unless otherwise agreed between a manufacturer and a business user in relation to a tailor-made product with digital elements, free of charge, accompanied by advisory messages providing users with the relevant information, including on potential action to be taken.
+
+|====
