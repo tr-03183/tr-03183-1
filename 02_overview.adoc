@@ -137,7 +137,7 @@ In addition to that the manufacturer has to ensure that security updates as well
 
 *Reporting obligations*
 
-Article 14 of the CRA establishes mandatory reporting obligations for PwDE. Manufacturers have to report cybersecurity vulnerabilities of the PwDE as well as severe cybersecurity incidents negatively affecting the security of products with digital elements upon becoming aware of them. Notifications must be made simultaneously to the CSIRT (Computer Security Incident Response Team) designated as coordinator and ENISA (European Union Agency for Cybersecurity) via the single reporting platform to be established under CRA Article 16.
+Article 14 of the CRA establishes mandatory reporting obligations for PwDE. Manufacturers have to report actively exploited vulnerabilities of the PwDE as well as severe cybersecurity incidents negatively affecting the security of products with digital elements upon becoming aware of them. Notifications must be made simultaneously to the CSIRT (Computer Security Incident Response Team) designated as coordinator and ENISA (European Union Agency for Cybersecurity) via the single reporting platform to be established under CRA Article 16.
 
 The following notification timelines and content are given for vulnerabilities:
 
