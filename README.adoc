@@ -16,9 +16,9 @@ This project is intended as a platform for cooperation and feedback on the upcom
 
 == Quickstart
 
-To view the complete guideline follow this link: link:{release-path}[TR-03183-1]. {env-github}
+To view the complete guideline follow this link: link:{pdf-path}[TR-03183-1]. {env-github}
 
-To get controls in OSCAL, EXCEL and YAML follow this link: link:{release-path}[Controls]. {env-github}
+To get controls in OSCAL, EXCEL and YAML follow this link: link:{controls-path}[Controls]. {env-github}
 
 == Respository Structure
 
