@@ -1,5 +1,5 @@
 // @ts-ignore
-import { Control as ControlV1 } from "model/v1/controls"
+import { Control as ControlV100, Type } from "model/v1.0.0/controls"
 
 class Environment {
     accessRestrictions!: string[];
@@ -60,11 +60,27 @@ export enum ControlType {
     CONTROL = "Control",
     MECHANISM = "Mechanism",
     ACTIVITY = "Activity"
+
+
 }
 
 export class Control {
 
-    static fromModelV1(control: ControlV1): Control {
+    static fromTypeV1(type: Type): ControlType {
+        switch (type) {
+            case "Control":
+                return ControlType.CONTROL;
+            case "Mechanism":
+                return ControlType.MECHANISM;
+            case "Activity":
+                return ControlType.ACTIVITY;
+            default:
+                throw new Error("Unknown control type");
+        }
+    }
+
+
+    static fromModelV1(control: ControlV100): Control {
         let result: Control = new Control();
         if (control.assessmentGuidance !== undefined) {
             result.assessmentGuidance = control.assessmentGuidance;
@@ -118,9 +134,9 @@ export class Control {
             result.statements = control.statements
         }
         result.title = control.title
+
         if (control.type !== undefined) {
-            let value = control.type;
-            result.type = ControlType[value.valueOf() as keyof typeof ControlType]
+            result.type = Control.fromTypeV1(control.type);
         }
 
         return result;
@@ -236,7 +252,7 @@ export class Control {
 
 
         control.id = oscalControl.id;
-        control.type = oscalControl.class
+        control.type = oscalControl.class;
         control.title = oscalControl.title;
 
         control.assets = oscalControl.props?.filter((prop: any) => prop.name == "marking" && prop.class == "asset")
@@ -291,7 +307,7 @@ export class Control {
     toOSCAL(): any {
         let control: any = {}
         control.id = this.id;
-        control.class = (typeof control.Type == 'undefined' || control.Type === '') ? "Control" : control.Type;
+        control.class = this.type;
         control.title = this.title;
 
         let props: any[] = [];
@@ -402,8 +418,8 @@ export class Control {
 
     }
 
-    toModelV1(): ControlV1 {
-        const result: ControlV1 = {
+    toModelV1(): ControlV100 {
+        const result: ControlV100 = {
             id: this.id,
             title: this.title
         };
@@ -494,15 +510,13 @@ export class Control {
 
             content.push(`==${"=".repeat(level)}  General`);
             content.push("");
-            this.general.toString().split('\n').forEach((e: any) => content.push(e));
-            content.push("");
+            this.pushMultiline(this.general, content);
         }
 
         if (this.scenario !== undefined && this.scenario.length > 0) {
             content.push(`==${"=".repeat(level)}  Risk Scenario`);
             content.push("");
-            this.scenario.toString().split('\n').forEach((e: any) => content.push(e));
-            content.push("");
+            this.pushMultiline(this.scenario, content);
         }
 
         this.assets?.filter((e: string) => e !== undefined && e.length > 0)?.forEach((e: any, idx: number) => {
@@ -557,7 +571,7 @@ export class Control {
         if (this.input !== undefined && this.input.length > 0) {
             content.push(`==${"=".repeat(level)}  Input`);
             content.push("");
-            this.input.toString().split('\n').forEach((e: string) => content.push(e.trim()));
+            this.pushMultiline(this.input, content);
             content.push("");
         }
 
@@ -566,7 +580,7 @@ export class Control {
             content.push(`==${"=".repeat(level)}  Control`);
             content.push("");
             this.statements.forEach(statement => {
-                statement.split('\n').forEach(e => content.push(e.trim()));
+                content.push(`* ${statement.trim()}`);
                 content.push("");
             })
         } else {
@@ -576,21 +590,21 @@ export class Control {
         if (this.output !== undefined && this.output.length > 0) {
             content.push(`==${"=".repeat(level)} Output`);
             content.push("");
-            this.output.toString().split('\n').forEach((e: string) => content.push(e.trim()));
+            this.pushMultiline(this.output, content);
             content.push("");
         }
 
         if (this.assessmentGuidance !== undefined && this.assessmentGuidance.length > 0) {
             content.push(`==${"=".repeat(level)}  Assessment Guidance`);
             content.push("");
-            this.assessmentGuidance.toString().split('\n').forEach((e: string) => content.push(e.trim()));
+            this.pushMultiline(this.assessmentGuidance, content);
             content.push("");
         }
 
         if (this.implementationGuidance !== undefined && this.implementationGuidance.length > 0) {
             content.push(`==${"=".repeat(level)}  Implementation Guidance`);
             content.push("");
-            this.implementationGuidance.toString().split('\n').forEach((e: string) => content.push(e.trim()));
+            this.pushMultiline(this.implementationGuidance, content);
             content.push("");
         }
 
@@ -602,7 +616,7 @@ export class Control {
                     content.push(`==${"=".repeat(level)}  Reference CRA`);
                     content.push("");
                 }
-                content.push(`- ${e} `);
+                content.push(`* ${e} `);
                 content.push("");
             });
 
@@ -615,4 +629,12 @@ export class Control {
 
 
 
+
+    private pushMultiline(prose: string, content: string[]) {
+        prose.toString().split('\n').forEach((e: any) => {
+            content.push(e);
+            content.push("");
+        });
+
+    }
 }

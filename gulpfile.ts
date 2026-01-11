@@ -7,6 +7,7 @@ import zip from 'gulp-zip';
 import rename from 'gulp-rename';
 import ts from 'gulp-typescript';
 import yaml from 'js-yaml';
+import { Ajv2020, AnySchema, JSONSchemaType, Schema } from 'ajv/dist/2020.js';
 import { read, stream, write } from 'xlsx-js-style';
 import { exec } from 'gulp-exec';
 import { JSONSchemaInput, FetchingJSONSchemaStore, InputData, quicktype } from 'quicktype-core'
@@ -15,7 +16,7 @@ import { printPdf } from "./src/pdf";
 import catalog_metadata from "./controls/catalog-metadata.json";
 import backmatter from "./controls/catalog-backmatter.json";
 import { Catalog } from "model/internal/catalog";
-import { ControlGroup } from "model/internal/controlGroup";
+import { ControlGroup as ControlGroupInternal } from "model/internal/controlGroup";
 
 
 import { Duplex } from "node:stream";
@@ -24,8 +25,7 @@ import os from "os";
 
 
 import { readFileSync, rm } from "node:fs";
-// @ts-ignore
-import { CONTROLSV1Class } from "model/v1/controls";
+
 
 const controlsDir = "controls/";
 const oscalDir = controlsDir + "oscal/";
@@ -71,20 +71,20 @@ const documents: Document[] = [
 
 
 
-interface Schema {
-    id: string;
+interface ControlSchema {
+    version: string;
     path: string;
 }
 
-const schemas: Schema[] = [
+const schemas: ControlSchema[] = [
 
     {
-        id: "v1",
-        path: `${schemaDir}/tr03183_controls_v1.json`
+        version: "1.0.0",
+        path: `${schemaDir}/tr03183_controls_v1.0.0.json`
 
 
     }, {
-        id: "oscal",
+        version: "oscal",
         path: `${schemaDir}/oscal_catalog_schema.json`
     }
 ]
@@ -104,13 +104,13 @@ task("generate-model", (cb: TaskFunctionCallback) => {
 
     const schemaStream = Duplex.from(schemas);
 
-    let generatorStream = obj(async function (schema: Schema, encoding: String, cb: Function) {
+    let generatorStream = obj(async function (schema: ControlSchema, encoding: String, cb: Function) {
 
         const schemaInput = new JSONSchemaInput(new FetchingJSONSchemaStore());
 
         let schemaData = readFileSync(schema.path, { encoding: `${ENCODING}` });
 
-        await schemaInput.addSource({ name: `CONTROLS_${schema.id.toUpperCase()}`, schema: schemaData });
+        await schemaInput.addSource({ name: `CONTROLS_${schema.version.toUpperCase()}`, schema: schemaData });
 
         const inputData = new InputData();
         inputData.addInput(schemaInput);
@@ -122,7 +122,7 @@ task("generate-model", (cb: TaskFunctionCallback) => {
         })
 
         const file = new Vinyl({
-            path: `./model/${schema.id}/controls.ts`,
+            path: `./model/v${schema.version}/controls.ts`,
             contents: Buffer.from(result.lines.join(os.EOL), ENCODING)
         });
 
@@ -163,9 +163,9 @@ task("build-controls", (cb: Function) => {
                     throw new Error("Can't read file: " + file.path);
                 }
 
-                let group = yaml.load(content) as CONTROLSV1Class;
+                let group: any = yaml.load(content);
                 if (group.controlGroup !== undefined) {
-                    catalog.groups.push(ControlGroup.fromModelV1(group.controlGroup));
+                    catalog.groups.push(ControlGroupInternal.fromModelV1(group.controlGroup));
                 }
             });
 
@@ -222,40 +222,87 @@ task("format-controls", (cb: Function) => {
                 throw new Error("Can't read file: " + file.path);
             }
 
-            let group = ControlGroup.fromObject(yaml.load(content));
+            let data: any = yaml.load(content);
 
-            group.controls?.forEach(control => {
-                control.environment.accessRestrictions = control.environment.accessRestrictions?.map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
-                control.environment.interfaceRestrictions = control.environment.interfaceRestrictions?.map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
-                control.environment.userCapabilities = control.environment.userCapabilities?.map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
+            let version = data.schemaVersion;
 
-            });
+            if (version == "1.0.0") {
+
+                let schema = schemas.find(e => e.version == "1.0.0");
+                if (schema == undefined) {
+                    throw new Error("Schema for version 1.0.0 not found.");
+                }
+
+                let schemaData = readFileSync(schema.path, { encoding: `${ENCODING}` });
+
+                const schemaJSON: JSONSchemaType<any> = JSON.parse(schemaData);
+                let validator = new Ajv2020().compile(schemaJSON);
+                console.log("Validating file: " + file.path);
+                if (!validator(data)) {
+                    console.error(`Validation errors in file ${file.path}:`);
+                    console.error(validator.errors);
+                    throw new Error(`Validation failed for file ${file.path}.`);
+                }
+
+                let CONTROLSV100 = require("model/v1.0.0/controls");
+                
+                console.log("Parsing file: " + file.path);
+                //FIXME: Ugly workaround for js-yaml not supporting conversion from object directly
+                let dataStr = JSON.stringify(data);
+                let catalog = CONTROLSV100.Convert.toControls100(dataStr);
 
 
-            let preamble = "# yaml-language-server: $schema=../schema/tr03183_controls_v1.json"
+                let preamble = "# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json"
 
-            let order = ["id", "title", "type", "general", "input", "statements", "output", "documentation", "cra"]
-
-
-
-            this.push(new Vinyl({
-                path: file.basename,
-                contents: Buffer.from(preamble + os.EOL + yaml.dump({ schemaVersion: "v1", controlGroup: group.toModelV1() }, {
-                    sortKeys: function (a, b): number {
-                        let indexA = order.findIndex(e => e == `${a}`);
-                        let indexB = order.findIndex(e => e == `${b}`);
-                        if (indexA < 0) {
-                            indexA = Number.MAX_VALUE;
-                        }
-                        if (indexB < 0) {
-                            indexB = Number.MAX_VALUE;
-                        }
-                        return indexA - indexB;
+                let order = ["id", "title", "type", "general", "input", "statements", "output", "documentation", "cra"]
 
 
+                let sortKeys = function (a: string, b: string): number {
+                    let indexA = order.findIndex(e => e == `${a}`);
+                    let indexB = order.findIndex(e => e == `${b}`);
+                    if (indexA < 0) {
+                        indexA = Number.MAX_VALUE;
                     }
-                }))
-            }));
+                    if (indexB < 0) {
+                        indexB = Number.MAX_VALUE;
+                    }
+                    return indexA - indexB;
+
+
+                }
+
+                if (catalog.controlGroup == undefined) {
+                    catalog.catalog?.groups?.forEach((group: any) => {
+                        let newPath = "Controls_" + group.title.replace(/\s+/g, "") + ".yml";
+                        group.controls?.filter((control: any) => control.type == undefined).forEach((control: any) => control.type = CONTROLSV100.Type.Control);
+                        group.subgroups?.forEach((subgroup: any) => subgroup.controls?.filter((control: any) => control.type == undefined).forEach((control: any) => control.type = CONTROLSV100.Type.Control));
+
+                        console.log("Writing file: " + newPath);
+                        this.push(new Vinyl({
+                            path: newPath,
+                            contents: Buffer.from(preamble + os.EOL + yaml.dump({ schemaVersion: "1.0.0", controlGroup: group }, {
+                                sortKeys: sortKeys
+                            }))
+                        }));
+
+                    });
+                } else {
+                    let newPath = "Controls_" + catalog.controlGroup?.title?.replace(/\s+/g, "") + ".yml";
+                    catalog.controlGroup?.controls?.filter((control: any) => control.type == undefined).forEach((control: any) => control.type = CONTROLSV100.Type.Control);
+                    catalog.controlGroup?.subgroups?.forEach((subgroup: any) => subgroup.controls?.filter((control: any) => control.type == undefined).forEach((control: any) => control.type = CONTROLSV100.Type.Control));
+                    console.log("Writing file: " + newPath);
+                    this.push(new Vinyl({
+                        path: newPath,
+                        contents: Buffer.from(preamble + os.EOL + yaml.dump({ schemaVersion: "1.0.0", controlGroup: catalog.controlGroup }, {
+                            sortKeys: sortKeys
+                        }))
+                    }));
+                }
+
+
+            } else {
+                throw new Error(`Unsupported schema version: ${version} in file ${file.path}.`);
+            }
 
 
             cb()
@@ -398,7 +445,7 @@ task("build-site",
 
         let html: NodeJS.ReadWriteStream = adoc.pipe(createHTMLTransfomer()).pipe(
             rename(
-                path => {
+                (path: any) => {
                     path.basename = getDocument(path).document;
                     path.extname = ".html";
                 }
@@ -479,7 +526,7 @@ task("import-xlsx", (cb: Function) => {
     let transformStream: NodeJS.ReadWriteStream = obj(
         async function (file: Vinyl, encoding: String, cb: Function) {
 
-            let group = ControlGroup.fromExcel(read(file.contents, { type: "buffer" }));
+            let group = ControlGroupInternal.fromExcel(read(file.contents, { type: "buffer" }));
 
             let ymlFile: Vinyl = new Vinyl({
                 path: ymlDir + "./Controls_" + group.title.replace(/\s+/g, "") + ".yml",

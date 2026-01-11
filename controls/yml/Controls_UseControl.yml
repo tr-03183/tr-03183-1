@@ -1,11 +1,12 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.json
-schemaVersion: v1
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
+schemaVersion: 1.0.0
 controlGroup:
   id: UC
   title: Use Control
   controls:
     - id: UC.1.1
       title: Use controls
+      type: Control
       statements:
         - >-
           The PwDE MUST protect the access to it's resources and functions with
@@ -15,6 +16,7 @@ controlGroup:
         - CRA Annex I (2) point (d)
     - id: UC.2.1
       title: Permission mechanism
+      type: Control
       statements:
         - >-
           The product use controls of the PwDE MUST include a permission
@@ -25,14 +27,15 @@ controlGroup:
         Typical examples are a discretionary access control for file system and
         a a role-based access control for APIs.
       risk:
-        scenario: >-
-          Assets with moderate or higher impact can be accessed by potentially
-          malicious actors without sufficient permissions.
         assets:
           - C(3)
           - I(3)
+        scenario: >-
+          Assets with moderate or higher impact can be accessed by potentially
+          malicious actors without sufficient permissions.
     - id: UC.2.2
       title: Permission granularity
+      type: Control
       statements:
         - >-
           The permission mechanism of the PwDE MUST be granular enough to
@@ -45,16 +48,17 @@ controlGroup:
         based access control should be implemented differentiating between
         different kinds of users and use cases.
       risk:
+        assets:
+          - C(3)
+          - I(3)
         scenario: >-
           Assets with moderate or higher impact can be accessed by potentially
           malicious actors which are not intended to access these assets but
           have the permissions because the permission system is not granular
           enough.
-        assets:
-          - C(3)
-          - I(3)
     - id: UC.2.3
       title: Read and write permissions
+      type: Control
       statements:
         - >-
           The permission mechanism of the PwDE MUST at least differentiate
@@ -66,15 +70,16 @@ controlGroup:
         most use cases. APIs have to be able to differentiate between read and
         write access and act accordingly. 
       risk:
+        assets:
+          - C(3)
+          - I(3)
         scenario: >-
           Assets with moderate or higher impact can be read and modified by
           potentially malicious actors which are only intended to either read or
           modify these assets.
-        assets:
-          - C(3)
-          - I(3)
     - id: UC.2.4
       title: Enforce permissions
+      type: Control
       statements:
         - >-
           The permission mechanism of the PwDE MUST be enforced for every
@@ -86,14 +91,15 @@ controlGroup:
         point, which is controlling the access to resources. In case of file
         access this is normally handled by the operating system .
       risk:
-        scenario: >-
-          Assets with moderate or higher impact can be accessed by potentially
-          malicious actors because the permission policy is not enforced.
         assets:
           - C(3)
           - I(3)
+        scenario: >-
+          Assets with moderate or higher impact can be accessed by potentially
+          malicious actors because the permission policy is not enforced.
     - id: UC.3.1
       title: Least privileges
+      type: Control
       statements:
         - >-
           The use controls of the PwDE MUST ensure that all users and
@@ -109,14 +115,14 @@ controlGroup:
         operation. Extensive system permissions have to be granted only with a
         sufficient reason.
       risk:
-        scenario: >-
-          Assets with moderate or higher impact can be accessed by potentially
-          malicious actors which have been granted too extensive permissions.
-          The PwDE is used by a layman not capable of appropriately managing
-          permissions of software and users.
         assets:
           - C(3)
           - I(3)
         environment:
           userCapabilities:
             - Layman
+        scenario: >-
+          Assets with moderate or higher impact can be accessed by potentially
+          malicious actors which have been granted too extensive permissions.
+          The PwDE is used by a layman not capable of appropriately managing
+          permissions of software and users.

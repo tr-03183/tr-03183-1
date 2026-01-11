@@ -29,6 +29,7 @@
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^24.9.1",
     "@types/through2": "^2.0.41",
+    "ajv": "^8.17.1",
     "asciidoctor": "^3.0.4",
     "del-cli": "^7.0.0",
     "express": "^5.1.0",

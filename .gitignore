@@ -25,6 +25,6 @@ node_modules/*
 controls/import/**/*
 !controls/import/template/Controls_Template.xlsx
 
-controls/xlsx
-controls/asciidoc
-controls/oscal
+controls/xlsx/**
+controls/asciidoc/**
+controls/oscal/**

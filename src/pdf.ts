@@ -28,7 +28,21 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
     console.log(`Running print server ${serverURL}/${file.basename}`);
   });
 
-  const browser = await puppeteer.launch({ headless: true });
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      headless: true
+    });
+  } catch (e) {
+    // On Ubuntu 24.04 it does not seem to be able to auto-detect the browser,
+    // so I added this as a fix without impacting people where it does work.
+    // Run `apt install chromium-browser` first.
+    console.error("Error launching browser, re-trying with explicit path")
+    browser = await puppeteer.launch({
+      executablePath: "/usr/bin/chromium-browser",
+      headless: true
+    });
+  }
   const page = await browser.newPage();
   await page.setCacheEnabled(false);
 
@@ -128,6 +142,8 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
 
   });
 
+
+  // Add TOC-Padding
   await page.evaluate(() => {
 
     let tocPage = document.querySelector(".toc-page")
@@ -151,12 +167,58 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
     }
   });
 
+  await page.evaluate(() => {
+
+    let tables = document.querySelectorAll('table[data-split-original="true"]')
+    if (tables != undefined) {
+      tables.forEach((table) => {
+
+        let data_ref = table.getAttribute("data-ref");
+        let tables_split = document.querySelectorAll('table[data-ref="' + data_ref + '"]');
+
+
+        let thead = table.querySelector("thead");
+
+        let cols: number[] = [];
+        
+        let firstRow = table.querySelector("tr");
+
+        firstRow?.querySelectorAll("th,td").forEach(
+          cell => {
+            cols.push(cell.getBoundingClientRect().width);
+          }
+        )
+
+        tables_split.forEach(table_split => {
+          if (table_split !== table) {
+
+            if (thead !== null) {
+              table_split.insertBefore(thead.cloneNode(true), table_split.querySelector("tbody"));
+            }
+
+            table_split.querySelectorAll("tr").forEach(tr => {
+              tr.querySelectorAll("td").forEach((td, idx) => {
+                td.style.width = cols[idx] + "px";
+              });
+
+            });
+
+          }
+        });
+
+
+      });
+
+    }
+  });
+
+
   let fs = await require('fs')
+
+  let data: Uint8Array = await page.pdf(pdfOptions);
 
   await fs.writeFile("./dist/out.html", "" + await page.content(), () => { });
 
-
-  let data: Uint8Array = await page.pdf(pdfOptions);
 
   await browser.close();
 

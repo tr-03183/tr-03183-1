@@ -1,39 +1,51 @@
-import { Control, XLSX_ORDER } from "./control";
+import { Control, XLSX_ORDER as CONTROLS_XLSX_ORDER } from "./control";
 import { type WorkSheet, type WorkBook, read, write, utils } from 'xlsx-js-style';
 // TODO: FIXME Move generated code to separate build
 // @ts-ignore
-import { ControlGroup as ControlGroupV1 } from "model/v1/controls"
+import { ControlGroup as ControlGroupV100 } from "model/v1.0.0/controls"
 
 
 enum XLSX_COL {
     ID = "ID",
-    TITLE = "Title"
+    TITLE = "Title",
+    DESCRIPTION = "Description",
+    GENERAL = "General",
+    REMARKS = "Remarks"
 }
+
+let GROUPS_XLSX_ORDER = [XLSX_COL.ID, XLSX_COL.TITLE, XLSX_COL.DESCRIPTION, XLSX_COL.GENERAL, XLSX_COL.REMARKS]
 
 const XLSX_SHEET_METADATA = "Metadata";
 const XLSX_SHEET_CONTROLS = "Controls";
+const XLSX_SHEET_SUBGROUPS = "Subgroups";
 
 export class ControlGroup {
-    static fromModelV1(controlGroup: ControlGroupV1): ControlGroup {
+    static fromModelV1(controlGroup: ControlGroupV100): ControlGroup {
         let result = new ControlGroup();
         result.id = controlGroup.id;
         result.title = controlGroup.title;
-        // TODO: FIXME Move generated code to separate build
-        // @ts-ignore
-        result.controls = controlGroup.controls.map(e => Control.fromModelV1(e));
+
+        if (controlGroup.description !== undefined) {
+            result.description = controlGroup.description;
+        }
+
+
+        if (controlGroup.general !== undefined) {
+            result.general = controlGroup.general;
+        }
+        if (controlGroup.remarks !== undefined) {
+            result.remarks = controlGroup.remarks;
+        }
+
+        if (controlGroup.controls !== undefined) {
+            result.controls = controlGroup.controls.map((e: any) => Control.fromModelV1(e));
+        }
+
+        if (controlGroup.subgroups !== undefined) {
+            result.subgroups = controlGroup.subgroups?.map((e: any) => ControlGroup.fromModelV1(e));
+        }
 
         return result;
-    }
-
-
-    static fromObject(obj: any): ControlGroup {
-        let group: ControlGroup = new ControlGroup();
-
-        group.id = obj.id;
-        group.title = obj.title;
-        group.controls = obj.controls?.map((e: any) => Control.fromObject(e))
-
-        return group;
     }
 
     static fromExcel(xlsx: WorkBook): ControlGroup {
@@ -85,16 +97,37 @@ export class ControlGroup {
         let group: ControlGroup = new ControlGroup();
         group.id = oscalGroup.id;
         group.title = oscalGroup.title;
-        group.controls = oscalGroup.controls.map((oscalControl: any) => { return Control.fromOSCAL(oscalControl) }, { Headers: XLSX_ORDER });
+
+        group.description = oscalGroup.parts?.filter((part: any) => part.class == "description")
+            .map((part: any) => part.prose.trim());
+
+        group.general = oscalGroup.parts?.filter((part: any) => part.class == "general")
+            .map((part: any) => part.prose.trim());
+
+        group.remarks = oscalGroup.parts?.filter((part: any) => part.class == "remarks")
+            .map((part: any) => part.prose.trim());
+
+
+
+
+        if (oscalGroup.controls !== undefined) {
+            group.controls = oscalGroup.controls?.map((oscalControl: any) => { return Control.fromOSCAL(oscalControl) });
+        } else {
+            group.subgroups = oscalGroup.groups?.map((oscalGroup: any) => { return ControlGroup.fromOSCAL(oscalGroup) });
+
+        }
+
         return group;
     }
 
 
     id!: string;
     title!: string;
-    controls: Control[] | undefined;
-
-
+    controls?: Control[];
+    subgroups?: ControlGroup[];
+    description?: string;
+    general?: string;
+    remarks?: string;
 
     toExcel(): WorkBook {
 
@@ -105,15 +138,32 @@ export class ControlGroup {
 
         metadata[XLSX_COL.ID] = this.id;
         metadata[XLSX_COL.TITLE] = this.title;
+        metadata[XLSX_COL.DESCRIPTION] = this.description;
+        metadata[XLSX_COL.GENERAL] = this.general;
+        metadata[XLSX_COL.REMARKS] = this.remarks;
 
-
-
-        let metadataSheet = utils.json_to_sheet([metadata], { header: [XLSX_COL.ID, XLSX_COL.TITLE] });
+        let metadataSheet = utils.json_to_sheet([metadata], { header: GROUPS_XLSX_ORDER });
         this.formatSheet(metadataSheet);
         utils.book_append_sheet(xlsx, metadataSheet, XLSX_SHEET_METADATA);
 
+        if (this.subgroups !== undefined) {
+            let controlsSheet = utils.json_to_sheet(this.subgroups.map(e => {
+                let subgroup: any = {};
+                subgroup[XLSX_COL.ID] = e.id;
+                subgroup[XLSX_COL.TITLE] = e.title;
+                subgroup[XLSX_COL.DESCRIPTION] = e.description;
+                subgroup[XLSX_COL.GENERAL] = e.general;
+                subgroup[XLSX_COL.REMARKS] = e.remarks;
+                return subgroup;
+
+            }), { header: GROUPS_XLSX_ORDER });
+            this.formatSheet(controlsSheet);
+            utils.book_append_sheet(xlsx, controlsSheet, XLSX_SHEET_SUBGROUPS);
+
+        }
+
         if (this.controls !== undefined) {
-            let controlsSheet = utils.json_to_sheet(this.controls.map(e => e.toExcel()), { header: XLSX_ORDER });
+            let controlsSheet = utils.json_to_sheet(this.controls.map(e => e.toExcel()), { header: CONTROLS_XLSX_ORDER });
             this.formatSheet(controlsSheet);
             utils.book_append_sheet(xlsx, controlsSheet, XLSX_SHEET_CONTROLS);
 
@@ -176,7 +226,44 @@ export class ControlGroup {
         let group: any = {}
         group.id = this.id;
         group.title = this.title;
-        group.controls = this.controls?.map(control => control.toOSCAL())
+
+        let parts: any[] = [];
+        if (typeof this.description !== 'undefined') {
+            let part: any = {};
+            part.name = "overview";
+            part.class = "description"
+            part.title = "Description";
+            part.prose = this.description.trim();
+            parts.push(part);
+        }
+
+        if (typeof this.general !== 'undefined') {
+            let part: any = {};
+            part.name = "overview";
+            part.class = "general"
+            part.title = "General";
+            part.prose = this.general.trim();
+            parts.push(part);
+        }
+
+        if (typeof this.remarks !== 'undefined') {
+            let part: any = {};
+            part.name = "overview";
+            part.class = "remarks"
+            part.title = "Remarks";
+            part.prose = this.remarks.trim();
+            parts.push(part);
+        }
+
+        if (parts.length > 0) {
+            group.parts = parts;
+        }
+
+        if (this.controls !== undefined) {
+            group.controls = this.controls?.map(control => control.toOSCAL())
+        } else {
+            group.groups = this.subgroups?.map(subgroup => subgroup.toOSCAL())
+        }
         return group;
 
     }
@@ -195,13 +282,33 @@ export class ControlGroup {
 
         let controls: Control[] | undefined = this.controls?.filter((control: Control) => filterControl == undefined || control.id == filterControl);
 
-        if (controls !== undefined && controls.length > 0) {
+        if ((controls !== undefined && controls.length > 0) || (this.subgroups !== undefined && this.subgroups.length > 0)) {
             if (!flat) {
                 content.push(`==${"=".repeat(level)} ${this.id} - ${this.title}`);
-                level++;
                 content.push("");
+                level++;
+
+                if (this.description !== undefined && this.description.length > 0) {
+                    this.pushMultiline(this.description, content);
+                    content.push("");
+                }
+
+                if (this.general != undefined && this.general.length > 0) {
+
+                    content.push(`==${"=".repeat(level)}  General`);
+                    content.push("");
+                    this.pushMultiline(this.general, content);
+                    content.push("");
+                }
             }
-            controls?.forEach((control: Control) => control.toAsciiDoc(level, content));
+
+            if (this.subgroups !== undefined && this.subgroups.length > 0) {
+                this.subgroups.forEach((subgroup: ControlGroup) => {
+                    subgroup.toAsciiDoc(flat, filterControl, level, content);
+                });
+            } else {
+                controls?.forEach((control: Control) => control.toAsciiDoc(level, content));
+            }
         }
         content.push("");
 
@@ -211,17 +318,32 @@ export class ControlGroup {
     }
 
 
-    toModelV1(): ControlGroupV1 {
+    toModelV1(): ControlGroupV100 {
 
-        let result: ControlGroupV1 = {
+        let result: ControlGroupV100 = {
             id: this.id,
             title: this.title
 
         };
+        if (this.remarks !== undefined) {
+            result.remarks = this.remarks;
+        }
+        if (this.general !== undefined) {
+            result.general = this.general;
+        }
+
         if (this.controls !== undefined) {
             result.controls = this.controls?.map(e => e.toModelV1())
         }
         return result;
+
+    }
+
+    private pushMultiline(prose: string, content: string[]) {
+        prose.toString().split('\n').forEach((e: any) => {
+            content.push(e);
+            content.push("");
+        });
 
     }
 }
