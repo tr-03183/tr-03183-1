@@ -1,5 +1,772 @@
-== Control Format
+= TR-03183 Controls Model Schema Documentation
+:toc: left
+:toc-title: Contents
+:sectnums:
+:sectanchors:
+:docinfo: shared
 
-The control format is defined in link:controls/schema/control_schema.json[]
+== Overview
 
-TODO: Add annotated example control.
+This document provides comprehensive documentation for the TR-03183 Controls Model Schema version 1.0.0, developed by the German Federal Office for Information Security (BSI - Bundesamt für Sicherheit in der Informationstechnik).
+
+The TR-03183 Controls Model provides a structured format for defining security controls, mechanisms, and activities with detailed guidance for implementation and assessment.
+
+.Schema Information
+[cols="1,1"]
+|===
+| Schema ID | https://bsi.bund.de/tr-03183/controls/v1
+| JSON Schema Version | Draft 2020-12
+| Schema Version | 1.0.0
+| Organization | Bundesamt für Sicherheit in der Informationstechnik (BSI)
+|===
+
+== Root Structure
+
+The root object of a TR-03183 controls document must include a `schemaVersion` and either a `catalog` or a `controlGroup`. The document type is determined by the `oneOf` constraint at the root level.
+
+[source,json]
+----
+{
+  "schemaVersion": "1.0.0",
+  "catalog": { ... }
+}
+----
+
+Or alternatively:
+
+[source,json]
+----
+{
+  "schemaVersion": "1.0.0",
+  "controlGroup": { ... }
+}
+----
+
+.Root Properties
+[cols="2,2,1,5"]
+|===
+| Property | Type | Required | Description
+
+| schemaVersion
+| String (const: "1.0.0")
+| Yes
+| The version of the schema being used; must be "1.0.0"
+
+| catalog
+| Catalog
+| Conditional
+| A catalog object containing multiple control groups; required if controlGroup is not present
+
+| controlGroup
+| Control Group
+| Conditional
+| A single control group object; required if catalog is not present
+|===
+
+**Root Constraints:**
+- Must include `schemaVersion` with value "1.0.0"
+- Must include either `catalog` OR `controlGroup` (oneOf constraint)
+- No additional properties allowed
+
+== Core Objects
+
+=== Catalog
+
+The `catalog` object is the top-level container for organizing multiple control groups.
+
+**Description:** A collection of control groups organized within a catalog, providing metadata and grouping information.
+
+**Required Properties:**
+- `creator` (string): The organization or entity that created the catalog
+- `title` (string): A descriptive title for the catalog
+- `uuid` (string): A unique identifier for the catalog instance
+
+**Optional Properties:**
+- `version` (string): Version identifier for the catalog
+- `groups` (array of Control Group): Array of control groups contained in the catalog
+- `backmatter` (object): Additional supplementary information or resources
+
+**Properties Table:**
+
+[cols="2,2,1,5"]
+|===
+| Property | Type | Required | Description
+
+| creator
+| String
+| Yes
+| Organization or entity that created the catalog
+
+| title
+| String
+| Yes
+| Descriptive title for the catalog
+
+| uuid
+| String
+| Yes
+| Unique identifier for the catalog
+
+| version
+| String
+| No
+| Version identifier for the catalog
+
+| groups
+| Array[Control Group]
+| No
+| Control groups contained in the catalog
+
+| backmatter
+| Object
+| No
+| Supplementary information or resources
+|===
+
+=== Control Group
+
+A structured container for organizing controls, descriptions, and optionally subgroups.
+
+**Description:** A logical grouping of controls or subgroups, providing organizational structure and shared metadata.
+
+**Conditional Requirements:**
+Either:
+- `id` (string) + `title` (string) + `controls` (array)
+
+Or:
+- `id` (string) + `title` (string) + `subgroups` (array)
+
+**Common Properties:**
+- `id` (string): Unique identifier for the control group
+- `title` (string): Display name for the control group
+- `description` (string): Detailed description of the group's purpose
+- `general` (string): General information or overview text
+- `remarks` (string): Additional remarks or notes
+
+**Group Type Properties:**
+- `controls` (array of Control): Direct controls within this group (required if no subgroups)
+- `subgroups` (array of Control Subgroup): Nested subgroups (required if no direct controls)
+
+**Properties Table:**
+
+[cols="2,2,1,5"]
+|===
+| Property | Type | Required | Description
+
+| id
+| String
+| Yes
+| Unique identifier for the group
+
+| title
+| String
+| Yes
+| Display name for the group
+
+| description
+| String
+| No
+| Detailed description of the group
+
+| general
+| String
+| No
+| General information or overview
+
+| remarks
+| String
+| No
+| Additional remarks or notes
+
+| controls
+| Array[Control]
+| Conditional
+| Direct controls (required if subgroups not present)
+
+| subgroups
+| Array[Control Subgroup]
+| Conditional
+| Nested subgroups (required if controls not present)
+|===
+
+=== Control Subgroup
+
+A nested grouping level for organizing controls hierarchically within a control group.
+
+**Description:** A subdivision of a control group that further organizes controls at a deeper level.
+
+**Required Properties:**
+- `id` (string): Unique identifier for the subgroup
+- `title` (string): Display name for the subgroup
+- `controls` (array of Control): Controls contained within this subgroup
+
+**Optional Properties:**
+- `description` (string): Detailed description of the subgroup's purpose
+- `general` (string): General information or overview text
+- `remarks` (string): Additional remarks or notes
+
+**Properties Table:**
+
+[cols="2,2,1,5"]
+|===
+| Property | Type | Required | Description
+
+| id
+| String
+| Yes
+| Unique identifier for the subgroup
+
+| title
+| String
+| Yes
+| Display name for the subgroup
+
+| description
+| String
+| No
+| Detailed description
+
+| general
+| String
+| No
+| General information or overview
+
+| remarks
+| String
+| No
+| Additional remarks or notes
+
+| controls
+| Array[Control]
+| Yes
+| Controls within this subgroup
+|===
+
+=== Control
+
+A detailed specification of a security control, mechanism, or activity with comprehensive guidance.
+
+**Description:** Defines a specific security control or related item with implementation details, assessment guidance, and risk information.
+
+**Required Properties:**
+- `id` (string): Unique identifier for the control
+- `title` (string): Display name for the control
+
+**Optional Properties:**
+- `type` (enum): Classification of the control item
+  - `"Control"` (default)
+  - `"Mechanism"`
+  - `"Activity"`
+- `general` (string): General overview or introduction
+- `input` (string): Input requirements or preconditions
+- `statements` (array of string): Individual control statements or requirements
+- `output` (string): Expected output or deliverables
+- `assessmentGuidance` (string): Detailed guidance for assessing the control
+- `implementationGuidance` (string): Detailed guidance for implementing the control
+- `cra` (array of string): Common Risk Assessment references
+- `documentation` (string): Documentation requirements or recommendations
+- `enhancements` (array of string): Control enhancements or variations
+- `remarks` (string): Additional remarks or notes
+- `risk` (Risk object): Risk assessment information
+
+**Properties Table:**
+
+[cols="2,2,1,5"]
+|===
+| Property | Type | Required | Description
+
+| id
+| String
+| Yes
+| Unique identifier for the control
+
+| title
+| String
+| Yes
+| Display name for the control
+
+| type
+| Enum
+| No
+| Classification: Control, Mechanism, or Activity (default: Control)
+
+| general
+| String
+| No
+| General overview or introduction
+
+| input
+| String
+| No
+| Input requirements or preconditions
+
+| statements
+| Array[String]
+| No
+| Individual control statements or requirements
+
+| output
+| String
+| No
+| Expected output or deliverables
+
+| assessmentGuidance
+| String
+| No
+| Guidance for assessing the control
+
+| implementationGuidance
+| String
+| No
+| Guidance for implementing the control
+
+| cra
+| Array[String]
+| No
+| Common Risk Assessment references
+
+| documentation
+| String
+| No
+| Documentation requirements
+
+| enhancements
+| Array[String]
+| No
+| Control enhancements or variations
+
+| remarks
+| String
+| No
+| Additional remarks or notes
+
+| risk
+| Risk
+| No
+| Risk assessment information
+|===
+
+== Support Objects
+
+=== Risk
+
+Represents risk assessment information associated with a control.
+
+**Description:** Provides risk scenario analysis and environmental context for the control.
+
+**Required Properties:**
+- `scenario` (string): Description of the risk scenario that the control addresses
+
+**Optional Properties:**
+- `assets` (array of string): List of assets that could be affected by the risk
+- `environment` (Environment): Environmental constraints and context
+
+**Properties Table:**
+
+[cols="2,2,1,5"]
+|===
+| Property | Type | Required | Description
+
+| scenario
+| String
+| Yes
+| Risk scenario description
+
+| assets
+| Array[String]
+| No
+| Assets affected by the risk
+
+| environment
+| Environment
+| No
+| Environmental constraints and context
+|===
+
+=== Environment
+
+Specifies environmental constraints and limitations that affect control applicability.
+
+**Description:** Defines the operational environment in which the control operates, including restrictions and capabilities.
+
+**Conditional Requirements:**
+At least one of the following must be present:
+- `interfaceRestrictions`
+- `accessRestrictions`
+- `userCapabilities`
+
+**Properties:**
+- `interfaceRestrictions` (array of string): Restrictions on system interfaces or connectivity
+- `accessRestrictions` (array of string): Restrictions on access modes or channels
+- `userCapabilities` (array of string): Limitations or capabilities of users operating the system
+
+**Properties Table:**
+
+[cols="2,2,1,5"]
+|===
+| Property | Type | Required | Description
+
+| interfaceRestrictions
+| Array[String]
+| Conditional
+| Interface or connectivity restrictions
+
+| accessRestrictions
+| Array[String]
+| Conditional
+| Access mode or channel restrictions
+
+| userCapabilities
+| Array[String]
+| Conditional
+| User limitations or capabilities
+|===
+
+== Usage Examples
+
+=== Minimal Catalog
+
+The minimal valid catalog requires `schemaVersion`, `creator`, `title`, and `uuid`:
+
+[source,json]
+----
+{
+  "schemaVersion": "1.0.0",
+  "catalog": {
+    "creator": "Bundesamt für Sicherheit in der Informationstechnik",
+    "title": "Security Controls Catalog",
+    "uuid": "550e8400-e29b-41d4-a716-446655440000"
+  }
+}
+----
+
+=== Catalog with Control Groups
+
+[source,json]
+----
+{
+  "schemaVersion": "1.0.0",
+  "catalog": {
+    "creator": "Bundesamt für Sicherheit in der Informationstechnik",
+    "title": "Security Controls Catalog",
+    "uuid": "550e8400-e29b-41d4-a716-446655440000",
+    "version": "1.0",
+    "groups": [
+      {
+        "id": "ac",
+        "title": "Access Control",
+        "description": "Controls related to access control management",
+        "controls": [
+          {
+            "id": "ac-1",
+            "title": "Access Control Policy",
+            "type": "Control",
+            "general": "Organization establishes access control policies",
+            "statements": [
+              "The organization develops access control policies",
+              "Access control policies are documented and communicated"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+----
+
+=== Control Group with Subgroups
+
+[source,json]
+----
+{
+  "schemaVersion": "1.0.0",
+  "controlGroup": {
+    "id": "sc",
+    "title": "System and Communications Protection",
+    "description": "Controls for protecting system and communications infrastructure",
+    "subgroups": [
+      {
+        "id": "sc-7",
+        "title": "Boundary Protection",
+        "controls": [
+          {
+            "id": "sc-7(1)",
+            "title": "Boundary Protection - Deny by Default / Allow by Exception",
+            "type": "Control"
+          }
+        ]
+      }
+    ]
+  }
+}
+----
+
+=== Control with Risk Assessment
+
+[source,json]
+----
+{
+  "schemaVersion": "1.0.0",
+  "controlGroup": {
+    "id": "ia",
+    "title": "Identification and Authentication",
+    "controls": [
+      {
+        "id": "ia-2",
+        "title": "Authentication (Mechanisms)",
+        "type": "Mechanism",
+        "general": "The system requires appropriate authentication mechanisms",
+        "assessmentGuidance": "Verify that multi-factor authentication is implemented",
+        "implementationGuidance": "Deploy MFA for all privileged accounts",
+        "risk": {
+          "scenario": "Unauthorized user gains access to privileged functions",
+          "assets": [
+            "User accounts",
+            "Privileged operations"
+          ],
+          "environment": {
+            "accessRestrictions": [
+              "Limited to authenticated users",
+              "VPN required for remote access"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
+----
+
+=== Standalone Control Group
+
+A control group can also be provided as the root document type:
+
+[source,json]
+----
+{
+  "schemaVersion": "1.0.0",
+  "controlGroup": {
+    "id": "au",
+    "title": "Audit and Accountability",
+    "description": "Controls for audit logging and accountability",
+    "general": "All systems must maintain comprehensive audit logs",
+    "controls": [
+      {
+        "id": "au-2",
+        "title": "Audit Events",
+        "statements": [
+          "The system audits the events defined in AU-2a"
+        ]
+      }
+    ]
+  }
+}
+----
+
+== Validation Rules
+
+=== Root Level Constraints
+
+[cols="1,3"]
+|===
+| Constraint | Description
+
+| schemaVersion
+| Must be exactly "1.0.0"
+
+| oneOf: catalog or controlGroup
+| The root document must contain EITHER a catalog OR a controlGroup, but not both
+
+| No additional properties
+| Only schemaVersion, catalog, and controlGroup properties are allowed
+|===
+
+=== Catalog Requirements
+
+[cols="1,1,3"]
+|===
+| Property | Required | Description
+
+| creator
+| Yes
+| Organization or entity creating the catalog
+
+| title
+| Yes
+| Catalog title
+
+| uuid
+| Yes
+| Unique identifier
+
+| version
+| No
+| Version string
+
+| groups
+| No
+| Array of control groups
+
+| backmatter
+| No
+| Supplementary information
+|===
+
+=== Control Group vs. Standalone
+
+When a control group appears inside a catalog's `groups` array, it behaves the same as a standalone control group at the root level.
+
+**Control Group Constraints:**
+- Must have `id` and `title`
+- Must have EITHER `controls` OR `subgroups` (oneOf constraint)
+- Cannot have both at the same time
+- Cannot have neither
+
+=== Control Subgroup Constraints
+
+- Must have `id`, `title`, and `controls`
+- Must always contain at least one control
+- Cannot have `subgroups` (only one level of nesting)
+
+=== Control Requirements
+
+[cols="1,3"]
+|===
+| Requirement | Description
+
+| id + title
+| Both are required for every control
+
+| type
+| Optional; must be one of: "Control", "Mechanism", "Activity"; defaults to "Control"
+
+| statements
+| If present, array must contain strings
+
+| cra
+| If present, array must contain strings
+
+| enhancements
+| If present, array must contain strings
+
+| risk
+| If present, must contain at least a scenario property
+|===
+
+=== Associated Risk
+ 
+- Must have at least a `scenario` property
+- `assets` and `environment` are optional
+- If `environment` is present, it must have at least one of: `interfaceRestrictions`, `accessRestrictions`, or `userCapabilities`
+
+=== Environment Constraints
+
+[cols="1,3"]
+|===
+| Constraint | Description
+
+| anyOf
+| At least one of the following must be present: interfaceRestrictions, accessRestrictions, or userCapabilities
+
+| Array items
+| All array properties contain strings
+|===
+
+== Property Descriptions
+
+=== Control Type Values
+
+The `type` property on a Control object classifies the nature of the control:
+
+[cols="1,3"]
+|===
+| Type | Meaning
+
+| Control
+| A standard security control or requirement (default)
+
+| Mechanism
+| A specific technical or procedural mechanism that implements controls
+
+| Activity
+| An activity or process that must be performed to satisfy control requirements
+|===
+
+=== Risk Assessment Components
+
+**Scenario:**
+A description of the threat or risk condition that the control mitigates. This should clearly articulate the threat scenario that justifies the control.
+
+**Assets:**
+A list of IT assets, systems, data types, or business functions that could be affected by the risk scenario. Examples: "databases", "user credentials", "financial systems".
+
+**Environment:**
+Specifies the operational environment's constraints:
+- *interfaceRestrictions*: Network interfaces, connectivity models, isolation requirements
+- *accessRestrictions*: Access paths, channels, authentication mechanisms required
+- *userCapabilities*: Skill levels, qualifications, or capabilities users must possess
+
+== Document Structure Examples
+
+=== Hierarchical Control Organization
+
+[source]
+----
+Catalog
+├── Control Group 1 (ID: AC)
+│   ├── Control AC-1
+│   ├── Control AC-2
+│   └── Control AC-3
+├── Control Group 2 (ID: SC)
+│   ├── Control Subgroup SC-7 (Boundary Protection)
+│   │   ├── Control SC-7(1)
+│   │   └── Control SC-7(2)
+│   └── Control Subgroup SC-8 (Transmission Confidentiality)
+│       └── Control SC-8(1)
+----
+
+=== Flat Control Group Structure
+
+[source]
+----
+Control Group (ID: IA)
+├── Control IA-1
+├── Control IA-2
+├── Control IA-3
+└── Control IA-4
+----
+
+== Best Practices
+
+=== Control ID Naming
+
+- Use consistent, standardized control IDs (e.g., "AC-1", "SC-7(1)")
+- Include enhancement numbers in parentheses for control enhancements
+- Keep IDs unique within the catalog or control group
+
+=== Descriptions and Guidance
+
+- **general**: Provide a high-level overview of what the control accomplishes
+- **assessmentGuidance**: Include specific verification steps and evidence to look for
+- **implementationGuidance**: Provide actionable steps for organizations to implement the control
+- **remarks**: Use for additional context, notes, or important caveats
+
+=== Risk Assessment
+
+- Clearly articulate the risk scenario being mitigated
+- List all potentially affected assets
+- Specify environmental constraints that affect control applicability
+- Use multiple statements for complex controls to break them into manageable parts
+
+=== Statements
+
+When using the `statements` array:
+- Each statement should be a complete, independent control requirement
+- Number them internally or refer to them by position
+- Use clear, concise language
+
+== Additional Resources
+
+For more information about TR-03183 and BSI controls frameworks, visit:
+- https://www.bsi.bund.de/[Bundesamt für Sicherheit in der Informationstechnik (BSI)]
+- https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechnicalGuidelines/[BSI Technical Guidelines]
