@@ -2,8 +2,6 @@
 
 This Technical Guideline is intended to be used for a self-assessment by the manufacturer or by a third party on behalf of the manufacturer. The following clarifications and assessment procedures have to be taken into account when performing the assessment.
 
-
-
 === Evaluator
 
 The assessment is performed by an evaluator, which can be part of the manufacturer organisation or a third party. The following aspects have to be taken into account when selecting an evaluator:
@@ -37,9 +35,7 @@ image::images/GenericArchitecture.png[Generic PwDE Architecture]
 
 According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission. For the meantime this technical guideline will assume that every software designed and developed by or on behalf of the manufacturer, which provides a function used by the "placed components" are "RDPS" of the PwDE. Development also includes the customization of third-party software and implementation of new features used by the PwDE. The act of configuring a third-party software is not regarded as development. 
 
-This includes RDPS designed and developed by the manufacturer required for essential functionalities of the PwDE as well as RDPS necessary for other PwDE functionalities without importance for the user, like telemetry or advertisement, as these non-essential functions might also pose a risk to the PwDE. Software with no direct impact on the functionality of the PwDE is not part of the PwDE even if developed by the manufacturer, e.g. schedulers, backend logging frameworks, storage without business logic or other infrastructure services.
-
-The infrastructure of an RDPS component, i.e. the hardware, third-party software and organisational measures required to operate the RDPS component, is not part of the PwDE. Nevertheless the manufacturer is responsible for the RDPS component and has to ensure secure operations by providing the necessary infrastructure.
+This includes RDPS designed and developed by the manufacturer required for essential functionalities of the PwDE as well as RDPS necessary for other PwDE functionalities without importance for the user, like telemetry or advertisement, as these non-essential functions might also pose a risk to the PwDE. Software with no impact on the functionality of the PwDE is not part of the PwDE even if developed by the manufacturer.
 
 === Time of assessment
 

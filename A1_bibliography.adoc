@@ -10,5 +10,6 @@ https://www.europarl.europa.eu/RegData/etudes/BRIE/2022/739259/EPRS_BRI(2022)739
 * [[[BLUE,3]]] European Commission, The ‘Blue Guide’ on the implementation of EU product rules 2022. Available: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2022.247.01.0001.01.ENG.
 * [[[NLF,4]]] European Commission, New legislative framework. Available: https://single-market-economy.ec.europa.eu/single-market/goods/new-legislative-framework_en
 * [[[COM,5]]] European Commission, Technical description of important and critical products with digital elements. Available: https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/14449-Technical-description-of-important-and-critical-products-with-digital-elements_en.
+* [[[CRA_FAQ,6]]] European Commission, Cyber Resilience Act implementation - Frequently asked questions. Available: https://digital-strategy.ec.europa.eu/en/library/cyber-resilience-act-implementation-frequently-asked-questions.
 * [[[OSC,6]]] NIST, OSCAL: the Open Security Controls Assessment Language. Available: https://pages.nist.gov/OSCAL/.
 

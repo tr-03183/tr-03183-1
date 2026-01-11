@@ -5,7 +5,7 @@ The Cyber Resilience Act (CRA) <<CRA>> is a pivotal initiative designed to enhan
 
 By establishing essential cybersecurity requirements for products with digital elements placed on the European market, the CRA aims to reduce market fragmentation and ensure an appropriate level of cybersecurity for all users. This regulation encourages manufacturers to adopt security-by-design principles and proactive vulnerability management throughout the product lifecycle. Ultimately, the CRA supports a resilient digital environment, fosters trust in technology, and strengthens the EU's position in the global digital economy.
 
-This Technical Guideline (TR) is intended to help manufacturers of products with digital elements in preparing for the CRA in form of requirements, recommendations, test actions and assessment criteria based on the (security) objectives stated in or derived from CRA Annex I (Essential Cyber Security Requirements), Annex II (Information and Instructions to the User) and Annex VII (Content of the technical documentation).
+This Technical Guideline (TR) is intended to help manufacturers of products with digital elements in preparing for the CRA in form of requirements, recommendations, test actions and assessment criteria based on the (security) objectives stated in or derived from CRA Annex I (Essential Cyber Security Requirements), Annex II (Information and Instructions to the User) and Annex VII (Content of the technical documentation). In this regard this guideline does claim neither completeness nor correctness.
 
 Feedback to this Technical Guideline can serve as input for the current and future work in the context of standardisation request in support of Union policy on cybersecurity requirements for products with digital elements. This request asks amongst others for the development of standardisation deliverables that aim to become harmonised European standards. Conformity with those harmonised European standards, will provide presumption of conformity within their scope and possible limits due to restrictions. This applies to general horizontal standards as well as product type specific vertical standards.
 
@@ -17,16 +17,17 @@ As the technical and legal details of the CRA are still in development this docu
 
 This document can be used as
 
-- a collection of information for manufacturers about the CRA;
+- a collection of information and recommendations for manufacturers for the CRA;
 - a platform for feedback for the CRA implementation and to support CRA standardisation;
 - an entry into the CRA and a guideline to prepare for manufacturers without sufficiently structured security-by-design and vulnerability handling processes.
 
 This document does NOT
 
 - establish any obligations on manufacturers;
-- grant presumption of conformity for essential cybersecurity requirements of the CRA when applied;
+- provide presumption of conformity for essential cybersecurity requirements of the CRA when applied;
 - always reflect the current state of standardisation contents;
-- describe the only way to be address the CRA.
+- address cybersecurity requirements in other European legislations
+- describe the only way to be address the essential cybersecurity requirements laid out in the CRA.
 
 
 
