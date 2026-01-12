@@ -38,7 +38,7 @@ The "link:./images[images]"-directory includes images included in the document a
 
 The "link:./controls[controls]"-directory includes controls included in the document. These controls are present in a yaml format which will be used to generate an OSCAL catalog.  OSCAL is a structured format to describe security controls as well as document their implementation and assessment. See https://pages.nist.gov/OSCAL/
 
-The yaml format used is described link:./README_control_format.adoc[here]
+The yaml format used is described link:./control_format.adoc[here]
 
 == How to build locally
 
