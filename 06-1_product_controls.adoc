@@ -1,8 +1,7 @@
-﻿
-[#Product_Controls]
+﻿[#Product_Controls]
 == Product Controls
 
-== General
+=== General
 
 This guideline defines an initial set of controls for product security and vulnerability handling that are commonly used in order to ensure the cybersecurity of a PwDE. 
 
