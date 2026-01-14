@@ -2,9 +2,16 @@
 import { Control as ControlV100, Type } from "model/v1.0.0/controls"
 
 class Environment {
+
     accessRestrictions!: string[];
     interfaceRestrictions!: string[];
     userCapabilities!: string[];
+
+    isEmpty(): boolean {
+        return (this.accessRestrictions === undefined || this.accessRestrictions.length == 0) &&
+            (this.interfaceRestrictions === undefined || this.interfaceRestrictions.length == 0) &&
+            (this.userCapabilities === undefined || this.userCapabilities.length == 0);
+    }
 }
 
 const REFERENCE_BACKMATTER_CRA = "#732b808a-c26b-401e-9dee-c654102cceb9";
@@ -256,22 +263,15 @@ export class Control {
         control.title = oscalControl.title;
 
         control.assets = oscalControl.props?.filter((prop: any) => prop.name == "marking" && prop.class == "asset")
-            .map((prop: any) => {
-                prop.value.trim();
-            });
+            .map((prop: any) => prop.value.trim());
 
         control.environment.accessRestrictions = oscalControl.props?.filter((prop: any) => prop.name == "marking" && prop.class == "environment-access")
-            .map((prop: any) => {
-                prop.value.trim();
-            });
+            .map((prop: any) => prop.value.trim());
         control.environment.interfaceRestrictions = oscalControl.props?.filter((prop: any) => prop.name == "marking" && prop.class == "environment-interface")
-            .map((prop: any) => {
-                prop.value.trim();
-            });
+            .map((prop: any) => prop.value.trim());
+
         control.environment.userCapabilities = oscalControl.props?.filter((prop: any) => prop.name == "marking" && prop.class == "environment-user")
-            .map((prop: any) => {
-                prop.value.trim();
-            });
+            .map((prop: any) => prop.value.trim());
 
 
         control.cra = oscalControl.links?.filter((link: any) => link.href == REFERENCE_BACKMATTER_CRA)
@@ -510,68 +510,47 @@ export class Control {
 
             content.push(`==${"=".repeat(level)}  General`);
             content.push("");
-            this.pushMultiline(this.general, content);
+            pushMultiline(this.general, content);
         }
 
-        if (this.scenario !== undefined && this.scenario.length > 0) {
+
+
+
+        if ((this.assets !== undefined && this.assets.length > 0) || !this.
+            environment.isEmpty() || this.scenario !== undefined) {
+
             content.push(`==${"=".repeat(level)}  Risk Scenario`);
             content.push("");
-            this.pushMultiline(this.scenario, content);
-        }
 
-        this.assets?.filter((e: string) => e !== undefined && e.length > 0)?.forEach((e: any, idx: number) => {
-            if (idx == 0) {
-                content.push(`==${"=".repeat(level)}  Assets`);
+            if (this.scenario !== undefined && this.scenario.length > 0) {
+
+                pushMultiline(this.scenario, content);
                 content.push("");
             }
-            content.push(`- ${e}`);
-            content.push("");
-        });
 
-        let env: boolean = false;
 
-        this.environment.interfaceRestrictions?.filter((e: string) => e !== undefined && e.length > 0)
-            ?.forEach((e: string, idx: number) => {
-                if (!env) {
-                    content.push(`==${"=".repeat(level)}  Environment`);
-                    content.push("");
-                    env = true;
-                }
-                let prefix = "Interface Restriction: ";
+            let separator = " or ";
+            let prefix = "- *Assets*: ";
+            printList(this.assets, content, prefix, separator);
 
-                content.push(`- ${prefix} ${e}`);
-                content.push("");
-            });
+            prefix = "- *Interface Restrictions*: ";
+            separator = " or ";
+            printList(this.environment?.interfaceRestrictions, content, prefix, separator);
 
-        this.environment.accessRestrictions?.filter((e: string) => e !== undefined && e.length > 0)
-            ?.forEach((e: string) => {
-                if (!env) {
-                    content.push(`==${"=".repeat(level)}  Environment`);
-                    content.push("");
-                    env = true;
-                }
-                let prefix = "Access Restriction: ";
-                content.push(`- ${prefix} ${e}`);
-                content.push("");
-            });
+            prefix = "- *Access Restrictions*: ";
+            separator = " or ";
+            printList(this.environment?.accessRestrictions, content, prefix, separator);
 
-        this.environment.userCapabilities?.filter((e: string) => e !== undefined && e.length > 0)
-            ?.forEach((e: string) => {
-                if (!env) {
-                    content.push(`==${"=".repeat(level)}  Environment`);
-                    content.push("");
-                    env = true;
-                }
-                let prefix = "User Capabilities: ";
-                content.push(`- ${prefix} ${e}`);
-                content.push("");
-            });
+            prefix = "- *User Capabilities*: ";
+            separator = " or ";
+            printList(this.environment?.userCapabilities, content, prefix, separator);
+        }
 
 
         if (this.input !== undefined && this.input.length > 0) {
             content.push(`==${"=".repeat(level)}  Input`);
             content.push("");
-            this.pushMultiline(this.input, content);
+            pushMultiline(this.input, content);
             content.push("");
         }
 
@@ -590,21 +569,21 @@ export class Control {
         if (this.output !== undefined && this.output.length > 0) {
             content.push(`==${"=".repeat(level)} Output`);
             content.push("");
-            this.pushMultiline(this.output, content);
+            pushMultiline(this.output, content);
             content.push("");
         }
 
         if (this.assessmentGuidance !== undefined && this.assessmentGuidance.length > 0) {
             content.push(`==${"=".repeat(level)}  Assessment Guidance`);
             content.push("");
-            this.pushMultiline(this.assessmentGuidance, content);
+            pushMultiline(this.assessmentGuidance, content);
             content.push("");
         }
 
         if (this.implementationGuidance !== undefined && this.implementationGuidance.length > 0) {
             content.push(`==${"=".repeat(level)}  Implementation Guidance`);
             content.push("");
-            this.pushMultiline(this.implementationGuidance, content);
+            pushMultiline(this.implementationGuidance, content);
             content.push("");
         }
 
@@ -627,14 +606,28 @@ export class Control {
         }
     }
 
-
-
-
-    private pushMultiline(prose: string, content: string[]) {
-        prose.toString().split('\n').forEach((e: any) => {
-            content.push(e);
-            content.push("");
-        });
-
-    }
 }
+
+
+
+
+function pushMultiline(prose: string, content: string[]) {
+    prose.toString().split('\n').forEach((e: any) => {
+        content.push(e);
+        content.push("");
+    });
+
+}
+
+function printList(elements: string[], content: string[], prefix: string = "", separator: string = ",") {
+
+    if (elements === undefined || elements.length == 0) {
+        content.push(prefix +"*");
+    } else {
+        content.push(prefix + elements.join(separator));
+    }
+
+    content.push("");
+}
+
+
