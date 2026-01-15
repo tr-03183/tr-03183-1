@@ -76,7 +76,7 @@ Each control consists of the following parts:
 -   **Input (Activity only):** Expected input for manufacturer
     activities
 
--   **Risk scenario (Optional):** Risk-based scenario under which the control is applicable
+-   **Risk (Optional):** Risk-based scenario under which the control is applicable
 
 -   **Control:** has to be met by the PwDE or part thereof where applicable.
 
