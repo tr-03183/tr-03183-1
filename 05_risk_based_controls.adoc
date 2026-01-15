@@ -21,8 +21,8 @@ If a risk applies to the PwDE can be evaluated following these steps:
 
 . Select the controls based on the assets, impact and environment parameters given in the risk scenario of the control. A risk applies to the PwDE or part thereof if
 
-** the PwDE or part thereof handles or otherwise influences the listed assets
-** the PwDE or part thereof expects the access and communicative restriction as well as the user capability listed in the environment.
+** the PwDE or part thereof handles or otherwise influences one or more asset with at least the impact listed in the risk scenario, and
+** the PwDE or part thereof expects the access and communicative restriction as well as the user capability listed in the environment. If more than one value is given for a environment parameter, at least one must match. "*" matches any value.
 
 
 *Example:* A PwDE handling generic PIIs for the consumer market and indoor use with a RDPS operated by the manufacturer. The RDPS stores a huge amount of  PII data sets. 
@@ -68,6 +68,8 @@ Based on the parameters the control can be selected for different environments:
 "Automatic Update Mechanism" does apply to PwDE handling assets with an impact of at least 3 over an external network without a skilled user. Consequently it applies in general to the exemplary PwDE handling generic PII and using a remote network access. 
 
 As the control also expects a layman user it only applies to the components of the PwDE administered by the Laymane and not the RDPS component as it is operated in a skilled environment. This applies to many security by default controls.
+
+=== Matching Risk
 
 === Rationale on ARCs
 
