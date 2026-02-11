@@ -457,3 +457,4 @@ The acceptance of a risk can also be evaluated by using a scoring scheme and a r
 Risk handling requires experience and is dependent on the product and the persons involved as such it not really feasible to describe risk handling in a way that detailed enough to be helpful but generic enough to be applicable to all products. 
 
 This guideline contains a simple example in <<ANNEX_EXAMPLE, Annex 2>> which can be used as an initial guidance for manufacturers without existing risk handling. 
+

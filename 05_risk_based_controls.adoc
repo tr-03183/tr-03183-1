@@ -11,6 +11,8 @@ A risk scenario contains the following information:
 - Assets: Affected Assets and Impact
 - Environment: Environment parameters (Access Restriction, Interface Restriction, User Capabilities)
 
+=== Matching a Risk Scenario
+
 If a risk applies to the PwDE can be evaluated following these steps:
 
 . Perform the risk assessment as described in risk handling.
@@ -22,8 +24,38 @@ If a risk applies to the PwDE can be evaluated following these steps:
 . Select the controls based on the assets, impact and environment parameters given in the risk scenario of the control. A risk applies to the PwDE or part thereof if
 
 ** the PwDE or part thereof handles or otherwise influences one or more asset with at least the impact listed in the risk scenario, and
-** the PwDE or part thereof expects the access and communicative restriction as well as the user capability listed in the environment. If more than one value is given for a environment parameter, at least one must match. "*" matches any value.
+** the PwDE or part thereof expects one of the access and communicative restriction as well as the user capability listed in the environment. If more than one value is given for a environment parameter, at least one must match. "*" matches any value.
 
+[#RecommendedWorkflow]
+=== Recommended Workflow
+
+To keep the approach simple this guideline recommends a rough top-down-approach with refinement if needed, as it is neither feasible nor reliable to start with a detailed selection of controls. Follow this process
+
+. Identify high-level assets and environments of the PwDE or components of the PwDE and generate a combined risk profile consisting of 
+** Highest Impact in C/I/A of all identified assets
+** Combination of all environments, e.g. interface restriction: local, remote network. This will match all controls with an interface restriction of local, remote network or *.
+. Select all controls based on combined risk profile
+. Try to implement selected control
+. If a control can not be feasible implemented everywhere, revaluate and refine the risk profile in scope of the part of the PwDE where the control can not be implemented.  e.g. a control for remote network interface might not be able to implement on a local interface, consequently split up the risk profile in the environment for the local interface and an enviroment for the rest of the PwDE
+. Reevaluate the asset list for new assets after implementing all controls
+
+This approach will lead to more implemented controls than minimally necessary, but is more straight forward and more resilient to yet unknown risks.
+
+
+=== Working with predefined risk profiles
+
+To simplify the risk assessment predefined risk profiles may be used. These risk profiles contain a predefined list of assets and environment based on an intended purpose or forseeable use as well as preselected controls.
+
+Generally it is not possible to completely skip the risk assessment as the also risk profile has to be evaluated based on the PwDE in scope and potentially extended with product specific risks, but the risk profile sets an initial baseline which can be customized as needed.
+
+Predefined risk profiles come with a list of preselected controls and can be used as follows:
+
+. Choose appropriate profile closely resembling the intended purpose and foreseeable use of the PwDE
+. Apply profile and controls following the workflow describe in <<RecommendedWorkflow>>
+. Reevaluate assets and environments set out in the predefined risk profile and add missing risk, based on assets and environements
+. Enhance predefined profile with appropriate controls for added risks
+
+=== Example
 
 *Example:* A PwDE handling generic PIIs for the consumer market and indoor use with a RDPS operated by the manufacturer. The RDPS stores a huge amount of  PII data sets. 
 
@@ -69,7 +101,7 @@ Based on the parameters the control can be selected for different environments:
 
 As the control also expects a layman user it only applies to the components of the PwDE administered by the Laymane and not the RDPS component as it is operated in a skilled environment. This applies to many security by default controls.
 
-=== Matching Risk
+
 
 === Rationale on ARCs
 
@@ -93,3 +125,7 @@ Environments can be used for composition of components of the PwDE. A component 
 image::images/Environment.png[Environments]
 
 In regards to the assessment of this technical guideline the composite property can be used for a top-down-approach, if the evaluator assumes that a control is not necessary or even detrimental for a part of the PwDE, e.g. an interface, an application or a function of the PwDE the evaluator can scope the used environment and assets specifically to that part of the PwDE and reevaluate the control. 
+
+
+
+
