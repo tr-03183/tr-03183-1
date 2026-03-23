@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
-schemaVersion: 1.0.0
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.0.json
+schemaVersion: 1.1.0
 controlGroup:
   id: PI
   title: Product Integrity
@@ -12,8 +12,11 @@ controlGroup:
           The PwDE MUST protect the integrity of the product with product
           integrity controls, suitable for the intended purpose and foreseeable
           use.
-      cra:
-        - CRA Annex I Part I (2) point (f)
+      mapping:
+        - description: CRA Annex I Part I (2) point (f)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_f
       assessmentGuidance: >-
         Product integrity includes the integrity of the product software and
         functions in general as well as the integrity of security
@@ -37,9 +40,15 @@ controlGroup:
           mechanism for all software components of the PwDE except components
           which can not be updated because of valid technical limitations or
           security reasons.
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         If a security mechanism can not be updated a valid justification based
         on the intended purpose and foreseeable use as well as the associated
@@ -83,9 +92,15 @@ controlGroup:
         - >-
           The update mechanism of the PwDE MUST provide the user with sufficient
           information if an update cannot be installed
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         Sufficient information entails at least the information that the update
         could not be installed as well as the reason for the failed installation
@@ -120,9 +135,15 @@ controlGroup:
         - >-
           The update mechanism of the PwDE MUST restore potentially affected
           software after a failed update.
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         Possible restoration options are for example the rollback of a failed
         update, the repeated installation of the update  or a reset to a stable
@@ -158,9 +179,15 @@ controlGroup:
         - >-
           The update mechanism of the PwDE MUST protect the PwDE from updates
           from untrusted sources
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         Trusted update sources are the manufacturer of the PwDE or part there of
         as well as any update source defined as trustworthy by an authorized
@@ -196,9 +223,15 @@ controlGroup:
         - >-
           The update mechanism of the PwDE MUST deny the installation of updates
           from untrusted sources by default. 
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         Assess whether the PwDE (Product with Digital Elements) has a mechanism
         in place that, by default, blocks updates from sources that are not
@@ -239,9 +272,15 @@ controlGroup:
           from untrusted sources by ensuring that the update is from a trusted
           source and was not changed by a third party using cryptography
           according to the generally acknowledged state of the art.
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: ' Verify that the PwDE’s update mechanism uses cryptographic methods that align with the generally acknowledged state of the art to authenticate the source of updates and ensure their integrity. This means updates must be signed by a trusted entity, and the system must validate both the authenticity and integrity of the update package before installation. The mechanism should reliably detect and reject any update that has been altered or originates from an untrusted source, thereby protecting the PwDE from tampering or unauthorized modifications.'
       implementationGuidance: >-
         The PwDE should integrate cryptographic measures that ensure updates are
@@ -273,9 +312,15 @@ controlGroup:
         - >-
           The update mechanism of the PwDE MUST include an automatic update
           mechanism able to check for new updates automatically.
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         verify that the PwDE includes a built-in mechanism that can
         automatically check for the availability of new updates without
@@ -315,9 +360,15 @@ controlGroup:
         - >-
           The automatic update mechanism of the PwDE MUST check for new updates
           in appropriate intervals.
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         An interval is appropriate if the frequency of update checks is
         sufficient to install a provided update in a timely manner to mitigate a
@@ -353,9 +404,15 @@ controlGroup:
         - >-
           The automatic update mechanism of the PwDE MUST notify the user if new
           updates are available.
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         Confirm that the automatic update mechanism of the PwDE actively informs
         the user when new updates are available. This notification should be
@@ -392,9 +449,15 @@ controlGroup:
       type: Control
       statements:
         - The automatic update mechanism of the PwDE MUST be enabled by default.
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         Verify that the automatic update mechanism of the PwDE is active and
         functioning immediately upon initial setup or deployment, without
@@ -436,9 +499,15 @@ controlGroup:
           The automatic update mechanism of the PwDE MUST provide an easy-to-use
           opt-out mechanism for the user to deactivate automatic update checks
           and installation.
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         Verify that the PwDE offers a clearly accessible and user-friendly
         option that allows users to deactivate both automatic update checks and
@@ -472,9 +541,15 @@ controlGroup:
           The automatic update mechanism of the PwDE MUST install new updates
           automatically or provide an authorized user with an easy-to-use
           mechanism to install the new update.
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         verify that the PwDE either installs updates automatically without
         requiring user intervention or provides an interface that allows an
@@ -518,9 +593,15 @@ controlGroup:
           user that a new update will be installed and give the user the option
           and sufficient opportunity to postpone the update, before the new
           update is installed automatically.
-      cra:
-        - CRA Annex I Part I (2) point (c)
-        - CRA Annex I Part II (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part II (2) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_2_2
       assessmentGuidance: >-
         The time given before an automatic update is performed must be
         appropriate to the expected impact on availability and function of the
@@ -552,8 +633,11 @@ controlGroup:
           The product integrity controls of the PwDE MUST include integrity
           verification mechanism be able to verify its own integrity, to prevent
           unauthorized tampering with security properties of the PwDE
-      cra:
-        - CRA Annex I Part I (2) point (f)
+      mapping:
+        - description: CRA Annex I Part I (2) point (f)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_f
       assessmentGuidance: >-
         There is typically an external or internal component required for the
         verification which cannot be verified itself and has to be otherwise
@@ -584,9 +668,15 @@ controlGroup:
         - >-
           The integrity verification mechanism of the PwDE MUST be performed
           before product usage by default.
-      cra:
-        - CRA Annex I Part I (2) point (b)
-        - CRA Annex I Part I (2) point (c)
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
       assessmentGuidance: >-
         There is typically an external or internal component required for the
         verification which cannot be verified itself and has to be otherwise
@@ -615,8 +705,11 @@ controlGroup:
         - >-
           If integrity verification mechanism fails, the PwDE MUST notify the
           user. 
-      cra:
-        - CRA Annex I Part I (2) point (f)
+      mapping:
+        - description: CRA Annex I Part I (2) point (f)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_f
       assessmentGuidance: >-
         Verify that the PwDE is capable of detecting when the integrity
         verification of an update fails and that it actively notifies the user
@@ -650,8 +743,11 @@ controlGroup:
           If integrity verification mechanism fails, the PwDE MUST restrict
           functionality of the product to a minimum required to notify the user
           and restore the integrity of the PwDE by default. 
-      cra:
-        - CRA Annex I Part I (2) point (f)
+      mapping:
+        - description: CRA Annex I Part I (2) point (f)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_f
       assessmentGuidance: >-
         Verify that when the integrity verification mechanism of the PwDE fails,
         the system automatically limits its functionality to the minimum
@@ -691,8 +787,11 @@ controlGroup:
         - >-
           The integrity verification mechanism of the PwDE MUST use generally
           acknowledged state of the art cryptography.
-      cra:
-        - CRA Annex I Part I (2) point (f)
+      mapping:
+        - description: CRA Annex I Part I (2) point (f)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_f
       assessmentGuidance: >-
         Verify that the PwDE uses cryptographic techniques that are widely
         recognized as secure and current according to industry standards and
@@ -729,8 +828,11 @@ controlGroup:
           protection mechanism to protect it's own integrity during normal
           operation by handling security relevant system resources in an ordered
           manner to prevent unwanted system states or system modifications.
-      cra:
-        - CRA Annex I Part I (2) point (f)
+      mapping:
+        - description: CRA Annex I Part I (2) point (f)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_f
       assessmentGuidance: >-
         Possible integrity protection mechanisms are transactions/exclusive
         access when writing security relevant data, usage of memory access
@@ -755,8 +857,11 @@ controlGroup:
           The product integrity controls of the PwDE MUST include a input
           validation mechanism able to recognise and handle potentially
           malicious input.
-      cra:
-        - CRA Annex I Part I (2) point (f)
+      mapping:
+        - description: CRA Annex I Part I (2) point (f)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_f
       assessmentGuidance: >-
         Possible integrity protection mechanisms are transactions/exclusive
         access when writing security relevant data, usage of memory access
@@ -788,8 +893,11 @@ controlGroup:
         - >-
           The input validation mechanism of the PwDE MUST either reject or
           sanitize potentially malicious input.
-      cra:
-        - CRA Annex I Part I (2) point (f)
+      mapping:
+        - description: CRA Annex I Part I (2) point (f)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_f
       assessmentGuidance: ' Verify that the PwDE includes an input validation mechanism that effectively handles potentially malicious input by either rejecting it outright or sanitizing it to remove harmful elements. The assessment should confirm that this mechanism is consistently applied across all relevant input channels and that it aligns with secure coding practices. Testing should demonstrate that malformed, unexpected, or potentially dangerous input does not lead to unintended behavior, security vulnerabilities, or system compromise.'
       implementationGuidance: >-
         The PwDE should ensure that all input received by the product is subject

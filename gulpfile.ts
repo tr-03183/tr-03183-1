@@ -13,9 +13,7 @@ import { exec } from 'gulp-exec';
 import { JSONSchemaInput, FetchingJSONSchemaStore, InputData, quicktype } from 'quicktype-core'
 import { registerOSCALInclude } from "./src/oscal";
 import { printPdf } from "./src/pdf";
-import catalog_metadata from "./controls/catalog-metadata.json";
-import backmatter from "./controls/catalog-backmatter.json";
-import { Catalog } from "model/internal/catalog";
+import { Catalog as CatalogInternal } from "model/internal/catalog";
 import { ControlGroup as ControlGroupInternal } from "model/internal/controlGroup";
 
 
@@ -24,11 +22,11 @@ import os from "os";
 
 
 
-import { readFileSync, rm } from "node:fs";
-
+import { readFileSync, rm, writeFileSync } from "node:fs";
 
 const controlsDir = "controls/";
 const oscalDir = controlsDir + "oscal/";
+const mappingDir = controlsDir + "mapping/";
 const schemaDir = controlsDir + "schema/";
 const ymlDir = controlsDir + "yml/";
 const imagesDir = "images/";
@@ -83,10 +81,22 @@ const schemas: ControlSchema[] = [
         path: `${schemaDir}/tr03183_controls_v1.0.0.json`
 
 
-    }, {
-        version: "oscal",
+    },
+    {
+        version: "1.1.0",
+        path: `${schemaDir}/tr03183_controls_v1.1.0.json`
+
+
+    },
+    {
+        version: "oscal-catalog",
         path: `${schemaDir}/oscal_catalog_schema.json`
+    },
+    {
+        version: "oscal-mapping",
+        path: `${schemaDir}/oscal_mapping_schema.json`
     }
+
 ]
 
 
@@ -122,7 +132,7 @@ task("generate-model", (cb: TaskFunctionCallback) => {
         })
 
         const file = new Vinyl({
-            path: `./model/v${schema.version}/controls.ts`,
+            path: `./model/v${schema.version}/model.ts`,
             contents: Buffer.from(result.lines.join(os.EOL), ENCODING)
         });
 
@@ -148,13 +158,6 @@ task("build-controls", (cb: Function) => {
         },
         async function (cb: Function) {
 
-            let catalog: Catalog = new Catalog();
-            catalog.backmatter = backmatter;
-            catalog.creator = catalog_metadata.creator;
-            catalog.title = catalog_metadata.title;
-            catalog.uuid = catalog_metadata.uuid;
-            catalog.version = catalog_metadata.version;
-            catalog.groups = [];
 
             files.forEach((file: Vinyl) => {
 
@@ -163,42 +166,60 @@ task("build-controls", (cb: Function) => {
                     throw new Error("Can't read file: " + file.path);
                 }
 
-                let group: any = yaml.load(content);
-                if (group.controlGroup !== undefined) {
-                    catalog.groups.push(ControlGroupInternal.fromModelV1(group.controlGroup));
+                let catalogV1: any = yaml.load(content);
+
+                if (catalogV1.catalog !== undefined) {
+                    let catalog: CatalogInternal = CatalogInternal.fromV1(catalogV1.catalog, file.base);
+
+                    let warnings: Array<string> = validateOSCAL(catalog);
+                    warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
+
+
+
+                    let oscalFile: Vinyl = new Vinyl({
+                        path: oscalDir + catalog.id + ".json",
+                        contents: Buffer.from(catalog.toOSCALJson(), ENCODING)
+                    });
+
+                    this.push(oscalFile);
+
+
+                    if (catalog.mapping !== undefined) {
+                        let mappingFile: Vinyl = new Vinyl({
+                            path: oscalDir + catalog.id + "_Mapping.json",
+                            contents: Buffer.from(catalog.toMappingJson(), ENCODING)
+                        });
+
+                        this.push(mappingFile);
+
+                    }
+
+
+                    catalog.groups?.forEach((group) => {
+
+                        let asciidocFile: Vinyl = new Vinyl({
+                            path: controlsDir + "./asciidoc/" + catalog.id + "/Controls_" + group.id.replace(/\s+/, "") + ".adoc",
+                            contents: Buffer.from(group.toAsciiDoc(), ENCODING)
+                        });
+                        this.push(asciidocFile)
+                    });
+
+
+                    catalog.groups.forEach((group) => {
+
+                        let jsonFile: Vinyl = new Vinyl({
+                            path: controlsDir + "./xlsx/" + catalog.id + "/Controls_" + group.id.replace(/\s+/, "") + ".xlsx",
+                            contents: write(group.toExcel(), { type: "buffer" })
+                        });
+                        this.push(jsonFile)
+                    });
+
+
+
                 }
             });
 
 
-            let warnings: Array<string> = validateOSCAL(catalog);
-            warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
-
-            let oscalFile: Vinyl = new Vinyl({
-                path: oscalDir + catalog_metadata.id + ".json",
-                contents: Buffer.from(JSON.stringify(catalog.toOSCAL(), null, 2), ENCODING)
-            });
-
-            this.push(oscalFile);
-
-
-            catalog.groups?.forEach((group) => {
-
-                let asciidocFile: Vinyl = new Vinyl({
-                    path: controlsDir + "./asciidoc/Controls_" + group.title.replace(/\s+/, "") + ".adoc",
-                    contents: Buffer.from(group.toAsciiDoc(), ENCODING)
-                });
-                this.push(asciidocFile)
-            });
-
-
-            catalog.groups.forEach((group) => {
-
-                let jsonFile: Vinyl = new Vinyl({
-                    path: controlsDir + "./xlsx/Controls_" + group.title.replace(/\s+/, "") + ".xlsx",
-                    contents: write(group.toExcel(), { type: "buffer" })
-                });
-                this.push(jsonFile)
-            });
 
             cb();
 
@@ -245,7 +266,7 @@ task("format-controls", (cb: Function) => {
                 }
 
                 let CONTROLSV100 = require("model/v1.0.0/controls");
-                
+
                 console.log("Parsing file: " + file.path);
                 //FIXME: Ugly workaround for js-yaml not supporting conversion from object directly
                 let dataStr = JSON.stringify(data);
@@ -493,7 +514,7 @@ function getDocument(path: rename.ParsedPath) {
     return document;
 }
 
-function validateOSCAL(catalog: Catalog): Array<string> {
+function validateOSCAL(catalog: CatalogInternal): Array<string> {
 
     let results: Array<string> = [];
 
@@ -529,7 +550,7 @@ task("import-xlsx", (cb: Function) => {
             let group = ControlGroupInternal.fromExcel(read(file.contents, { type: "buffer" }));
 
             let ymlFile: Vinyl = new Vinyl({
-                path: ymlDir + "./Controls_" + group.title.replace(/\s+/g, "") + ".yml",
+                path: ymlDir + "./Controls_" + group.id.replace(/\s+/g, "") + ".yml",
                 contents: Buffer.from(yaml.dump(group, { sortKeys: true }), ENCODING)
             });
 

@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
-schemaVersion: 1.0.0
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.0.json
+schemaVersion: 1.1.0
 controlGroup:
   id: RH
   title: Risk Handling
@@ -47,8 +47,11 @@ controlGroup:
           expected scenarios.
       output: |
         * (Categorized) List of Assets of the PwDE
-      cra:
-        - CRA Annex I Part I (1)
+      mapping:
+        - description: CRA Annex I Part I (1)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_1
       assessmentGuidance: >-
         Evaluate whether the functionality of the product with digital elements
         (PwDE) aligns with its intended purpose and reasonably foreseeable use.
@@ -110,8 +113,11 @@ controlGroup:
       output: >
         * List of identified risks resulting from threats and potentially
         affected assets and components of the PwDE
-      cra:
-        - CRA Annex I Part I (1)
+      mapping:
+        - description: CRA Annex I Part I (1)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_1
       assessmentGuidance: >-
         Verify that the manufacturer has conducted a structured threat analysis
         identifying which assets within the PwDE are exposed to potential
@@ -226,8 +232,11 @@ controlGroup:
           likelihood and potential impact.
       output: |
         * List of (analysed) risks including impact and likelihood
-      cra:
-        - CRA Annex I Part I (1)
+      mapping:
+        - description: CRA Annex I Part I (1)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_1
       assessmentGuidance: >-
         Verify that the manufacturer has performed a documented risk analysis
         for the PwDE, evaluating both the likelihood and potential impact of
@@ -289,8 +298,11 @@ controlGroup:
       output: >
         * List of (evaluated risk), which have to be treated or have been
         accepted
-      cra:
-        - CRA Annex I Part I (1)
+      mapping:
+        - description: CRA Annex I Part I (1)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_1
       assessmentGuidance: >-
         Verify that the manufacturer has evaluated each identified risk to
         determine whether it is acceptable or requires mitigation. This includes
@@ -331,8 +343,11 @@ controlGroup:
       output: >-
         * List of selected controls and associated risks to be included in the
         design of the product
-      cra:
-        - CRA Annex I Part I (1)
+      mapping:
+        - description: CRA Annex I Part I (1)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_1
       assessmentGuidance: >-
         Verify that the manufacturer has to select appropriate controls and matched them to the evaluated risks of the PwDE. Confirm that appropriate controls have been chosen to reduce those risks to an acceptable level and that these controls are integrated into the product’s design. The assessment should ensure traceability between risks, selected and implemented controls, demonstrating a structured and risk-based approach to cybersecurity.
       implementationGuidance: >-
@@ -363,8 +378,59 @@ controlGroup:
           essential cybersecurity requirements from Annex I Part I (2) based on the associated risks.
       output: >-
         * List of applicable and non-applicable essential cybersecurity requirements from Annex I Part I (2)
-      cra:
-        - CRA Annex I Part I (2)
+      mapping:
+        - description: CRA Annex I Part I (2) point (a)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_a
+        - description: CRA Annex I Part I (2) point (b)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
+        - description: CRA Annex I Part I (2) point (c)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_c
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
+        - description: CRA Annex I Part I (2) point (f)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_f
+        - description: CRA Annex I Part I (2) point (g)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_g
+        - description: CRA Annex I Part I (2) point (h)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_h
+        - description: CRA Annex I Part I (2) point (i)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_i
+        - description: CRA Annex I Part I (2) point (j)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_j
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+        - description: CRA Annex I Part I (2) point (m)
+          relationship: superset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_m
       assessmentGuidance: >-
         Verify that the manufacturer has selected applicable essential
         cybersecurity requirements from Annex I Part I (2) and matched them to the controls selected in RH_TR.1.1.1 as well
@@ -434,8 +500,11 @@ controlGroup:
       output: >
         * List of shared risks including the actions taken by the manufacturer
         to exercise due diligence
-      cra:
-        - CRA Annex I Part I (1)
+      mapping:
+        - description: CRA Annex I Part I (1)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_1
       assessmentGuidance: >-
         Verify that the manufacturer has taken appropriate steps to ensure that
         any third-party supplier responsible for managing shared risks is
@@ -494,8 +563,11 @@ controlGroup:
       output: >
         * List of shared risks including the actions taken by the manufacturer
         to document shared risks
-      cra:
-        - CRA Annex I Part I (1)
+      mapping:
+        - description: CRA Annex I Part I (1)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_1
       assessmentGuidance: >-
         Verify that the manufacturer has clearly documented which risks are
         shared with the user and that these risks fall within what a typical
@@ -539,8 +611,11 @@ controlGroup:
           effectiveness and correctness, in accordance with the associated risk.
       output: |
         * List of implemented controls and performed verification
-      cra:
-        - CRA Annex I Part I (1)
+      mapping:
+        - description: CRA Annex I Part I (1)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_1
       assessmentGuidance: >-
         Verify that the manufacturer has implemented the selected cybersecurity
         controls within the PwDE and has conducted appropriate verification
@@ -584,8 +659,11 @@ controlGroup:
           risks as well as the applicable essential cybersecurity requirements.
       output: |
         * Documentation of the risk assessment
-      cra:
-        - CRA Article 13 (3) & (4)
+      mapping:
+        - description: CRA Annex I Part I (1)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_1
       assessmentGuidance: >-
         The manufacturer should ensure that the documentation of the risk
         assessment is complete and clearly structured. It must include the

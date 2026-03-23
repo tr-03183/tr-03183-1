@@ -2,8 +2,8 @@ import { Control, XLSX_ORDER as CONTROLS_XLSX_ORDER } from "./control";
 import { type WorkSheet, type WorkBook, read, write, utils } from 'xlsx-js-style';
 // TODO: FIXME Move generated code to separate build
 // @ts-ignore
-import { ControlGroup as ControlGroupV100 } from "model/v1.0.0/controls"
-
+import { ControlGroup as ControlGroupV1 } from "model/v1.1.0/model"
+import { ControlGroup as ControlGroupOSCAL } from "model/voscal-catalog/model"
 
 enum XLSX_COL {
     ID = "ID",
@@ -20,10 +20,13 @@ const XLSX_SHEET_CONTROLS = "Controls";
 const XLSX_SHEET_SUBGROUPS = "Subgroups";
 
 export class ControlGroup {
-    static fromModelV1(controlGroup: ControlGroupV100): ControlGroup {
+    static fromModelV1(controlGroup: ControlGroupV1): ControlGroup {
         let result = new ControlGroup();
         result.id = controlGroup.id;
-        result.title = controlGroup.title;
+
+        if (controlGroup.title !== undefined) {
+            result.title = controlGroup.title;
+        }
 
         if (controlGroup.description !== undefined) {
             result.description = controlGroup.description;
@@ -222,10 +225,15 @@ export class ControlGroup {
 
 
 
-    toOSCAL(): any {
-        let group: any = {}
-        group.id = this.id;
-        group.title = this.title;
+    toOSCAL(): ControlGroupOSCAL {
+        let group: ControlGroupOSCAL = {
+            id: this.id,
+            title: this.title
+        }
+
+        if (this.title !== undefined) {
+            group.title = this.title;
+        }
 
         let parts: any[] = [];
         if (typeof this.description !== 'undefined') {
@@ -260,9 +268,9 @@ export class ControlGroup {
         }
 
         if (this.controls !== undefined) {
-            group.controls = this.controls?.map(control => control.toOSCAL())
-        } else {
-            group.groups = this.subgroups?.map(subgroup => subgroup.toOSCAL())
+            group.controls = this.controls.map(control => control.toOSCAL())
+        } else if (this.subgroups !== undefined) {
+            group.groups = this.subgroups.map(subgroup => subgroup.toOSCAL())
         }
         return group;
 
@@ -318,13 +326,16 @@ export class ControlGroup {
     }
 
 
-    toModelV1(): ControlGroupV100 {
+    toModelV1(): ControlGroupV1 {
 
-        let result: ControlGroupV100 = {
+        let result: ControlGroupV1 = {
             id: this.id,
-            title: this.title
 
         };
+        if (this.title !== undefined) {
+            result.title = this.title;
+        }
+
         if (this.remarks !== undefined) {
             result.remarks = this.remarks;
         }

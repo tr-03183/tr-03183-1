@@ -1,5 +1,6 @@
 // @ts-ignore
-import { Control as ControlV100, Type } from "model/v1.0.0/controls"
+import { Control as ControlV1, Type } from "model/v1.1.0/model"
+import { Control as ControlOscal, Property as PropertyOscal, Part as PartOscal, Link as LinkOscal } from "model/voscal-catalog/model"
 
 class Environment {
 
@@ -13,6 +14,66 @@ class Environment {
             (this.userCapabilities === undefined || this.userCapabilities.length == 0);
     }
 }
+
+export class Mapping {
+
+
+
+    private _description!: string;
+    private _relationship!: Relationship;
+    private _targetCatalog!: string;
+    private _targetControl!: string;
+
+
+    public constructor(description: string, relationship: Relationship, targetCatalog: string, targetControl: string) {
+        this._description = description;
+        this._relationship = relationship;
+        this._targetCatalog = targetCatalog;
+        this._targetControl = targetControl;
+
+    }
+
+
+
+
+
+    public get description(): string {
+        return this._description;
+    }
+    public set description(value: string) {
+        this._description = value;
+    }
+    public get relationship(): Relationship {
+        return this._relationship;
+    }
+    public set relationship(value: Relationship) {
+        this._relationship = value;
+    }
+    public get targetCatalog(): string {
+        return this._targetCatalog;
+    }
+    public set targetCatalog(value: string) {
+        this._targetCatalog = value;
+    }
+    public get targetControl(): string {
+        return this._targetControl;
+    }
+    public set targetControl(value: string) {
+        this._targetControl = value;
+    }
+
+
+
+
+
+}
+
+export enum Relationship {
+    SubsetOf = "subset-of",
+    SupersetOf = "superset-of",
+}
+
+
 
 const REFERENCE_BACKMATTER_CRA = "#732b808a-c26b-401e-9dee-c654102cceb9";
 const separator = new RegExp('[;\\n]', 'g')
@@ -87,7 +148,8 @@ export class Control {
     }
 
 
-    static fromModelV1(control: ControlV100): Control {
+    static fromModelV1(control: ControlV1): Control {
+
         let result: Control = new Control();
         if (control.assessmentGuidance !== undefined) {
             result.assessmentGuidance = control.assessmentGuidance;
@@ -97,8 +159,8 @@ export class Control {
             result.assets = control.risk.assets;
         }
 
-        if (control.cra !== undefined) {
-            result.cra = control.cra;
+        if (control.mapping !== undefined) {
+            result.mappings = control.mapping.map(e => new Mapping(e.description, e.relationship, e.targetCatalog, e.targetControl));
         }
         if (control.documentation !== undefined) {
             result.documentation = control.documentation;
@@ -140,7 +202,9 @@ export class Control {
         if (control.statements !== undefined) {
             result.statements = control.statements
         }
-        result.title = control.title
+        if (control.title !== undefined) {
+            result.title = control.title
+        }
 
         if (control.type !== undefined) {
             result.type = Control.fromTypeV1(control.type);
@@ -154,28 +218,19 @@ export class Control {
     id!: string;
     title!: string;
     type: ControlType = ControlType.CONTROL;
-    general!: string;
-    scenario!: string;
-    assets!: string[];
+    general?: string | undefined;
+    scenario?: string | undefined;
+    assets?: string[] | undefined;
     environment: Environment = new Environment();
-    input!: string;
+    input?: string | undefined;
     statements!: string[];
-    output!: string;
-    assessmentGuidance?: string;
-    implementationGuidance?: string;
-    cra!: string[];
-    documentation!: string;
-    enhancements!: string[];
-    remarks!: string;
-
-
-    static fromObject(obj: any): Control {
-        let control: Control = new Control();
-
-        Object.assign(control, obj)
-        control.statements = [obj.control];
-        return control;
-    }
+    output?: string | undefined;
+    assessmentGuidance?: string | undefined;
+    implementationGuidance?: string | undefined;
+    mappings?: Mapping[] | undefined;
+    documentation?: string | undefined;
+    enhancements?: string[] | undefined;
+    remarks?: string | undefined;
 
 
     static fromExcel(xlsx: any): Control {
@@ -217,7 +272,7 @@ export class Control {
                         control.implementationGuidance = value;
                         break;
                     case XLSX_COL.CRA:
-                        control.cra = Control.parseList(value);
+                        control.mappings = Control.parseList(value).map(e => new Mapping(e, Relationship.SubsetOf, REFERENCE_BACKMATTER_CRA, value));
                         break;
                     case XLSX_COL.DOCUMENTATION:
                         control.documentation = value;
@@ -254,49 +309,63 @@ export class Control {
     }
 
 
-    static fromOSCAL(oscalControl: any): Control {
+    static fromOSCAL(oscalControl: ControlOscal): Control {
         let control: Control = new Control();
 
 
         control.id = oscalControl.id;
-        control.type = oscalControl.class;
         control.title = oscalControl.title;
 
-        control.assets = oscalControl.props?.filter((prop: any) => prop.name == "marking" && prop.class == "asset")
-            .map((prop: any) => prop.value.trim());
+        if (oscalControl.class != undefined) {
+            control.type = oscalControl.class as ControlType;
+        }
 
-        control.environment.accessRestrictions = oscalControl.props?.filter((prop: any) => prop.name == "marking" && prop.class == "environment-access")
-            .map((prop: any) => prop.value.trim());
-        control.environment.interfaceRestrictions = oscalControl.props?.filter((prop: any) => prop.name == "marking" && prop.class == "environment-interface")
-            .map((prop: any) => prop.value.trim());
+        if (oscalControl.props !== undefined) {
+            control.assets = oscalControl.props.filter(prop => prop.name == "marking" && prop.class == "asset")
+                .map(prop => prop.value.trim());
+            control.environment.accessRestrictions = oscalControl.props.filter(prop => prop.name == "marking" && prop.class == "environment-access")
+                .map(prop => prop.value.trim());
+            control.environment.interfaceRestrictions = oscalControl.props.filter(prop => prop.name == "marking" && prop.class == "environment-interface")
+                .map(prop => prop.value.trim());
 
-        control.environment.userCapabilities = oscalControl.props?.filter((prop: any) => prop.name == "marking" && prop.class == "environment-user")
-            .map((prop: any) => prop.value.trim());
+            control.environment.userCapabilities = oscalControl.props.filter(prop => prop.name == "marking" && prop.class == "environment-user")
+                .map(prop => prop.value.trim());
+        }
 
+        if (oscalControl.links !== undefined) {
+            control.mappings = oscalControl.links.filter((link: any) => link.rel = "mapping").map((link: any) => {
+                let fragments: string[] = decodeURI(link["resource-fragment"]).trim().split("&");
+                let params: any = {};
+                fragments.forEach((e: string) => {
+                    let param: string[] = e.split("=");
+                    if (param.length >= 2 && param[0] !== undefined) {
+                        params[param[0]] = param[1]
+                    }
 
-        control.cra = oscalControl.links?.filter((link: any) => link.href == REFERENCE_BACKMATTER_CRA)
-            .map((link: any) => {
-                decodeURI(link["resource-fragment"].trim());
+                });
+                return new Mapping(link["text"], params["relationship"], (link["href"] as string).substring(1), params["control"]);
             });
+        }
 
-        control.general = oscalControl.parts?.filter((part: any) => part.class == "general")
-            .map((part: any) => part.prose.trim());
+        if (oscalControl.parts !== undefined) {
+            control.general = oscalControl.parts.filter(part => part.class == "general")
+                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);
 
-        control.scenario = oscalControl.parts?.filter((part: any) => part.class == "risk")
-            .map((part: any) => part.prose.trim());
+            control.scenario = oscalControl.parts.filter(part => part.class == "risk")
+                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);;
 
-        control.input = oscalControl.parts?.filter((part: any) => part.class == "input")
-            .map((part: any) => part.prose.trim());
-        control.statements = oscalControl.parts?.filter((part: any) => part.class == "control")
-            .map((part: any) => part.prose.trim());
-        control.output = oscalControl.parts?.filter((part: any) => part.class == "output")
-            .map((part: any) => part.prose.trim());
-        control.assessmentGuidance = oscalControl.parts?.filter((part: any) => part.class == "assessment-guidance")
-            .map((part: any) => part.prose.trim());
-        control.implementationGuidance = oscalControl.parts?.filter((part: any) => part.class == "implementation-guidance")
-            .map((part: any) => part.prose.trim());
+            control.input = oscalControl.parts.filter(part => part.class == "input")
+                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);;
+            control.statements = oscalControl.parts?.filter(part => part.class == "control")
+                .map(part => part.prose?.trim()).filter(e => e !== undefined);
 
-
+            control.output = oscalControl.parts?.filter(part => part.class == "output")
+                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);;
+            control.assessmentGuidance = oscalControl.parts?.filter(part => part.class == "assessment-guidance")
+                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);;
+            control.implementationGuidance = oscalControl.parts?.filter(part => part.class == "implementation-guidance")
+                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);;
+        }
         return control;
     }
 
@@ -304,11 +373,14 @@ export class Control {
         return (value || "").split(separator).map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
     }
 
-    toOSCAL(): any {
-        let control: any = {}
-        control.id = this.id;
-        control.class = this.type;
-        control.title = this.title;
+    toOSCAL(): ControlOscal {
+        let control: ControlOscal =
+        {
+            id: this.id,
+            class: this.type,
+            title: this.title
+
+        }
 
         let props: any[] = [];
         if (typeof this.assets !== 'undefined') {
@@ -329,13 +401,16 @@ export class Control {
         }
 
 
+        let links: LinkOscal[] = [];
 
-        let links: any[] = [];
+        this.mappings?.forEach(mapping => links.push(
+            {
+                rel: "mapping",
+                href: "#" + mapping.targetCatalog,
+                resourceFragment: encodeURI("control=" + mapping.targetControl + "&relationship=" + mapping.relationship),
+                text: mapping.description
+            }));
 
-        if (typeof this.cra !== 'undefined') {
-            this.cra.forEach(reference => links.push(
-                { rel: "reference", href: REFERENCE_BACKMATTER_CRA, "resource-fragment": encodeURI(reference.trim()), text: reference.trim() }));
-        }
 
 
         if (links.length > 0) {
@@ -343,18 +418,21 @@ export class Control {
         }
 
 
-        let parts: any[] = [];
+        let parts: PartOscal[] = [];
         if (typeof this.general !== 'undefined') {
-            let part: any = {};
-            part.name = "overview";
+            let part: PartOscal = {
+                name: "overview",
+            };
             part.class = "general"
             part.title = "General";
             part.prose = this.general.trim();
             parts.push(part);
         }
         if (typeof this.scenario !== 'undefined') {
-            let part: any = {};
-            part.name = "overview";
+
+            let part: PartOscal = {
+                name: "overview"
+            };
             part.class = "risk"
             part.title = "Risk Scenario";
             part.prose = this.scenario.trim();
@@ -362,8 +440,9 @@ export class Control {
         }
 
         if (typeof this.input !== 'undefined') {
-            let part: any = {};
-            part.name = "statement";
+            let part: PartOscal = {
+                name: "statement"
+            };
             part.class = "input";
             part.title = "Input";
             part.prose = this.input.trim();
@@ -373,8 +452,9 @@ export class Control {
 
         this.statements?.forEach(statement => {
 
-            let part: any = {};
-            part.name = "statement";
+            let part: PartOscal = {
+                name: "statement"
+            };
             part.class = "control"
             part.title = "Control";
             part.prose = statement.trim();
@@ -384,8 +464,9 @@ export class Control {
         )
 
         if (typeof this.output !== 'undefined') {
-            let part: any = {};
-            part.name = "statement";
+            let part: PartOscal = {
+                name: "statement"
+            };
             part.class = "output"
             part.title = "Output";
             part.prose = this.output.trim();
@@ -393,8 +474,9 @@ export class Control {
         }
 
         if (typeof this.assessmentGuidance !== 'undefined') {
-            let part: any = {};
-            part.name = "guidance";
+            let part: PartOscal = {
+                name: "guidance"
+            };
             part.class = "assessment-guidance"
             part.title = "Assessment Guidance";
             part.prose = this.assessmentGuidance.trim();
@@ -402,8 +484,9 @@ export class Control {
         }
 
         if (typeof this.implementationGuidance !== 'undefined') {
-            let part: any = {};
-            part.name = "guidance";
+            let part: PartOscal = {
+                name: "guidance"
+            };
             part.class = "implementation-guidance"
             part.title = "Implementation Guidance";
             part.prose = this.implementationGuidance.trim();
@@ -418,29 +501,41 @@ export class Control {
 
     }
 
-    toModelV1(): ControlV100 {
-        const result: ControlV100 = {
+    toModelV1(): ControlV1 {
+        const result: ControlV1 = {
             id: this.id,
-            title: this.title
+            statements: this.statements
         };
 
         if (this.assessmentGuidance !== undefined) {
             result.assessmentGuidance = this.assessmentGuidance;
         }
+        result.title = this.title;
         result.statements = this.statements;
-        result.cra = this.cra;
-        result.documentation = this.documentation;
-        result.enhancements = this.enhancements;
-        result.general = this.general;
+        if (this.mappings !== undefined)
+            result.mapping = this.mappings;
+        if (this.documentation != undefined)
+            result.documentation = this.documentation;
+        if (this.enhancements != undefined)
+            result.enhancements = this.enhancements;
+        if (this.general !== undefined)
+            result.general = this.general;
         if (this.implementationGuidance !== undefined) {
             result.implementationGuidance = this.implementationGuidance;
         }
-        result.input = this.input;
-        result.output = this.output;
-        result.remarks = this.remarks
+        if (this.input !== undefined) {
+            result.input = this.input;
+        }
+        if (this.output !== undefined) {
+            result.output = this.output;
+        }
+        if (this.remarks !== undefined) {
+            result.remarks = this.remarks
+        }
+
         result.statements = this.statements
 
-        if (this.scenario?.length > 0) {
+        if (this.scenario !== undefined && this.assets !== undefined && this.scenario?.length > 0) {
             result.risk = {
                 scenario: this.scenario,
                 assets: this.assets,
@@ -466,7 +561,7 @@ export class Control {
         row[XLSX_COL.ASSESSMENTGUIDANCE] = this.assessmentGuidance || "";
         row[XLSX_COL.ASSETS] = this.assets?.join("\n") || "*";
         row[XLSX_COL.CONTROL] = this.statements?.join("\n") || "";
-        row[XLSX_COL.CRA] = this.cra?.join("\n") || "";
+        row[XLSX_COL.CRA] = this.mappings?.map(e => e.description).join("\n") || "";
         row[XLSX_COL.DOCUMENTATION] = this.documentation || "";
         row[XLSX_COL.ENHANCEMENTS] = this.enhancements?.join("\n") || "";
         row[XLSX_COL.ENVIRONMENT_ACCESS] = this.environment?.accessRestrictions?.join("\n") || "*";
@@ -501,7 +596,16 @@ export class Control {
             content = [];
         }
 
-        content.push(`==${"=".repeat(level)}  ${this.id} - ${this.title} (${this.type})`);
+        let heading = this.id;
+        if (this.title !== undefined) {
+            heading += " -" + this.title;
+        }
+
+        if (this.type !== undefined) {
+            heading += ` (${this.type})`;
+        }
+
+        content.push(`==${"=".repeat(level)} ${heading}`);
         content.push("");
 
         level++;
@@ -528,22 +632,29 @@ export class Control {
                 content.push("");
             }
 
+            if (this.assets !== undefined) {
+                let separator = " or ";
+                let prefix = "- *Assets*: ";
+                printList(this.assets, content, prefix, separator);
+            }
 
-            let separator = " or ";
-            let prefix = "- *Assets*: ";
-            printList(this.assets, content, prefix, separator);
+            if (this.environment?.interfaceRestrictions !== undefined) {
+                let prefix = "- *Interface Restrictions*: ";
+                let separator = " or ";
+                printList(this.environment?.interfaceRestrictions, content, prefix, separator);
+            }
 
-            prefix = "- *Interface Restrictions*: ";
-            separator = " or ";
-            printList(this.environment?.interfaceRestrictions, content, prefix, separator);
+            if (this.environment?.accessRestrictions !== undefined) {
+                let prefix = "- *Access Restrictions*: ";
+                let separator = " or ";
+                printList(this.environment?.accessRestrictions, content, prefix, separator);
+            }
 
-            prefix = "- *Access Restrictions*: ";
-            separator = " or ";
-            printList(this.environment?.accessRestrictions, content, prefix, separator);
-
-            prefix = "- *User Capabilities*: ";
-            separator = " or ";
-            printList(this.environment?.userCapabilities, content, prefix, separator);
+            if (this.environment?.userCapabilities !== undefined) {
+                let prefix = "- *User Capabilities*: ";
+                let separator = " or ";
+                printList(this.environment?.userCapabilities, content, prefix, separator);
+            }
         }
 
 
@@ -589,13 +700,13 @@ export class Control {
 
 
 
-        this.cra?.filter((e: string) => e !== undefined && e.length > 0)
-            ?.forEach((e: string, idx: number) => {
+        this.mappings?.filter((e: Mapping) => e.description !== undefined && e.description.length > 0)
+            ?.forEach((e: Mapping, idx: number) => {
                 if (idx == 0) {
                     content.push(`==${"=".repeat(level)}  Reference CRA`);
                     content.push("");
                 }
-                content.push(`* ${e} `);
+                content.push(`* ${e.description} `);
                 content.push("");
             });
 
@@ -612,7 +723,7 @@ export class Control {
 
 
 function pushMultiline(prose: string, content: string[]) {
-    prose.toString().split('\n').forEach((e: any) => {
+    prose.toString().split('\n').forEach(e => {
         content.push(e);
         content.push("");
     });
@@ -622,7 +733,7 @@ function pushMultiline(prose: string, content: string[]) {
 function printList(elements: string[], content: string[], prefix: string = "", separator: string = ",") {
 
     if (elements === undefined || elements.length == 0) {
-        content.push(prefix +"*");
+        content.push(prefix + "*");
     } else {
         content.push(prefix + elements.join(separator));
     }

@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
-schemaVersion: 1.0.0
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.0.json
+schemaVersion: 1.1.0
 controlGroup:
   id: UC
   title: Use Control
@@ -12,8 +12,11 @@ controlGroup:
           The PwDE MUST protect the access to it's resources and functions with
           use controls, suitable for the corresponding intended purpose and
           foreseeable use.
-      cra:
-        - CRA Annex I (2) point (d)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (d) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
     - id: UC.2.1
       title: Permission mechanism
       type: Control
@@ -21,8 +24,11 @@ controlGroup:
         - >-
           The product use controls of the PwDE MUST include a permission
           mechanism to control the access to resources of the PwDE.
-      cra:
-        - CRA Annex I (2) point (d)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (d) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         Typical examples are a discretionary access control for file system and
         a a role-based access control for APIs.
@@ -40,8 +46,11 @@ controlGroup:
         - >-
           The permission mechanism of the PwDE MUST be granular enough to
           appropriately control the access to resources of the PwDE.
-      cra:
-        - CRA Annex I (2) point (d)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (d) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         For file systems a common discretionary access control is sufficient for
         most use case. For APIs which are not file based a role or attribute
@@ -63,8 +72,11 @@ controlGroup:
         - >-
           The permission mechanism of the PwDE MUST at least differentiate
           between read and write access.
-      cra:
-        - CRA Annex I (2) point (d)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (d) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         For file systems a common discretionary access control is sufficient for
         most use cases. APIs have to be able to differentiate between read and
@@ -84,8 +96,11 @@ controlGroup:
         - >-
           The permission mechanism of the PwDE MUST be enforced for every
           access.
-      cra:
-        - CRA Annex I (2) point (d)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (d) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         Generally this is achieved by the implementation of a policy enforcement
         point, which is controlling the access to resources. In case of file
@@ -105,8 +120,11 @@ controlGroup:
           The use controls of the PwDE MUST ensure that all users and
           third-party software installed by the user operates with the least
           necessary privileges by default.
-      cra:
-        - CRA Annex I (2) point (k)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (k) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
       implementationGuidance: >-
         The least necessary privilege principle is a trade-off between
         flexibility and security during the design of a PwDE and can generally

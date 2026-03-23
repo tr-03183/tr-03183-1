@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
-schemaVersion: 1.0.0
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.0.json
+schemaVersion: 1.1.0
 controlGroup:
   id: PA
   title: Product Availability
@@ -12,8 +12,11 @@ controlGroup:
           The PwDE MUST protect the availability of essential and basic function
           according according to product availability controls, suitable for the
           corresponding intended purpose and foreseeable use.
-      cra:
-        - CRA Annex I Part I (2) point (h)
+      mapping:
+        - description: CRA Annex I Part I (2) point (h)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_h
       assessmentGuidance: >-
         Confirm that the PwDE includes a confidentiality mechanism designed to
         protect data at rest from physical attacks that bypass authentication,
@@ -36,8 +39,11 @@ controlGroup:
           The product availability controls of the PwDE MUST include a
           availability recovery mechanism able to restore secure operations
           after a temporary interruption.
-      cra:
-        - CRA Annex I Part I (2) point (h)
+      mapping:
+        - description: CRA Annex I Part I (2) point (h)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_h
       assessmentGuidance: >-
         Verify that the PwDE includes an availability recovery mechanism capable
         of restoring secure operations after a temporary interruption. Confirm
@@ -59,8 +65,11 @@ controlGroup:
           The availability recovery mechanism of the PwDE MUST be able to
           restore secure operations automatically after a temporary loss of
           network or network resources.
-      cra:
-        - CRA Annex I Part I (2) point (h)
+      mapping:
+        - description: CRA Annex I Part I (2) point (h)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_h
       assessmentGuidance: >-
         Confirm that the availability recovery mechanism of the PwDE can
         automatically restore secure operations after a temporary loss of
@@ -75,8 +84,11 @@ controlGroup:
         - >-
           The availability recovery mechanism of the PwDE MUST be able to
           restore secure operations after a temporary loss of power.
-      cra:
-        - CRA Annex I Part I (2) point (h)
+      mapping:
+        - description: CRA Annex I Part I (2) point (h)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_h
       assessmentGuidance: >-
         Verify that the availability recovery mechanism can restore secure
         operations after a temporary power loss. Confirm that recovery
@@ -96,8 +108,11 @@ controlGroup:
           The availability recovery mechanism of the PwDE MUST be able to
           restore secure operations automatically after a temporary loss of
           power.
-      cra:
-        - CRA Annex I Part I (2) point (h)
+      mapping:
+        - description: CRA Annex I Part I (2) point (h)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_h
     - id: PA_REC.1.5
       title: Availability protection
       type: Control
@@ -106,8 +121,11 @@ controlGroup:
           The product availability controls of the PwDE MUST include a
           availability protection mechanism able to protect secure operations
           during a temporary interruption.
-      cra:
-        - CRA Annex I Part I (2) point (h)
+      mapping:
+        - description: CRA Annex I Part I (2) point (h)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_h
       assessmentGuidance: >-
         Confirm that the PwDE includes an availability protection mechanism
         capable of maintaining secure operations during a temporary
@@ -129,8 +147,11 @@ controlGroup:
           The  availability protection mechanism of the PwDE MUST maintain the
           availability of local safety functions during a temporary loss of
           network or network resources.
-      cra:
-        - CRA Annex I Part I (2) point (h)
+      mapping:
+        - description: CRA Annex I Part I (2) point (h)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_h
       assessmentGuidance: >-
         Local safety functions are functions with a potential impact on the
         safety of a person which can be provided by PwDE or part thereof without
@@ -150,8 +171,11 @@ controlGroup:
           The  availability protection mechanism of the PwDE MUST maintain local
           essential and basic functions during temporary loss of network or
           network resources.
-      cra:
-        - CRA Annex I Part I (2) point (h)
+      mapping:
+        - description: CRA Annex I Part I (2) point (h)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_h
       assessmentGuidance: "Local essential and basic functions are functions necessary for the intended purpose of the which can be provided by PwDE or part thereof without additional network communication.\r\r\r\nAdditional Consideration: This requirement only handles a temporary loss of connectivity, manufacturers should also strive for local availability of the PwDE after retirement of an RDPS. Following the principles of the eco-design regulation the durability of products has to be taken into account during product development, thus a PwDE with an artificially shortened lifespan because of a retired RDPS might violate eco design principles."
       implementationGuidance: >-
         The PwDE must implement an availability protection mechanism that
@@ -167,8 +191,11 @@ controlGroup:
           The PwDE MUST protect the the availability of networks or network
           resources according according to network availability controls,
           suitable for the corresponding intended purpose and foreseeable use.
-      cra:
-        - CRA Annex I Part I (2) point (i)
+      mapping:
+        - description: CRA Annex I Part I (2) point (i)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_i
       assessmentGuidance: >-
         Confirm that the PwDE includes mechanisms to protect the availability of
         networks and network resources in line with defined availability
@@ -191,8 +218,11 @@ controlGroup:
           usage mechanism to handle network resources in an ordered manner
           during normal operation, with regard to the expected capabilities of
           the network or resources.
-      cra:
-        - CRA Annex I Part I (2) point (i)
+      mapping:
+        - description: CRA Annex I Part I (2) point (i)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_i
       assessmentGuidance: >-
         The network availability controls of the PwDE should demonstrate a
         structured approach to managing network resources during normal
@@ -219,8 +249,11 @@ controlGroup:
         - >-
           The network usage mechanism of the PwDE MUST communicate in an orderly
           fashion and enables the other products to react to errors.
-      cra:
-        - CRA Annex I Part I (2) point (i)
+      mapping:
+        - description: CRA Annex I Part I (2) point (i)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_i
       assessmentGuidance: >-
         A PwDE communicates in an orderly fashion if it adheres to structured
         communication protocols without undefined behaviour and sufficient error
@@ -241,8 +274,11 @@ controlGroup:
         - >-
           The network usage mechanism of the PwDE MUST take into account the
           capabilities of known network resources.
-      cra:
-        - CRA Annex I Part I (2) point (i)
+      mapping:
+        - description: CRA Annex I Part I (2) point (i)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_i
       assessmentGuidance: >-
         Known network resources are resources which are known to the
         manufacturer and can be taken into account when designing the PwDE. This
@@ -263,8 +299,11 @@ controlGroup:
         - >-
           The network usage mechanism of the PwDE MUST prevent load spikes
           surpassing the capabilities of the expected network capabilities.
-      cra:
-        - CRA Annex I Part I (2) point (i)
+      mapping:
+        - description: CRA Annex I Part I (2) point (i)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_i
       assessmentGuidance: >-
         The manufacturer has to take into account the number of active PwDE
         instances placed on the market as well as the load generated by the

@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
-schemaVersion: 1.0.0
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.0.json
+schemaVersion: 1.1.0
 controlGroup:
   id: SC
   title: Secure Configuration
@@ -12,8 +12,11 @@ controlGroup:
           The PwDE MUST establish and protect the secure and orderly behavior of
           the PwDE according to product configuration controls, suitable for the
           corresponding intended purpose and foreseeable use.
-      cra:
-        - CRA Annex I (2) point (b)
+      mapping:   
+        - description: CRA Annex I Part I (2) point (b) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
       assessmentGuidance: >-
         Verify that it maintains secure and orderly behavior aligned with its
         product configuration controls. This behavior must be appropriate for
@@ -39,8 +42,11 @@ controlGroup:
         - >-
           The product configuration controls of the PwDE MUST include a security
           configuration mechanism to enforce a security configuration. 
-      cra:
-        - CRA Annex I (2) point (b)
+      mapping: 
+        - description: CRA Annex I Part I (2) point (b) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
       assessmentGuidance: >-
         verify that the product includes a mechanism that actively enforces its
         defined security configuration. This mechanism should reliably apply the
@@ -65,8 +71,11 @@ controlGroup:
         - >-
           The security configuration mechanism of the PwDE MUST always enable
           the mechanism to apply the security configuration. 
-      cra:
-        - CRA Annex I (2) point (b)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (b) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
       assessmentGuidance: >-
         confirm that the security configuration mechanism is consistently active
         and capable of applying the defined security settings at all times. The
@@ -97,8 +106,11 @@ controlGroup:
         - >-
           The security configuration mechanism of the PwDE MUST provide secure
           default values for properties which can not be changed by the user. 
-      cra:
-        - CRA Annex I (2) point (b)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (b) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
       assessmentGuidance: >-
         confirm that the security configuration mechanism sets secure default
         values for all properties that users cannot modify. These defaults must
@@ -130,8 +142,11 @@ controlGroup:
           The security configuration mechanism of the PwDE MUST give authorised
           users the option to change the security configuration of the PwDE,
           unless a property is not intended to be configurable by an user.
-      cra:
-        - CRA Annex I (2) point (b)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (b) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
       assessmentGuidance: >-
         verify that the security configuration mechanism allows only authorized
         users to modify the security settings, and that properties not intended
@@ -164,8 +179,11 @@ controlGroup:
           to set all necessary but not yet defined security properties required
           for secure operation before the use of the PwDE or the function
           secured by the configuration.
-      cra:
-        - CRA Annex I (2) point (b)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (b) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
       assessmentGuidance: >-
         verify that the security configuration mechanism guides users through
         installation and maintenance with minimal decision-making required to
@@ -197,8 +215,11 @@ controlGroup:
           The security configuration mechanism of the PwDE MUST require minimal
           decisions from the user for the secure installation and maintenance of
           the PwDE
-      cra:
-        - CRA Annex I (2) point (b)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (b) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
       assessmentGuidance: >-
         Confirm that the security configuration mechanism guides users through
         installation and maintenance with minimal decision-making while still
@@ -229,8 +250,11 @@ controlGroup:
           The security configuration mechanism of the PwDE MUST provide secure
           default values  for all non confidential security properties even if
           they can be changed by the user.
-      cra:
-        - CRA Annex I (2) point (b)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (b) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
       risk:
         assets:
           - C(2)
@@ -254,8 +278,11 @@ controlGroup:
           The security configuration mechanism of the PwDE MUST provide a simple
           to use mechanism to reset the security configuration to secure default
           values and revert perfomed user configuration.  
-      cra:
-        - CRA Annex I (2) point (b)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (b) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
       risk:
         assets:
           - C(2)
@@ -280,8 +307,11 @@ controlGroup:
           Confidential security values provided for the security configuration
           mechanism of the PwDE MUST must be specific and unique to the PwDE, if
           not set by an authorized user.
-      cra:
-        - CRA Annex I (2) point (b)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (b) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
       risk:
         assets:
           - Security.PrivateConfiguration.C(3)
@@ -301,15 +331,21 @@ controlGroup:
           generally acknowledged state of the art key/secret management, to
           protect the confidentiality of the security values as well as the
           effectiveness of the security mechanism using the security values.
-      cra:
-        - CRA Annex I (2) point (b)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (b) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
     - id: SC_MF.1.1
       title: No unnecessary attack surface
       type: Control
       statements:
         - "The product configuration controls of the PwDE MUST ensure that interfaces and services not required for the intended purpose are deactivated by default.\r\r\r\r\n"
-      cra:
-        - CRA Annex I (2) point (j)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (j) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_j
     - id: SC_MF.1.2
       title: Disable debug interface
       type: Control
@@ -318,5 +354,8 @@ controlGroup:
           The product configuration controls of the PwDE MUST ensure that  debug
           interfaces and functions, which can be used to bypass the security
           functions of the TOE are disabled by default.
-      cra:
-        - CRA Annex I (2) point (j)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (j) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_j

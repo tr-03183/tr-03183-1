@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
-schemaVersion: 1.0.0
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.0.json
+schemaVersion: 1.1.0
 controlGroup:
   id: IAC
   title: Access Control
@@ -11,8 +11,11 @@ controlGroup:
           The PwDE MUST implement Identification and authentication controls to
           protect to the PwDE from unauthorized access, suitable for the
           intended purpose and foreseeable use.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         The PwDE must implement identification and authentication controls that
         are appropriate to its intended purpose and foreseeable use. These
@@ -35,8 +38,11 @@ controlGroup:
           The authentication mechanism MUST require a successful authentication
           before allowing access to security data via a network interface in the
           initialized state.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         the PwDE must enforce authentication by default before allowing any
         access to security data via network interfaces in the initialized state.
@@ -62,8 +68,11 @@ controlGroup:
           The authentication mechanism MUST require a successful authentication
           before allowing access to data via a local interface in the
           initialized state. 
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         the PwDE must enforce authentication by default before allowing any
         access to security data via local interfaces in the initialized state.
@@ -87,8 +96,11 @@ controlGroup:
         - >-
           The authentication mechanism MUST require a successful authentication
           before allowing access to data via a network interface.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         the PwDE must enforce authentication before allowing any data
         to be read or modified via network interfaces in the initialized state.
@@ -106,8 +118,11 @@ controlGroup:
       statements:
         - >-
           The authentication mechanism MUST require a successful authentication before allowing access to data via a local interface by default.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         The PwDE must require secure authentication and unique identification
         for each human user, ensuring accountability and enabling role-based
@@ -134,8 +149,11 @@ controlGroup:
           If the PwDE is intended to be used by multiple users, the
           authentication mechanism of the PwDE MUST provide the capability to
           uniquely identify and authenticate all human users.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         This requirement ensures accountability and prevents unauthorized
         access. Each user must be uniquely identifiable so that actions,
@@ -157,8 +175,11 @@ controlGroup:
         - >-
           The authentication mechanism of the PwDE MUST provide the capability
           to employ multi factor authentication for all human users.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         the PwDE must support multi factor authentication for all human users,
         regardless of role or access method. This includes enabling combinations
@@ -183,8 +204,11 @@ controlGroup:
         - >-
           If multi factor authentication is enable the PwDE MUST prevent a
           downgrade to one factor authentication.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         To meet this requirement, the PwDE must ensure that once multi factor
         authentication is enabled, it cannot be downgraded to single-factor
@@ -210,8 +234,11 @@ controlGroup:
         - >-
           If multi factor authentication PwDE MUST require different kind of
           factors based on knowledge, ownership or identity.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         The PwDE must enforce multi factor authentication using at least two
         distinct types of factors—such as a password (knowledge) and a hardware
@@ -237,8 +264,11 @@ controlGroup:
           The Identification and authentication controls of PwDE MUST include an
           account management mechanism capable of modifying user accounts and
           credentials.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         The PwDE must provide secure and user-friendly features for managing
         user accounts and credentials. This includes account creation, updates,
@@ -258,8 +288,11 @@ controlGroup:
         - >-
           The authentication mechanism PwDE MUST be able to prevent brute force
           or dictionary attacks.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         The PwDE requires user passwords to be of at least 12-14 characters that
         include a mix of uppercase and lowercase letters, numbers, and symbols,
@@ -277,8 +310,11 @@ controlGroup:
         - >-
           The authentication mechanism of the PwDE MUST use cryptography
           according to the generally acknowledged state of the art .
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         The authentication mechanism must employ cryptographic algorithms and
         protocols that are widely recognized as secure by current industry
@@ -300,8 +336,11 @@ controlGroup:
         - >-
           The authentication mechanism of the PwDE MUST be able to limit
           unsuccessful authentication attempts.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         The authentication mechanism must enforce a limit on consecutive failed
         login attempts (e.g., 5 tries), followed by temporary account lockout or
@@ -322,8 +361,11 @@ controlGroup:
         - >-
           The authentication mechanism of the PwDE MUST provide a function to
           notify an authorized user about unsuccessful logging attempts.
-      cra:
-        - CRA Annex I Part I (2) point (d)
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
       implementationGuidance: >-
         The authentication mechanism must include a function that alerts
         authorized users of failed login attempts. Notifications should be sent

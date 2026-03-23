@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.0.json
+schemaVersion: 1.1.0
+catalog:
+  creator: "Federal Office for Information Security (BSI)"
+  title: "TR-03183-1 Control Catalogue"
+  id: "TR-03183-1"
+  uuid: "9241a9bf-59e0-475c-8624-9aa816f7d795"
+  version: "0.10.0"
+  groupsRef:
+    - ./Controls_AccessControl.yml
+    - ./Controls_DataConfidentiality.yml
+    - ./Controls_EventDetection.yml
+    - ./Controls_ProductAvailability.yml
+    - ./Controls_ProductIntegrity.yml
+    - ./Controls_ProductVerification.yml
+    - ./Controls_RiskHandling.yml
+    - ./Controls_SecureConfiguration.yml
+    - ./Controls_UseControl.yml
+    - ./Controls_UserDocumentation.yml
+    - ./Controls_VulnerabilityHandling.yml
+  mapping:
+    uuid: "b4697da8-e7ee-4382-8141-7078b54262d4"
+    metadata: 
+      title: "Mapping CRA Essential Cyber Security Requirements to TR-03183-1"
+      roles: 
+        - id: "author"
+          title: "Federal Office for Information Security (BSI)"
+    provenance:
+      matchingRationale: "functional"
+      mappingDescription: "Functional mapping of TR-03183-1 control to essential cybersecurity requirements"
+      method: "human"
+      status: "complete"
+  backmatter:
+    resources:
+      - uuid: "732b808a-c26b-401e-9dee-c654102cceb9"
+        title: "REGULATION (EU) 2024/2847 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) No 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act)"
+        rlinks: 
+          - href: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R2847"
+

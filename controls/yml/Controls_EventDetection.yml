@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
-schemaVersion: 1.0.0
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.0.json
+schemaVersion: 1.1.0
 controlGroup:
   id: ED
   title: Event Detection
@@ -12,9 +12,15 @@ controlGroup:
           The PwDE MUST implement event detection controls capable of detecting
           security relevant events and enabling a timely response, suitable for
           the corresponding intended purpose and foreseeable use.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
     - id: EC.2.1
       title: Security logging mechanism
       type: Control
@@ -22,9 +28,15 @@ controlGroup:
         - >-
           The product event detection controls of the PwDE MUST include a
           logging mechanism capable to record security relevant events.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       risk:
         assets:
           - C(3)
@@ -42,9 +54,15 @@ controlGroup:
           The logging mechanism of the PwDE MUST record security relevant events
           in such a way that the time, type and effect of the event can be
           analysed.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       implementationGuidance: >-
         The logging mechanism should record the timestamp, type and affected
         part of the PwDE for each relevant event.
@@ -64,9 +82,15 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST not contain more data than
           necessary to analyse a security relevant event by default.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       implementationGuidance: >-
         Logging data should never contain secrets or a substantial amount of
         personal data by default. If more granular log data is needed, this
@@ -85,9 +109,15 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST support a sufficient retention
           time of recorded data to facilitate a retrospective analysis.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       implementationGuidance: >-
         If the PwDE stores the log data directly, it should be able to retain
         logged data for a long enough time to detect and handle a potential
@@ -109,9 +139,15 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST ensure that recorded data is
           only available to authorised users.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       implementationGuidance: >-
         Read access to security log data should only be granted to authorized
         users with sufficient permissions. If an external log service can be
@@ -132,9 +168,15 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST not negatively affect the
           availability of the PwDE in case of an error.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       implementationGuidance: >-
         Read access to security log data should only be granted to authorized
         users with sufficient permissions. If an external log service can be
@@ -155,9 +197,15 @@ controlGroup:
           The logging mechanism of the PwDE MUST be able to record failed
           authentication attempts including the time of the attempt, the
           accessed ressource and the result of the logging attempt.
-      cra:
-        - CRA Annex I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       risk:
         assets:
           - C(3)
@@ -174,9 +222,15 @@ controlGroup:
           The logging mechanism of the PwDE MUST be able to record all
           authentication attempts including the time of the attempt, the
           accessed ressource and the result of the logging attempt.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       risk:
         assets:
           - C(5)
@@ -192,9 +246,15 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST record failed authentication
           attempts by default
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       risk:
         assets:
           - C(3)
@@ -216,9 +276,15 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST record all authentication
           attempts by default
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       risk:
         assets:
           - C(5)
@@ -238,9 +304,15 @@ controlGroup:
       type: Control
       statements:
         - "The logging mechanism of the PwDE MUST be able to record  network events to detect possible security anomalies in \r\r\nthe network communication including time, source/target and type of relevant network events. "
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       risk:
         assets:
           - C(4)
@@ -264,9 +336,15 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST record network events to detect
           possible security anomalies by default.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       risk:
         assets:
           - C(4)
@@ -292,8 +370,11 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST provide the option to opt-out
           from recording security relevant data.
-      cra:
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
       risk:
         assets:
           - Security.Logs.C(4)
