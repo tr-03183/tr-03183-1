@@ -35,14 +35,7 @@
         "isolatedModules": true,
         "noUncheckedSideEffectImports": true,
         "moduleDetection": "force",
-        "skipLibCheck": true,
-        "paths": {
-            "*": [
-                "src/*",
-                "src/@types/*",
-                "dist/generated/src/*"
-            ]
-        }
+        "skipLibCheck": true
     },
     "ts-node": {
         "require": ["tsconfig-paths/register"]

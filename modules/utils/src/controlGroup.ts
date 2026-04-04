@@ -1,9 +1,11 @@
-import { Control, XLSX_ORDER as CONTROLS_XLSX_ORDER } from "./control";
-import { type WorkSheet, type WorkBook, read, write, utils } from 'xlsx-js-style';
-// TODO: FIXME Move generated code to separate build
-// @ts-ignore
-import { ControlGroup as ControlGroupV1 } from "model/v1.1.0/model"
-import { ControlGroup as ControlGroupOSCAL } from "model/voscal-catalog/model"
+import { Control, XLSX_ORDER as CONTROLS_XLSX_ORDER } from "./control.js";
+import { type WorkSheet, type WorkBook, read, write } from 'xlsx-js-style';
+import xlsx from 'xlsx-js-style';
+import { ControlGroup as ControlGroupV1 } from "./generated/v1.1.0/model.js"
+import { ControlGroup as ControlGroupOSCAL } from "./generated/voscal-catalog/model.js"
+import { Controls110_Profile as Profile_V110 } from "./generated/v1.1.0_profile/model.js";
+
+const { utils } = xlsx;
 
 enum XLSX_COL {
     ID = "ID",
@@ -20,6 +22,86 @@ const XLSX_SHEET_CONTROLS = "Controls";
 const XLSX_SHEET_SUBGROUPS = "Subgroups";
 
 export class ControlGroup {
+
+    clone(profile?: Profile_V110): ControlGroup {
+
+        let result = new ControlGroup();
+
+        result.id = this.id;
+        result.title = this.title;
+        result.general = this.general;
+        result.description = this.description;
+        result.remarks = this.remarks;
+
+        if (this.subgroups !== undefined) {
+            result.subgroups = this.subgroups?.flatMap(e => e.clone(profile));
+        } else if (profile == undefined) { 
+            result.controls = this.controls?.flatMap(e => e.clone());
+        } else {
+
+            let risk = profile.profile.risk;
+            let riskMap = new Map<String, Number>();
+            risk.assets?.forEach((e: string) => riskMap.set("" + e.split("(")[0], Number("" + e.split("(")[1]?.charAt(0))))
+            let filteredControls = this.controls?.filter(controls => {
+                let match = true;
+                if (riskMap.size > 0 && controls.assets !== undefined && controls.assets?.length > 0) {
+                    controls.assets?.forEach(asset => {
+                        let objControl = "" + asset.split("(")[0];
+                        let impControl: Number = Number("" + asset.split("(")[1]?.charAt(0));
+                        if (riskMap.has(objControl)) {
+                            let impProfile = riskMap.get(objControl);
+                            if (impProfile !== undefined && impProfile < impControl) {
+                                match = false;
+                            }
+                        }
+                    }
+
+                    )
+                }
+
+                let controlAR = controls.environment?.accessRestrictions?.flatMap((e: string) => e.toString());
+                if (controlAR !== undefined && controlAR.length > 1) {
+                    let profileAR = risk.environment?.accessRestrictions?.flatMap((e: string) => e.toString());
+                    if (profileAR !== undefined) {
+                        if (profileAR?.filter((e: string) => controlAR.indexOf(e) > -1).length == 0) {
+                            match = false;
+                        }
+
+                    }
+                }
+
+                let controlIR = controls.environment?.interfaceRestrictions?.flatMap((e: string) => e.toString());
+                if (controlIR !== undefined && controlIR.length > 1) {
+                    let profileIR = risk.environment?.interfaceRestrictions?.flatMap((e: string) => e.toString());
+                    if (profileIR !== undefined) {
+                        if (profileIR?.filter((e: string) => controlIR.indexOf(e) > -1).length == 0) {
+                            match = false;
+                        }
+                    }
+                }
+
+                let controlUC = controls.environment?.userCapabilities?.flatMap((e: string) => e.toString());
+                if (controlUC !== undefined && controlUC.length > 1) {
+                    let profileUC = risk.environment?.userCapabilities?.flatMap((e: string) => e.toString());
+                    if (profileUC !== undefined) {
+                        if (profileUC?.filter((e: string) => { return controlUC.indexOf(e) > -1 }).length == 0) {
+                            match = false;
+                        }
+
+                    }
+                }
+
+                return match;
+            });
+
+            result.controls = filteredControls;
+        }
+
+
+        return result;
+    }
+
+
     static fromModelV1(controlGroup: ControlGroupV1): ControlGroup {
         let result = new ControlGroup();
         result.id = controlGroup.id;
@@ -126,11 +208,11 @@ export class ControlGroup {
 
     id!: string;
     title!: string;
-    controls?: Control[];
+    controls?: Control[] | undefined;
     subgroups?: ControlGroup[];
-    description?: string;
-    general?: string;
-    remarks?: string;
+    description?: string | undefined;
+    general?: string | undefined;
+    remarks?: string | undefined;
 
     toExcel(): WorkBook {
 

@@ -7,7 +7,7 @@ controlGroup:
     - id: PV.1.1
       title: Fix known exploitable vulnerabilities
       type: Activity
-      statements: 
+      statements:
         - The manufacturer MUST address and remediate all vulnerabilities known to the manufacturer which can be exploited in the intended environment of the PwDE or parts thereof before placing the PwDE on the market in accordance with the associated risk.
       output: Remediated exploitable vulnerabilities
       mapping:
@@ -20,15 +20,11 @@ controlGroup:
       type: Activity
       risk:
         scenario: >-
-          The PwDE contains vulnerabilities known to the manufacturer which can be exploited via a network interface to negatively affect assets with low or higher impact.      
+          The PwDE contains vulnerabilities known to the manufacturer which can be exploited via a network interface to negatively affect assets with low or higher impact.
         environment:
-          accessRestrictions:
-            - '*'
           interfaceRestrictions:
             - Known Network
             - Network
-          userCapabilities:
-            - '*'
       statements:
         - The manufacturer MUST address and remediate all vulnerabilities known to the manufacturer with a low or higher impact which can be exploited via a known or remote network before placing the PwDE on the market.
       output: Remediated exploitable vulnerabilities
@@ -40,20 +36,18 @@ controlGroup:
     - id: PV.1.3
       title: Fix known vulnerabilities exploitable through local interfaces
       type: Activity
-      risk: 
+      risk:
         scenario: >-
           The PwDE contains vulnerabilities known to the manufacturer which can be exploited via a network interface to negatively affect assets with low or higher impact.
         assets:
-          - '*.C(2) or *.I(2) or *.A(2)'
+          - C(2)
+          - I(2)
+          - A(2)
         environment:
           accessRestrictions:
             - Public Restricted
             - Movable
             - Non-Restricted
-          interfaceRestrictions:
-            - '*'
-          userCapabilities:
-            - '*'
       statements:
         - The manufacturer MUST address and remediate all vulnerabilities known to the manufacturer with a low or higher impact which can be exploited via a local interface before placing the PwDE on the market.
       output: Remediated exploitable vulnerabilities
@@ -61,23 +55,18 @@ controlGroup:
         - description: CRA Annex I Part I (2) point (a)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_a  
+          targetControl: CRA_1_2_a
     - id: PV.2.1
       title: Pre-market vulnerability assessment
       type: Activity
       risk:
-        environment:
-          accessRestrictions:
-            - '*'
-          interfaceRestrictions:
-            - '*'
-          userCapabilities:
-            - '*'
         scenario: >-
-          The PwDE might contain vulnerabilities unknown to the manufacturer which can be exploited to negatively affect assets with moderate or higher impact. 
+          The PwDE might contain vulnerabilities unknown to the manufacturer which can be exploited to negatively affect assets with moderate or higher impact.
         assets:
-          - '*.C(3) or *.I(3) or *.A(3)'
-      statements: 
+          - C(3)
+          - I(3)
+          - A(3)
+      statements:
         - The manufacturer MUST assess the PwDE or parts thereof for potential exploitable vulnerabilities in accordance with the potential impact of the PwDE before placing it on the market.
       output: Known exploitable vulnerabilities
       implementationGuidance: >-
@@ -96,12 +85,14 @@ controlGroup:
         scenario: >-
           The PwDE might contain vulnerabilities unknown to the manufacturer which can be exploited to negatively affect assets with high or very high impact.
         assets:
-          - '*.C(4) or *.I(4) or *.A(4)'
-      statements: 
-      - The manufacturer MUST assess the PwDE or parts thereof for potential exploitable vulnerabilities by simulating commonly used attack methods either automated or manually before placing the PwDE on the market.
+          - C(4)
+          - I(4)
+          - A(4)
+      statements:
+        - The manufacturer MUST assess the PwDE or parts thereof for potential exploitable vulnerabilities by simulating commonly used attack methods either automated or manually before placing the PwDE on the market.
       output: Known exploitable vulnerabilities
       mapping:
         - description: CRA Annex I Part I (2) point (a)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_a    
+          targetControl: CRA_1_2_a

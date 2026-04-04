@@ -1,15 +1,26 @@
-import { ControlGroup } from "./controlGroup";
-import { Catalog as CatalogV1, Convert as Convert110 } from "model/v1.1.0/model"
+import { ControlGroup } from "./controlGroup.js";
+import { Catalog as CatalogV1, ControlGroup as ControlGroupV1, Convert as Convert110 } from "./generated/v1.1.0/model.js"
+import { ControlsOscalCatalog, ControlGroup as ControlGroupOSCAL, Convert, DocumentMetadata } from "./generated/voscal-catalog/model.js";
+import { ControlMapping, ControlsOscalMapping, Convert as ConvertMapping, MappingCollection as OSCALMapping, SubjectType } from "./generated/voscal-mapping/model.js"
+import { Convert as ConvertProfile_V110, Controls110_Profile as Profile_V110 } from "./generated/v1.1.0_profile/model.js"
+import { load as loadYAML } from 'js-yaml';
 
-import { ControlMapping, ControlsOscalMapping, Convert as ConvertMapping, MappingCollection as OSCALMapping, SubjectType } from "model/voscal-mapping/model"
 import * as fs from "node:fs"
 import * as path from "node:path"
-import Yaml from 'js-yaml';
-import { ControlsOscalCatalog, ControlGroup as ControlGroupOSCAL, Convert, DocumentMetadata } from 'model/voscal-catalog/model';
+import { } from 'js-yaml';
 import { randomUUID } from "node:crypto";
 
 
 export class Catalog {
+
+    applyProfile(contents: string): Catalog {
+
+        let profile = ConvertProfile_V110.toControls110_Profile(JSON.stringify(loadYAML(contents)));
+
+        return this.clone(profile);
+    }
+
+
     creator!: string;
     title!: string;
     uuid!: string;
@@ -19,10 +30,45 @@ export class Catalog {
     backmatter: any;
     mapping: any;
 
+    clone(profile?: Profile_V110): Catalog {
+        let result = new Catalog();
+        result.creator = this.creator;
+        if (profile == undefined) {
+            result.id = this.id;
+            result.title = this.title;
+        } else {
+            result.id = `${this.id}_Profile_${profile.profile.id}`;
+            result.title = `${this.title} (Profile: ${profile.profile.title})`;
+        }
+        result.uuid = this.uuid;
+        result.version = this.version;
+        if (profile !== undefined) {
+            result.groups = this.groups.flatMap(e => e.clone(profile));
+        } else {
+            result.groups = this.groups.slice();
+        }
+        result.backmatter = structuredClone(this.backmatter)
+        result.mapping = structuredClone(this.mapping)
 
 
+        return result;
+    }
 
 
+    getStatistics(): Map<String, Number | undefined> {
+        let results = new Map<String, Number | undefined>();
+        this.groups.forEach(g => {
+            if (g.subgroups == undefined) {
+                results.set(g.id, g.controls?.length)
+            }else{
+                g.subgroups.forEach(sg => results.set(g.id+"_"+sg.id, sg.controls?.length));
+            }
+            
+            
+        });
+        
+        return results;
+    }
 
     toMappingJson(): string {
         if (this.mapping == undefined) {
@@ -103,11 +149,11 @@ export class Catalog {
         result.creator = catalog.creator;
 
         if (catalog.groups !== undefined && catalog.groups.length > 0) {
-            result.groups = catalog.groups.map(e => ControlGroup.fromModelV1(e))
+            result.groups = catalog.groups.map((e: ControlGroupV1) => ControlGroup.fromModelV1(e))
         } else if (catalog.groupsRef !== undefined) {
-            result.groups = catalog.groupsRef.map(e => {
+            result.groups = catalog.groupsRef.map((e: string) => {
                 let ref = path.resolve(baseDir, e);
-                let yaml: any = Yaml.load(fs.readFileSync(ref, { encoding: "utf-8" }));
+                let yaml: any = loadYAML(fs.readFileSync(ref, { encoding: "utf-8" }));
                 return ControlGroup.fromModelV1(yaml.controlGroup);
             });
         }

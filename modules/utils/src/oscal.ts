@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { Reader, Document, Extensions } from "asciidoctor"
-import { Catalog } from "./model/internal/catalog";
+import { Catalog } from "./catalog.js";
 
 export function registerOSCALInclude(registry: any) {
 

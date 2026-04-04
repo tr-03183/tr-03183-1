@@ -56,18 +56,16 @@ controlGroup:
           - C(3)
           - I(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
-            - Remote 
-          userCapabilities: []
+            - Remote
     - id: IAC.2.2
       title: Local access control by default
       statements:
         - >-
           The authentication mechanism MUST require a successful authentication
           before allowing access to data via a local interface in the
-          initialized state. 
+          initialized state.
       mapping:
         - description: CRA Annex I Part I (2) point (d)
           relationship: subset-of
@@ -88,8 +86,6 @@ controlGroup:
         environment:
           accessRestrictions:
             - Non-Restricted
-          interfaceRestrictions: []
-          userCapabilities: []
     - id: IAC.2.3
       title: Network access control enforcement
       statements:
@@ -140,8 +136,6 @@ controlGroup:
         environment:
           accessRestrictions:
             - Non-Restricted
-          interfaceRestrictions: []
-          userCapabilities: []
     - id: IAC.4.1
       title: Multi user support
       statements:
@@ -194,10 +188,8 @@ controlGroup:
           - C(4)
           - I(4)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
-          userCapabilities: []
     - id: IAC.5.2
       title: Multi factor authentication downgrade protection
       statements:
@@ -224,10 +216,8 @@ controlGroup:
           - C(4)
           - I(4)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
-          userCapabilities: []
     - id: IAC.5.3
       title: Multi factor authentication different factors
       statements:
@@ -253,10 +243,8 @@ controlGroup:
           - C(4)
           - I(4)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
-          userCapabilities: []
     - id: IAC.6.1
       title: Account Management
       statements:

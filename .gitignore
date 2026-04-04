@@ -17,8 +17,8 @@
 
 
 # Build Tools
-dist/*
-node_modules/*
+**/dist/*
+**/node_modules/*
 
 #Import Files
 

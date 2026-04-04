@@ -5,24 +5,15 @@ import { obj } from 'through2';
 
 import zip from 'gulp-zip';
 import rename from 'gulp-rename';
-import ts from 'gulp-typescript';
-import yaml from 'js-yaml';
-import { Ajv2020, AnySchema, JSONSchemaType, Schema } from 'ajv/dist/2020.js';
-import { read, stream, write } from 'xlsx-js-style';
-import { exec } from 'gulp-exec';
-import { JSONSchemaInput, FetchingJSONSchemaStore, InputData, quicktype } from 'quicktype-core'
-import { registerOSCALInclude } from "./src/oscal";
-import { printPdf } from "./src/pdf";
-import { Catalog as CatalogInternal } from "model/internal/catalog";
-import { ControlGroup as ControlGroupInternal } from "model/internal/controlGroup";
 
+import { exec } from "child_process"
+import { JSONSchemaInput, FetchingJSONSchemaStore, InputData, quicktype } from 'quicktype-core';
 
 import { Duplex } from "node:stream";
 import os from "os";
 
-
-
-import { readFileSync, rm, writeFileSync } from "node:fs";
+import { readFileSync, rm } from "node:fs";
+import { execSync } from "node:child_process";
 
 const controlsDir = "controls/";
 const oscalDir = controlsDir + "oscal/";
@@ -35,15 +26,16 @@ const fontsDir = "fonts/";
 const importDir = controlsDir + "import/"
 const buildDir = "./dist/";
 const resourcesDir = buildDir + "resources/";
-const htmlDir = buildDir + "html/";
+const profilesDir = controlsDir + "profiles/";
 const siteDir = buildDir + "site/";
 const pdfDir = buildDir + "pdf/";
 const exportDir = buildDir + "export/"
 
+
+
 const ENCODING = "utf-8"
 
 
-const tsProject = ts.createProject("tsconfig.json");
 
 
 
@@ -85,6 +77,12 @@ const schemas: ControlSchema[] = [
     {
         version: "1.1.0",
         path: `${schemaDir}/tr03183_controls_v1.1.0.json`
+
+
+    },
+    {
+        version: "1.1.0_profile",
+        path: `${schemaDir}/tr03183_profile_v1.1.0.json`
 
 
     },
@@ -132,7 +130,7 @@ task("generate-model", (cb: TaskFunctionCallback) => {
         })
 
         const file = new Vinyl({
-            path: `./model/v${schema.version}/model.ts`,
+            path: `./v${schema.version}/model.ts`,
             contents: Buffer.from(result.lines.join(os.EOL), ENCODING)
         });
 
@@ -143,7 +141,7 @@ task("generate-model", (cb: TaskFunctionCallback) => {
     }
     )
 
-    return schemaStream.pipe(generatorStream).pipe(dest(`${buildDir}/generated/src`))
+    return schemaStream.pipe(generatorStream).pipe(dest(`modules/utils/src/generated/`))
 
 })
 
@@ -159,67 +157,9 @@ task("build-controls", (cb: Function) => {
         async function (cb: Function) {
 
 
-            files.forEach((file: Vinyl) => {
+            let results = await import("tr-03183-1-utils").then(e => e.buildControls(files, { "oscalDir": oscalDir })) as Vinyl[];
 
-                let content = file.contents?.toString(ENCODING)
-                if (content == undefined) {
-                    throw new Error("Can't read file: " + file.path);
-                }
-
-                let catalogV1: any = yaml.load(content);
-
-                if (catalogV1.catalog !== undefined) {
-                    let catalog: CatalogInternal = CatalogInternal.fromV1(catalogV1.catalog, file.base);
-
-                    let warnings: Array<string> = validateOSCAL(catalog);
-                    warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
-
-
-
-                    let oscalFile: Vinyl = new Vinyl({
-                        path: oscalDir + catalog.id + ".json",
-                        contents: Buffer.from(catalog.toOSCALJson(), ENCODING)
-                    });
-
-                    this.push(oscalFile);
-
-
-                    if (catalog.mapping !== undefined) {
-                        let mappingFile: Vinyl = new Vinyl({
-                            path: oscalDir + catalog.id + "_Mapping.json",
-                            contents: Buffer.from(catalog.toMappingJson(), ENCODING)
-                        });
-
-                        this.push(mappingFile);
-
-                    }
-
-
-                    catalog.groups?.forEach((group) => {
-
-                        let asciidocFile: Vinyl = new Vinyl({
-                            path: controlsDir + "./asciidoc/" + catalog.id + "/Controls_" + group.id.replace(/\s+/, "") + ".adoc",
-                            contents: Buffer.from(group.toAsciiDoc(), ENCODING)
-                        });
-                        this.push(asciidocFile)
-                    });
-
-
-                    catalog.groups.forEach((group) => {
-
-                        let jsonFile: Vinyl = new Vinyl({
-                            path: controlsDir + "./xlsx/" + catalog.id + "/Controls_" + group.id.replace(/\s+/, "") + ".xlsx",
-                            contents: write(group.toExcel(), { type: "buffer" })
-                        });
-                        this.push(jsonFile)
-                    });
-
-
-
-                }
-            });
-
-
+            results.forEach(e => this.push(e));
 
             cb();
 
@@ -229,111 +169,48 @@ task("build-controls", (cb: Function) => {
     return srcStream.pipe(transformStream).pipe(dest(resourcesDir)).pipe(dest("."));
 })
 
+task("build-profiles", (cb: Function) => {
+    let srcStream: NodeJS.ReadWriteStream = src(resourcesDir + ymlDir + "*.yml", { encoding: false });
+    let profileStream: NodeJS.ReadWriteStream = src(resourcesDir + profilesDir + "*.yml", { encoding: false });
 
-task("format-controls", (cb: Function) => {
-    let srcStream: NodeJS.ReadWriteStream = src(ymlDir + "*.yml", { encoding: false });
-
-    let files: Vinyl[] = [];
+    let controls: Vinyl[] = [];
+    let profiles: Vinyl[] = [];
     let transformStream: NodeJS.ReadWriteStream = obj(
         function (file: Vinyl, encoding: String, cb: Function) {
+            file.base = resourcesDir;
+            let ymlPath = new Vinyl({ path: resourcesDir + ymlDir, base: resourcesDir })
+            let profilesPath = new Vinyl({ path: resourcesDir + profilesDir, base: resourcesDir })
 
 
-            let content = file.contents?.toString(ENCODING)
-            if (content == undefined) {
-                throw new Error("Can't read file: " + file.path);
+            if (file.relative.startsWith(ymlPath.relative)) {
+                controls.push(file);
+
             }
-
-            let data: any = yaml.load(content);
-
-            let version = data.schemaVersion;
-
-            if (version == "1.0.0") {
-
-                let schema = schemas.find(e => e.version == "1.0.0");
-                if (schema == undefined) {
-                    throw new Error("Schema for version 1.0.0 not found.");
-                }
-
-                let schemaData = readFileSync(schema.path, { encoding: `${ENCODING}` });
-
-                const schemaJSON: JSONSchemaType<any> = JSON.parse(schemaData);
-                let validator = new Ajv2020().compile(schemaJSON);
-                console.log("Validating file: " + file.path);
-                if (!validator(data)) {
-                    console.error(`Validation errors in file ${file.path}:`);
-                    console.error(validator.errors);
-                    throw new Error(`Validation failed for file ${file.path}.`);
-                }
-
-                let CONTROLSV100 = require("model/v1.0.0/controls");
-
-                console.log("Parsing file: " + file.path);
-                //FIXME: Ugly workaround for js-yaml not supporting conversion from object directly
-                let dataStr = JSON.stringify(data);
-                let catalog = CONTROLSV100.Convert.toControls100(dataStr);
-
-
-                let preamble = "# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json"
-
-                let order = ["id", "title", "type", "general", "input", "statements", "output", "documentation", "cra"]
-
-
-                let sortKeys = function (a: string, b: string): number {
-                    let indexA = order.findIndex(e => e == `${a}`);
-                    let indexB = order.findIndex(e => e == `${b}`);
-                    if (indexA < 0) {
-                        indexA = Number.MAX_VALUE;
-                    }
-                    if (indexB < 0) {
-                        indexB = Number.MAX_VALUE;
-                    }
-                    return indexA - indexB;
-
-
-                }
-
-                if (catalog.controlGroup == undefined) {
-                    catalog.catalog?.groups?.forEach((group: any) => {
-                        let newPath = "Controls_" + group.title.replace(/\s+/g, "") + ".yml";
-                        group.controls?.filter((control: any) => control.type == undefined).forEach((control: any) => control.type = CONTROLSV100.Type.Control);
-                        group.subgroups?.forEach((subgroup: any) => subgroup.controls?.filter((control: any) => control.type == undefined).forEach((control: any) => control.type = CONTROLSV100.Type.Control));
-
-                        console.log("Writing file: " + newPath);
-                        this.push(new Vinyl({
-                            path: newPath,
-                            contents: Buffer.from(preamble + os.EOL + yaml.dump({ schemaVersion: "1.0.0", controlGroup: group }, {
-                                sortKeys: sortKeys
-                            }))
-                        }));
-
-                    });
-                } else {
-                    let newPath = "Controls_" + catalog.controlGroup?.title?.replace(/\s+/g, "") + ".yml";
-                    catalog.controlGroup?.controls?.filter((control: any) => control.type == undefined).forEach((control: any) => control.type = CONTROLSV100.Type.Control);
-                    catalog.controlGroup?.subgroups?.forEach((subgroup: any) => subgroup.controls?.filter((control: any) => control.type == undefined).forEach((control: any) => control.type = CONTROLSV100.Type.Control));
-                    console.log("Writing file: " + newPath);
-                    this.push(new Vinyl({
-                        path: newPath,
-                        contents: Buffer.from(preamble + os.EOL + yaml.dump({ schemaVersion: "1.0.0", controlGroup: catalog.controlGroup }, {
-                            sortKeys: sortKeys
-                        }))
-                    }));
-                }
-
-
-            } else {
-                throw new Error(`Unsupported schema version: ${version} in file ${file.path}.`);
+            if (file.relative.startsWith(profilesPath.relative)) {
+                profiles.push(file);
             }
+            cb();
+        },
+        async function (cb: Function) {
 
 
-            cb()
+            let results = await import("tr-03183-1-utils").then(e => e.buildProfiles(controls, profiles, { "oscalDir": resourcesDir + oscalDir, "controlsDir": resourcesDir +controlsDir, "profilesDir": resourcesDir + profilesDir })) as Vinyl[];
 
+            results.forEach(e => this.push(e));
 
-        });
+            cb();
 
-    return srcStream.pipe(transformStream).pipe(dest(ymlDir));
+            cb();
+
+        }
+    );
+
+    return srcStream.pipe(profileStream).pipe(transformStream).pipe(dest(resourcesDir)).pipe(dest("."));
 })
 
+task("export-profiles", series(
+    cb => src(resourcesDir + profilesDir + "/**", { encoding: false, base: resourcesDir + profilesDir }).pipe(zip('profiles.zip')).pipe(dest(exportDir)),
+));
 
 task("export", series(
     cb => src(resourcesDir + controlsDir + "/**", { encoding: false, base: resourcesDir }).pipe(zip('controls.zip')).pipe(dest(exportDir)),
@@ -342,15 +219,13 @@ task("export", series(
 ));
 
 
-
-
 task("build-pdf", (cb: Function) => {
 
     let transformStream: NodeJS.ReadWriteStream = obj(
         async function (file: Vinyl, encoding: String, cb: Function) {
 
 
-            this.push(await printPdf(file));
+            this.push(await import("tr-03183-1-util").then(e => e.printPdf(file)));
 
             cb();
         }
@@ -360,9 +235,19 @@ task("build-pdf", (cb: Function) => {
     return src(siteDir + "/*.html", { encoding: false }).pipe(transformStream).pipe(dest(pdfDir));
 })
 
-task("compile",
+task("build-utils",
     (cb: Function) => {
-        return tsProject.src().pipe(tsProject()).js.pipe(dest("dist"));
+
+        let execStream: NodeJS.ReadWriteStream = obj(
+            async function (file: Vinyl, encoding: String, cb: Function) {
+
+                let result = execSync("npm run build-utils");
+
+                console.log(result.toString());
+                this.push(file);
+                cb();
+            });
+        return src(".").pipe(execStream);
     }
 );
 
@@ -371,41 +256,17 @@ task("copy-resources",
     (cb: Function) => {
         let pages: NodeJS.ReadWriteStream = src("./*.adoc", { encoding: false });
         let docinfo: NodeJS.ReadWriteStream = src("./docinfo/*.html", { encoding: false });
+        let profiles: NodeJS.ReadWriteStream = src(profilesDir + "/*.yml", { encoding: false, base: "./" });
         let images: NodeJS.ReadWriteStream = src([imagesDir + "/*.png", imagesDir + "/*.jpg"], { encoding: false, base: "./" });
         let controls: NodeJS.ReadWriteStream = src(ymlDir + "/*.yml", { encoding: false, base: "./" });
         let styles: NodeJS.ReadWriteStream = src(stylesDir + "/*.css", { encoding: false, base: "./" });
         let fonts: NodeJS.ReadWriteStream = src([fontsDir + "/*.woff", fontsDir + "/*.woff2", fontsDir + "/*.ttf"], { encoding: false, base: "./" });
         let schema: NodeJS.ReadWriteStream = src(schemaDir + "/*.json", { encoding: false, base: "./" });
 
-        return pages.pipe(docinfo).pipe(images).pipe(controls).pipe(styles).pipe(fonts).pipe(schema).pipe(dest(resourcesDir));
+        return pages.pipe(docinfo).pipe(images).pipe(controls).pipe(profiles).pipe(styles).pipe(fonts).pipe(schema).pipe(dest(resourcesDir));
     }
 
 )
-
-task("build-word", (cb: Function) => {
-
-
-
-    const options = {
-        continueOnError: false, // default = false, true means don't emit error event
-        pipeStdout: false, // default = false, true means stdout is written to file.contents
-    };
-    const reportOptions = {
-        err: true, // default = true, false means don't write err
-        stderr: true, // default = true, false means don't write stderr
-        stdout: true // default = true, false means don't write stdout
-    };
-
-    let srcStream: NodeJS.ReadWriteStream = src(htmlDir + "/*.html", { encoding: false });
-
-    let command: string = `pandoc -f html -t docx `
-    console.info(command);
-
-
-    return srcStream.pipe(exec((file: Vinyl) => `${command} -o "${buildDir + file.stem}_${new Date().toISOString().substring(0, 10)}.docx" ${file.path}`, options));
-
-
-})
 
 
 
@@ -428,7 +289,7 @@ function createHTMLTransfomer(): Duplex {
 
         let registry = proc.Extensions.create();
 
-        registerOSCALInclude(registry)
+        await import("tr-03183-1-utils").then(e => e.registerOSCALInclude(registry));
 
         options.base_dir = resourcesDir
         options.extension = ".html"
@@ -514,61 +375,10 @@ function getDocument(path: rename.ParsedPath) {
     return document;
 }
 
-function validateOSCAL(catalog: CatalogInternal): Array<string> {
 
-    let results: Array<string> = [];
-
-    let controlSet = new Set<string>();
-    let groupSet = new Set<string>();
-
-    catalog.groups?.forEach(group => {
-        if (groupSet.has(group.id)) {
-            results.push(`Duplicate group ID found: ${group.id}`);
-        } else {
-            groupSet.add(group.id)
-        }
-        group.controls?.forEach(control => {
-            if (controlSet.has(control.id)) {
-                results.push(`Duplicate control ID found: ${control.id}`);
-            } else {
-                controlSet.add(control.id)
-            }
-
-
-        })
-    });
-
-
-    return results;
-}
-
-task("import-xlsx", (cb: Function) => {
-
-    let transformStream: NodeJS.ReadWriteStream = obj(
-        async function (file: Vinyl, encoding: String, cb: Function) {
-
-            let group = ControlGroupInternal.fromExcel(read(file.contents, { type: "buffer" }));
-
-            let ymlFile: Vinyl = new Vinyl({
-                path: ymlDir + "./Controls_" + group.id.replace(/\s+/g, "") + ".yml",
-                contents: Buffer.from(yaml.dump(group, { sortKeys: true }), ENCODING)
-            });
-
-
-            this.push(ymlFile);
-
-            cb();
-        }
-    );
-
-
-    return src(importDir + "/*.xlsx", { encoding: false }).pipe(transformStream).pipe(dest("."));
-})
-
-task("import", series("import-xlsx"));
-task("build", series("clean", "generate-model", "compile"));
+task("build", series("clean", "generate-model", "build-utils"));
+task("profiles", series("build", "copy-resources", "build-profiles","export-profiles"));
 task("export", series("build", "copy-resources", "build-controls", "build-site", "build-pdf", "export"));
-task("format", series("format-controls"));
 task("default", series("export"));
 
 

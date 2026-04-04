@@ -1,6 +1,7 @@
 import Vinyl from 'vinyl';
-import puppeteer, { Page } from 'puppeteer';
-import express, { Application } from 'express';
+import puppeteer from 'puppeteer';
+import express, { Express } from 'express';
+import { Application } from 'express';
 import { Server } from 'http';
 import { setTimeout } from "timers/promises";
 
@@ -180,7 +181,7 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
         let thead = table.querySelector("thead");
 
         let cols: number[] = [];
-        
+
         let firstRow = table.querySelector("tr");
 
         firstRow?.querySelectorAll("th,td").forEach(

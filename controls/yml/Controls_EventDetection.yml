@@ -260,8 +260,6 @@ controlGroup:
           - C(3)
           - I(3)
         environment:
-          accessRestrictions: []
-          interfaceRestrictions: []
           userCapabilities:
             - Layman
         scenario: >-
@@ -290,8 +288,6 @@ controlGroup:
           - C(5)
           - I(5)
         environment:
-          accessRestrictions: []
-          interfaceRestrictions: []
           userCapabilities:
             - Layman
         scenario: >-
@@ -319,12 +315,10 @@ controlGroup:
           - I(4)
           - A(4)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
-            - Dedicated known Network
-            - Known network
-            - External network
-          userCapabilities: []
+            - Dedicated Known Network
+            - Known Network
+            - Network
         scenario: >-
           The PwDE handles assets with very high impact. Network events showing
           a potential security anomaly are not recorded and consequently not
@@ -351,11 +345,10 @@ controlGroup:
           - I(4)
           - A(4)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
-            - Dedicated known Network
-            - Known network
-            - External network
+            - Dedicated Known Network
+            - Known Network
+            - Network
           userCapabilities:
             - Layman
         scenario: >-
@@ -377,7 +370,7 @@ controlGroup:
           targetControl: CRA_1_2_l
       risk:
         assets:
-          - Security.Logs.C(4)
+          - C(4)
         scenario: >-
           The logging mechanism of the PwDE records security events with high or
           very high impact in confidentiality. These logging mechanism might

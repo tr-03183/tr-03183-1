@@ -1,6 +1,7 @@
-// @ts-ignore
-import { Control as ControlV1, Type } from "model/v1.1.0/model"
-import { Control as ControlOscal, Property as PropertyOscal, Part as PartOscal, Link as LinkOscal } from "model/voscal-catalog/model"
+
+import { AccessRestriction, Control as ControlV1, Mapping as MappingV1, InterfaceRestriction, Type, UserCapability } from "./generated/v1.1.0/model.js"
+import { Control as ControlOscal, Property as PropertyOscal, Part as PartOscal, Link as LinkOscal } from "./generated/voscal-catalog/model.js"
+import { ControlsOscalMapping } from "./generated/voscal-mapping/model.js";
 
 class Environment {
 
@@ -13,6 +14,14 @@ class Environment {
             (this.interfaceRestrictions === undefined || this.interfaceRestrictions.length == 0) &&
             (this.userCapabilities === undefined || this.userCapabilities.length == 0);
     }
+
+    clone(): Environment {
+        let result = new Environment();
+        result.accessRestrictions = this.accessRestrictions.slice();
+        result.interfaceRestrictions = this.interfaceRestrictions.slice();
+        result.userCapabilities = this.userCapabilities.slice();
+        return result;
+    }
 }
 
 export class Mapping {
@@ -24,7 +33,6 @@ export class Mapping {
     private _targetCatalog!: string;
     private _targetControl!: string;
 
-
     public constructor(description: string, relationship: Relationship, targetCatalog: string, targetControl: string) {
         this._description = description;
         this._relationship = relationship;
@@ -33,8 +41,11 @@ export class Mapping {
 
     }
 
+    public clone(): Mapping {
+        let result = new Mapping(this.description, this.relationship, this.targetCatalog, this.targetControl);
 
-
+        return result;
+    }
 
 
     public get description(): string {
@@ -160,7 +171,7 @@ export class Control {
         }
 
         if (control.mapping !== undefined) {
-            result.mappings = control.mapping.map(e => new Mapping(e.description, e.relationship, e.targetCatalog, e.targetControl));
+            result.mappings = control.mapping.map((e: MappingV1) => new Mapping(e.description, e.relationship, e.targetCatalog, e.targetControl));
         }
         if (control.documentation !== undefined) {
             result.documentation = control.documentation;
@@ -232,6 +243,30 @@ export class Control {
     enhancements?: string[] | undefined;
     remarks?: string | undefined;
 
+    clone(): Control {
+
+        let result: Control = new Control();
+
+        result.id = this.id;
+        result.title = this.title;
+        result.type = this.type;
+        result.general = this.general;
+        result.scenario = this.scenario;
+        result.assets = this.assets?.slice();
+        result.environment = this.environment.clone();
+        result.input = this.input;
+        result.statements = this.statements?.slice()
+        result.output = this.output;
+        result.assessmentGuidance = this.assessmentGuidance;
+        result.implementationGuidance = this.implementationGuidance;
+        result.mappings = this.mappings?.flatMap(e => e.clone());
+        result.documentation = this.documentation;
+        result.enhancements = this.enhancements;
+        result.remarks = this.remarks;
+
+        return result;
+
+    }
 
     static fromExcel(xlsx: any): Control {
 
@@ -321,15 +356,14 @@ export class Control {
         }
 
         if (oscalControl.props !== undefined) {
-            control.assets = oscalControl.props.filter(prop => prop.name == "marking" && prop.class == "asset")
-                .map(prop => prop.value.trim());
-            control.environment.accessRestrictions = oscalControl.props.filter(prop => prop.name == "marking" && prop.class == "environment-access")
-                .map(prop => prop.value.trim());
-            control.environment.interfaceRestrictions = oscalControl.props.filter(prop => prop.name == "marking" && prop.class == "environment-interface")
-                .map(prop => prop.value.trim());
-
-            control.environment.userCapabilities = oscalControl.props.filter(prop => prop.name == "marking" && prop.class == "environment-user")
-                .map(prop => prop.value.trim());
+            control.assets = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "asset")
+                .map((prop: PropertyOscal) => prop.value.trim());
+            control.environment.accessRestrictions = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "environment-access")
+                .map((prop: PropertyOscal) => prop.value.trim());
+            control.environment.interfaceRestrictions = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "environment-interface")
+                .map((prop: PropertyOscal) => prop.value.trim());
+            control.environment.userCapabilities = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "environment-user")
+                .map((prop: PropertyOscal) => prop.value.trim());
         }
 
         if (oscalControl.links !== undefined) {
@@ -348,23 +382,23 @@ export class Control {
         }
 
         if (oscalControl.parts !== undefined) {
-            control.general = oscalControl.parts.filter(part => part.class == "general")
-                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);
+            control.general = oscalControl.parts.filter((part: PartOscal) => part.class == "general")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);
 
-            control.scenario = oscalControl.parts.filter(part => part.class == "risk")
-                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);;
+            control.scenario = oscalControl.parts.filter((part: PartOscal) => part.class == "risk")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);;
 
-            control.input = oscalControl.parts.filter(part => part.class == "input")
-                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);;
-            control.statements = oscalControl.parts?.filter(part => part.class == "control")
-                .map(part => part.prose?.trim()).filter(e => e !== undefined);
+            control.input = oscalControl.parts.filter((part: PartOscal) => part.class == "input")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);;
+            control.statements = oscalControl.parts?.filter((part: PartOscal) => part.class == "control")
+                .map((part: PartOscal) => part.prose?.trim()).filter((e: string | undefined) => e !== undefined);
 
-            control.output = oscalControl.parts?.filter(part => part.class == "output")
-                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);;
-            control.assessmentGuidance = oscalControl.parts?.filter(part => part.class == "assessment-guidance")
-                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);;
-            control.implementationGuidance = oscalControl.parts?.filter(part => part.class == "implementation-guidance")
-                .map(part => part.prose?.trim()).reduce((p, c) => { return `${p}+${c}`; }, undefined);;
+            control.output = oscalControl.parts?.filter((part: PartOscal) => part.class == "output")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);;
+            control.assessmentGuidance = oscalControl.parts?.filter((part: PartOscal) => part.class == "assessment-guidance")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);;
+            control.implementationGuidance = oscalControl.parts?.filter((part: PartOscal) => part.class == "implementation-guidance")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);;
         }
         return control;
     }
@@ -545,9 +579,9 @@ export class Control {
                 || this.environment.interfaceRestrictions?.length > 0
                 || this.environment.userCapabilities?.length > 0) {
                 result.risk.environment = {
-                    accessRestrictions: this.environment.accessRestrictions,
-                    interfaceRestrictions: this.environment.interfaceRestrictions,
-                    userCapabilities: this.environment.userCapabilities
+                    accessRestrictions: this.environment.accessRestrictions.flatMap(e => e as AccessRestriction),
+                    interfaceRestrictions: this.environment.interfaceRestrictions.flatMap(e => e as InterfaceRestriction),
+                    userCapabilities: this.environment.userCapabilities.flatMap(e => e as UserCapability)
                 }
             }
         }

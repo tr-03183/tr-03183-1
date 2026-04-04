@@ -1,0 +1,53 @@
+{
+  "name": "tr-03183-1-utils",
+  "version": "0.11.0-SNAPSHOT",
+  "type": "module",
+  "scripts": {
+    "clean": "rm dist",
+    "build": "tsc"
+  },
+  "main": "./dist/src/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tr-03183/tr-03183-1.git"
+  },
+  "keywords": [],
+  "author": "Federal Office for Information Security",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tr-03183/tr-03183-1/issues"
+  },
+  "homepage": "https://github.com/tr-03183/tr-03183-1#readme",
+  "description": "",
+  "devDependencies": {
+    "@types/express": "^5.0.4",
+    "@types/gulp": "^4.0.18",
+    "@types/gulp-rename": "^2.0.7",
+    "@types/gulp-typescript": "^0.0.33",
+    "@types/gulp-zip": "^4.0.4",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^24.9.1",
+    "@types/through2": "^2.0.41",
+    "ajv": "^8.17.1",
+    "asciidoctor": "^3.0.4",
+    "del-cli": "^7.0.0",
+    "express": "^5.1.0",
+    "glob": "^11.0.3",
+    "gulp": "^5.0.1",
+    "gulp-exec": "^5.0.0",
+    "gulp-rename": "^2.1.0",
+    "gulp-typescript": "^6.0.0-alpha.1",
+    "gulp-zip": "^6.1.0",
+    "js-yaml": "^4.1.0",
+    "pagedjs": "^0.4.3",
+    "puppeteer": "^24.23.0",
+    "puppeteer-core": "^24.40.0",
+    "quicktype-core": "^23.2.6",
+    "through2": "^4.0.2",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3",
+    "xlsx-js-style": "^1.2.0"
+  }
+}

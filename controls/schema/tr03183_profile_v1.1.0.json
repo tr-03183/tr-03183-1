@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tr-03183/profile/v1",
+  "type": "object",
+  "title": "Profile Model V1.1.0",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "profile": {
+      "$ref": "#/$defs/profile"
+    }
+  },
+  "required": [
+    "profile"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "profile": {
+      "title": "Profile",
+      "type": "object",
+      "properties": {
+        "creator": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "version": {
+          "type": "string"
+        },
+        "risk": {
+          "$ref": "#/$defs/risk"
+        }
+      },
+      "required": [
+        "creator",
+        "title",
+        "id",
+        "uuid",
+        "version",
+        "risk"
+      ],
+      "additionalProperties": false
+    },
+    "risk": {
+      "title": "Risk",
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[CIA]{1}\\(\\d+\\)$"
+          },
+          "minItems": 1
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        }
+      },
+      "required": [
+        "scenario"
+      ],
+      "additionalProperties": false
+    },
+    "environment": {
+      "title": "Environment",
+      "type": "object",
+      "properties": {
+        "interfaceRestrictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Local",
+              "Known Network",
+              "Dedicated Known Network",
+              "Network",
+              "Remote"
+            ]
+          },
+          "minItems": 1
+        },
+        "accessRestrictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Internal",
+              "Local",
+              "Public Restricted",
+              "Movable",
+              "Non-Restricted"
+            ]
+          },
+          "minItems": 1
+        },
+        "userCapabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Layman",
+              "Instructed",
+              "Skilled"
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "interfaceRestrictions"
+          ]
+        },
+        {
+          "required": [
+            "accessRestrictions"
+          ]
+        },
+        {
+          "required": [
+            "userCapabilities"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

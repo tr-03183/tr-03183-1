@@ -1,10 +1,11 @@
 {
   "name": "tr-03183-1",
   "version": "0.11.0-SNAPSHOT",
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
     "clean": "gulp clean",
     "build": "gulp build",
+    "build-utils": "npm run build --prefix modules/utils",
     "export": "gulp export",
     "release": "gulp release"
   },
@@ -35,7 +36,6 @@
     "express": "^5.1.0",
     "glob": "^11.0.3",
     "gulp": "^5.0.1",
-    "gulp-exec": "^5.0.0",
     "gulp-rename": "^2.1.0",
     "gulp-typescript": "^6.0.0-alpha.1",
     "gulp-zip": "^6.1.0",

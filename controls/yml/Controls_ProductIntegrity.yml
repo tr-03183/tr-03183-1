@@ -74,11 +74,9 @@ controlGroup:
           - I(3)
           - A(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Known Network
             - Network
-          userCapabilities: []
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if product integrity is lost. The product security
@@ -119,11 +117,9 @@ controlGroup:
           - I(3)
           - A(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Known Network
             - Network
-          userCapabilities: []
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if product integrity is lost. A necessary update could
@@ -162,11 +158,9 @@ controlGroup:
           - I(3)
           - A(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Known Network
             - Network
-          userCapabilities: []
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if product integrity is lost. A necessary update could
@@ -208,10 +202,8 @@ controlGroup:
           - I(3)
           - A(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
-          userCapabilities: []
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if product integrity is lost. The update mechanism can be
@@ -255,10 +247,8 @@ controlGroup:
           - I(3)
           - A(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
-          userCapabilities: []
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if product integrity is lost. The update mechanism can be
@@ -297,10 +287,8 @@ controlGroup:
           - I(3)
           - A(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
-          userCapabilities: []
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if product integrity is lost. The update mechanism can be
@@ -343,7 +331,6 @@ controlGroup:
           - I(3)
           - A(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
           userCapabilities:
@@ -387,7 +374,6 @@ controlGroup:
           - I(3)
           - A(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
           userCapabilities:
@@ -434,7 +420,6 @@ controlGroup:
           - I(3)
           - A(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
           userCapabilities:
@@ -481,7 +466,6 @@ controlGroup:
           - I(3)
           - A(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
           userCapabilities:
@@ -574,7 +558,6 @@ controlGroup:
           - I(3)
           - A(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Network
           userCapabilities:
@@ -689,8 +672,6 @@ controlGroup:
           - I(4)
           - A(4)
         environment:
-          accessRestrictions: []
-          interfaceRestrictions: []
           userCapabilities:
             - Layman
         scenario: >-
@@ -772,8 +753,6 @@ controlGroup:
           - I(4)
           - A(4)
         environment:
-          accessRestrictions: []
-          interfaceRestrictions: []
           userCapabilities:
             - Layman
         scenario: >-
