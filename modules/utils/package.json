@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "clean": "rm dist",
-    "build": "tsc"
+    "build": "tsc && babel ./src --out-dir ./dist --extensions \".ts,.js\""
   },
   "main": "./dist/src/index.js",
   "repository": {
@@ -49,5 +49,8 @@
     "tslib": "^2.8.1",
     "typescript": "^5.9.3",
     "xlsx-js-style": "^1.2.0"
-  }
+  },
+    "ts-node": {
+        "require": ["tsconfig-paths/register"]
+    }
 }

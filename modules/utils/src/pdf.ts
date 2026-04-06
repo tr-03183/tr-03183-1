@@ -214,7 +214,7 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
   });
 
 
-  let fs = await require('fs')
+  let fs = await import('fs')
 
   let data: Uint8Array = await page.pdf(pdfOptions);
 

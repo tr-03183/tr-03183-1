@@ -61,38 +61,56 @@ const documents: Document[] = [
 
 
 
-interface ControlSchema {
+interface ModelSchema {
+    id: string;
     version: string;
     path: string;
 }
 
-const schemas: ControlSchema[] = [
+const schemas: ModelSchema[] = [
 
     {
+        id: "tr03183-controls",
         version: "1.0.0",
         path: `${schemaDir}/tr03183_controls_v1.0.0.json`
 
 
     },
     {
+        id: "tr03183-controls",
         version: "1.1.0",
         path: `${schemaDir}/tr03183_controls_v1.1.0.json`
 
 
     },
     {
-        version: "1.1.0_profile",
+
+        id: "tr03183-profile",
+        version: "1.1.0",
         path: `${schemaDir}/tr03183_profile_v1.1.0.json`
 
 
     },
     {
-        version: "oscal-catalog",
+        id: "oscal-catalog",
+        version: "1.2.1",
         path: `${schemaDir}/oscal_catalog_schema.json`
     },
     {
-        version: "oscal-mapping",
+
+        id: "oscal-component",
+        version: "1.2.1",
+        path: `${schemaDir}/oscal_component_schema.json`
+    },
+    {
+        id: "oscal-mapping",
+        version: "1.2.1",
         path: `${schemaDir}/oscal_mapping_schema.json`
+    },
+    {
+        id: "oscal-ssp",
+        version: "1.2.1",
+        path: `${schemaDir}/oscal_ssp_schema.json`
     }
 
 ]
@@ -112,13 +130,13 @@ task("generate-model", (cb: TaskFunctionCallback) => {
 
     const schemaStream = Duplex.from(schemas);
 
-    let generatorStream = obj(async function (schema: ControlSchema, encoding: String, cb: Function) {
+    let generatorStream = obj(async function (schema: ModelSchema, encoding: String, cb: Function) {
 
         const schemaInput = new JSONSchemaInput(new FetchingJSONSchemaStore());
 
         let schemaData = readFileSync(schema.path, { encoding: `${ENCODING}` });
 
-        await schemaInput.addSource({ name: `CONTROLS_${schema.version.toUpperCase()}`, schema: schemaData });
+        await schemaInput.addSource({ name: `${schema.id.toUpperCase()}`, schema: schemaData });
 
         const inputData = new InputData();
         inputData.addInput(schemaInput);
@@ -130,7 +148,7 @@ task("generate-model", (cb: TaskFunctionCallback) => {
         })
 
         const file = new Vinyl({
-            path: `./v${schema.version}/model.ts`,
+            path: `./${schema.id}/model_${schema.version}.ts`,
             contents: Buffer.from(result.lines.join(os.EOL), ENCODING)
         });
 
@@ -141,7 +159,7 @@ task("generate-model", (cb: TaskFunctionCallback) => {
     }
     )
 
-    return schemaStream.pipe(generatorStream).pipe(dest(`modules/utils/src/generated/`))
+    return schemaStream.pipe(generatorStream).pipe(dest(`modules/utils/dist/generated/`))
 
 })
 
@@ -194,7 +212,7 @@ task("build-profiles", (cb: Function) => {
         async function (cb: Function) {
 
 
-            let results = await import("tr-03183-1-utils").then(e => e.buildProfiles(controls, profiles, { "oscalDir": resourcesDir + oscalDir, "controlsDir": resourcesDir +controlsDir, "profilesDir": resourcesDir + profilesDir })) as Vinyl[];
+            let results = await import("tr-03183-1-utils").then(e => e.buildProfiles(controls, profiles, { "oscalDir": resourcesDir + oscalDir, "controlsDir": resourcesDir + controlsDir, "profilesDir": resourcesDir + profilesDir })) as Vinyl[];
 
             results.forEach(e => this.push(e));
 
@@ -225,7 +243,7 @@ task("build-pdf", (cb: Function) => {
         async function (file: Vinyl, encoding: String, cb: Function) {
 
 
-            this.push(await import("tr-03183-1-util").then(e => e.printPdf(file)));
+            this.push(await import("tr-03183-1-utils").then(e => e.printPdf(file)));
 
             cb();
         }
@@ -377,7 +395,7 @@ function getDocument(path: rename.ParsedPath) {
 
 
 task("build", series("clean", "generate-model", "build-utils"));
-task("profiles", series("build", "copy-resources", "build-profiles","export-profiles"));
+task("profiles", series("build", "copy-resources", "build-profiles", "export-profiles"));
 task("export", series("build", "copy-resources", "build-controls", "build-site", "build-pdf", "export"));
 task("default", series("export"));
 

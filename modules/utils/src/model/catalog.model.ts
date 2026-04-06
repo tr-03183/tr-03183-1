@@ -1,12 +1,12 @@
-import { ControlGroup } from "./controlGroup.js";
-import { Catalog as CatalogV1, ControlGroup as ControlGroupV1, Convert as Convert110 } from "./generated/v1.1.0/model.js"
-import { ControlsOscalCatalog, ControlGroup as ControlGroupOSCAL, Convert, DocumentMetadata } from "./generated/voscal-catalog/model.js";
-import { ControlMapping, ControlsOscalMapping, Convert as ConvertMapping, MappingCollection as OSCALMapping, SubjectType } from "./generated/voscal-mapping/model.js"
-import { Convert as ConvertProfile_V110, Controls110_Profile as Profile_V110 } from "./generated/v1.1.0_profile/model.js"
+import { ControlGroup } from "./controlgroup.model.js";
+import { Convert, OscalCatalog } from "@generated/oscal-catalog/model_1.2.1.js";
+import { OscalMapping, ControlMapping, Convert as ConvertMapping, SubjectType } from "@generated/oscal-mapping/model_1.2.1.js";
+import { Convert as ConvertProfile_V110, Tr03183Profile as Profile_V110 } from "@generated/tr03183-profile/model_1.1.0.js";
+import { Tr03183Controls, Catalog as Tr03183Catalog } from "@generated/tr03183-controls/model_1.1.0.js";
 import { load as loadYAML } from 'js-yaml';
 
-import * as fs from "node:fs"
-import * as path from "node:path"
+import * as fs from "node:fs";
+import * as path from "node:path";
 import { } from 'js-yaml';
 import { randomUUID } from "node:crypto";
 
@@ -15,7 +15,7 @@ export class Catalog {
 
     applyProfile(contents: string): Catalog {
 
-        let profile = ConvertProfile_V110.toControls110_Profile(JSON.stringify(loadYAML(contents)));
+        let profile = ConvertProfile_V110.toTr03183Profile(JSON.stringify(loadYAML(contents)));
 
         return this.clone(profile);
     }
@@ -60,13 +60,13 @@ export class Catalog {
         this.groups.forEach(g => {
             if (g.subgroups == undefined) {
                 results.set(g.id, g.controls?.length)
-            }else{
-                g.subgroups.forEach(sg => results.set(g.id+"_"+sg.id, sg.controls?.length));
+            } else {
+                g.subgroups.forEach(sg => results.set(g.id + "_" + sg.id, sg.controls?.length));
             }
-            
-            
+
+
         });
-        
+
         return results;
     }
 
@@ -115,7 +115,7 @@ export class Catalog {
 
         });
 
-        let result: ControlsOscalMapping = {
+        let result: OscalMapping = {
             schema: "../schema/oscal_mapping_schema.json",
             mappingCollection: {
                 uuid: this.mapping.uuid,
@@ -135,11 +135,11 @@ export class Catalog {
         result.mappingCollection.metadata.version = this.version;
 
 
-        return ConvertMapping.controlsOscalMappingToJson(result);
+        return ConvertMapping.oscalMappingToJson(result);
     }
 
 
-    static fromV1(catalog: CatalogV1, baseDir: string = ""): Catalog {
+    static fromV1(catalog: Tr03183Catalog, baseDir: string = ""): Catalog {
         let result: Catalog = new Catalog();
         result.uuid = catalog.uuid;
         result.id = catalog.id;
@@ -149,7 +149,7 @@ export class Catalog {
         result.creator = catalog.creator;
 
         if (catalog.groups !== undefined && catalog.groups.length > 0) {
-            result.groups = catalog.groups.map((e: ControlGroupV1) => ControlGroup.fromModelV1(e))
+            result.groups = catalog.groups.map(e => ControlGroup.fromModelV1(e))
         } else if (catalog.groupsRef !== undefined) {
             result.groups = catalog.groupsRef.map((e: string) => {
                 let ref = path.resolve(baseDir, e);
@@ -183,7 +183,7 @@ export class Catalog {
     }
 
     toOSCALJson(): any {
-        let oscal: ControlsOscalCatalog = {
+        let oscal: OscalCatalog = {
             schema: "../schema/oscal_catalog_schema.json",
             catalog: {
                 uuid: this.uuid,
@@ -202,7 +202,7 @@ export class Catalog {
 
         oscal.catalog.groups = this.groups.flatMap(group => group.toOSCAL());
 
-        return Convert.controlsOscalCatalogToJson(oscal);
+        return Convert.oscalCatalogToJson(oscal);
 
     }
 

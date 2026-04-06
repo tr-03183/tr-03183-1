@@ -1,9 +1,9 @@
-import { Control, XLSX_ORDER as CONTROLS_XLSX_ORDER } from "./control.js";
+import { Control, XLSX_ORDER as CONTROLS_XLSX_ORDER } from "./control.model.js";
 import { type WorkSheet, type WorkBook, read, write } from 'xlsx-js-style';
 import xlsx from 'xlsx-js-style';
-import { ControlGroup as ControlGroupV1 } from "./generated/v1.1.0/model.js"
-import { ControlGroup as ControlGroupOSCAL } from "./generated/voscal-catalog/model.js"
-import { Controls110_Profile as Profile_V110 } from "./generated/v1.1.0_profile/model.js";
+import { ControlGroup as ControlGroupV1 } from "@generated/tr03183-controls/model_1.1.0.js"
+import { ControlGroup as ControlGroupOSCAL } from "@generated/oscal-catalog/model_1.2.1.js"
+import { Tr03183Profile as Profile_V110 } from "@generated/tr03183-profile/model_1.1.0.js";
 
 const { utils } = xlsx;
 

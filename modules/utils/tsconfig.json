@@ -5,9 +5,9 @@
         "outDir": "./dist",
         // Environment Settings
         // See also https://aka.ms/tsconfig/module
-        "baseUrl": "src/",
+        "target": "es2024",
         "module": "nodenext",
-        "moduleResolution": "nodenext",
+        "moduleResolution": "node16",
         "types": [],
         // For nodejs:
         // "lib": ["esnext"],
@@ -18,12 +18,14 @@
         "sourceMap": true,
         "declaration": true,
         "declarationMap": true,
+        "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
-        "importHelpers": true,
+        "importHelpers": false,
         // Stricter Typechecking Options
         "noUncheckedIndexedAccess": true,
         "exactOptionalPropertyTypes": true,
         "noEmitHelpers": false,
+        "noEmit": true,
         // Style Options
         // "noImplicitReturns": true,
         // "noImplicitOverride": true,
@@ -40,13 +42,11 @@
         "moduleDetection": "force",
         "skipLibCheck": true,
         "paths": {
-            "*": [
-                "src/*",
-                "src/@types/*",
-                "src/generated/*"
+            "@src/*": [
+                "./src/*"
             ],
-            "@internal/*": [
-                "model/internal/*",
+             "@generated/*": [
+                "./dist/generated/*"
             ]
         }
     }
