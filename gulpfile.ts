@@ -159,7 +159,7 @@ task("generate-model", (cb: TaskFunctionCallback) => {
     }
     )
 
-    return schemaStream.pipe(generatorStream).pipe(dest(`modules/utils/dist/generated/`))
+    return schemaStream.pipe(generatorStream).pipe(dest(`modules/utils/generated/`))
 
 })
 

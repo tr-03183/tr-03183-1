@@ -20,12 +20,11 @@
         "declarationMap": true,
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
-        "importHelpers": false,
+        "importHelpers": true,
         // Stricter Typechecking Options
         "noUncheckedIndexedAccess": true,
         "exactOptionalPropertyTypes": true,
         "noEmitHelpers": false,
-        "noEmit": true,
         // Style Options
         // "noImplicitReturns": true,
         // "noImplicitOverride": true,
@@ -42,11 +41,11 @@
         "moduleDetection": "force",
         "skipLibCheck": true,
         "paths": {
-            "@src/*": [
+            "@/*": [
                 "./src/*"
             ],
-             "@generated/*": [
-                "./dist/generated/*"
+            "@generated/*": [
+                "./generated/*"
             ]
         }
     }
