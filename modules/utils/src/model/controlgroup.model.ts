@@ -1,9 +1,9 @@
 import { Control, XLSX_ORDER as CONTROLS_XLSX_ORDER } from "./control.model.js";
 import { type WorkSheet, type WorkBook, read, write } from 'xlsx-js-style';
 import xlsx from 'xlsx-js-style';
-import { ControlGroup as ControlGroupV1 } from "@generated/tr03183-controls/model_1.1.0.js"
-import { ControlGroup as ControlGroupOSCAL } from "@generated/oscal-catalog/model_1.2.1.js"
-import { Tr03183Profile as Profile_V110 } from "@generated/tr03183-profile/model_1.1.0.js";
+import { ControlGroup as ControlGroupV1 } from "@generated/model/tr03183-controls/model_1.1.0.js"
+import { ControlGroup as ControlGroupOSCAL } from "@generated/model/oscal-catalog/model_1.2.1.js"
+import { Component as Component_V110 } from "@generated/model/tr03183-components/model_1.1.0.js";
 
 const { utils } = xlsx;
 
@@ -23,7 +23,7 @@ const XLSX_SHEET_SUBGROUPS = "Subgroups";
 
 export class ControlGroup {
 
-    clone(profile?: Profile_V110): ControlGroup {
+    clone(component?: Component_V110): ControlGroup {
 
         let result = new ControlGroup();
 
@@ -34,12 +34,12 @@ export class ControlGroup {
         result.remarks = this.remarks;
 
         if (this.subgroups !== undefined) {
-            result.subgroups = this.subgroups?.flatMap(e => e.clone(profile));
-        } else if (profile == undefined) { 
+            result.subgroups = this.subgroups?.flatMap(e => e.clone(component));
+        } else if (component == undefined) { 
             result.controls = this.controls?.flatMap(e => e.clone());
         } else {
 
-            let risk = profile.profile.risk;
+            let risk = component.risk;
             let riskMap = new Map<String, Number>();
             risk.assets?.forEach((e: string) => riskMap.set("" + e.split("(")[0], Number("" + e.split("(")[1]?.charAt(0))))
             let filteredControls = this.controls?.filter(controls => {

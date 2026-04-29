@@ -1,7 +1,7 @@
 
-import { AccessRestriction, Control as ControlV1, Mapping as MappingV1, InterfaceRestriction, Type, UserCapability } from "@generated/tr03183-controls/model_1.1.0.js";
-import { Control as ControlOscal, Property as PropertyOscal, Part as PartOscal, Link as LinkOscal } from "@generated/oscal-catalog/model_1.2.1.js"
-import { OscalMapping } from "@generated/oscal-mapping/model_1.2.1.js";
+import { AccessRestriction, Control as ControlV1, Mapping as MappingV1, InterfaceRestriction, Type, UserCapability } from "@generated/model/tr03183-controls/model_1.1.0.js";
+import { Control as ControlOscal, Property as PropertyOscal, Part as PartOscal, Link as LinkOscal } from "@generated/model/oscal-catalog/model_1.2.1.js"
+import { OscalMapping } from "@generated/model/oscal-mapping/model_1.2.1.js";
 
 class Environment {
 

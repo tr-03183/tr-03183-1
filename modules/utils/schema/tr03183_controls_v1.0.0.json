@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bsi.bund.de/tr-03183/controls/v1",
+  "type": "object",
+  "title": "Controls Model V1.0.0",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "catalog": {
+      "$ref": "#/$defs/catalog"
+    },
+    "controlGroup": {
+      "$ref": "#/$defs/controlGroup"
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "schemaVersion",
+        "catalog"
+      ]
+    },
+    {
+      "required": [
+        "schemaVersion",
+        "controlGroup"
+      ]
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "catalog": {
+      "title": "Catalog",
+      "type": "object",
+      "properties": {
+        "creator": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/controlGroup"
+          }
+        },
+        "backmatter": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "creator",
+        "title",
+        "uuid"
+      ],
+      "additionalProperties": false
+    },
+    "controlGroup": {
+      "title": "Control Group",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "general": {
+          "type": "string"
+        },
+        "remarks": {
+          "type": "string"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          }
+        },
+        "subgroups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/controlSubgroup"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "id",
+            "title",
+            "controls"
+          ]
+        },
+        {
+          "required": [
+            "id",
+            "title",
+            "subgroups"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "controlSubgroup": {
+      "title": "Control Subgroup",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "general": {
+          "type": "string"
+        },
+        "remarks": {
+          "type": "string"
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "controls"
+      ],
+      "additionalProperties": false
+    },
+    "control": {
+      "title": "Control",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "Control",
+            "Mechanism",
+            "Activity"
+          ],
+          "default": "Control"
+        },
+        "general": {
+          "type": "string"
+        },
+        "input": {
+          "type": "string"
+        },
+        "statements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "output": {
+          "type": "string"
+        },
+        "assessmentGuidance": {
+          "type": "string"
+        },
+        "implementationGuidance": {
+          "type": "string"
+        },
+        "cra": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "documentation": {
+          "type": "string"
+        },
+        "enhancements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remarks": {
+          "type": "string"
+        },
+        "risk": {
+          "$ref": "#/$defs/risk"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "risk": {
+      "title": "Risk",
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        }
+      },
+      "required": [
+        "scenario"
+      ],
+      "additionalProperties": false
+    },
+    "environment": {
+      "title": "Environment",
+      "type": "object",
+      "properties": {
+        "interfaceRestrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "accessRestrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "userCapabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "interfaceRestrictions"
+          ]
+        },
+        {
+          "required": [
+            "accessRestrictions"
+          ]
+        },
+        {
+          "required": [
+            "userCapabilities"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

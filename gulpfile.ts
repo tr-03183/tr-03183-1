@@ -6,9 +6,6 @@ import { obj } from 'through2';
 import zip from 'gulp-zip';
 import rename from 'gulp-rename';
 
-import { exec } from "child_process"
-import { JSONSchemaInput, FetchingJSONSchemaStore, InputData, quicktype } from 'quicktype-core';
-
 import { Duplex } from "node:stream";
 import os from "os";
 
@@ -26,7 +23,7 @@ const fontsDir = "fonts/";
 const importDir = controlsDir + "import/"
 const buildDir = "./dist/";
 const resourcesDir = buildDir + "resources/";
-const profilesDir = controlsDir + "profiles/";
+const pwdeDir = controlsDir + "pwde/";
 const siteDir = buildDir + "site/";
 const pdfDir = buildDir + "pdf/";
 const exportDir = buildDir + "export/"
@@ -125,44 +122,6 @@ task("clean", (cb) => {
 
 })
 
-task("generate-model", (cb: TaskFunctionCallback) => {
-
-
-    const schemaStream = Duplex.from(schemas);
-
-    let generatorStream = obj(async function (schema: ModelSchema, encoding: String, cb: Function) {
-
-        const schemaInput = new JSONSchemaInput(new FetchingJSONSchemaStore());
-
-        let schemaData = readFileSync(schema.path, { encoding: `${ENCODING}` });
-
-        await schemaInput.addSource({ name: `${schema.id.toUpperCase()}`, schema: schemaData });
-
-        const inputData = new InputData();
-        inputData.addInput(schemaInput);
-
-        let result = await quicktype({
-            inputData,
-            lang: "ts",
-            rendererOptions: { "nice-property-names": true }
-        })
-
-        const file = new Vinyl({
-            path: `./${schema.id}/model_${schema.version}.ts`,
-            contents: Buffer.from(result.lines.join(os.EOL), ENCODING)
-        });
-
-        this.push(file);
-        cb()
-
-
-    }
-    )
-
-    return schemaStream.pipe(generatorStream).pipe(dest(`modules/utils/generated/`))
-
-})
-
 task("build-controls", (cb: Function) => {
     let srcStream: NodeJS.ReadWriteStream = src(resourcesDir + ymlDir + "*.yml", { encoding: false });
 
@@ -189,7 +148,7 @@ task("build-controls", (cb: Function) => {
 
 task("build-profiles", (cb: Function) => {
     let srcStream: NodeJS.ReadWriteStream = src(resourcesDir + ymlDir + "*.yml", { encoding: false });
-    let profileStream: NodeJS.ReadWriteStream = src(resourcesDir + profilesDir + "*.yml", { encoding: false });
+    let profileStream: NodeJS.ReadWriteStream = src(resourcesDir + pwdeDir + "*.yml", { encoding: false });
 
     let controls: Vinyl[] = [];
     let profiles: Vinyl[] = [];
@@ -197,7 +156,7 @@ task("build-profiles", (cb: Function) => {
         function (file: Vinyl, encoding: String, cb: Function) {
             file.base = resourcesDir;
             let ymlPath = new Vinyl({ path: resourcesDir + ymlDir, base: resourcesDir })
-            let profilesPath = new Vinyl({ path: resourcesDir + profilesDir, base: resourcesDir })
+            let profilesPath = new Vinyl({ path: resourcesDir + pwdeDir, base: resourcesDir })
 
 
             if (file.relative.startsWith(ymlPath.relative)) {
@@ -212,7 +171,7 @@ task("build-profiles", (cb: Function) => {
         async function (cb: Function) {
 
 
-            let results = await import("tr-03183-1-utils").then(e => e.buildProfiles(controls, profiles, { "oscalDir": resourcesDir + oscalDir, "controlsDir": resourcesDir + controlsDir, "profilesDir": resourcesDir + profilesDir })) as Vinyl[];
+            let results = await import("tr-03183-1-utils").then(e => e.buildProfiles(controls, profiles, { "oscalDir": resourcesDir + oscalDir, "controlsDir": resourcesDir + controlsDir, "profilesDir": resourcesDir + pwdeDir })) as Vinyl[];
 
             results.forEach(e => this.push(e));
 
@@ -227,7 +186,7 @@ task("build-profiles", (cb: Function) => {
 })
 
 task("export-profiles", series(
-    cb => src(resourcesDir + profilesDir + "/**", { encoding: false, base: resourcesDir + profilesDir }).pipe(zip('profiles.zip')).pipe(dest(exportDir)),
+    cb => src(resourcesDir + pwdeDir + "/**", { encoding: false, base: resourcesDir + pwdeDir }).pipe(zip('profiles.zip')).pipe(dest(exportDir)),
 ));
 
 task("export", series(
@@ -274,7 +233,7 @@ task("copy-resources",
     (cb: Function) => {
         let pages: NodeJS.ReadWriteStream = src("./*.adoc", { encoding: false });
         let docinfo: NodeJS.ReadWriteStream = src("./docinfo/*.html", { encoding: false });
-        let profiles: NodeJS.ReadWriteStream = src(profilesDir + "/*.yml", { encoding: false, base: "./" });
+        let profiles: NodeJS.ReadWriteStream = src(pwdeDir + "/*.yml", { encoding: false, base: "./" });
         let images: NodeJS.ReadWriteStream = src([imagesDir + "/*.png", imagesDir + "/*.jpg"], { encoding: false, base: "./" });
         let controls: NodeJS.ReadWriteStream = src(ymlDir + "/*.yml", { encoding: false, base: "./" });
         let styles: NodeJS.ReadWriteStream = src(stylesDir + "/*.css", { encoding: false, base: "./" });
@@ -394,7 +353,7 @@ function getDocument(path: rename.ParsedPath) {
 }
 
 
-task("build", series("clean", "generate-model", "build-utils"));
+task("build", series("clean","build-utils"));
 task("profiles", series("build", "copy-resources", "build-profiles", "export-profiles"));
 task("export", series("build", "copy-resources", "build-controls", "build-site", "build-pdf", "export"));
 task("default", series("export"));

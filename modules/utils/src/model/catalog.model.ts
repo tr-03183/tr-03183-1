@@ -1,23 +1,25 @@
 import { ControlGroup } from "./controlgroup.model.js";
-import { Convert, OscalCatalog } from "@generated/oscal-catalog/model_1.2.1.js";
-import { OscalMapping, ControlMapping, Convert as ConvertMapping, SubjectType } from "@generated/oscal-mapping/model_1.2.1.js";
-import { Convert as ConvertProfile_V110, Tr03183Profile as Profile_V110 } from "@generated/tr03183-profile/model_1.1.0.js";
-import { Tr03183Controls, Catalog as Tr03183Catalog } from "@generated/tr03183-controls/model_1.1.0.js";
+import { Convert, OscalCatalog } from "@generated/model/oscal-catalog/model_1.2.1.js";
+import { OscalMapping, ControlMapping, Convert as ConvertMapping, SubjectType } from "@generated/model/oscal-mapping/model_1.2.1.js";
+import { Convert as ConvertComponents_V110, Component as Component_V110 } from "@generated/model/tr03183-components/model_1.1.0.js";
+import { Tr03183Controls, Catalog as Tr03183Catalog } from "@generated/model/tr03183-controls/model_1.1.0.js";
+import { Convert as ConvertOscalProfile, OscalProfile } from "@generated/model/oscal-profile/model_1.2.1.js";
 import { load as loadYAML } from 'js-yaml';
 
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { } from 'js-yaml';
 import { randomUUID } from "node:crypto";
+import { Control } from "./control.model.js";
 
 
 export class Catalog {
 
-    applyProfile(contents: string): Catalog {
+    applyPwde(contents: string): Catalog {
 
-        let profile = ConvertProfile_V110.toTr03183Profile(JSON.stringify(loadYAML(contents)));
+        let component = ConvertComponents_V110.toTr03183Components(JSON.stringify(loadYAML(contents)));
 
-        return this.clone(profile);
+        return this.clone(component.pwde);
     }
 
 
@@ -30,20 +32,20 @@ export class Catalog {
     backmatter: any;
     mapping: any;
 
-    clone(profile?: Profile_V110): Catalog {
+    clone(component?: Component_V110): Catalog {
         let result = new Catalog();
         result.creator = this.creator;
-        if (profile == undefined) {
+        if (component == undefined) {
             result.id = this.id;
             result.title = this.title;
         } else {
-            result.id = `${this.id}_Profile_${profile.profile.id}`;
-            result.title = `${this.title} (Profile: ${profile.profile.title})`;
+            result.id = `${this.id}_Profile_${component.id}`;
+            result.title = `${this.title} (Profile: ${component.title})`;
         }
         result.uuid = this.uuid;
         result.version = this.version;
-        if (profile !== undefined) {
-            result.groups = this.groups.flatMap(e => e.clone(profile));
+        if (component !== undefined) {
+            result.groups = this.groups.flatMap(e => e.clone(component));
         } else {
             result.groups = this.groups.slice();
         }
@@ -55,6 +57,46 @@ export class Catalog {
     }
 
 
+    toProfileJson(): string {
+        return ConvertOscalProfile.oscalProfileToJson(this.toProfile());
+
+    }
+
+    toProfile(): OscalProfile {
+
+        let controls: Control[] = [];
+
+        this.groups?.flatMap(e => e.controls).forEach(e => { if (e != undefined) { controls.push(e) } });
+        this.groups?.flatMap(e => e.subgroups).flatMap(e => e?.controls).forEach(e => {
+            if (e !== undefined) { controls.push(e) }
+        });
+
+
+
+
+
+        let result: OscalProfile = {
+            profile: {
+                uuid: randomUUID(),
+                metadata: {
+                    title: `${this.title} Profile`,
+                    lastModified: new Date(),
+                    oscalVersion: "1.2.1",
+                    version: `${this.version}`
+                },
+                imports: [
+                    {
+                        href: `#${this.uuid}`,
+                        includeControls: [
+                            { withIDS: controls.flatMap(e => e.id) }
+                        ]
+                    }
+                ]
+            }
+
+        };
+        return result;
+    }
     getStatistics(): Map<String, Number | undefined> {
         let results = new Map<String, Number | undefined>();
         this.groups.forEach(g => {
@@ -231,5 +273,7 @@ export class Catalog {
     }
 
 }
+
+
 
 

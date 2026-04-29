@@ -1,13 +1,16 @@
 {
     "compilerOptions": {
         // File Layout
-        "rootDir": "./",
+        "rootDirs": [
+            "./src",
+            "./generated"
+        ],
         "outDir": "./dist",
         // Environment Settings
         // See also https://aka.ms/tsconfig/module
         "target": "es2024",
-        "module": "nodenext",
-        "moduleResolution": "node16",
+        "module": "es2022",
+        "moduleResolution": "bundler",
         "types": [],
         // For nodejs:
         // "lib": ["esnext"],
@@ -48,5 +51,9 @@
                 "./generated/*"
             ]
         }
-    }
+    },
+    "include": [
+        "src/**/*",
+        "generated/**/*"
+    ]
 }

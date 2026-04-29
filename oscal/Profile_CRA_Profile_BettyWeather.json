@@ -1,0 +1,44 @@
+{
+  "profile": {
+    "imports": [
+      {
+        "href": "#3db4048a-8805-4a67-ae6e-34e8d69e8ec7",
+        "include-controls": [
+          {
+            "with-ids": [
+              "CRA_1_1",
+              "CRA_1_2_a",
+              "CRA_1_2_b",
+              "CRA_1_2_c",
+              "CRA_1_2_d",
+              "CRA_1_2_e",
+              "CRA_1_2_f",
+              "CRA_1_2_g",
+              "CRA_1_2_h",
+              "CRA_1_2_i",
+              "CRA_1_2_j",
+              "CRA_1_2_k",
+              "CRA_1_2_l",
+              "CRA_1_2_m",
+              "CRA_2_1",
+              "CRA_2_2",
+              "CRA_2_3",
+              "CRA_2_4",
+              "CRA_2_5",
+              "CRA_2_6",
+              "CRA_2_7",
+              "CRA_2_8"
+            ]
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "last-modified": "2026-04-13T05:43:35.551Z",
+      "oscal-version": "1.2.1",
+      "title": "CRA Essential Cybersecurity Requirements Catalogue Profile",
+      "version": "0.10.0"
+    },
+    "uuid": "b30323f7-f514-41a6-bc04-e217be540d74"
+  }
+}

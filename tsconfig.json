@@ -5,7 +5,6 @@
         "outDir": "./dist",
         // Environment Settings
         // See also https://aka.ms/tsconfig/module
-        "baseUrl": "./",
         "module": "node16",
         "types": [],
         "resolveJsonModule": true,

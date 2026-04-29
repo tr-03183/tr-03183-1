@@ -5,7 +5,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const config = {
-  entry: './src/index.ts',
+  entry: ['./src/oscal.ts', './src/pdf.ts', './src/util.ts'],
   module: {
     rules: [
       {
@@ -17,16 +17,11 @@ const config = {
   },
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
-    tsconfig: true,
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-      "@generated": path.resolve(__dirname, "./generated"),
-    }
+
   },
   output: {
     filename: "bundle.js",
-    path: path.resolve(__dirname, "./dist"),
-    clean: true
+    path: path.resolve(__dirname, "./dist")
   },
 };
 

@@ -1,26 +1,29 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "tr-03183/profile/v1",
+  "$id": "tr-03183/components/v1",
   "type": "object",
-  "title": "Profile Model V1.1.0",
+  "title": "PwDE Components Model V1.1.0",
   "properties": {
     "schemaVersion": {
       "const": "1.0.0"
     },
-    "profile": {
-      "$ref": "#/$defs/profile"
+    "pwde": {
+      "$ref": "#/$defs/component"
     }
   },
   "required": [
-    "profile"
+    "pwde"
   ],
   "additionalProperties": false,
   "$defs": {
-    "profile": {
-      "title": "Profile",
+    "component": {
+      "title": "Component",
       "type": "object",
       "properties": {
         "creator": {
+          "type": "string"
+        },
+        "manufacturer": {
           "type": "string"
         },
         "title": {
@@ -38,6 +41,12 @@
         },
         "risk": {
           "$ref": "#/$defs/risk"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/component"
+          }
         }
       },
       "required": [

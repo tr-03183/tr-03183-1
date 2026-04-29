@@ -3,6 +3,7 @@
   "version": "0.11.0-SNAPSHOT",
   "type": "module",
   "scripts": {
+    "prepare": "npm install ./modules/utils --no-save",
     "clean": "gulp clean",
     "build": "gulp build",
     "build-utils": "npm run build --prefix modules/utils",

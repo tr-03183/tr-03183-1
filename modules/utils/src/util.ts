@@ -106,7 +106,7 @@ export function buildControls(files: Vinyl[], options: any): Vinyl[] {
 
 
 
-export function buildProfiles(controls: Vinyl[], profiles: Vinyl[], options: { oscalDir: string, controlsDir: string, profilesDir: string }): Vinyl[] {
+export function processPwDE(controls: Vinyl[], pwde: Vinyl[], options: { oscalDir: string, controlsDir: string, profilesDir: string }): Vinyl[] {
     let result: Vinyl[] = []
     let catalogs: CatalogInternal[] = [];
 
@@ -127,13 +127,12 @@ export function buildProfiles(controls: Vinyl[], profiles: Vinyl[], options: { o
 
 
 
-            let oscalFile: Vinyl = new Vinyl({
+            let catalogFile: Vinyl = new Vinyl({
                 path: options.oscalDir + catalog.id + ".json",
                 contents: Buffer.from(catalog.toOSCALJson(), ENCODING)
             });
 
-            result.push(oscalFile);
-
+            result.push(catalogFile);
 
             if (catalog.mapping !== undefined) {
                 let mappingFile: Vinyl = new Vinyl({
@@ -170,21 +169,29 @@ export function buildProfiles(controls: Vinyl[], profiles: Vinyl[], options: { o
         }
     });
 
-    if (profiles.length > 0) {
+    if (pwde.length > 0) {
         catalogs.forEach(
             catalog => {
-                profiles.forEach(profile => {
+                pwde.forEach(profile => {
                     if (profile.contents != null) {
-                        let currentProfile = catalog.applyProfile(profile.contents.toString(ENCODING));
+                        let currentProfile = catalog.applyPwde(profile.contents.toString(ENCODING));
 
                         result.push(profile);
 
                         let oscalFile: Vinyl = new Vinyl({
-                            path: options.profilesDir + `/${currentProfile.id}/` + "./oscal/Profile_" + currentProfile.id.replace(/\s+/, "") + ".json",
+                            path: options.profilesDir + `/${currentProfile.id}/` + "./oscal/FilteredCatalog_" + currentProfile.id.replace(/\s+/, "") + ".json",
                             contents: Buffer.from(currentProfile.toOSCALJson(), ENCODING)
                         });
                         result.push(oscalFile);
 
+
+                        let oscalProfile = catalog.toProfileJson();
+                        let oscalProfileFile: Vinyl = new Vinyl({
+                            path: options.profilesDir + `/${currentProfile.id}/` + "./oscal/Profile_" + currentProfile.id.replace(/\s+/, "") + ".json",
+                            contents: Buffer.from(oscalProfile, ENCODING)
+                        });
+
+                        result.push(oscalProfileFile);
 
                         let reportFile: Vinyl = new Vinyl({
                             path: options.profilesDir + `/${currentProfile.id}/` + "./report/Profile_" + currentProfile.id.replace(/\s+/, "") + ".txt",

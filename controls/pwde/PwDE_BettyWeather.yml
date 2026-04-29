@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema/tr03183_components_v1.1.0.json
+pwde:
+  creator: "Federal Office for Information Security (BSI)"
+  title: "Profile for Betty Storm"
+  id: "BettyWeather"
+  uuid: "3db4048a-8805-4a67-ae6e-34e8d69e8ec7"
+  version: "0.10.0"
+  risk:
+    scenario: "Generic Use of the App"
+    assets:
+      - C(3)
+      - I(3)
+      - A(2)
+    environment:
+      userCapabilities:
+        - Layman
+      accessRestrictions:
+        - Local
+      interfaceRestrictions:
+        - Network
+  implementation:
+    system:
+      uuid: "3db4048a-8805-4367-ae6e-34e8d69e8ec7"
+      summary:
+        mime-type: text/markdown
+        data: This is Bettys Weather App
+      description:
+        mime-type: text/markdown
+        data: This is a system description
+    controls:
+      - reference:
+          href: "#9241a9bf-59e0-475c-8624-9aa816f7d795"
+          id: "IAC.1.1"
+        status: Implemented
+        details:
+          mime-type: "text/markdown"
+          data: "This is a detailed description of the implemented controls meant for
+            internal usage"
+        summary: "This is a short implementation summary for external and internal
+          usage"
+        report:
+          mime-type: "text/markdown"
+          data: "This is a report meant for external users"
+      - reference:
+          href: "#9241a9bf-59e0-475c-8624-9aa816f7d795"
+          id: "IAC.1.2"
+        status: "Not Applicable"
+        justification: "Provided by Operating System"
+  attestation:
+    assessments:
+      - reference:
+          href: "#9241a9bf-59e0-475c-8624-9aa816f7d795"
+          id: "IAC.1.1"
+        summary: "This is a short description of the assessment meant for external and
+          internal usage"
+        status: Attested
+        result: PASS
+        tester: Manufacturer
+        type: TESTING
+        details:
+          mime-type: "text/markdown"
+          data: "This is a detailed description of the assessment meant for internal
+            usage"
+        evidence:
+          mime-type: "text/markdown"
+          data: "This is some evidence used in the assessment meant for internal usage"
+        report:
+          mime-type: "text/markdown"
+          data: "This is a assessment report meant for external usage"
