@@ -32,6 +32,9 @@
         "id": {
           "type": "string"
         },
+        "description": {
+          "type": "string"
+        },
         "uuid": {
           "type": "string",
           "format": "uuid"
@@ -184,6 +187,7 @@
       },
       "required": [
         "reference",
+        "summary",
         "status"
       ],
       "additionalProperties": false
@@ -205,7 +209,7 @@
       "title": "Data",
       "type": "object",
       "properties": {
-        "mime-type": {
+        "media-type": {
           "type": "string"
         },
         "data": {
@@ -213,7 +217,7 @@
         }
       },
       "required": [
-        "mime-type",
+        "media-type",
         "data"
       ],
       "additionalProperties": false

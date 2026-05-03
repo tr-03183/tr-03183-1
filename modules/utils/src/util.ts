@@ -1,7 +1,10 @@
 import Vinyl from 'vinyl';
 import * as YAML from 'js-yaml';
-import { Catalog as CatalogInternal } from "./model/index.js"
+import { Catalog as CatalogInternal } from "@/model/index.js"
 import Xlsx from "xlsx-js-style";
+import { PwDEUtil } from "@/utils/pwde.util.js";
+import { load as loadYAML } from 'js-yaml';
+
 
 
 const ENCODING = "utf-8"
@@ -174,6 +177,7 @@ export function processPwDE(controls: Vinyl[], pwde: Vinyl[], options: { oscalDi
             catalog => {
                 pwde.forEach(profile => {
                     if (profile.contents != null) {
+
                         let currentProfile = catalog.applyPwde(profile.contents.toString(ENCODING));
 
                         result.push(profile);
@@ -184,6 +188,14 @@ export function processPwDE(controls: Vinyl[], pwde: Vinyl[], options: { oscalDi
                         });
                         result.push(oscalFile);
 
+                        let sspAttachments = PwDEUtil.convertToOSCALSSP(PwDEUtil.parsePwDE(profile), currentProfile.uuid);
+                        let oscalSSP: Vinyl = new Vinyl({
+                            path: options.profilesDir + `/${currentProfile.id}/` + "./oscal/SSP_" + currentProfile.id.replace(/\s+/, "") + ".json",
+                            contents: Buffer.from(PwDEUtil.sspToJSON(sspAttachments.ssp), ENCODING)
+                        });
+                        result.push(oscalSSP);
+
+                        sspAttachments.attachements.forEach(e => result.push(e));
 
                         let oscalProfile = catalog.toProfileJson();
                         let oscalProfileFile: Vinyl = new Vinyl({
