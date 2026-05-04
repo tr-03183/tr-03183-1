@@ -85,8 +85,18 @@ const schemas: ModelSchema[] = [
         id: "oscal-profile",
         version: "1.2.1",
         path: `${schemaDir}/oscal_profile_schema.json`
+    },
+    {
+        id: "oscal-assessment-results",
+        version: "1.2.1",
+        path: `${schemaDir}/oscal_assessment-results_schema.json`
     }
-
+    ,
+    {
+        id: "oscal-assessment-plan",
+        version: "1.2.1",
+        path: `${schemaDir}/oscal_assessment-plan_schema.json`
+    }
 ]
 
 

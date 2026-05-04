@@ -62,6 +62,7 @@
         "creator",
         "title",
         "id",
+        "description",
         "uuid",
         "version",
         "risk"
@@ -78,7 +79,11 @@
             "$ref": "#/$defs/assessment"
           }
         }
-      }
+      },
+      "additionalProperties": false,
+      "required": [
+        "assessments"
+      ]
     },
     "assessment": {
       "title": "Assessment",
@@ -95,12 +100,12 @@
             "In Progress"
           ]
         },
-        "type": {
+        "method": {
           "type": "string",
           "enum": [
-            "TESTING",
+            "TEST",
             "INTERVIEW",
-            "AUDIT"
+            "EXAMINE"
           ]
         },
         "summary": {
@@ -130,7 +135,14 @@
         "evidence": {
           "$ref": "#/$defs/data"
         }
-      }
+      },
+      "required": [
+        "reference",
+        "summary",
+        "method",
+        "status"
+      ],
+      "additionalProperties": false
     },
     "implementation": {
       "title": "Implementation",
@@ -151,7 +163,12 @@
             "$ref": "#/$defs/controlImplementation"
           }
         }
-      }
+      },
+      "required": [
+        "system",
+        "users"
+      ],
+      "additionalProperties": false
     },
     "controlImplementation": {
       "title": "ControlImplementation",
@@ -201,9 +218,13 @@
         },
         "id": {
           "type": "string"
-        },
-        "additionalProperties": false
-      }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "href",
+        "id"
+      ]
     },
     "data": {
       "title": "Data",
@@ -255,7 +276,7 @@
           "format": "uuid"
         },
         "summary": {
-          "$ref": "#/$defs/data"
+          "type": "string"
         },
         "description": {
           "$ref": "#/$defs/data"
@@ -278,16 +299,16 @@
       "title": "User",
       "type": "object",
       "properties": {
-        "id": {
+        "uuid": {
           "type": "string"
         },
-        "role": {
+        "name": {
           "type": "string"
         }
       },
       "required": [
-        "id",
-        "role"
+        "uuid",
+        "name"
       ],
       "additionalProperties": false
     },

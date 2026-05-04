@@ -25,15 +25,18 @@ pwde:
   implementation:
     system:
       uuid: "3db4048a-8805-4367-ae6e-34e8d69e8ec7"
-      summary:
-        media-type: text/markdown
-        data: This is Bettys Weather App
+      summary: This is Bettys Weather App
       description:
         media-type: text/markdown
         data: This is a system description
+        # Will be handled as diagram in OSCAL
+    users:
+      - uuid: "3db4048a-7805-4367-ae6e-34e8d69e8ec7"
+        name: Appuser
+        # At least one user necessary for OSCAL 
     controls:
       - reference:
-          href: "#9241a9bf-59e0-475c-8624-9aa816f7d795"
+          href: "2241a9bf-59e0-475c-8624-9aa816f7d795"
           id: "IAC.1.1"
         status: Implemented
         details:
@@ -46,7 +49,7 @@ pwde:
           media-type: "text/markdown"
           data: "This is a report meant for external users"
       - reference:
-          href: "#9241a9bf-59e0-475c-8624-9aa816f7d795"
+          href: "9241a9bf-59e0-475c-8624-9aa816f7d795"
           id: "IAC.1.2"
         status: "Not Applicable"
         justification: "Provided by Operating System"
@@ -55,14 +58,14 @@ pwde:
   attestation:
     assessments:
       - reference:
-          href: "#9241a9bf-59e0-475c-8624-9aa816f7d795"
+          href: "9241a9bf-59e0-475c-8624-9aa816f7d795"
           id: "IAC.1.1"
         summary: "This is a short description of the assessment meant for external and
           internal usage"
         status: Attested
         result: PASS
         tester: Manufacturer
-        type: TESTING
+        method: TEST
         details:
           media-type: "text/markdown"
           data: "This is a detailed description of the assessment meant for internal
