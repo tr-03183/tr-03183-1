@@ -102,11 +102,11 @@ controlGroup:
             - Known Network
             - Network
           userCapabilities:
-            - Laymen
+            - Layman
         scenario: >-
           The PwDE transmits Assets with moderate or higher impact on
           confidentiality over a network which might be subject to access to
-          malicious actors. The user is a laymen and might be prone to not
+          malicious actors. The user is a layman and might be prone to not
           appropriately use the confidentiality controls of the PwDE.
     - id: DC_TRANSIT.2.1
       title: Cryptographic Confidentially Mechanism for Data in Transit
@@ -237,11 +237,11 @@ controlGroup:
           accessRestrictions: []
           interfaceRestrictions: []
           userCapabilities:
-            - Laymen
+            - Layman
         scenario: >-
           The PwDE stores or processes Assets with moderate or higher impact on
           confidentiality and might be subject to access from malicious actors.
-          The user is a laymen and might be prone to not appropriately use the
+          The user is a layman and might be prone to not appropriately use the
           confidentiality controls of the PwDE.
     - id: DC_REST.1.3
       title: Enhanced Confidentially Mechanism for Data at Rest
@@ -394,6 +394,6 @@ controlGroup:
         scenario: >-
           The PwDE stores data assets with moderate or higher impact on
           confidentiality. This data might be read from an malicious actor after
-          the PwDE decommissioned. The user of the PwDE is a laymen and can not
+          the PwDE decommissioned. The user of the PwDE is a layman and can not
           be expected to detect and destroy all relevant confidential data
           himself.
