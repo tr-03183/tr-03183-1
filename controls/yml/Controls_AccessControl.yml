@@ -9,7 +9,7 @@ controlGroup:
       statements:
         - >-
           The PwDE MUST implement Identification and authentication controls to
-          protect to the PwDE from unauthorized access, suitable for the
+          protect the PwDE from unauthorized access, suitable for the
           intended purpose and foreseeable use.
       cra:
         - CRA Annex I Part I (2) point (d)

@@ -144,7 +144,7 @@ Article 14 of the CRA establishes mandatory reporting obligations for PwDE. Manu
 The following notification timelines and content are given for actively exploited vulnerabilities:
 
 - Early Warning Notification: Must be submitted without undue delay and in any case within 24 hours of becoming aware of an actively exploited vulnerability and should indicate, where applicable, the Member States where the product has been made available of which the manufacturer is aware of.
-- Vulnerability Notification: If not already provided, a more detailed notification must be submitted within 72 hours after becoming aware of an actively exploited vulnerability. This should include general information about the product, as available, the general the nature of the exploit and vulnerability, corrective or mitigating actions taken, and guidance for users. It should also indicate the sensitivity of the information, if relevant. 
+- Vulnerability Notification: If not already provided, a more detailed notification must be submitted within 72 hours after becoming aware of an actively exploited vulnerability. This should include general information about the product, as available, the general nature of the exploit and vulnerability, corrective or mitigating actions taken, and guidance for users. It should also indicate the sensitivity of the information, if relevant. 
 - Final Report: If not already provided, a final report must be submitted within 14 days after a corrective or mitigating measure for the vulnerability is available, including a description of the vulnerability, including its severity and impact, and the details about the corrective measure made available to remedy the vulnerability. If available, this report also includes information concerning any malicious actor that has exploited or that is exploiting the vulnerability
 
 For severe incidents:
@@ -213,7 +213,7 @@ Important products with digital elements class II as listed in Annex III CRA inc
 Products with digital elements which have the core functionality of a product category set out in Annex IV CRA are considered critical. This includes hardware security modules, smart meter gateways, smart cards, secure elements and other devices for advanced security purposes, including for secure cryptoprocessing.
 
 
-*How to demonstrate conformity?* Critical products require a certification following an European cybersecurity certification scheme (Article 32(4) CRA), if available. This might include European Common Criteria (EUCC)-based cybersecurity certification. The appropriate schemes will be approved for the corresponding product category via a delegated act. If no such scheme exists the conformity has to be demonstrated following the procedures for important class II.
+*How to demonstrate conformity?* Critical products require a certification following a European cybersecurity certification scheme (Article 32(4) CRA), if available. This might include European Common Criteria (EUCC)-based cybersecurity certification. The appropriate schemes will be approved for the corresponding product category via a delegated act. If no such scheme exists the conformity has to be demonstrated following the procedures for important class II.
 
 === The Essential Requirements
 

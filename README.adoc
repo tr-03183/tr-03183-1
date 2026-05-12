@@ -10,7 +10,7 @@ endif::[]
 
 == About
 
-This repository contains the TR-03183-1: Cyber Resilience Requirements for Manufacturers - General Requirements including prose with a general overview and usage information as well as controls to support the implementation of the essential cybersecurity requirements of the the Cyber Resilience Act (CRA). 
+This repository contains the TR-03183-1: Cyber Resilience Requirements for Manufacturers - General Requirements including prose with a general overview and usage information as well as controls to support the implementation of the essential cybersecurity requirements of the Cyber Resilience Act (CRA). 
 
 This project is intended as a platform for cooperation and feedback on the upcoming requirements of the CRA. The information laid out in this document is intended as guidance and does not constitute a basis for presumption of conformity.
 

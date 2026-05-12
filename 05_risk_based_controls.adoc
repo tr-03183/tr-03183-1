@@ -37,7 +37,7 @@ A RDPS component with a professional it operation, in a restricted data center a
  
 The placed component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of Confidentiality:3/Integrity:2/Availability:2.
 
-The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of Confidentiality:3/Integrity:2/Availability:2. As many data set might be affected a amplifier of 1 will be used resulting in Confidentiality:4/Integrity:3/Availability:3.
+The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of Confidentiality:3/Integrity:2/Availability:2. As many data set might be affected an amplifier of 1 will be used resulting in Confidentiality:4/Integrity:3/Availability:3.
 
 *Selection of controls*
 
@@ -45,7 +45,7 @@ Assume the following control:
 
 Automatic Update Mechanism (Mechanism)
 
-**Risk Scenario:** The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks.
+**Risk Scenario:** The PwDE handles Assets with moderate or higher impact which can not be protected if product integrity is lost. The user is a layman not installing updates in regular intervals leaving the PwDE vulnerable to attack via external networks.
 
 **Assets:**
 
@@ -67,7 +67,7 @@ Based on the parameters the control can be selected for different environments:
 
 "Automatic Update Mechanism" does apply to PwDE handling assets with an impact of at least 3 over an external network without a skilled user. Consequently it applies in general to the exemplary PwDE handling generic PII and using a remote network access. 
 
-As the control also expects a layman user it only applies to the components of the PwDE administered by the Laymane and not the RDPS component as it is operated in a skilled environment. This applies to many security by default controls.
+As the control also expects a layman user it only applies to the components of the PwDE administered by the Layman and not the RDPS component as it is operated in a skilled environment. This applies to many security by default controls.
 
 === Matching Risk
 
@@ -86,7 +86,7 @@ This is defined by the threats identified in threat analysis and the likelihood 
 If nothing else is known about the product the worst case can be assumed, i.e. that all three threats apply and are likely relative to their potential impact. Generally this is not the case as based on the environment the PwDE already some level of protection and thus a reduced likelihood of an incident based on existing access restrictions, communicative restrictions or other security controls already realized and expected by the environment. A special environmental factor is the user capability, as a high user capability indicates an environment with mature administrative controls in place and the expected capability to set up certain restrictions or other technical/physical controls. Although not malicious an unskilled user will require additional support for the secure operation of the PwDE.
 
 
-Environments can be used for composition of components of the PwDE. A component of the PwDE can expect an environment the manufacturer has provide when integrating the component. The manufacturer has to provide the expected expected environment in full or can delegate the expectation to the next user in the supply chain. If this is done, the manufacturer has to enable the next user to meet the expectations. This does at least include a transparent description of the delegated expectations as well as the means to meet the expectations, e.g. a configuration interface if some additional configuration is expected.
+Environments can be used for composition of components of the PwDE. A component of the PwDE can expect an environment the manufacturer has provided when integrating the component. The manufacturer has to provide the expected environment in full or can delegate the expectation to the next user in the supply chain. If this is done, the manufacturer has to enable the next user to meet the expectations. This does at least include a transparent description of the delegated expectations as well as the means to meet the expectations, e.g. a configuration interface if some additional configuration is expected.
 
 .Composition of environments
 [#img_example,caption='{figure-caption} {counter:figure-number}: ', .center]

@@ -198,7 +198,7 @@ controlGroup:
         cryptographic solutions, and that no outdated or custom algorithms are
         used where secure alternatives are available.
       implementationGuidance: >-
-        The confidentiality of data at rest is protected by an user
+        The confidentiality of data at rest is protected by a user
         authorization and enforced permission system, granting only access to
         authorized users.
       risk:

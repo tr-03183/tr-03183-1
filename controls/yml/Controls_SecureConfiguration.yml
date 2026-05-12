@@ -129,7 +129,7 @@ controlGroup:
         - >-
           The security configuration mechanism of the PwDE MUST give authorised
           users the option to change the security configuration of the PwDE,
-          unless a property is not intended to be configurable by an user.
+          unless a property is not intended to be configurable by a user.
       cra:
         - CRA Annex I (2) point (b)
       assessmentGuidance: >-
@@ -253,7 +253,7 @@ controlGroup:
         - >-
           The security configuration mechanism of the PwDE MUST provide a simple
           to use mechanism to reset the security configuration to secure default
-          values and revert perfomed user configuration.  
+          values and revert performed user configuration.  
       cra:
         - CRA Annex I (2) point (b)
       risk:
@@ -271,7 +271,7 @@ controlGroup:
           configuration. The user is a layman and is prone to misconfiguration
           and requires means to revert a misconfiguration as well as deletion of
           secrets and other sensitive security configuration before
-          decomissioning of the PwDE.
+          decommissioning of the PwDE.
     - id: SC_SMF.1.10
       title: No hard-coded secrets
       type: Control

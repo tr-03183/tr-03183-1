@@ -162,9 +162,9 @@ controlGroup:
         - CRA Annex I Part I (2) point (c)
         - CRA Annex I Part II (2)
       assessmentGuidance: >-
-        Trusted update sources are the manufacturer of the PwDE or part there of
+        Trusted update sources are the manufacturer of the PwDE or part thereof
         as well as any update source defined as trustworthy by an authorized
-        user. Ever update whose source can not be verified as trusted, is
+        user. Every update whose source can not be verified as trusted, is
         untrusted.
       implementationGuidance: >-
         The PwDE should ensure that the update mechanism verifies the
@@ -305,7 +305,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a a layman not
+          be protected if product integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.2
@@ -343,7 +343,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a a layman not
+          be protected if product integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.4
@@ -384,7 +384,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a a layman not
+          be protected if product integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.5
@@ -425,7 +425,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a a layman not
+          be protected if product integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.6
@@ -506,7 +506,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a a layman not
+          be protected if product integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.8
@@ -557,7 +557,7 @@ controlGroup:
       assessmentGuidance: >-
         There is typically an external or internal component required for the
         verification which cannot be verified itself and has to be otherwise
-        protected against unwanted tampering, e.g. boat loader or external
+        protected against unwanted tampering, e.g. boot loader or external
         verification service.
       implementationGuidance: >-
         The PwDE should incorporate an integrity verification mechanism capable
@@ -590,7 +590,7 @@ controlGroup:
       assessmentGuidance: >-
         There is typically an external or internal component required for the
         verification which cannot be verified itself and has to be otherwise
-        protected against unwanted tampering, e.g. boat loader or external
+        protected against unwanted tampering, e.g. boot loader or external
         verification service.
       implementationGuidance: ' The integrity verification mechanism should be configured to run automatically before the product begins normal operation. This ensures that any unauthorized changes to the software or security configurations are detected early, preventing compromised functionality or security risks. The verification must be reliable, fast, and integrated into the startup process, so that the product only proceeds if its integrity is confirmed.'
       risk:
@@ -726,7 +726,7 @@ controlGroup:
       statements:
         - >-
           The product integrity controls of the PwDE MUST include a integrity
-          protection mechanism to protect it's own integrity during normal
+          protection mechanism to protect its own integrity during normal
           operation by handling security relevant system resources in an ordered
           manner to prevent unwanted system states or system modifications.
       cra:
