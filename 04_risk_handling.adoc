@@ -201,7 +201,7 @@ scale will be used:
 
 - 5 - Catastrophic consequences
 
-The impact is estimated by selecting the base impact from the impact criteria in the following tables based on the affected assets and the type of loss in confidentiality (C), integrity (I) and availability (A). The criteria can be tailored if needed.
+The impact is estimated by selecting the base impact from the impact criteria in the following tables based on the affected assets and the type of loss in confidentiality \(C), integrity (I) and availability (A). The criteria can be tailored if needed.
 
 
 The base impact might not be representative based on the amount of affected Assets, in case of long time impact or other additional factors. In case an amplifier will be used in the context of this guideline a scenario/use case specific justification will be given.
