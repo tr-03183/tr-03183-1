@@ -21,8 +21,8 @@ If a risk applies to the PwDE can be evaluated following these steps:
 
 . Select the controls based on the assets, impact and environment parameters given in the risk scenario of the control. A risk applies to the PwDE or part thereof if
 
-** the PwDE or part thereof handles or otherwise influences one or more asset with at least the impact listed in the risk scenario, and
-** the PwDE or part thereof expects the access and communicative restriction as well as the user capability listed in the environment. If more than one value is given for a environment parameter, at least one must match. "*" matches any value.
+** the PwDE or part thereof handles or otherwise influences one or more assets with at least the impact listed in the risk scenario, and
+** the PwDE or part thereof expects the access and communicative restriction as well as the user capability listed in the environment. If more than one value is given for an environment parameter, at least one must match. "*" matches any value.
 
 
 *Example:* A PwDE handling generic PIIs for the consumer market and indoor use with a RDPS operated by the manufacturer. The RDPS stores a huge amount of  PII data sets. 

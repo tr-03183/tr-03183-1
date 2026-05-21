@@ -124,7 +124,7 @@ controlGroup:
           - A(3)
         scenario: >-
           The PwDE handles assets with moderate or higher impact. Security logs
-          might be used by an malicious actor to facilitate a security incident.
+          might be used by a malicious actor to facilitate a security incident.
     - id: EC.2.6
       title: Log data error handling
       type: Control

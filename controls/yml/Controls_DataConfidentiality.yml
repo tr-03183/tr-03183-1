@@ -364,7 +364,7 @@ controlGroup:
           - C(3)
         scenario: >-
           The PwDE stores data assets with moderate or higher impact on
-          confidentiality. This data might be read from an malicious actor after
+          confidentiality. This data might be read from a malicious actor after
           the PwDE decommissioned.
     - id: DC_DEST.1.2
       title: Easy Data Deletion
@@ -393,7 +393,7 @@ controlGroup:
           - C(3)
         scenario: >-
           The PwDE stores data assets with moderate or higher impact on
-          confidentiality. This data might be read from an malicious actor after
+          confidentiality. This data might be read from a malicious actor after
           the PwDE decommissioned. The user of the PwDE is a layman and can not
           be expected to detect and destroy all relevant confidential data
           himself.

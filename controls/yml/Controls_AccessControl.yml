@@ -72,7 +72,7 @@ controlGroup:
       risk:
         scenario: >-
           The access to data with moderate or higher impact is possible
-          without authentication via a unrestricted local interface.
+          without authentication via an unrestricted local interface.
         assets:
           - C(3)
           - I(3)

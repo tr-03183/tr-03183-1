@@ -443,10 +443,10 @@ This guideline will use the following criteria for acceptance of risks:
 
 - The risk for a moderate or higher impact of a local attack is not acceptable, if the access restrictions do not prevent the local access to potentially malicious actors with the capability to perform low complexity attacks.
 - The risk for a high or higher impact of a local attack is not acceptable, if the access restrictions do not prevent local access to a known but potentially malicious group of actors with the capability to perform high complexity attacks.
-- The risk for a moderate or higher impact of a network attack is not acceptable, if the network restrictions do not prevent the access to a unknown group of potentially malicious actors with the capability to perform low complexity attacks.
+- The risk for a moderate or higher impact of a network attack is not acceptable, if the network restrictions do not prevent the access to an unknown group of potentially malicious actors with the capability to perform low complexity attacks.
 - The risk for a high or higher impact of a network attack is not acceptable, if the network restrictions do not prevent network access to a known limited group potentially malicious actors with the capability to perform high complexity attacks.
 - The risk for a moderate or higher impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a layman.
-- The risk for a high or very high impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a instructed tradesmen but not a skilled expert.
+- The risk for a high or very high impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is an instructed tradesmen but not a skilled expert.
 
 The acceptance of a risk can also be evaluated by using a scoring scheme and a risk matrix, as shown in <<RISK_SCORING, Annex 3>>. This approach is highly experimental and will not be directly used in this guideline.
 
