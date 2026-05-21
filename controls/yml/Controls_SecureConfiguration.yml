@@ -278,7 +278,7 @@ controlGroup:
       statements:
         - >-
           Confidential security values provided for the security configuration
-          mechanism of the PwDE MUST must be specific and unique to the PwDE, if
+          mechanism of the PwDE MUST be specific and unique to the PwDE, if
           not set by an authorized user.
       cra:
         - CRA Annex I (2) point (b)

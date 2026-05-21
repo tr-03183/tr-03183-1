@@ -131,7 +131,7 @@ These obligations are designed to ensure that manufacturers take a proactive, ri
 
 *Product Monitoring and Post-Market Obligations*
 
-After the PwDE was placed on the market the manufacturer has to systematically document and regularly review cybersecurity aspects of the product during the support period. This review includes updating the risk assessment as needed new and address new risks appropriately. Additionally, the manufacturer ought to monitor the product for security vulnerabilities throughout its defined support period and address found vulnerabilities appropriately, including by providing security updates generally free of charge unless otherwise agreed between a manufacturer and a business user in relation to a tailor-made product with digital elements. 
+After the PwDE was placed on the market the manufacturer has to systematically document and regularly review cybersecurity aspects of the product during the support period. This review includes updating the risk assessment as needed and address new risks appropriately. Additionally, the manufacturer ought to monitor the product for security vulnerabilities throughout its defined support period and address found vulnerabilities appropriately, including by providing security updates generally free of charge unless otherwise agreed between a manufacturer and a business user in relation to a tailor-made product with digital elements. 
 
 These post-market obligations have to be upheld during the support period of the product determined by the manufacturer in accordance with the expected duration of use of the PwDE. Generally, the support period is at least five years unless not appropriate for the type of product and its foreseeable duration of use.
 

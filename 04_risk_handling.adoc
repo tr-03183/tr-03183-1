@@ -179,7 +179,7 @@ include::controls/oscal/TR-03183-1.json[flat=true,group=RH,control=RH_UPD.1,leve
 
 This guideline will work with decision criteria based on classification of the assets and the operational environment of the PwDE. 
 
-Decision criteria are a tool to simplify the analysis and evaluation of risks and should be defined on a on a sectorial, organisational or product level. Decision criteria condense existing knowledge in risk analysis and enable a reproducible and consistent risk assessment.
+Decision criteria are a tool to simplify the analysis and evaluation of risks and should be defined on a sectorial, organisational or product level. Decision criteria condense existing knowledge in risk analysis and enable a reproducible and consistent risk assessment.
 
 The risk assessment can be performed without detailed decision criteria as this will give additional freedom in performing the risk assessment, but might result in a higher effort necessary to perform a comprehensible and consistent risk assessment.
 
