@@ -328,7 +328,7 @@ The impact of security assets is equal to impact the assets they protect, this w
 | 1               
 | I' / C'         
 | A'            
-| Security relevant configuration, whose loss of confidentiality has no impact on the protected assets still needs to be protected in regard to integrity and availability depending on the confidentiality or integrity of the protected asset. This includes e.g. server certificates or cypher suites for cryptographic negotiation.
+| Security relevant configuration, whose loss of confidentiality has no impact on the protected assets still needs to be protected in regard to integrity and availability depending on the confidentiality or integrity of the protected asset. This includes e.g. server certificates or cipher suites for cryptographic negotiation.
 
 | Security.Logs                 
 | C'               
@@ -379,7 +379,7 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 | Access restrictions have an impact on the number of potential attackers and the possible attack windows, lessening the likelihood of a successful attack.
 
 | User capabilities     
-| Unskilled users have a higher likelihood to handle the product incorrectly or are more vulnerable too social engineering attacks. This indicator is only used, if the treatment of a risk depends on a user.
+| Unskilled users have a higher likelihood to handle the product incorrectly or are more vulnerable to social engineering attacks. This indicator is only used, if the treatment of a risk depends on a user.
 |===
  
 .Interface Restriction
