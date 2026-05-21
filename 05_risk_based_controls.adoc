@@ -37,7 +37,7 @@ A RDPS component with a professional it operation, in a restricted data center a
  
 The placed component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of Confidentiality:3/Integrity:2/Availability:2.
 
-The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of Confidentiality:3/Integrity:2/Availability:2. As many data set might be affected an amplifier of 1 will be used resulting in Confidentiality:4/Integrity:3/Availability:3.
+The RDPS component in the (Layman, Restricted, Network) environment handles PII.Generic with an impact of Confidentiality:3/Integrity:2/Availability:2. As many data sets might be affected, an amplifier of 1 will be used resulting in Confidentiality:4/Integrity:3/Availability:3.
 
 *Selection of controls*
 
