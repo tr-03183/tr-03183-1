@@ -1,5 +1,5 @@
 import { ControlGroup } from "./controlgroup.model.js";
-import { Convert, OscalCatalog } from "@generated/model/oscal-catalog/model_1.2.1.js";
+import { Convert as ConvertOscalCatalog, OscalCatalog } from "@generated/model/oscal-catalog/model_1.2.1.js";
 import { OscalMapping, ControlMapping, Convert as ConvertMapping, SubjectType } from "@generated/model/oscal-mapping/model_1.2.1.js";
 import { Convert as ConvertComponents_V110, Component as Component_V110 } from "@generated/model/tr03183-components/model_1.1.0.js";
 import { Tr03183Controls, Catalog as Tr03183Catalog } from "@generated/model/tr03183-controls/model_1.1.0.js";
@@ -224,7 +224,7 @@ export class Catalog {
 
     }
 
-    toOSCALJson(): any {
+    toOSCALCatalog(): any {
         let oscal: OscalCatalog = {
             schema: "../schema/oscal_catalog_schema.json",
             catalog: {
@@ -242,12 +242,43 @@ export class Catalog {
 
         }
 
-        oscal.catalog.groups = this.groups.flatMap(group => group.toOSCAL());
+        oscal.catalog.groups = this.groups.flatMap(group => group.toOSCALCatalog());
 
-        return Convert.oscalCatalogToJson(oscal);
+        return ConvertOscalCatalog.oscalCatalogToJson(oscal);
 
     }
 
+    toOSCALProfile(): any {
+        let oscal: OscalProfile = {
+            schema: "../schema/oscal_profile_schema.json",
+            profile: {
+                uuid: randomUUID(),
+                imports: [
+                    {
+                        href: `#${this.uuid}`,
+                        includeAll: {}
+                    }
+                ],
+                metadata: {
+                    title: this.title,
+                    lastModified: new Date(),
+                    version: this.version,
+                    oscalVersion: "1.0.4",
+                    roles: [{ "id": "author", "title": this.creator }],
+                },
+                backMatter: this.backmatter
+
+            },
+
+        }
+
+        oscal.profile.modify = {
+            alters: this.groups.flatMap(group => group.toOSCALProfile())
+        }
+
+        return ConvertOscalProfile.oscalProfileToJson(oscal);
+
+    }
 
 
     toAsciiDoc(flat: boolean = false, filterGroup?: any, filterControl?: any, level: number = 0, buffer?: string[]): string | void {

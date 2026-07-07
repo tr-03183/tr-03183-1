@@ -2,7 +2,7 @@ import { ControlBasedRequirement, FluffyState, OscalSSP, PurpleState, Convert as
 import { OscalProfile } from "@generated/model/oscal-profile/model_1.2.1.js";
 import { Tr03183Components, Convert as ConvertComponents_110, Data, ControlImplementation, Risk, Attestation } from "@generated/model/tr03183-components/model_1.1.0.js";
 
-import Vinyl from 'vinyl';
+import { Attachment } from '../model/attachment.model.js';
 import { randomUUID } from "crypto";
 import { ControlStatementImplementation, OscalComponent, ControlImplementation as OscalControlImplementation, Convert as ConvertOscalComponent } from "@generated/model/oscal-component/model_1.2.1.js";
 import { OscalAssessmentPlan, Convert as ConvertOscalAP, SelectControl } from "@generated/model/oscal-assessment-plan/model_1.2.1.js";
@@ -19,26 +19,33 @@ export namespace PwDEUtil {
 
     interface SSPWithAttachments {
         ssp: OscalSSP;
-        attachments: Vinyl[];
+        attachments: Attachment[];
     }
 
     interface APWithAttachments {
         ap: OscalAssessmentPlan;
-        attachments: Vinyl[];
+        attachments: Attachment[];
     }
 
     interface ARWithAttachments {
         ar: OscalAssessmentResults;
-        attachments: Vinyl[];
+        attachments: Attachment[];
     }
 
 
-    export function parsePwDE(pwde: Vinyl): Tr03183Components {
-        if (pwde.contents == null) {
+    export function parsePwDEFile(pwde: Uint8Array): Tr03183Components {
+        if (pwde.length === 0) {
             throw new Error("The provided PwDE file is empty.");
         }
 
-        let parsed = ConvertComponents_110.toTr03183Components(JSON.stringify(YAML.load(pwde.contents.toString(ENCODING))));
+        let parsed = ConvertComponents_110.toTr03183Components(JSON.stringify(YAML.load(new TextDecoder(ENCODING).decode(pwde))));
+        return parsed;
+    }
+
+    export function parsePwDE(pwde: string): Tr03183Components {
+
+
+        let parsed = ConvertComponents_110.toTr03183Components(pwde);
         return parsed;
     }
 
@@ -73,14 +80,14 @@ export namespace PwDEUtil {
             throw new Error("Attestation undefined. Can't generate assessment plan")
         }
 
-        let attachements: Vinyl[] = [];
+        let attachements: Attachment[] = [];
 
         let ap: OscalAssessmentPlan = {
 
             assessmentPlan: {
                 uuid: randomUUID(),
                 metadata: {
-                    title: "SSP for " + pwde.title,
+                    title: "AP for " + pwde.title,
                     version: pwde.version,
                     lastModified: new Date(),
                     oscalVersion: "1.2.1"
@@ -113,14 +120,14 @@ export namespace PwDEUtil {
             throw new Error("Attestation undefined. Can't generate assessment plan")
         }
 
-        let attachments: Vinyl[] = [];
+        let attachments: Attachment[] = [];
 
         let ar: OscalAssessmentResults = {
 
             assessmentResults: {
                 uuid: randomUUID(),
                 metadata: {
-                    title: "SSP for " + pwde.title,
+                    title: "AR for " + pwde.title,
                     version: pwde.version,
                     lastModified: new Date(),
                     oscalVersion: "1.2.1"
@@ -141,7 +148,7 @@ export namespace PwDEUtil {
             throw new Error("The provided PwDE does not contain an implementation section, which is required for the conversion to an OSCAL SSP.");
         }
 
-        let attachments: Vinyl[] = [];
+        let attachments: Attachment[] = [];
 
         let ssp: OscalSSP = {
             systemSecurityPlan: {
@@ -165,7 +172,7 @@ export namespace PwDEUtil {
                             uuid: randomUUID(),
                             caption: "System descriptions (Not necessary diagrams)",
                             links: [
-                                createAttachment(pwde.implementation.system.description, "System description", attachments),
+                                addAttachment(pwde.implementation.system.description, "System description", attachments),
                             ]
                         }]
                     },
@@ -237,22 +244,22 @@ export namespace PwDEUtil {
         };
     }
 
-    function createAttachment(data: Data | undefined, text: string, attachments: Vinyl[]): Link {
+    function addAttachment(data: Data | undefined, text: string, attachments: Attachment[]): Link {
         if (data == undefined) {
             throw new Error("Data not set. Attachment cant be created.");
         }
         let attachmentId = randomUUID();
-        attachments.push(new Vinyl({
-            contents: Buffer.from(data.data, 'base64'),
-            path: "./" + attachmentId
-
-        }));
+        attachments.push(new Attachment(
+            Buffer.from(data.data, 'base64'),
+            attachmentId,
+            "./"
+        ));
 
         return { href: "./" + attachmentId, text: text, mediaType: data?.mediaType || "text/plain" };
 
     }
 
-    export function createControlImplementation(componentUUID: string, controls: ControlImplementation[] | undefined, attachments: Vinyl[]): ControlBasedRequirement[] {
+    export function createControlImplementation(componentUUID: string, controls: ControlImplementation[] | undefined, attachments: Attachment[]): ControlBasedRequirement[] {
         let results: ControlBasedRequirement[] = [];
 
         if (controls !== undefined) {
@@ -273,7 +280,7 @@ export namespace PwDEUtil {
                     }]
                 };
                 if (control.details !== undefined) {
-                    controlComponent.links = [createAttachment(control.details, "Implementation Details", attachments)]
+                    controlComponent.links = [addAttachment(control.details, "Implementation Details", attachments)]
                 }
                 if (control.justification !== undefined) {
                     controlComponent.props = [{
@@ -296,7 +303,7 @@ export namespace PwDEUtil {
     }
 
 
-    function createControlReport(componentUUID: string, controls: ControlImplementation[] | undefined, attachments: Vinyl[]): OscalControlImplementation[] {
+    function createControlReport(componentUUID: string, controls: ControlImplementation[] | undefined, attachments: Attachment[]): OscalControlImplementation[] {
         let results: OscalControlImplementation[] = [];
 
         if (controls !== undefined) {
@@ -315,7 +322,7 @@ export namespace PwDEUtil {
                 };
                 if (control.report !== undefined) {
                     statement.links = [
-                        createAttachment(control.report, "Implementation Report", attachments),
+                        addAttachment(control.report, "Implementation Report", attachments),
                     ]
                 }
                 result.statements.push(
@@ -334,7 +341,7 @@ export namespace PwDEUtil {
 
     interface ComponentWithAttachments {
         component: OscalComponent;
-        attachments: Vinyl[];
+        attachments: Attachment[];
     }
 
 
@@ -344,7 +351,7 @@ export namespace PwDEUtil {
             throw new Error("The provided PwDE does not contain an implementation section, which is required for the conversion to an OSCAL SSP.");
         }
 
-        let attachments: Vinyl[] = [];
+        let attachments: Attachment[] = [];
 
         let component: OscalComponent = {
             componentDefinition: {
@@ -386,7 +393,7 @@ export namespace PwDEUtil {
         return result
     }
 
-    function createARResults(attestation: Attestation, attachements: Vinyl[]): AssessmentResult[] {
+    function createARResults(attestation: Attestation, attachements: Attachment[]): AssessmentResult[] {
         let result = attestation.assessments?.flatMap(e => {
             let control: AssessmentResult = {
                 uuid: randomUUID(),
@@ -403,13 +410,14 @@ export namespace PwDEUtil {
                 //TODO: Add Assessment Date in Input
                 start: new Date(),
                 attestations: [{
-                    responsibleParties: [{ partyUuids: [randomUUID()], roleID: e.tester || "Maufacturer" }],
+                    responsibleParties: [{ partyUuids: [randomUUID()], roleID: e.tester || "Manufacturer" }],
                     parts: [
                         {
                             name: "objective",
                             props: [{ name: "marking", class: "result", value: e.result || "INCONCLUSIVE" }, { name: "method", class: "method", value: e.method }],
 
-                            links: [createAttachment(e.report, "Test Report", attachements)]
+                            links: [addAttachment(e.report, "Test Report", attachements),
+                            addAttachment(e.details, "Test Details", attachements)]
                         }
                     ],
 

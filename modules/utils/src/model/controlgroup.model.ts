@@ -3,6 +3,7 @@ import { type WorkSheet, type WorkBook, read, write } from 'xlsx-js-style';
 import xlsx from 'xlsx-js-style';
 import { ControlGroup as ControlGroupV1 } from "@generated/model/tr03183-controls/model_1.1.0.js"
 import { ControlGroup as ControlGroupOSCAL } from "@generated/model/oscal-catalog/model_1.2.1.js"
+import { Alteration as AlterationOSCAL } from "@generated/model/oscal-profile/model_1.2.1.js"
 import { Component as Component_V110 } from "@generated/model/tr03183-components/model_1.1.0.js";
 
 const { utils } = xlsx;
@@ -35,7 +36,7 @@ export class ControlGroup {
 
         if (this.subgroups !== undefined) {
             result.subgroups = this.subgroups?.flatMap(e => e.clone(component));
-        } else if (component == undefined) { 
+        } else if (component == undefined) {
             result.controls = this.controls?.flatMap(e => e.clone());
         } else {
 
@@ -306,8 +307,7 @@ export class ControlGroup {
     }
 
 
-
-    toOSCAL(): ControlGroupOSCAL {
+    toOSCALCatalog(): ControlGroupOSCAL {
         let group: ControlGroupOSCAL = {
             id: this.id,
             title: this.title
@@ -352,9 +352,22 @@ export class ControlGroup {
         if (this.controls !== undefined) {
             group.controls = this.controls.map(control => control.toOSCAL())
         } else if (this.subgroups !== undefined) {
-            group.groups = this.subgroups.map(subgroup => subgroup.toOSCAL())
+            group.groups = this.subgroups.map(subgroup => subgroup.toOSCALCatalog())
         }
         return group;
+
+    }
+
+
+    toOSCALProfile(): AlterationOSCAL[] {
+
+        if (this.controls !== undefined) {
+            return this.controls.map(control => control.toOSCALProfile())
+        } else if (this.subgroups !== undefined) {
+            return this.subgroups.flatMap(subgroup => subgroup.toOSCALProfile())
+        }
+
+        return [];
 
     }
 

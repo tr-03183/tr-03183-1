@@ -4,6 +4,7 @@ import { Catalog as CatalogInternal } from "@/model/index.js"
 import Xlsx from "xlsx-js-style";
 import { PwDEUtil } from "@/utils/pwde.util.js";
 import { load as loadYAML } from 'js-yaml';
+import { Attachment } from './model/attachment.model';
 
 
 
@@ -61,12 +62,19 @@ export function buildControls(files: Vinyl[], options: any): Vinyl[] {
 
 
 
-            let oscalFile: Vinyl = new Vinyl({
+            let catalogFile: Vinyl = new Vinyl({
                 path: options.oscalDir + catalog.id + ".json",
-                contents: Buffer.from(catalog.toOSCALJson(), ENCODING)
+                contents: Buffer.from(catalog.toOSCALCatalog(), ENCODING)
             });
+            result.push(catalogFile);
 
-            result.push(oscalFile);
+
+            let riskProfileFile: Vinyl = new Vinyl({
+                path: options.oscalDir + catalog.id + "_risk_profile.json",
+                contents: Buffer.from(catalog.toOSCALProfile(), ENCODING)
+            });
+            result.push(riskProfileFile);
+
 
 
             if (catalog.mapping !== undefined) {
@@ -128,14 +136,12 @@ export function processPwDE(controls: Vinyl[], pwde: Vinyl[], options: { oscalDi
             let warnings: Array<string> = validateOSCAL(catalog);
             warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
 
-
-
             let catalogFile: Vinyl = new Vinyl({
                 path: options.oscalDir + catalog.id + ".json",
-                contents: Buffer.from(catalog.toOSCALJson(), ENCODING)
+                contents: Buffer.from(catalog.toOSCALCatalog(), ENCODING)
             });
-
             result.push(catalogFile);
+
 
             if (catalog.mapping !== undefined) {
                 let mappingFile: Vinyl = new Vinyl({
@@ -175,27 +181,28 @@ export function processPwDE(controls: Vinyl[], pwde: Vinyl[], options: { oscalDi
     if (pwde.length > 0) {
         catalogs.forEach(
             catalog => {
-                pwde.forEach(profile => {
-                    if (profile.contents != null) {
+                pwde.forEach(profileFile => {
+                    if (profileFile.contents != null) {
 
-                        let currentProfile = catalog.applyPwde(profile.contents.toString(ENCODING));
+                        const profile = PwDEUtil.parsePwDEFile(profileFile.contents as Buffer);
+                        let currentProfile = catalog.applyPwde(profileFile.contents.toString(ENCODING));
 
-                        result.push(profile);
+                        result.push(profileFile);
 
                         let oscalFile: Vinyl = new Vinyl({
                             path: options.profilesDir + `/${currentProfile.id}/` + "./oscal/FilteredCatalog_" + currentProfile.id.replace(/\s+/, "") + ".json",
-                            contents: Buffer.from(currentProfile.toOSCALJson(), ENCODING)
+                            contents: Buffer.from(currentProfile.toOSCALCatalog(), ENCODING)
                         });
                         result.push(oscalFile);
 
-                        let sspAttachments = PwDEUtil.convertToOSCALSSP(PwDEUtil.parsePwDE(profile), currentProfile.uuid);
+                        let sspAttachments = PwDEUtil.convertToOSCALSSP(profile, currentProfile.uuid);
                         let oscalSSP: Vinyl = new Vinyl({
                             path: options.profilesDir + `/${currentProfile.id}/` + "./oscal/SSP_" + currentProfile.id.replace(/\s+/, "") + ".json",
                             contents: Buffer.from(PwDEUtil.oscalSspToJSON(sspAttachments.ssp), ENCODING)
                         });
                         result.push(oscalSSP);
 
-                        let componentsAttachments = PwDEUtil.convertToOSCALComponent(PwDEUtil.parsePwDE(profile), currentProfile.uuid);
+                        let componentsAttachments = PwDEUtil.convertToOSCALComponent(profile, currentProfile.uuid);
                         let oscalComponent: Vinyl = new Vinyl({
                             path: options.profilesDir + `/${currentProfile.id}/` + "./oscal/Component_" + currentProfile.id.replace(/\s+/, "") + ".json",
                             contents: Buffer.from(PwDEUtil.oscalComponentToJSON(componentsAttachments.component), ENCODING)
@@ -203,11 +210,11 @@ export function processPwDE(controls: Vinyl[], pwde: Vinyl[], options: { oscalDi
                         result.push(oscalComponent);
 
                         componentsAttachments.attachments.forEach(e => {
-                            e.path = options.profilesDir + `/${currentProfile.id}/` + "./oscal/" + e.basename;
-                            result.push(e);
+                            let vinylAttachment: Vinyl = attachmentToVinyl(options, currentProfile, e);
+                            result.push(vinylAttachment);
                         });
 
-                        let apAttachments = PwDEUtil.convertToOscalAP(PwDEUtil.parsePwDE(profile), sspAttachments.ssp.systemSecurityPlan.uuid);
+                        let apAttachments = PwDEUtil.convertToOscalAP(profile, sspAttachments.ssp.systemSecurityPlan.uuid);
                         let oscalAP: Vinyl = new Vinyl({
                             path: options.profilesDir + `/${currentProfile.id}/` + "./oscal/AP_" + currentProfile.id.replace(/\s+/, "") + ".json",
                             contents: Buffer.from(PwDEUtil.oscalAPToJSON(apAttachments.ap), ENCODING)
@@ -215,12 +222,12 @@ export function processPwDE(controls: Vinyl[], pwde: Vinyl[], options: { oscalDi
                         result.push(oscalAP);
 
                         apAttachments.attachments.forEach(e => {
-                            e.path = options.profilesDir + `/${currentProfile.id}/` + "./oscal/" + e.basename;
-                            result.push(e);
+                            let vinylAttachment: Vinyl = attachmentToVinyl(options, currentProfile, e);
+                            result.push(vinylAttachment);
                         });
 
 
-                        let arAttachments = PwDEUtil.convertToOscalAR(PwDEUtil.parsePwDE(profile), apAttachments.ap.assessmentPlan.uuid);
+                        let arAttachments = PwDEUtil.convertToOscalAR(profile, apAttachments.ap.assessmentPlan.uuid);
                         let oscalAR: Vinyl = new Vinyl({
                             path: options.profilesDir + `/${currentProfile.id}/` + "./oscal/AR_" + currentProfile.id.replace(/\s+/, "") + ".json",
                             contents: Buffer.from(PwDEUtil.oscalARToJSON(arAttachments.ar), ENCODING)
@@ -228,8 +235,8 @@ export function processPwDE(controls: Vinyl[], pwde: Vinyl[], options: { oscalDi
                         result.push(oscalAR);
 
                         arAttachments.attachments.forEach(e => {
-                            e.path = options.profilesDir + `/${currentProfile.id}/` + "./oscal/" + e.basename;
-                            result.push(e);
+                            let vinylAttachment: Vinyl = attachmentToVinyl(options, currentProfile, e);
+                            result.push(vinylAttachment);
                         });
 
                         let oscalProfile = catalog.toProfileJson();
@@ -273,4 +280,11 @@ export function processPwDE(controls: Vinyl[], pwde: Vinyl[], options: { oscalDi
     }
 
     return result;
+}
+
+function attachmentToVinyl(options: { oscalDir: string; controlsDir: string; profilesDir: string; }, currentProfile: CatalogInternal, e: Attachment): Vinyl {
+    return new Vinyl({
+        path: options.profilesDir + `/${currentProfile.id}/` + "./oscal/" + e.filename,
+        contents: Buffer.from(e.data)
+    });
 }

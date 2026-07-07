@@ -2,6 +2,7 @@
 import { AccessRestriction, Control as ControlV1, Mapping as MappingV1, InterfaceRestriction, Type, UserCapability } from "@generated/model/tr03183-controls/model_1.1.0.js";
 import { Control as ControlOscal, Property as PropertyOscal, Part as PartOscal, Link as LinkOscal } from "@generated/model/oscal-catalog/model_1.2.1.js"
 import { OscalMapping } from "@generated/model/oscal-mapping/model_1.2.1.js";
+import { Alteration as AlterationOSCAL } from "@generated/model/oscal-profile/model_1.2.1.js"
 
 class Environment {
 
@@ -144,6 +145,50 @@ export enum ControlType {
 }
 
 export class Control {
+
+    toOSCALProfile(): AlterationOSCAL {
+
+        let result: AlterationOSCAL = {
+            controlID: this.id,
+            adds: []
+
+        }
+
+
+
+        let props: PropertyOscal[] = [];
+        if (typeof this.assets !== 'undefined') {
+            this.assets.forEach((asset) => props.push({ name: "marking", class: "asset", value: asset.trim() }));
+        }
+        if (typeof this.environment.accessRestrictions !== 'undefined') {
+            this.environment.accessRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-access", value: asset.trim() }));
+        }
+        if (typeof this.environment.interfaceRestrictions !== 'undefined') {
+            this.environment.interfaceRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-interface", value: asset.trim() }));
+        }
+        if (typeof this.environment.userCapabilities !== 'undefined') {
+            this.environment.userCapabilities.forEach((asset) => props.push({ name: "marking", class: "environment-user", value: asset.trim() }));
+        }
+
+        if (props.length > 0) {
+            result.adds?.push({ props: props });
+        }
+
+        if (typeof this.scenario !== 'undefined') {
+
+            let part: PartOscal = {
+                name: "overview"
+            };
+            part.class = "risk"
+            part.title = "Risk Scenario";
+            part.prose = this.scenario.trim();
+
+            result.adds?.push({ parts: [part] });
+        }
+
+
+        return result;
+    }
 
     static fromTypeV1(type: Type): ControlType {
         switch (type) {
@@ -416,25 +461,6 @@ export class Control {
 
         }
 
-        let props: any[] = [];
-        if (typeof this.assets !== 'undefined') {
-            this.assets.forEach((asset) => props.push({ name: "marking", class: "asset", value: asset.trim() }));
-        }
-        if (typeof this.environment.accessRestrictions !== 'undefined') {
-            this.environment.accessRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-access", value: asset.trim() }));
-        }
-        if (typeof this.environment.interfaceRestrictions !== 'undefined') {
-            this.environment.interfaceRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-interface", value: asset.trim() }));
-        }
-        if (typeof this.environment.userCapabilities !== 'undefined') {
-            this.environment.userCapabilities.forEach((asset) => props.push({ name: "marking", class: "environment-user", value: asset.trim() }));
-        }
-
-        if (props.length > 0) {
-            control.props = props;
-        }
-
-
         let links: LinkOscal[] = [];
 
         this.mappings?.forEach(mapping => links.push(
@@ -460,16 +486,6 @@ export class Control {
             part.class = "general"
             part.title = "General";
             part.prose = this.general.trim();
-            parts.push(part);
-        }
-        if (typeof this.scenario !== 'undefined') {
-
-            let part: PartOscal = {
-                name: "overview"
-            };
-            part.class = "risk"
-            part.title = "Risk Scenario";
-            part.prose = this.scenario.trim();
             parts.push(part);
         }
 
