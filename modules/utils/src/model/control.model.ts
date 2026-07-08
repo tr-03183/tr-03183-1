@@ -428,22 +428,22 @@ export class Control {
 
         if (oscalControl.parts !== undefined) {
             control.general = oscalControl.parts.filter((part: PartOscal) => part.class == "general")
-                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);
 
             control.scenario = oscalControl.parts.filter((part: PartOscal) => part.class == "risk")
-                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);;
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
 
             control.input = oscalControl.parts.filter((part: PartOscal) => part.class == "input")
-                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);;
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
             control.statements = oscalControl.parts?.filter((part: PartOscal) => part.class == "control")
                 .map((part: PartOscal) => part.prose?.trim()).filter((e: string | undefined) => e !== undefined);
 
             control.output = oscalControl.parts?.filter((part: PartOscal) => part.class == "output")
-                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);;
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
             control.assessmentGuidance = oscalControl.parts?.filter((part: PartOscal) => part.class == "assessment-guidance")
-                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);;
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
             control.implementationGuidance = oscalControl.parts?.filter((part: PartOscal) => part.class == "implementation-guidance")
-                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p}+${c}`; }, undefined);;
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
         }
         return control;
     }
@@ -709,6 +709,7 @@ export class Control {
 
 
         if (this.input !== undefined && this.input.length > 0) {
+
             content.push(`==${"=".repeat(level)}  Input`);
             content.push("");
             pushMultiline(this.input, content);

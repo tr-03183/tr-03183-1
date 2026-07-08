@@ -135,6 +135,10 @@ h2 {
 .admonitionblock td {
     border: none;
 }
+.admonitionblock .content {
+    width: 100%;
+}
+
 
 .admonitionblock .icon .title {
     text-transform: uppercase;

@@ -4,7 +4,7 @@
 :subtitle: Cyber Resilience Requirements for Manufacturers and Products
 :parttitle: Part 1: General requirements
 :author: Federal Office for Information Security (BSI)
-:revnumber: 0.10.0
+:revnumber: 1.0.0
 :revdate: {localdate}
 :toc: left
 :sectnums:

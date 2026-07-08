@@ -40,11 +40,7 @@ controlGroup:
 
       statements:
         - >-
-          Functional Alignment Control,Maintain a catalogue of common assets and
-          asset categories, and ensure each asset’s functionality is aligned
-          with the PwDE’s intended purpose and foreseeable use. Regularly review
-          and validate that all components behave securely and reliably in
-          expected scenarios.
+          The manufacturer MUST identify all assets of the PwDE.
       output: |
         * (Categorized) List of Assets of the PwDE
       mapping:
