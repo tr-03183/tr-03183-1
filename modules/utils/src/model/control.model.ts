@@ -636,8 +636,8 @@ export class Control {
 
 
     toAsciiDoc(level: number): string;
-    toAsciiDoc(level: number, buffer: string[]): void;
-    toAsciiDoc(level: number = 0, buffer?: string[]): string | void {
+    toAsciiDoc(level: number, stub: boolean, buffer: string[]): void;
+    toAsciiDoc(level: number = 0, stub: boolean = true, buffer?: string[]): string | void {
         let content: string[];
 
         if (buffer !== undefined) {
@@ -734,18 +734,21 @@ export class Control {
             content.push("");
         }
 
-        if (this.assessmentGuidance !== undefined && this.assessmentGuidance.length > 0) {
-            content.push(`==${"=".repeat(level)}  Assessment Guidance`);
-            content.push("");
-            pushMultiline(this.assessmentGuidance, content);
-            content.push("");
-        }
+        if (!stub) {
 
-        if (this.implementationGuidance !== undefined && this.implementationGuidance.length > 0) {
-            content.push(`==${"=".repeat(level)}  Implementation Guidance`);
-            content.push("");
-            pushMultiline(this.implementationGuidance, content);
-            content.push("");
+            if (this.assessmentGuidance !== undefined && this.assessmentGuidance.length > 0) {
+                content.push(`==${"=".repeat(level)}  Assessment Guidance`);
+                content.push("");
+                pushMultiline(this.assessmentGuidance, content);
+                content.push("");
+            }
+
+            if (this.implementationGuidance !== undefined && this.implementationGuidance.length > 0) {
+                content.push(`==${"=".repeat(level)}  Implementation Guidance`);
+                content.push("");
+                pushMultiline(this.implementationGuidance, content);
+                content.push("");
+            }
         }
 
 

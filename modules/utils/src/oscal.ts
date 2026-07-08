@@ -21,11 +21,13 @@ export function registerOSCALInclude(registry: any) {
         let filterControl = attrs['control'];
         let level = Number.parseInt(attrs['level']);
         let flat = attrs['flat'] == 'true' ? true : false;
+        let stub = attrs['stub'] == 'true' ? true : false;
+        
 
         let contents: string[] = [];
 
 
-        catalog.toAsciiDoc(flat,filterGroup, filterControl, level, contents);
+        catalog.toAsciiDoc(flat,stub,filterGroup, filterControl, level, contents);
 
 
 

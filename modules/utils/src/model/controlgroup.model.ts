@@ -373,8 +373,8 @@ export class ControlGroup {
 
 
     toAsciiDoc(): string;
-    toAsciiDoc(flat: boolean, filterControl: any, level: number, buffer: string[]): void;
-    toAsciiDoc(flat: boolean = false, filterControl?: any, level: number = 0, buffer?: string[]): string | void {
+    toAsciiDoc(flat: boolean, stub: boolean, filterControl: any, level: number, buffer: string[]): void;
+    toAsciiDoc(flat: boolean = false, stub: boolean = false, filterControl?: any, level: number = 0, buffer?: string[]): string | void {
         let content: string[];
 
         if (buffer !== undefined) {
@@ -407,10 +407,10 @@ export class ControlGroup {
 
             if (this.subgroups !== undefined && this.subgroups.length > 0) {
                 this.subgroups.forEach((subgroup: ControlGroup) => {
-                    subgroup.toAsciiDoc(flat, filterControl, level, content);
+                    subgroup.toAsciiDoc(flat,stub, filterControl, level, content);
                 });
             } else {
-                controls?.forEach((control: Control) => control.toAsciiDoc(level, content));
+                controls?.forEach((control: Control) => control.toAsciiDoc(level,stub, content));
             }
         }
         content.push("");

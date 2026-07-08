@@ -23,7 +23,6 @@ const fontsDir = "fonts/";
 const importDir = controlsDir + "import/"
 const buildDir = "./dist/";
 const resourcesDir = buildDir + "resources/";
-const pwdeDir = controlsDir + "pwde/";
 const siteDir = buildDir + "site/";
 const pdfDir = buildDir + "pdf/";
 const exportDir = buildDir + "export/"
@@ -134,7 +133,7 @@ task("build-controls", (cb: Function) => {
         async function (cb: Function) {
 
 
-            let results = await import("tr-03183-1-utils").then(e => e.buildControls(files, { "oscalDir": oscalDir })) as Vinyl[];
+            let results = await import("tr-03183-1-utils").then(e => e.buildControls(files, { "oscalDir": oscalDir, "controlsDir": controlsDir })) as Vinyl[];
 
             results.forEach(e => this.push(e));
 
@@ -145,49 +144,6 @@ task("build-controls", (cb: Function) => {
 
     return srcStream.pipe(transformStream).pipe(dest(resourcesDir)).pipe(dest("."));
 })
-
-task("build-profiles", (cb: Function) => {
-    let srcStream: NodeJS.ReadWriteStream = src(resourcesDir + ymlDir + "*.yml", { encoding: false });
-    let profileStream: NodeJS.ReadWriteStream = src(resourcesDir + pwdeDir + "*.yml", { encoding: false });
-
-    let controls: Vinyl[] = [];
-    let profiles: Vinyl[] = [];
-    let transformStream: NodeJS.ReadWriteStream = obj(
-        function (file: Vinyl, encoding: String, cb: Function) {
-            file.base = resourcesDir;
-            let ymlPath = new Vinyl({ path: resourcesDir + ymlDir, base: resourcesDir })
-            let profilesPath = new Vinyl({ path: resourcesDir + pwdeDir, base: resourcesDir })
-
-
-            if (file.relative.startsWith(ymlPath.relative)) {
-                controls.push(file);
-
-            }
-            if (file.relative.startsWith(profilesPath.relative)) {
-                profiles.push(file);
-            }
-            cb();
-        },
-        async function (cb: Function) {
-
-
-            let results = await import("tr-03183-1-utils").then(e => e.buildProfiles(controls, profiles, { "oscalDir": resourcesDir + oscalDir, "controlsDir": resourcesDir + controlsDir, "profilesDir": resourcesDir + pwdeDir })) as Vinyl[];
-
-            results.forEach(e => this.push(e));
-
-            cb();
-
-            cb();
-
-        }
-    );
-
-    return srcStream.pipe(profileStream).pipe(transformStream).pipe(dest(resourcesDir)).pipe(dest("."));
-})
-
-task("export-profiles", series(
-    cb => src(resourcesDir + pwdeDir + "/**", { encoding: false, base: resourcesDir + pwdeDir }).pipe(zip('profiles.zip')).pipe(dest(exportDir)),
-));
 
 task("export", series(
     cb => src(resourcesDir + controlsDir + "/**", { encoding: false, base: resourcesDir }).pipe(zip('controls.zip')).pipe(dest(exportDir)),
@@ -233,14 +189,13 @@ task("copy-resources",
     (cb: Function) => {
         let pages: NodeJS.ReadWriteStream = src("./*.adoc", { encoding: false });
         let docinfo: NodeJS.ReadWriteStream = src("./docinfo/*.html", { encoding: false });
-        let profiles: NodeJS.ReadWriteStream = src(pwdeDir + "/*.yml", { encoding: false, base: "./" });
         let images: NodeJS.ReadWriteStream = src([imagesDir + "/*.png", imagesDir + "/*.jpg"], { encoding: false, base: "./" });
         let controls: NodeJS.ReadWriteStream = src(ymlDir + "/*.yml", { encoding: false, base: "./" });
         let styles: NodeJS.ReadWriteStream = src(stylesDir + "/*.css", { encoding: false, base: "./" });
         let fonts: NodeJS.ReadWriteStream = src([fontsDir + "/*.woff", fontsDir + "/*.woff2", fontsDir + "/*.ttf"], { encoding: false, base: "./" });
         let schema: NodeJS.ReadWriteStream = src(schemaDir + "/*.json", { encoding: false, base: "./" });
 
-        return pages.pipe(docinfo).pipe(images).pipe(controls).pipe(profiles).pipe(styles).pipe(fonts).pipe(schema).pipe(dest(resourcesDir));
+        return pages.pipe(docinfo).pipe(images).pipe(controls).pipe(styles).pipe(fonts).pipe(schema).pipe(dest(resourcesDir));
     }
 
 )
@@ -353,8 +308,7 @@ function getDocument(path: rename.ParsedPath) {
 }
 
 
-task("build", series("clean","build-utils"));
-task("profiles", series("build", "copy-resources", "build-profiles", "export-profiles"));
+task("build", series("clean", "build-utils"));
 task("export", series("build", "copy-resources", "build-controls", "build-site", "build-pdf", "export"));
 task("default", series("export"));
 

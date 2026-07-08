@@ -17,18 +17,18 @@ The OSCAL controls are provided via the Github-Repository: https://github.com/tr
 
 Access to the newest version in conjunction with additional information on the usage of the repository and OSCAL will be provided upon request to mailto:tr-03183@bsi.bund.de[]. 
 
-include::controls/oscal/TR-03183-1.json[group=SC,level=1]
+include::controls/oscal/TR-03183-1_catalog.json[group=SC,level=1]
 
-include::controls/oscal/TR-03183-1.json[group=IAC,level=1]
+include::controls/oscal/TR-03183-1_catalog.json[group=IAC,level=1]
 
-include::controls/oscal/TR-03183-1.json[group=UC,level=1]
+include::controls/oscal/TR-03183-1_catalog.json[group=UC,level=1]
 
-include::controls/oscal/TR-03183-1.json[group=DC,level=1]
+include::controls/oscal/TR-03183-1_catalog.json[group=DC,level=1]
 
-include::controls/oscal/TR-03183-1.json[group=PI,level=1]
+include::controls/oscal/TR-03183-1_catalog.json[group=PI,level=1]
 
-include::controls/oscal/TR-03183-1.json[group=PA,level=1]
+include::controls/oscal/TR-03183-1_catalog.json[group=PA,level=1]
 
-include::controls/oscal/TR-03183-1.json[group=ED,level=1]
+include::controls/oscal/TR-03183-1_catalog.json[group=ED,level=1]
 
 

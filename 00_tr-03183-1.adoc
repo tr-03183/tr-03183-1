@@ -13,6 +13,7 @@
 :xrefstyle: short
 :!section-refsig:
 :!appendix-caption:
+:stub: false
 
 
 

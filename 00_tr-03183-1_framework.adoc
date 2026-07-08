@@ -14,6 +14,7 @@
 :!section-refsig:
 :!chapter-refsig:
 :!appendix-caption:
+:stub: true
 
 include::01_general.adoc[]
 
@@ -26,8 +27,6 @@ include::04_risk_handling.adoc[]
 include::05_risk_based_controls.adoc[]
 
 include::06-2_product_controls_stub.adoc[]
-
-include::08_user_documentation.adoc[]
 
 include::A1_bibliography.adoc[]
 
