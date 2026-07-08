@@ -103,9 +103,9 @@ controlGroup:
         done in one place and only has to be updated for each new related
         product if necessary.
       input: >+
-        * Intended purpose and reasonable foreseeable use  * Product
-        architecture  * List of assets(Optional: Threat catalogue)
-
+        * Intended purpose and reasonable foreseeable use  
+        * Product architecture  
+        * List of assets(Optional: Threat catalogue)
       statements:
         - >
           The manufacturer MUST identify the threats to the assets and the
