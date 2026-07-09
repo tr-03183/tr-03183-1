@@ -9,7 +9,7 @@ controlGroup:
       statements:
         - >-
           The PwDE MUST implement Identification and authentication controls to
-          protect to the PwDE from unauthorized access, suitable for the
+          protect the PwDE from unauthorized access, suitable for the
           intended purpose and foreseeable use.
       mapping:
         - description: CRA Annex I Part I (2) point (d)
@@ -44,7 +44,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
       implementationGuidance: >-
-        the PwDE must enforce authentication by default before allowing any
+        The PwDE must enforce authentication by default before allowing any
         access to security data via network interfaces in the initialized state.
         This ensures that only authorized users can read or modify sensitive
         data, protecting the system from unauthorized access and remote threats.
@@ -72,14 +72,14 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
       implementationGuidance: >-
-        the PwDE must enforce authentication by default before allowing any
+        The PwDE must enforce authentication by default before allowing any
         access to security data via local interfaces in the initialized state.
         This ensures that only authorized users can read or modify sensitive
         data, protecting the system from unauthorized access or tampering.
       risk:
         scenario: >-
           The access to data with moderate or higher impact is possible
-          without authentication via a unrestricted local interface.
+          without authentication via an unrestricted local interface.
         assets:
           - C(3)
           - I(3)
@@ -98,7 +98,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
       implementationGuidance: >-
-        the PwDE must enforce authentication before allowing any data
+        The PwDE must enforce authentication before allowing any data
         to be read or modified via network interfaces in the initialized state.
         This ensures that only authorized users can access or manipulate data,
         protecting against unauthorized access and network-based threats.
@@ -129,7 +129,7 @@ controlGroup:
       risk:
         scenario: >-
           The access to data with moderate or higher impact is possible without
-          authentication via a unrestricted local interface.
+          authentication via an unrestricted local interface.
         assets:
           - C(4)
           - I(4)
@@ -154,7 +154,7 @@ controlGroup:
         configurations, and security events can be traced to an individual
         account, reducing the risk of shared or anonymous access. Think about:
         User Identification, Authentication Mechanisms, Session & Access
-        Controls, Audit & Accountability, Scalability Considerations"
+        Controls, Audit & Accountability, Scalability Considerations
       risk:
         scenario: >-
           The access to data with moderate or higher impact is possible for
@@ -175,7 +175,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
       implementationGuidance: >-
-        the PwDE must support multi factor authentication for all human users,
+        The PwDE must support multi factor authentication for all human users,
         regardless of role or access method. This includes enabling combinations
         of distinct factor types (e.g., password + authenticator app) and
         providing secure, user-friendly enrolment and recovery options.
@@ -194,7 +194,7 @@ controlGroup:
       title: Multi factor authentication downgrade protection
       statements:
         - >-
-          If multi factor authentication is enable the PwDE MUST prevent a
+          If multi factor authentication is enabled, the PwDE MUST prevent a
           downgrade to one factor authentication.
       mapping:
         - description: CRA Annex I Part I (2) point (d)
@@ -210,7 +210,7 @@ controlGroup:
       risk:
         scenario: >-
           The access to data with high or very high impact is protected by
-          multiple factors. The multi factor authentication can by bypassed by
+          multiple factors. The multi factor authentication can be bypassed by
           downgrading to a single factor.
         assets:
           - C(4)
@@ -222,7 +222,7 @@ controlGroup:
       title: Multi factor authentication different factors
       statements:
         - >-
-          If multi factor authentication PwDE MUST require different kind of
+          If multi factor authentication is enabled, the PwDE MUST require different kinds of
           factors based on knowledge, ownership or identity.
       mapping:
         - description: CRA Annex I Part I (2) point (d)
@@ -274,7 +274,7 @@ controlGroup:
       title: Brute force protection
       statements:
         - >-
-          The authentication mechanism PwDE MUST be able to prevent brute force
+          The authentication mechanism of the PwDE MUST be able to prevent brute force
           or dictionary attacks.
       mapping:
         - description: CRA Annex I Part I (2) point (d)
@@ -297,7 +297,7 @@ controlGroup:
       statements:
         - >-
           The authentication mechanism of the PwDE MUST use cryptography
-          according to the generally acknowledged state of the art .
+          according to the generally acknowledged state of the art.
       mapping:
         - description: CRA Annex I Part I (2) point (d)
           relationship: subset-of
