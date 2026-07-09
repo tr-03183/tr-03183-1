@@ -64,7 +64,7 @@ On the basis of the cybersecurity risk assessment referred to in Article 13(2) a
 
 | ER.13b | Annex I Part I 2 Point l | with an opt-out mechanism for the user;
 
-| ER.14 | Annex I Part I 2 Point m | provide the possibility for users to securely and easily remove on a permanent basis all data and settings and,.
+| ER.14 | Annex I Part I 2 Point m | provide the possibility for users to securely and easily remove on a permanent basis all data and settings and,
 
 | ER.14a | Annex I Part I 2 Point m | where such data can be transferred to other products or systems, ensure that this is done in a secure manner
 

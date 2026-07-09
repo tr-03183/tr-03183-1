@@ -67,24 +67,24 @@ using the interface restriction, access restriction and user capability factors 
 | 100% 
 
 | Skilled   
-| A skilled user, e.g. an IT professional, is not likely to exposed the product unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise | 20%  | 58%    
+| A skilled user, e.g. an IT professional, is not likely to expose the product unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise | 20%  | 58%    
 
-| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is is not likely to exposed the product unnecessarily through insufficient handling and configuration                           | 50%  | 81%   
-| Layman           | A not particular skilled user, is likely to expose the product unnecessarily through insufficient handling and configuration                                                                                       | 100% | 100%   
+| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is not likely to expose the product unnecessarily through insufficient handling and configuration                           | 50%  | 81%   
+| Layman           | A not particularly skilled user is likely to expose the product unnecessarily through insufficient handling and configuration                                                                                       | 100% | 100%   
 |====
 
 [IMPORTANT] 
 ====
-The environment indicator is not a precise mathematical calculation of the likelihood of an incident, but rather a simplified indicator to support the risk assessment. The factors used for the parameters are a based on a subjective estimation of protection provided by the environment using the following rationales:
+The environment indicator is not a precise mathematical calculation of the likelihood of an incident, but rather a simplified indicator to support the risk assessment. The factors used for the parameters are based on a subjective estimation of protection provided by the environment using the following rationales:
 
-- Environments allowing an unregulated physical or logical access to the PwDE grant no protection from attackers have a factor of 100%, as they do not lessen the likelihood of an incident. Thus the likelihood of an incident can be directly based in the impact. Environments allowing only a limited physical or logical access to the PwDE grant some protection from attackers and have a factor less than 100%, as they lessen the likelihood of an incident. The factors are estimated based on potential number od entities known or unknown to the user with access to the environment.
+- Environments allowing an unregulated physical or logical access to the PwDE grant no protection from attackers and have a factor of 100%, as they do not lessen the likelihood of an incident. Thus the likelihood of an incident can be directly based on the impact. Environments allowing only a limited physical or logical access to the PwDE grant some protection from attackers and have a factor less than 100%, as they lessen the likelihood of an incident. The factors are estimated based on potential number of entities known or unknown to the user with access to the environment.
 - Environments without skilled personnel grant no protection against attacks facilitated by misconfiguration, social engineering attacks as well as attacks which can be avoided by manual monitoring of the PwDE and have a factor of 100%, as they do not lessen the likelihood of an incident. Environments with more skilled personnel are expected to be more aware and less likely subject to misconfiguration or other human errors, and thus making risks based on human error less likely. 
 ====
 
 
-As stated before the mathematical precise calculation of impact and especially likelihood is not particular feasible. The "calculated" likelihood in form of environment is just an indicator used to simplify risk the analysis and is not perfect. It is always possible to deviate from the calculated likelihood using a rationale based on experience and threat intelligence. Instead of the formula the environment indicator can also be expressed with a lookup table. This approach was not used as it will get increasingly confusing with additional parameters.
+As stated before the mathematically precise calculation of impact and especially likelihood is not particularly feasible. The "calculated" likelihood in the form of environment is just an indicator used to simplify the risk analysis and is not perfect. It is always possible to deviate from the calculated likelihood using a rationale based on experience and threat intelligence. Instead of the formula the environment indicator can also be expressed with a lookup table. This approach was not used as it will get increasingly confusing with additional parameters.
 
-The factors used for the formula are derived the following approach:
+The factors used for the formula are derived using the following approach:
 
 -   The fixed factors 1 and 4 are based on the number of the target
     scale 1 to 5.
@@ -120,7 +120,7 @@ The following scale will be used:
 Every Low and Very Low Risk can be accepted, every other risk has to be
 treated.
 
-NOTE:  The acceptance criteria is a tool for quick decision making, but not a substitute rationalized decision making process. Generally when accepting a risk the decision must be comprehensible justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining product lifetime. High and very high risks are generally not acceptable and have to be treated.
+NOTE:  The acceptance criteria are a tool for quick decision making, but not a substitute for a rationalized decision-making process. Generally when accepting a risk the decision must be comprehensibly justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining product lifetime. High and very high risks are generally not acceptable and have to be treated.
 
 [cols="1,1,1,1,1,1"]
 |===

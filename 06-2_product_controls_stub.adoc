@@ -7,7 +7,7 @@ These controls are generic and designed to be applicable for a wide range of pro
 
 The cybersecurity controls of this technical guideline are defined in the machine-readable format OSCAL in order to
 
-- provide the capability for filtering of the appropriate controls for depending use cases
+- provide the capability for filtering the appropriate controls depending on the use case
 - simplify the reuse of existing controls and definition of custom control catalogs
 - establish a structured format for documentation and assessment of the implemented controls
 

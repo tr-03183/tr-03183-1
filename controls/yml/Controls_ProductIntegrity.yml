@@ -337,7 +337,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a a layman not
+          be protected if product integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.2
@@ -380,7 +380,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a a layman not
+          be protected if product integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.4
@@ -426,7 +426,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a a layman not
+          be protected if product integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.5
@@ -472,7 +472,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a a layman not
+          be protected if product integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.6
@@ -564,7 +564,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a a layman not
+          be protected if product integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.8

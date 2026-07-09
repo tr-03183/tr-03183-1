@@ -7,7 +7,7 @@ This Technical Guideline is intended to be used for a self-assessment by the man
 The assessment is performed by an evaluator, which can be part of the manufacturer organisation or a third party. The following aspects have to be taken into account when selecting an evaluator:
 
 - The evaluator needs sufficient technical knowledge as well as knowledge in assessment methods to perform the assessment in a qualified manner.
-- The evaluator requires access to, or be provided with, all information required to perform the assessment
+- The evaluator requires access to, or has to be provided with, all information required to perform the assessment
 - The evaluator has to be impartial and should not be involved in the development of the PwDE, to facilitate an independent assessment.
 
 It is always important to perform the assessment with an appropriately critical mindset and to stay objective, even if the evaluation is performed by the development team
@@ -18,7 +18,7 @@ The conformity assessment is performed on the design of the PwDE or an instance 
 
 The PwDE consists of the hardware and/or software components placed on the market according (Article 3(1) CRA). These "placed components" are distributed and placed under the control of a user.
 
-NOTE: A PwDE might have multiple users, e.g. an integrator installing the PwDE, an administrator configuring and maintaining the PwDE or an end-user actually using the functionality of the PwDE. A Distributor reselling the PwDE as is, is not regarded as a user, as the distributor does neither change the PwDE nor use it for one of its functionalities.
+NOTE: A PwDE might have multiple users, e.g. an integrator installing the PwDE, an administrator configuring and maintaining the PwDE or an end-user actually using the functionality of the PwDE. A Distributor reselling the PwDE as is, is not regarded as a user, as the distributor neither changes the PwDE nor uses it for one of its functionalities.
 
 Where the PwDE provides the possibility to be altered by hardware or software components, placed on the market by, or under control of the manufacturer or other parties, these components do not have to be considered in the assessment. The interfaces to accommodate these components on the other hand are part of the PwDE and part of the assessment. Furthermore, the effects of possible additional components have to be considered in the risk assessment.
 
@@ -146,7 +146,7 @@ A "FAIL" does not necessarily mean the PwDE is not compliant with the CRA, as so
 
 Pursuant to Article 31 CRA the manufacturer must draw up technical documentation before placing a PwDE on the market. This includes, among other things:
 
-* A general description of the product with digital elements, including its intended purpose, versions of software affecting compliance with essential cybersecurity requirements, user information and instructions as set out in Annex II as well as photographs or illustrations showing external features, marking, and internal layout in case of a hardware.
+* A general description of the product with digital elements, including its intended purpose, versions of software affecting compliance with essential cybersecurity requirements, user information and instructions as set out in Annex II as well as photographs or illustrations showing external features, marking, and internal layout in case of hardware.
 * A description of the design, development and production of the product with digital elements and vulnerability handling processes
 * Necessary information and specifications of the production and monitoring processes of the product with digital elements and the validation of those processes;
 * An assessment of the cybersecurity risks against which the product with digital elements is designed, developed, produced including how the essential cybersecurity requirements of Annex I Part I are applicable;

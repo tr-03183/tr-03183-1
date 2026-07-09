@@ -29,7 +29,7 @@ As this technical guideline will only handle risks related to cybersecurity, the
 
 === Tailoring of the risk-based approach
 
-The appropriate handling of risks is highly specific to the type of PwDE and its intended purpose and foreseeable use. The risk handling in this technical guideline is based on the ISO 31000 and constitute a general set of activities common to risk-based approaches, which can be
+The appropriate handling of risks is highly specific to the type of PwDE and its intended purpose and foreseeable use. The risk handling in this technical guideline is based on the ISO 31000 and constitutes a general set of activities common to risk-based approaches, which can be
 used for every kind of PwDE. To simplify the risk handling for a specific use case and to ease the implementation into existing processes the activities as well as the input and output can generally be customized, as long as it meets the general aspects and requirements set
 out in this document. The practice of customization to a specific use case is called "tailoring" and will be indicated throughout this document if encouraged.
 
@@ -51,11 +51,11 @@ image::images/RiskHandlingOverview.png[Overview of Risk Handling Activities]
 
 === Risk handling as a process
 
-Risk handling processes are individual based on the specific organisational needs. Generally there are some aspect to consider:
+Risk handling processes are individual based on the specific organisational needs. Generally there are some aspects to consider:
 
-- Risk handling is iterative: It is not possible to handle all relevant risks in one go, as even with the most rigorous risk assessment there will still very likely still be risks not evaluated before as reality is complex and external factors can change often and risk mitigation measures will introduce new or affect existing interactions inside the PwDE, that have to be reassessed. Thus it is important to stay flexible by implementing usable and structured processes able to react to change and uncertainty. This applies to pre- as well as post-market.
+- Risk handling is iterative: It is not possible to handle all relevant risks in one go, as even with the most rigorous risk assessment there will still very likely be risks not evaluated before as reality is complex and external factors can change often and risk mitigation measures will introduce new or affect existing interactions inside the PwDE, that have to be reassessed. Thus it is important to stay flexible by implementing usable and structured processes able to react to change and uncertainty. This applies to pre- as well as post-market.
 
-* Risk handling is multi-layered: Risk handling is part of every part of a PwDEs lifecycle with different layers of granularity, based on the relevant stakeholders from governance, design, development, production and operations. This multi-layered approach will ensure an appropriate stakeholder engagement as well as multiple viewpoints necessary to get a good result. This guideline will stay on a level of granularity fit for product design as it is intended to help technical experts preparing for the CRA while simultaneously giving them the freedom for specific implementations.
+* Risk handling is multi-layered: Risk handling is part of every part of a PwDE's lifecycle with different layers of granularity, based on the relevant stakeholders from governance, design, development, production and operations. This multi-layered approach will ensure an appropriate stakeholder engagement as well as multiple viewpoints necessary to get a good result. This guideline will stay on a level of granularity fit for product design as it is intended to help technical experts preparing for the CRA while simultaneously giving them the freedom for specific implementations.
 
 * Risk handling is communication: The key to successful risk handling is communication as everyone involved in the PwDE is able to contribute with valuable insights and information necessary to handle risks appropriately. Thus it is important to be transparent on risks and communicate them with the relevant stakeholders.
 
@@ -63,7 +63,7 @@ Risk handling processes are individual based on the specific organisational need
 
 Risk handling is based on the expertise of the people involved as well as their perspective. Risk handling has to find an appropriate balance between the different perspectives. Common perspectives for risk handling are: 
 
-* Cyber Security perspective: The PwDE has to be protect the user or other stakeholders. Cybersecurity tries to assess what aspects of the PwDE are valuable and how to protect them. This perspective tries to represent the cybersecurity needs of the user or other entities affected by the PwDE and to reduce cybersecurity risks as much as possible.
+* Cyber Security perspective: The PwDE has to protect the user or other stakeholders. Cybersecurity tries to assess what aspects of the PwDE are valuable and how to protect them. This perspective tries to represent the cybersecurity needs of the user or other entities affected by the PwDE and to reduce cybersecurity risks as much as possible.
 
 * Developer perspective: The PwDE has to provide a function for the user. A developer has primarily the function in mind and thus risks have to be assessed and treated in harmony with the intended purpose of the PwDE. This perspective is needed to ensure that the PwDE stays usable and functional for the user. 
 
@@ -84,11 +84,11 @@ to result from reasonably foreseeable human behaviour or technical operations or
 
 The CRA also addresses reasonably foreseeable misuse, which is in general not part of the risk assessment but has to be documented according to chapter <<USER_DOCUMENTATION>> when posing a significant security risk. 'reasonably foreseeable misuse' means the use of a product with digital elements in a way that is not in accordance with its intended purpose, but which may result from reasonably foreseeable human behaviour or interaction with other systems. Intentionally malicious or detrimental actions by the users, which deliberately endanger the security of the PwDE or other systems, e.g. jailbreaking of a device or intentionally configuring a product to be insecure are generally not part of intended purpose or foreseeable use.
 
-Based on this assumption the manufacturer can establish his risk assessment based on the intended purpose of the product as well as the reasonable foreseeable use. Following article 13 (3) this includes among other things
+Based on this assumption the manufacturer can establish his risk assessment based on the intended purpose of the product as well as the reasonably foreseeable use. Following article 13 (3) this includes among other things
 
 - The functionality of the product required to serve the intended purpose
 
-- The potential degrees of freedom which will enable the use for a reasonable foreseeable use not included in the intended purpose
+- The potential degrees of freedom which will enable the use for a reasonably foreseeable use not included in the intended purpose
 
 - The (operational) environment in which the product will be used  (indoor or outside, private or office environment or other)
 
@@ -111,7 +111,7 @@ should include:
 
 - The boundaries of the PwDE
 
-Generally the risk context also includes the boundaries of the assessed PwDE as the risk assessment and especially the risk treatment can often only be sufficiently performed for products or components under the responsibility of the manufacturer. Risks associated with components outside of the PwDE might have to be handle by other entities. This is generally no problem for components in scope of the CRA as they are required to be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks for the intended purpose.
+Generally the risk context also includes the boundaries of the assessed PwDE as the risk assessment and especially the risk treatment can often only be sufficiently performed for products or components under the responsibility of the manufacturer. Risks associated with components outside of the PwDE might have to be handled by other entities. This is generally no problem for components in scope of the CRA as they are required to be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks for the intended purpose.
 
 The manufacturer is generally responsible for third-party components integrated by the manufacturer itself and has to exercise due diligence according to CRA Article 13 (5). How to handle risks relating third-party components integrated by the manufacturer will be discussed in section <<Risk_Treatment>>.
 
@@ -426,7 +426,7 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 | Skilled   
 | A skilled user, e.g. an IT professional, is not likely to exposed the product unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise  
 
-| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is is not likely to exposed the product unnecessarily through insufficient handling and configuration   
+| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is not likely to expose the product unnecessarily through insufficient handling and configuration   
 | Layman           | A not particular skilled user is likely to expose the product unnecessarily through insufficient handling and configuration 
 |====
 
