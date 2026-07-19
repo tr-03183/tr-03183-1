@@ -8,7 +8,7 @@ The assessment is performed by an evaluator, which can be part of the manufactur
 
 - The evaluator needs sufficient technical knowledge as well as knowledge in assessment methods to perform the assessment in a qualified manner.
 - The evaluator requires access to, or has to be provided with, all information required to perform the assessment
-- The evaluator has to be impartial and should not be involved in the development of the PwDE, to facilitate an independent assessment.
+- The evaluator has to be impartial and should, if possible not be involved in the development of the PwDE, to facilitate an independent assessment.
 
 It is always important to perform the assessment with an appropriately critical mindset and to stay objective, even if the evaluation is performed by the development team
 
@@ -89,7 +89,7 @@ Each control consists of the following parts:
 
 -   **Implementation Guidance (Optional):** Implementation specific information for the control, e.g. a specific cryptographic algorithm or a specific configuration of the PwDE. This is not a mandatory requirement, but rather a recommendation to implement the control in a specific way in accordance with the associated risk. 
 
--   **Compensation (Optional):** Alternative control for compensation if this control can not be fulfilled.
+-   **Compensation (Optional):** Alternative control for compensation if the initial control can not be fulfilled.
 
 -   **Reference CRA:** Essential requirement or other requirement of the CRA supported by the control. This reference can be used to identify the essential requirements implemented by the PwDE.
 
@@ -130,8 +130,8 @@ The assessment step might include one of the following terms, which have to be i
 
 -   **(Generally acknowledged) State of the art cryptography** follows common and well-known cryptographic recommendations e.g. BSI TR-02102, SOG-IS Agreed Cryptographic Mechanisms or comparable standards meeting the requirements of ISO 18033-1 Annex A. A cryptographic mechanism can be considered state of the art if it is suitable for the corresponding use case and no feasible attack with current readily available technology is known.
 
--   **Provide and publish** indicates the required distribution of an information. By default the manufacturer is not required to make documentation or other records available for third-parties if not otherwise specified with provide or publish. Providing means granting access to a document for a specific third-party, e.g. the user of the PwDE. Publish means that something is documented and available for free, easy and public access.
--   **Support and implement** indicates if a functionality has to be implemented by the PwDE directly or only supported in the context of integration into another PwDE.
+-   **Provide and publish** indicates the required distribution of information. By default the manufacturer is not required to make documentation or other records available for third-parties if not otherwise specified with provide or publish. Providing means granting access to a document for a specific third-party, e.g. the user of the PwDE. Publish means that something is documented and available for free, easy and public access.
+-   **Support and implement** indicates if a functionality has to be implemented into the PwDE directly or only be supported in the context of integration into another PwDE.
 -   **By default and always** indicates the validity of a configuration/policy of the PwDE. "by default" means the PwDE behaves in a described manner if not configured otherwise by the user. "Always" means the behaviour is enforced and cannot be changed by the user.
 
 
@@ -157,7 +157,7 @@ Using this Technical Guideline a test report can be generated to document the as
 * Date of the assessment
 * Identification of the PwDE, including at least:
 ** Name and model of the PwDE
-** Description of the PwDE and intended purpose 
+** Description of the PwDE and intended purpose and resonable forseeable use
 ** Version of hardware and software
 ** Software bill of materials (SBOM) where applicable
 ** For hardware PwDE: Photographs or illustrations showing external features, marking and internal layout as well as hardware components with digital elements
