@@ -73,7 +73,7 @@ Risk handling is based on the expertise of the people involved as well as their 
 
 The risk context contains all information necessary to perform the risk assessment. The risk context is highly individual for the specific product with digital elements and consists of the following components. 
 
-==== Intended purpose and foreseeable use
+==== Intended purpose and reasonable foreseeable use
 
 Risks which only impact the manufacturer, i.e. costs of necessary cybersecurity measures or the impact of cybersecurity measures on potential business opportunities, are generally not considered and are up to the manufacturer.
 
@@ -84,7 +84,7 @@ to result from reasonably foreseeable human behaviour or technical operations or
 
 The CRA also addresses reasonably foreseeable misuse, which is in general not part of the risk assessment but has to be documented according to chapter <<USER_DOCUMENTATION>> when posing a significant security risk. 'reasonably foreseeable misuse' means the use of a product with digital elements in a way that is not in accordance with its intended purpose, but which may result from reasonably foreseeable human behaviour or interaction with other systems. Intentionally malicious or detrimental actions by the users, which deliberately endanger the security of the PwDE or other systems, e.g. jailbreaking of a device or intentionally configuring a product to be insecure are generally not part of intended purpose or foreseeable use.
 
-Based on this assumption the manufacturer can establish his risk assessment based on the intended purpose of the product as well as the reasonably foreseeable use. Following article 13 (3) this includes among other things
+Based on this assumption the manufacturer can establish his risk assessment based on the intended purpose of the product as well as the reasonably foreseeable use. Following article 13 (3) this includes among other things:
 
 - The functionality of the product required to serve the intended purpose
 
