@@ -6,11 +6,11 @@
 According to Article 13 and Annex I Part 1 manufacturers shall ensure that their products are designed, developed and produced according to the essential cybersecurity requirements set out in Part I of Annex I in such a way that they ensure an appropriate level of cybersecurity based on the risks. 
 
 For this; manufacturers shall undertake an assessment of the (cybersecurity) risks associated with a PwDE and take the outcome of that assessment into account during the planning, design, development, production, delivery and maintenance phases of the product with digital
-elements with a view to minimising cybersecurity risks by preventing incidents and minimising (cybersecurity) their impact.
+elements with a view to minimising cybersecurity risks by preventing incidents and minimising their impact.
 
 This approach is necessary to establish an appropriate level of cybersecurity for the broad spectrum of products covered by the CRA and to enable the manufacturer to exercise due diligence during the complete product lifecycles with the actions and processes fitting for its specific use case.
 
-Risk Assessment is widely used in different use cases as every decision has an inherent risk. For the scope of this document the term "risk" is always used in the context of cybersecurity with the goal to reduce the risk to the PwDE, the user, the environment and networks connected to the PwDE to an acceptable level. The term "minimising" as stated in the legislation will not be used, as it is generally not the goal to reduce the associated risk to a minimum as that is generally not feasible and not necessary to handle risks in an appropriate manner.
+Risk Assessment is widely used in different use cases as every decision has an inherent risk. For the scope of this document the term "risk" is always used in the context of cybersecurity with the goal to reduce the risk to the PwDE, the user, the environment and networks connected to the PwDE to an acceptable level. The term "minimising" as stated in the legislation will not be used, as it is generally not the goal to reduce the associated risk to a minimum as that is generally not feasible and not necessary to handle risks in an appropriate manner. The goal is to reduce the risk to an tolerable level.
 
 === Explanation on Risk-Terms
 
