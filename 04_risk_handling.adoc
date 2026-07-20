@@ -6,11 +6,11 @@
 According to Article 13 and Annex I Part 1 manufacturers shall ensure that their products are designed, developed and produced according to the essential cybersecurity requirements set out in Part I of Annex I in such a way that they ensure an appropriate level of cybersecurity based on the risks. 
 
 For this; manufacturers shall undertake an assessment of the (cybersecurity) risks associated with a PwDE and take the outcome of that assessment into account during the planning, design, development, production, delivery and maintenance phases of the product with digital
-elements with a view to minimising cybersecurity risks by preventing incidents and minimising (cybersecurity) their impact.
+elements with a view to minimising cybersecurity risks by preventing incidents and minimising their impact.
 
 This approach is necessary to establish an appropriate level of cybersecurity for the broad spectrum of products covered by the CRA and to enable the manufacturer to exercise due diligence during the complete product lifecycles with the actions and processes fitting for its specific use case.
 
-Risk Assessment is widely used in different use cases as every decision has an inherent risk. For the scope of this document the term "risk" is always used in the context of cybersecurity with the goal to reduce the risk to the PwDE, the user, the environment and networks connected to the PwDE to an acceptable level. The term "minimising" as stated in the legislation will not be used, as it is generally not the goal to reduce the associated risk to a minimum as that is generally not feasible and not necessary to handle risks in an appropriate manner.
+Risk Assessment is widely used in different use cases as every decision has an inherent risk. For the scope of this document the term "risk" is always used in the context of cybersecurity with the goal to reduce the risk to the PwDE, the user, the environment and networks connected to the PwDE to an acceptable level. The term "minimising" as stated in the legislation will not be used, as it is generally not the goal to reduce the associated risk to a minimum as that is generally not feasible and not necessary to handle risks in an appropriate manner. The goal is to reduce the risk to an tolerable level.
 
 === Explanation on Risk-Terms
 
@@ -73,7 +73,7 @@ Risk handling is based on the expertise of the people involved as well as their 
 
 The risk context contains all information necessary to perform the risk assessment. The risk context is highly individual for the specific product with digital elements and consists of the following components. 
 
-==== Intended purpose and foreseeable use
+==== Intended purpose and reasonable foreseeable use
 
 Risks which only impact the manufacturer, i.e. costs of necessary cybersecurity measures or the impact of cybersecurity measures on potential business opportunities, are generally not considered and are up to the manufacturer.
 
@@ -84,7 +84,7 @@ to result from reasonably foreseeable human behaviour or technical operations or
 
 The CRA also addresses reasonably foreseeable misuse, which is in general not part of the risk assessment but has to be documented according to chapter <<USER_DOCUMENTATION>> when posing a significant security risk. 'reasonably foreseeable misuse' means the use of a product with digital elements in a way that is not in accordance with its intended purpose, but which may result from reasonably foreseeable human behaviour or interaction with other systems. Intentionally malicious or detrimental actions by the users, which deliberately endanger the security of the PwDE or other systems, e.g. jailbreaking of a device or intentionally configuring a product to be insecure are generally not part of intended purpose or foreseeable use.
 
-Based on this assumption the manufacturer can establish his risk assessment based on the intended purpose of the product as well as the reasonably foreseeable use. Following article 13 (3) this includes among other things
+Based on this assumption the manufacturer can establish his risk assessment based on the intended purpose of the product as well as the reasonably foreseeable use. Following article 13 (3) this includes among other things:
 
 - The functionality of the product required to serve the intended purpose
 

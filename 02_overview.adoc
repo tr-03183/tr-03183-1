@@ -5,7 +5,7 @@ The Cyber Resilience Act (CRA) refers to Regulation (EU) 2024/2847 of the Europe
 The CRA aims to:
 
 * protect consumers and businesses from cybersecurity flaws and vulnerabilities in digital products;
-* address cybersecurity risks across the supply chain, ensuring that products are secure by design and by default, and that users have the necessary information to use products securely;
+* address cybersecurity risks across the supply chain, ensuring that products are Secure by Design and Secure by Default, and that users have the necessary information to use products securely;
 * harmonise cybersecurity standards across the EU, replacing a fragmented regulatory landscape with a unified approach.
 
 This chapter serves as a basic introduction to European product legislation and as an overview of the concepts and obligations set out by the CRA.
@@ -79,11 +79,10 @@ The Cyber Resilience Act entered into force on 10 December 2024 but is not yet m
 
 The reporting obligations (Article 14 CRA) for manufacturers to report actively exploited vulnerabilities and severe incidents will start on 11 September 2026. This applies also to PwDEs already placed on the European market. 
 
-From 11 December 2027 onwards, all products with digital elements in scope of the CRA that are made available on the European Market after his date must adhere to all CRA requirements. 
+From 11 December 2027 onwards, all products with digital elements in scope of the CRA that are made available on the European Market after this date must adhere to all CRA requirements. 
 
-Obligations laid down in Article 14 apply to all products with digital elements that fall within the scope of this Regulation that have been placed on the market before 11 December 2027 (Article 69(3) CRA).
-
-Products with digital elements that have been placed on the market before 11 December 2027 are only subject to the CRA, if those products have been subject to a substantial modification after 11 December 2027 (Article 69(2) CRA). 
+Products with digital elements that have been placed on the market before 11 December 2027 are only subject to the requirements of the CRA, if those products have been subject to a substantial modification after 11 December 2027 (Article 69(2) CRA). 
+The obove mentioned Obligations laid down in Article 14 form an exception and apply to all products with digital elements that fall within the scope of this Regulation that have been placed on the market before 11 December 2027 (Article 69(3) CRA).
 
 There will be guidance by the European commission on how to determine what constitutes a substantial modification. Based on the NLF <<NLF>> a substantial modification is given if the type and purpose of a PwDE is changed in a way which was not foreseen in the initial risk assessment. As such typical maintenance of a PwDE with security updates and bug fixes is usually not considered a substantial modification.
 
@@ -117,7 +116,7 @@ The manufacturer has several obligations before placing a product with digital e
 
 - Ensure that products meet the essential cybersecurity requirements outlined in Annex I, which includes designing, developing, and producing products to achieve an appropriate level of cybersecurity. The level of cybersecurity is based on a cybersecurity risk assessment for each product as well as an appropriate treatment of potential risks to a tolerable level, considering the intended purpose, reasonably foreseeable use, operational environment, and expected period of use.
 
-- Apply due diligence when integrating third-party components, including open source software, and address and remediate vulnerabilities in these components. The manufacturer has to report vulnerabilities found in third-party components to the person or entity manufacturing or maintaining the component. If the manufacturer develops a software or hardware modification of the third-party component that addresses the found vulnerability in that component, it has to share that relevant code or documentation with the person or entity manufacturing or maintaining the component where appropriate in a machine-readable format.
+- Apply due diligence when integrating third-party components, including open source software, to make sure the component is suitable to be integrated in the PwDE and that arising vulnerabilities can be adequately addressed.
 
 - Draw up the technical documentation (Article 31 CRA) containing at least the information set out in Annex VII that demonstrates compliance with the essential cybersecurity requirements. This documentation includes information about the product, its intended purpose, its design and development. It must also include a cybersecurity risk assessment that identifies potential threats and vulnerabilities, assesses their impact, and outlines the measures taken to mitigate these risks  as well as a Software Bill of Material (SBOM).
 
@@ -161,6 +160,10 @@ Besides the mandatory reports manufacturers and other parties may voluntarily re
 
 CSIRTs and ENISA must ensure confidentiality and appropriate protection of the information provided. If a party other than the manufacturer notifies a vulnerability or severe incident, the CSIRT must inform the manufacturer without undue delay. The CSIRT may prioritize mandatory notifications over voluntary ones and will process all notifications according to the procedures in Article 16 of the CRA.
 
+*Additional obligations for third-party components*
+
+The manufacturer has to report vulnerabilities found in third-party components to the person or entity manufacturing or maintaining the component. If the manufacturer develops a software or hardware modification of the third-party component that addresses the found vulnerability in that component, it has to share that relevant code or documentation with the person or entity manufacturing or maintaining the component where appropriate in a machine-readable format.
+
 [#PresumptionOfConformity]
 ===Conformity assessment and Presumption of Conformity
 
@@ -174,7 +177,7 @@ The European Commission may also adopt specific European cybersecurity certifica
 
 Harmonised European standards, common specifications as well as European cybersecurity certification schemes have to satisfy the essential cybersecurity requirements or part thereof for their given context. Consequently, hEN specify essential cybersecurity requirements with the goal to simplify the implementation and assessment for the manufacturer.
 
-Also presumption of conformity can only be used for essential cybersecurity requirements. Any obligations originating from other parts of the CRA will not be handled by harmonised European standards, common specifications or European cybersecurity certification schemes.
+Also presumption of conformity can only be used for the essential cybersecurity requirements. Any obligations originating from other parts of the CRA will not be handled by harmonised European standards, common specifications or European cybersecurity certification schemes.
 
 There is also the possibility to do a third-party conformity assessment by a notified body. This is in accordance with the conformity assessment module "B" of the NLF. The notified body will assess the product against the essential cybersecurity requirements of Annex I CRA and issue a certificate of conformity. To use the certificate for producing compliant products, the manufacturer must then ensure that the production of the PwDE ensures conformity with the approved type described in the certificate. This internal production control is based on module "C" of the NLF and can only be used in combination with other assessment modules, in this case with module "B".
 Otherwise compliance can be achieved using a certified full quality assurance system, which is in accordance with the conformity assessment procedure module "H" of the NLF.
@@ -281,7 +284,7 @@ Non-compliance with the obligations of the CRA can result in significant fines (
 
 Simplified, the following aspects should be considered to prepare for the CRA even without specific regulatory guidance:
 
-. Perform an honest cybersecurity risk assessment for the PwDE including the assets which have to be protected by the PwDE and potential threats.
+. Perform an honest cybersecurity risk assessment for the PwDE including the assets which have to be protected by the PwDE and potential threats to these assets.
 . Mitigate identified risks to a tolerable level using appropriate security controls based on the essential requirements of the CRA.
 . Keep your users in mind and communicate openly and transparent in the users' best interest.
 . Maintain the security of the PwDE throughout its lifecycle and cooperate with the authorities on vulnerabilities.
