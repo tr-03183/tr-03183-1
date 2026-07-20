@@ -2,12 +2,12 @@
 [#Annex_Example]
 == Example
 
-This example illustrates how the risk assessment for a product with digital elements might be performed, based on a simple network-connected camera. The example is not exhaustive and does not cover all possible threats, vulnerabilities, or controls that may be relevant for such a product. It is intended to provide a general idea of the risk assessment process and the types of considerations that may be involved.
+This example illustrates how the risk assessment for a product with digital elements might be performed, based on a simple network-connected camera. The example is not exhaustive and does not cover all possible threats, vulnerabilities, or controls that may be relevant for such a PwDE. It is intended to provide a general idea of the risk assessment process and the types of considerations that may be involved.
 
 
-=== Product description
+=== PwDE description
 
-Following is a brief description of the example product from the manufacturer's marketing material:
+Following is a brief description of the example PwDE from the manufacturer's marketing material:
 
 [quote]
 ====
@@ -35,17 +35,17 @@ This simple network camera offers a convenient way to stay visually connected—
 ====
 
 
-.Product image SNC X5
+.PwDE image SNC X5
 [#img_example_product,caption='{figure-caption} {counter:figure-number}: ', .center]
-image::images/Example_SNC-X5.jpg[Picture of example product, align="center"]
+image::images/Example_SNC-X5.jpg[Picture of example PwDE, align="center"]
 
 
 
 === Risk context
 
-For simplicity this example will derive a risk context from the product description above. 
+For simplicity this example will derive a risk context from the PwDE description above. 
 
-The risk context is a summary of the intended purpose, foreseeable user and environment of the product, as well as its main functions and interfaces. Implementation and design documents are normally a better source for this information than a marketing description.
+The risk context is a summary of the intended purpose, foreseeable user and environment of the PwDE, as well as its main functions and interfaces. Implementation and design documents are normally a better source for this information than a marketing description.
 
 The camera is intended to perform the following functions:
 
@@ -80,7 +80,7 @@ The communicative relationships of the camera as shown in <<img_example_network>
 
 .Network Architecture SNC X5
 [#img_example_network,caption='{figure-caption} {counter:figure-number}: ', .center]
-image::images/Example_SNC-X5_Architecture.drawio.png[Example product architecture]
+image::images/Example_SNC-X5_Architecture.drawio.png[Example PwDE architecture]
 
 The camera is not intended to access the internet but is connected to a home network which presumably has internet access via a gateway. The home network is not dedicated to the camera and is shared with other devices.
 
@@ -127,7 +127,7 @@ The identified assets are stored and communicated as shown in the following data
 
 .Data Flow Diagram SNC X5
 [#img_example_dfd,caption='{figure-caption} {counter:figure-number}: ', .center]
-image::images/Example_SNC-X5_DataFlow.drawio.png[Example product data flow]
+image::images/Example_SNC-X5_DataFlow.drawio.png[Example PwDE data flow]
 
 Following this the PwDE has three different communicative environments:
 

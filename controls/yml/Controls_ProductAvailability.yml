@@ -10,7 +10,7 @@ controlGroup:
       statements:
         - >-
           The PwDE MUST protect the availability of essential and basic function
-          according according to product availability controls, suitable for the
+          according to product availability controls, suitable for the
           corresponding intended purpose and foreseeable use.
       mapping:
         - description: CRA Annex I Part I (2) point (h)
@@ -36,7 +36,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The product availability controls of the PwDE MUST include a
+          The product availability controls of the PwDE MUST include an
           availability recovery mechanism able to restore secure operations
           after a temporary interruption.
       mapping:
@@ -118,7 +118,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The product availability controls of the PwDE MUST include a
+          The product availability controls of the PwDE MUST include an
           availability protection mechanism able to protect secure operations
           during a temporary interruption.
       mapping:
@@ -176,7 +176,7 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_h
-      assessmentGuidance: "Local essential and basic functions are functions necessary for the intended purpose of the which can be provided by PwDE or part thereof without additional network communication.\r\r\r\nAdditional Consideration: This requirement only handles a temporary loss of connectivity, manufacturers should also strive for local availability of the PwDE after retirement of an RDPS. Following the principles of the eco-design regulation the durability of products has to be taken into account during product development, thus a PwDE with an artificially shortened lifespan because of a retired RDPS might violate eco design principles."
+      assessmentGuidance: "Local essential and basic functions are functions necessary for the intended purpose of the PwDE, which can be provided by the PwDE or part thereof without additional network communication.\r\r\r\nAdditional Consideration: This requirement only handles a temporary loss of connectivity, manufacturers should also strive for local availability of the PwDE after retirement of an RDPS. Following the principles of the eco-design regulation the durability of products has to be taken into account during product development, thus a PwDE with an artificially shortened lifespan because of a retired RDPS might violate eco design principles."
       implementationGuidance: >-
         The PwDE must implement an availability protection mechanism that
         ensures local essential and basic functions remain operational during a
@@ -188,8 +188,8 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The PwDE MUST protect the the availability of networks or network
-          resources according according to network availability controls,
+          The PwDE MUST protect the availability of networks or network
+          resources according to network availability controls,
           suitable for the corresponding intended purpose and foreseeable use.
       mapping:
         - description: CRA Annex I Part I (2) point (i)
@@ -248,7 +248,7 @@ controlGroup:
       statements:
         - >-
           The network usage mechanism of the PwDE MUST communicate in an orderly
-          fashion and enables the other products to react to errors.
+          fashion and enable the other products to react to errors.
       mapping:
         - description: CRA Annex I Part I (2) point (i)
           relationship: subset-of

@@ -41,9 +41,9 @@ This includes RDPS designed and developed by the manufacturer required for essen
 
 As it cannot be avoided that the PwDE is modified to an insecure state by the user, only the state after the initial configuration following the recommendations in the user's manual and (potential) update to the newest version is relevant for the assessment. This state can be achieved by executing the following steps:
 
-*   Obtaining a new product or resetting the product to its original state, e.g. factory reset or new installation.
+*   Obtaining a new PwDE or resetting the PwDE to its original state, e.g. factory reset or new installation.
 
-*   Start-up of the product and initial setup following the recommendations in the user's manual.
+*   Start-up of the PwDE and initial setup following the recommendations in the user's manual.
 
 *   Performing an update to the newest software version, if not already done during the initial setup.
 
@@ -108,7 +108,7 @@ The assessment is performed by evaluating the applicability and fulfilment of ev
 
 Generally controls are specific enough for evaluation, if not the control will be supplemented by additional guidance which has to be used for assessing the control. Controls have to be at least assessed on a conceptional level based on the documentation of the PwDE. A functional assessment based on the behaviour of the PwDE or the manufacturer is recommended for additional assurance if possible, but not required. 
 
-**Risk-based Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optional assessment criteria. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fulfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk. 
+**Risk-based Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optional assessment criteria. Risk-based controls can be not applicable (N/A) if the risk does not apply to the PwDE. Risk-based controls are fulfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk. 
 
 Generally the requirements of the CRA can be satisfied with any kind of control appropriate to sufficiently mitigate cybersecurity risks. This guideline uses the following types of controls for easier differentiation:
 
@@ -139,7 +139,7 @@ The assessment step might include one of the following terms, which have to be i
 
 The overall verdict is as an indicator if a PwDE is compliant with the requirements of this Technical Guideline, but is no direct statement of compliance with the CRA.
 
-A "FAIL" does not necessarily mean the PwDE is not compliant with the CRA, as some requirements of this guideline might not be applicable for every product. Neither does a "PASS" mean that the PwDE is compliant with the CRA, as the PwDE might impose risks which are not covered by this Technical Guideline.
+A "FAIL" does not necessarily mean the PwDE is not compliant with the CRA, as some requirements of this guideline might not be applicable for every PwDE. Neither does a "PASS" mean that the PwDE is compliant with the CRA, as the PwDE might impose risks which are not covered by this Technical Guideline.
 
 [#TestReport]
 === Test Report

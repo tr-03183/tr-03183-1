@@ -24,7 +24,7 @@ controlGroup:
       implementationGuidance: >-
         The PwDE should identify the product’s intended function and the
         conditions under which it will be used or misused. Based on this
-        understanding, they must select and apply integrity controls that
+        understanding, the manufacturer must select and apply integrity controls that
         preserve the product’s reliability, safety, and performance. These
         controls can include design features, material choices, protective
         measures, and validation processes that ensure the product remains fit
@@ -36,7 +36,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The product integrity controls of PwDE MUST include an update
+          The product integrity controls of the PwDE MUST include an update
           mechanism for all software components of the PwDE except components
           which can not be updated because of valid technical limitations or
           security reasons.
@@ -183,9 +183,9 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
       assessmentGuidance: >-
-        Trusted update sources are the manufacturer of the PwDE or part there of
+        Trusted update sources are the manufacturer of the PwDE or part thereof
         as well as any update source defined as trustworthy by an authorized
-        user. Ever update whose source can not be verified as trusted, is
+        user. Every update whose source can not be verified as trusted, is
         untrusted.
       implementationGuidance: >-
         The PwDE should ensure that the update mechanism verifies the
@@ -310,7 +310,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
       assessmentGuidance: >-
-        verify that the PwDE includes a built-in mechanism that can
+        Verify that the PwDE includes a built-in mechanism that can
         automatically check for the availability of new updates without
         requiring manual user intervention. This mechanism should be enabled by
         default or easily configurable, and it must operate on a regular basis
@@ -535,7 +535,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
       assessmentGuidance: >-
-        verify that the PwDE either installs updates automatically without
+        Verify that the PwDE either installs updates automatically without
         requiring user intervention or provides an interface that allows an
         authorized user to easily initiate the installation process. The
         mechanism should be intuitive and accessible, ensuring that updates can
@@ -613,8 +613,8 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The product integrity controls of the PwDE MUST include integrity
-          verification mechanism be able to verify its own integrity, to prevent
+          The product integrity controls of the PwDE MUST include an integrity
+          verification mechanism able to verify its own integrity, to prevent
           unauthorized tampering with security properties of the PwDE
       mapping:
         - description: CRA Annex I Part I (2) point (f)
@@ -684,7 +684,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          If integrity verification mechanism fails, the PwDE MUST notify the
+          If the integrity verification mechanism fails, the PwDE MUST notify the
           user. 
       mapping:
         - description: CRA Annex I Part I (2) point (f)
@@ -721,7 +721,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          If integrity verification mechanism fails, the PwDE MUST restrict
+          If the integrity verification mechanism fails, the PwDE MUST restrict
           functionality of the product to a minimum required to notify the user
           and restore the integrity of the PwDE by default. 
       mapping:
@@ -803,8 +803,8 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The product integrity controls of the PwDE MUST include a integrity
-          protection mechanism to protect it's own integrity during normal
+          The product integrity controls of the PwDE MUST include an integrity
+          protection mechanism to protect its own integrity during normal
           operation by handling security relevant system resources in an ordered
           manner to prevent unwanted system states or system modifications.
       mapping:
@@ -833,7 +833,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The product integrity controls of the PwDE MUST include a input
+          The product integrity controls of the PwDE MUST include an input
           validation mechanism able to recognise and handle potentially
           malicious input.
       mapping:

@@ -26,7 +26,7 @@ using the interface restriction, access restriction and user capability factors 
 |===
 | Value            | Rationale                                                                                                                   | Base | Factor 
 
-| Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software products this entails a manipulation of the internal communication/processing of the software. Attackers need direct access to the PwDE and manipulate it internally | 10%  | 38%
+| Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software PwDEs this entails a manipulation of the internal communication/processing of the software. Attackers need direct access to the PwDE and manipulate it internally | 10%  | 38%
 
 | Local |  The PwDE communicates a short distance via a local interface, e.g. embedded user interface, nfc or short distance wired connection. In the case of software this also includes interprocess communication with other software PwDEs on the same device. Attackers need direct local access to the PwDE. | 20%  | 55%  
   
@@ -67,10 +67,10 @@ using the interface restriction, access restriction and user capability factors 
 | 100% 
 
 | Skilled   
-| A skilled user, e.g. an IT professional, is not likely to expose the product unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise | 20%  | 58%    
+| A skilled user, e.g. an IT professional, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise | 20%  | 58%    
 
-| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is not likely to expose the product unnecessarily through insufficient handling and configuration                           | 50%  | 81%   
-| Layman           | A not particularly skilled user is likely to expose the product unnecessarily through insufficient handling and configuration                                                                                       | 100% | 100%   
+| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration                           | 50%  | 81%   
+| Layman           | A not particularly skilled user is likely to expose the PwDE unnecessarily through insufficient handling and configuration                                                                                       | 100% | 100%   
 |====
 
 [IMPORTANT] 
@@ -120,7 +120,7 @@ The following scale will be used:
 Every Low and Very Low Risk can be accepted, every other risk has to be
 treated.
 
-NOTE:  The acceptance criteria are a tool for quick decision making, but not a substitute for a rationalized decision-making process. Generally when accepting a risk the decision must be comprehensibly justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining product lifetime. High and very high risks are generally not acceptable and have to be treated.
+NOTE:  The acceptance criteria are a tool for quick decision making, but not a substitute for a rationalized decision-making process. Generally when accepting a risk the decision must be comprehensibly justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining PwDE lifetime. High and very high risks are generally not acceptable and have to be treated.
 
 [cols="1,1,1,1,1,1"]
 |===

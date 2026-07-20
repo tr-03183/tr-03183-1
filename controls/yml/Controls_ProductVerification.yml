@@ -70,7 +70,7 @@ controlGroup:
         - The manufacturer MUST assess the PwDE or parts thereof for potential exploitable vulnerabilities in accordance with the potential impact of the PwDE before placing it on the market.
       output: Known exploitable vulnerabilities
       implementationGuidance: >-
-        The manufacturer assess the PwDE or parts thereof for potential
+        The manufacturer assesses the PwDE or parts thereof for potential
         exploitable vulnerabilities using a known vulnerability database either
         automated or manually
       mapping:

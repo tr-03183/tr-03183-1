@@ -1,11 +1,11 @@
 ﻿[#Product_Controls]
-== Product Controls
+== PwDE Controls
 
 === General
 
-This guideline defines an initial set of controls for product security and vulnerability handling that are commonly used in order to ensure the cybersecurity of a PwDE. 
+This guideline defines an initial set of controls for PwDE security and vulnerability handling that are commonly used in order to ensure the cybersecurity of a PwDE. 
 
-These controls are generic and designed to be applicable for a wide range of products and are consequently rather high-level with the intent for further specification by the manufacturer depending on the use case and the specific type of PwDE.
+These controls are generic and designed to be applicable for a wide range of PwDEs and are consequently rather high-level with the intent for further specification by the manufacturer depending on the use case and the specific type of PwDE.
 
 The cybersecurity controls of this technical guideline are defined in the machine-readable format OSCAL in order to
 

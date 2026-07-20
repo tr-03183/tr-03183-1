@@ -48,13 +48,13 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
       assessmentGuidance: >-
-        verify that the product includes a mechanism that actively enforces its
+        Verify that the product includes a mechanism that actively enforces its
         defined security configuration. This mechanism should reliably apply the
         intended security settings and prevent unauthorized modifications. The
         assessment should confirm that the configuration controls are
         functional, consistently enforced, and aligned with the product’s
         security objectives and operational context.
-      implementationGuidance: ' integrate a mechanism within the product configuration controls that reliably enforces the defined security settings. This mechanism should automatically apply the intended configuration during setup or operation, prevent unauthorized changes, and ensure the product maintains its secure state across updates and usage scenarios. It must be robust enough to support consistent enforcement without manual intervention and adaptable to the product’s operational context.'
+      implementationGuidance: 'Integrate a mechanism within the product configuration controls that reliably enforces the defined security settings. This mechanism should automatically apply the intended configuration during setup or operation, prevent unauthorized changes, and ensure the product maintains its secure state across updates and usage scenarios. It must be robust enough to support consistent enforcement without manual intervention and adaptable to the product’s operational context.'
       risk:
         assets:
           - C(2)
@@ -77,7 +77,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
       assessmentGuidance: >-
-        confirm that the security configuration mechanism is consistently active
+        Confirm that the security configuration mechanism is consistently active
         and capable of applying the defined security settings at all times. The
         evaluation should verify that the mechanism cannot be disabled or
         bypassed, and that it reliably enforces the intended configuration
@@ -112,14 +112,14 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
       assessmentGuidance: >-
-        confirm that the security configuration mechanism sets secure default
+        Confirm that the security configuration mechanism sets secure default
         values for all properties that users cannot modify. These defaults must
         be appropriate to maintain the product’s security posture without
         relying on user input. The evaluation should verify that these values
         are consistently applied, documented, and resistant to tampering or
         unintended override.
       implementationGuidance: >-
-        configure the security mechanism to automatically assign secure default
+        Configure the security mechanism to automatically assign secure default
         values to all non-user-modifiable properties. These defaults must be
         embedded in the product’s design and applied consistently during
         initialization and operation, ensuring that critical security parameters
@@ -141,21 +141,21 @@ controlGroup:
         - >-
           The security configuration mechanism of the PwDE MUST give authorised
           users the option to change the security configuration of the PwDE,
-          unless a property is not intended to be configurable by an user.
+          unless a property is not intended to be configurable by a user.
       mapping:       
         - description: CRA Annex I Part I (2) point (b) 
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
       assessmentGuidance: >-
-        verify that the security configuration mechanism allows only authorized
+        Verify that the security configuration mechanism allows only authorized
         users to modify the security settings, and that properties not intended
         to be user-configurable remain inaccessible. The evaluation should
         confirm that access controls are properly implemented, changes are
         traceable, and the mechanism behaves consistently with the product’s
         intended security model.
       implementationGuidance: >-
-        design the security configuration mechanism so that only authorized
+        Design the security configuration mechanism so that only authorized
         users can modify configurable security properties, while
         non-configurable properties remain protected and inaccessible. The
         mechanism should enforce access control, clearly distinguish between
@@ -185,14 +185,14 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
       assessmentGuidance: >-
-        verify that the security configuration mechanism guides users through
+        Verify that the security configuration mechanism guides users through
         installation and maintenance with minimal decision-making required to
         achieve a secure setup. The evaluation should confirm that default
         settings are secure, prompts are limited to essential choices, and the
         process avoids overwhelming or confusing the user while maintaining the
         product’s security integrity.
       implementationGuidance: >-
-        design the security configuration mechanism to prompt the user to define
+        Design the security configuration mechanism to prompt the user to define
         all necessary security properties before the product or its secured
         functions can be used. The mechanism must detect any undefined but
         required settings and prevent operation until they are securely
@@ -299,7 +299,7 @@ controlGroup:
       statements:
         - >-
           Confidential security values provided for the security configuration
-          mechanism of the PwDE MUST must be specific and unique to the PwDE, if
+          mechanism of the PwDE MUST be specific and unique to the PwDE, if
           not set by an authorized user.
       mapping:       
         - description: CRA Annex I Part I (2) point (b) 
@@ -346,7 +346,7 @@ controlGroup:
         - >-
           The product configuration controls of the PwDE MUST ensure that  debug
           interfaces and functions, which can be used to bypass the security
-          functions of the TOE are disabled by default.
+          functions of the TOE, are disabled by default.
       mapping:       
         - description: CRA Annex I Part I (2) point (j) 
           relationship: subset-of

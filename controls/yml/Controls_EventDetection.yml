@@ -27,7 +27,7 @@ controlGroup:
       statements:
         - >-
           The product event detection controls of the PwDE MUST include a
-          logging mechanism capable to record security relevant events.
+          logging mechanism capable of recording security relevant events.
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -100,7 +100,7 @@ controlGroup:
           - C(3)
         scenario: >-
           The PwDE handles assets with moderate or higher impact. The log
-          mechanisms contains unnecessary information constituting an additional
+          mechanisms contain unnecessary information constituting an additional
           risk for unwanted infromation disclosure.
     - id: EC.2.4
       title: Log data retention
@@ -152,7 +152,7 @@ controlGroup:
         Read access to security log data should only be granted to authorized
         users with sufficient permissions. If an external log service can be
         configured, the PwDE has to ensure that this configuration is performed
-        by an user who is also able to access the logs.
+        by a user who is also able to access the logs.
       risk:
         assets:
           - C(3)
@@ -181,7 +181,7 @@ controlGroup:
         Read access to security log data should only be granted to authorized
         users with sufficient permissions. If an external log service can be
         configured, the PwDE has to ensure that this configuration is performed
-        by an user who is also able to access the logs.
+        by a user who is also able to access the logs.
       risk:
         assets:
           - A(3)

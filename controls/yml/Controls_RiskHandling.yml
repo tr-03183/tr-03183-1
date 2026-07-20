@@ -21,7 +21,7 @@ controlGroup:
         * Data assets collected, stored or otherwise processed by the PwDE
 
 
-        The list of asset should not include objects outside of the PwDE, as
+        The list of assets should not include objects outside of the PwDE, as
         those can not be directly protected by the PwDE and will be unnecessarily
         redundant, as everything outside of the PwDE which can be affected by
         the PwDE has a corresponding asset in the PwDE. 
@@ -34,7 +34,7 @@ controlGroup:
 
       input: >+
         * Functionality of the product with digital elements based on the
-        intended purpose and reasonable foreseeable use
+        intended purpose and reasonably foreseeable use
 
         * Recommended: Catalogue of common assets and asset categories
 
@@ -77,7 +77,7 @@ controlGroup:
       type: Activity
       general: >
         It is possible to identify the potential risks to the PwDE resulting
-        from cyber threats to the previously identified assets.This includes all
+        from cyber threats to the previously identified assets. This includes all
         threats with potential adverse impact to the assets of the PwDE. This is
         independent of the likeliness or impact of an incident resulting from
         the cyber threat as this will be considered when the to be identified
@@ -85,7 +85,7 @@ controlGroup:
 
         Generally cyber threats are dependent on the intended purpose and
         reasonably foreseeable use of the PwDE without regards to a specific
-        threat actor.It is generally advisable to use a structured approach for
+        threat actor. It is generally advisable to use a structured approach for
         threat identification based on an existing threat catalogue. As threats
         can affect different components of PwDE and their relations the threat
         identification can be supplemented by a data flow model for easier
@@ -93,13 +93,13 @@ controlGroup:
 
         If components or RDPS of the PwDE are reused for other PwDEs, e.g. a
         companion app used for multiple IoT devices or a RDPS of the
-        manufacturer used for multiple PwDE it is generally advisable to split
+        manufacturer used for multiple PwDEs, it is generally advisable to split
         threat modelling and the consequent risk assessment into components for
         easier reuse. This way the risk handling for a common component can be
         done in one place and only has to be updated for each new related
         product if necessary.
       input: >+
-        * Intended purpose and reasonable foreseeable use  
+        * Intended purpose and reasonably foreseeable use  
         * Product architecture  
         * List of assets(Optional: Threat catalogue)
       statements:
@@ -161,13 +161,13 @@ controlGroup:
 
         * Communicative capabilities and communicative relations of the PwDE (
         Depending on the communicative capabilities and functionality
-        communication which can be accessed by external actors, the products
+        communication which can be accessed by external actors, the product
         might be more likely to experience an incident) 
 
         * Potential exposure of the PwDE through existing vulnerabilities
 
         * Potential exposure of the PwDE through the operational environment
-         Implemented or designed security controls
+        * Implemented or designed security controls
 
         Generally, determining the likelihood of risks requires existing
         specific experience as well as applicable statistics and threat
@@ -212,7 +212,7 @@ controlGroup:
         risk, instead of taking the effort to precisely assess the impact and
         likelihood.  To support this statement and not give a false sense of
         numerical accuracy, this Technical Guideline does not use a quantitative
-        approach. Instead a qualitative approach  using parametrized risk
+        approach. Instead, a qualitative approach using parametrized risk
         scenarios will be used based on asset categories and operational
         environments. 
 
@@ -220,8 +220,11 @@ controlGroup:
         ====
 
       input: >
-        * List of identified risksLikelihood of an incident based on Likelihood
-        criteriaImpact of a potential incident based on impact criteria
+        * List of identified risks
+
+        * Likelihood of an incident based on Likelihood criteria
+
+        * Impact of a potential incident based on impact criteria
       statements:
         - >-
           The manufacturer MUST analyse the risks of the PwDE in regard to their
@@ -274,7 +277,7 @@ controlGroup:
         use cases. It might be useful to establish risk acceptance levels for
         separate usage scenarios, e.g. consumer, business, government to handle
         multiple scenarios with one set of identified risks and for easier
-        communication of the intended use of the product.This approach is not
+        communication of the intended use of the product. This approach is not
         used in this guideline in order to keep the risk assessment flexible and
         generally applicable. Conceptually there is no difference as every
         additional parameter used to evaluate the risk acceptance can be reduced
@@ -292,7 +295,7 @@ controlGroup:
           The manufacturer MUST evaluate whether the analysed risks of the PwDE
           can be accepted or not.
       output: >
-        * List of (evaluated risk), which have to be treated or have been
+        * List of (evaluated risks), which have to be treated or have been
         accepted
       mapping:
         - description: CRA Annex I Part I (1)
@@ -368,7 +371,7 @@ controlGroup:
         design of the product
       statements:
         - >-
-          The manufacturer MUST select and document applicable essential cybersecurity requirements from Annex I Part I (2) based on the selected controls
+          The manufacturer MUST select and document applicable essential cybersecurity requirements from Annex I Part I (2) based on the selected controls.
         - >-
           The manufacturer MUST document and justify any non-applicable
           essential cybersecurity requirements from Annex I Part I (2) based on the associated risks.
@@ -445,7 +448,7 @@ controlGroup:
       title: Risk Sharing with Suppliers
       type: Activity
       general: >
-        If the manufacturer is not able to effectively lower the risk on his own
+        If the manufacturer is not able to effectively lower the risk on his own,
         he can use risk sharing to reduce the risk to an acceptable level. The
         term risk transfer can be used synonymously, but will be avoided as it
         is generally not possible to transfer a risk completely to a third-party
@@ -593,7 +596,7 @@ controlGroup:
         design is effective against the assessed risks and the implementation is
         correct according to specification. The verification is part of the
         conformity assessment required for the CRA and depends on the used
-        module  and the associated risk of the implemented control.The
+        module  and the associated risk of the implemented control. The
         verification of effectiveness should at least be done on a conceptual
         level supported by a development process showing that the manufacturer
         develops and produces the PwDE correctly following the design. Generally
