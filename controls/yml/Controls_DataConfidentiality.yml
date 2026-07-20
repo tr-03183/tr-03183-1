@@ -358,7 +358,7 @@ controlGroup:
       assessmentGuidance: >-
         QTI: Generally data minimisation is a process requirement and can not be
         provided by a security mechanism. What is better: This approach of
-        including data minimisation as a product requirement under the guise of
+        including data minimisation as a PwDE requirement under the guise of
         confidentiality or handling it as a risk minimisation activity in risk
         handling?
       implementationGuidance: >-

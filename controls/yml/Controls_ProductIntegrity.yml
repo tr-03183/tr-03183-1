@@ -9,7 +9,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The PwDE MUST protect the integrity of the product with product
+          The PwDE MUST protect its integrity with
           integrity controls, suitable for the intended purpose and foreseeable
           use.
       mapping:
@@ -18,16 +18,16 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_f
       assessmentGuidance: >-
-        Product integrity includes the integrity of the product software and
+        PwDE integrity includes the integrity of the PwDE software and
         functions in general as well as the integrity of security
         functions/controls'  effectiveness 
       implementationGuidance: >-
-        The PwDE should identify the product’s intended function and the
+        The PwDE should identify the PwDE’s intended function and the
         conditions under which it will be used or misused. Based on this
         understanding, the manufacturer must select and apply integrity controls that
-        preserve the product’s reliability, safety, and performance. These
+        preserve the PwDE’s reliability, safety, and performance. These
         controls can include design features, material choices, protective
-        measures, and validation processes that ensure the product remains fit
+        measures, and validation processes that ensure the PwDE remains fit
         for purpose throughout its lifecycle. The implementation should be
         documented and justified through risk analysis, testing, and alignment
         with relevant standards or best practices.
@@ -36,7 +36,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The product integrity controls of the PwDE MUST include an update
+          The integrity controls of the PwDE MUST include an update
           mechanism for all software components of the PwDE except components
           which can not be updated because of valid technical limitations or
           security reasons.
@@ -61,12 +61,12 @@ controlGroup:
         The PwDE should ensure that all software components within their
         responsibility include a reliable and secure mechanism for updates. This
         mechanism must support the deployment of patches, enhancements, and
-        security fixes throughout the product’s lifecycle. If certain components
+        security fixes throughout the PwDE’s lifecycle. If certain components
         cannot be updated, the PwDE must clearly document the technical or
         security reasons that justify this limitation and ensure that
         alternative measures are in place to mitigate associated risks. The
         update process should be designed to minimize disruption, maintain
-        product integrity, and comply with relevant cybersecurity and quality
+        PwDE integrity, and comply with relevant cybersecurity and quality
         standards.
       risk:
         assets:
@@ -79,7 +79,7 @@ controlGroup:
             - Network
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The product security
+          be protected if its integrity is lost. The PwDE security
           mechanisms lost integrity   which can only be mitigated with an update
           and can not be isolated from shared known networks or external
           networks.
@@ -109,7 +109,7 @@ controlGroup:
         understandable and actionable, helping the user to know whether the
         issue is due to compatibility, connectivity, system limitations, or
         other constraints. The goal is to maintain transparency and support
-        informed decision-making while preserving trust in the product’s
+        informed decision-making while preserving trust in the PwDE’s
         integrity and update process.
       risk:
         assets:
@@ -122,7 +122,7 @@ controlGroup:
             - Network
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. A necessary update could
+          be protected if its integrity is lost. A necessary update could
           not be installed, making human intervention necessary.
     - id: PI_UPD.1.3
       title: Update Rollback
@@ -143,12 +143,12 @@ controlGroup:
       assessmentGuidance: >-
         Possible restoration options are for example the rollback of a failed
         update, the repeated installation of the update  or a reset to a stable
-        product software by the user
+        PwDE software by the user
       implementationGuidance: >-
         The PwDE should design the update mechanism to detect when an update
         fails and automatically initiate a recovery process that restores the
         affected software components to their last known stable state. This
-        ensures that the product remains functional and secure even after an
+        ensures that the PwDE remains functional and secure even after an
         unsuccessful update attempt. The restoration process should be reliable,
         preserve user data where applicable, and prevent further degradation or
         instability in the system.
@@ -163,7 +163,7 @@ controlGroup:
             - Network
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. A necessary update could
+          be protected if its integrity is lost. A necessary update could
           not be installed and leaves the PwDE in an undefined and potentially
           insecure state.
     - id: PI_UPD.2.1
@@ -193,8 +193,8 @@ controlGroup:
         This involves using trusted sources, secure communication channels, and
         cryptographic validation such as digital signatures. The mechanism must
         reject updates that fail these checks, preventing unauthorized or
-        potentially harmful software from being applied to the product. This
-        protects the product from compromise and maintains user trust in the
+        potentially harmful software from being applied to the PwDE. This
+        protects the PwDE from compromise and maintains user trust in the
         update process.
       risk:
         assets:
@@ -206,7 +206,7 @@ controlGroup:
             - Network
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The update mechanism can be
+          be protected if its integrity is lost. The update mechanism can be
           used to disturb the integrity of the PwDE via an external network.
     - id: PI_UPD.2.2
       title: Deny Untrusted Updates
@@ -225,7 +225,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
       assessmentGuidance: >-
-        Assess whether the PwDE (Product with Digital Elements) has a mechanism
+        Assess whether the PwDE (PwDE with Digital Elements) has a mechanism
         in place that, by default, blocks updates from sources that are not
         explicitly trusted. This includes verifying that the system does not
         allow updates from unknown, unsigned, or tampered sources unless the
@@ -251,7 +251,7 @@ controlGroup:
             - Network
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The update mechanism can be
+          be protected if its integrity is lost. The update mechanism can be
           used to disturb the integrity of the PwDE  via an external network.
     - id: PI_UPD.2.3
       title: Secure Updates with Cryptography
@@ -279,7 +279,7 @@ controlGroup:
         algorithms, and certificate validation in accordance with the generally
         acknowledged state of the art. The update mechanism must verify these
         cryptographic proofs before proceeding with installation, thereby
-        protecting the product from tampering, unauthorized modifications, or
+        protecting the PwDE from tampering, unauthorized modifications, or
         malicious software.
       risk:
         assets:
@@ -291,7 +291,7 @@ controlGroup:
             - Network
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The update mechanism can be
+          be protected if its integrity is lost. The update mechanism can be
           used to disturb the integrity of the PwDE via an external network.
     - id: SI_UPD.3.1
       title: Automatic Update Mechanism
@@ -324,7 +324,7 @@ controlGroup:
         update source, verifying the availability of updates, and notifying the
         system or user as appropriate. The process should be efficient,
         minimally disruptive, and designed to operate in the background while
-        maintaining the integrity and security of the product.
+        maintaining the integrity and security of the PwDE.
       risk:
         assets:
           - C(3)
@@ -337,7 +337,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a layman not
+          be protected if its integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.2
@@ -362,7 +362,7 @@ controlGroup:
         vulnerability.
       implementationGuidance: >-
         The automatic update mechanism should be configured to check for new
-        updates at intervals that are appropriate for the product’s risk
+        updates at intervals that are appropriate for the PwDE’s risk
         profile, usage context, and expected update frequency. These intervals
         must balance timely delivery of updates with system performance and user
         experience. The mechanism should be able to adjust the frequency based
@@ -380,7 +380,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a layman not
+          be protected if its integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.4
@@ -409,11 +409,11 @@ controlGroup:
       implementationGuidance: >-
         The automatic update mechanism should be designed to actively inform the
         user whenever a new update becomes available. This notification must be
-        clear, timely, and accessible through the product’s user interface or
+        clear, timely, and accessible through the PwDE’s user interface or
         communication channels. It should provide essential details about the
         update, such as its purpose or relevance, enabling the user to make
         informed decisions about installation while maintaining awareness of the
-        product’s maintenance status.
+        PwDE’s maintenance status.
       risk:
         assets:
           - C(3)
@@ -426,7 +426,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a layman not
+          be protected if its integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.5
@@ -454,7 +454,7 @@ controlGroup:
         default.
       implementationGuidance: >-
         The automatic update mechanism should be configured to be active by
-        default upon initial setup or deployment of the product. This ensures
+        default upon initial setup or deployment of the PwDE. This ensures
         that the system begins checking for updates immediately without
         requiring user action, reducing the risk of missed updates and enhancing
         overall security and reliability. The default setting must be clearly
@@ -472,7 +472,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a layman not
+          be protected if its integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.6
@@ -499,12 +499,12 @@ controlGroup:
         to locate within the settings or configuration interface, and it must
         not require advanced technical knowledge to use. The assessment should
         confirm that users can exercise control over the update behavior without
-        compromising the usability or core functionality of the product.
+        compromising the usability or core functionality of the PwDE.
       implementationGuidance: >-
         The automatic update mechanism should include a clearly accessible and
         user-friendly option that allows users to deactivate automatic update
         checks and installations. This opt-out feature must be easy to locate
-        within the product’s settings or interface and should not require
+        within the PwDE’s settings or interface and should not require
         advanced technical knowledge to use. The mechanism should also inform
         users of the implications of opting out, helping them make an informed
         decision while respecting their control over the update process.
@@ -550,7 +550,7 @@ controlGroup:
         installation process easily. The system must ensure that the update
         procedure is straightforward, secure, and clearly communicates the steps
         or status to the user, supporting both fully automated and
-        user-controlled update workflows depending on the product’s
+        user-controlled update workflows depending on the PwDE’s
         configuration and user preferences.
       risk:
         assets:
@@ -564,7 +564,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The user is a layman not
+          be protected if its integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
     - id: PI_UPD.3.8
@@ -613,7 +613,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The product integrity controls of the PwDE MUST include an integrity
+          The integrity controls of the PwDE MUST include an integrity
           verification mechanism able to verify its own integrity, to prevent
           unauthorized tampering with security properties of the PwDE
       mapping:
@@ -628,13 +628,13 @@ controlGroup:
         verification service.
       implementationGuidance: >-
         The PwDE should incorporate an integrity verification mechanism capable
-        of regularly checking the product’s own software and configuration for
+        of regularly checking the PwDE’s own software and configuration for
         unauthorized changes. This mechanism must be designed to detect
-        tampering that could compromise the product’s security properties and
+        tampering that could compromise the PwDE’s security properties and
         respond appropriately, such as by alerting the user or initiating
         recovery procedures. The verification process should rely on secure
         methods like cryptographic checksums or digital signatures and operate
-        in a way that does not interfere with normal product functionality.
+        in a way that does not interfere with normal PwDE functionality.
       risk:
         assets:
           - C(4)
@@ -642,7 +642,7 @@ controlGroup:
           - A(4)
         scenario: >-
           The PwDE handles Assets with high or higher impact which can not be
-          protected if product integrity is lost and no counter measures are
+          protected if its integrity is lost and no counter measures are
           taken. 
     - id: PI_VER.1.2
       title: Integrity Verification Default
@@ -650,7 +650,7 @@ controlGroup:
       statements:
         - >-
           The integrity verification mechanism of the PwDE MUST be performed
-          before product usage by default.
+          before PwDE usage by default.
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -665,7 +665,7 @@ controlGroup:
         verification which cannot be verified itself and has to be otherwise
         protected against unwanted tampering, e.g. boat loader or external
         verification service.
-      implementationGuidance: ' The integrity verification mechanism should be configured to run automatically before the product begins normal operation. This ensures that any unauthorized changes to the software or security configurations are detected early, preventing compromised functionality or security risks. The verification must be reliable, fast, and integrated into the startup process, so that the product only proceeds if its integrity is confirmed.'
+      implementationGuidance: ' The integrity verification mechanism should be configured to run automatically before the PwDE begins normal operation. This ensures that any unauthorized changes to the software or security configurations are detected early, preventing compromised functionality or security risks. The verification must be reliable, fast, and integrated into the startup process, so that the PwDE only proceeds if its integrity is confirmed.'
       risk:
         assets:
           - C(4)
@@ -676,7 +676,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with high or higher impact which can not be
-          protected if product integrity is lost and no counter measures are
+          protected if its integrity is lost and no counter measures are
           taken. The user is a layman and is not likely to enable appropriate
           security mechanisms.
     - id: PI_VER.1.3
@@ -701,10 +701,10 @@ controlGroup:
         awareness of potential security issues.
       implementationGuidance: >-
         The integrity verification mechanism should be designed to automatically
-        alert the user whenever it detects a failure in verifying the product’s
+        alert the user whenever it detects a failure in verifying the PwDE’s
         integrity. This notification must be clear and immediate, providing
         enough information for the user to understand the issue and take
-        appropriate action. The alert should be integrated into the product’s
+        appropriate action. The alert should be integrated into the PwDE’s
         interface or communication system and must not be suppressible by
         default, ensuring that potential security risks are promptly addressed.
       risk:
@@ -714,7 +714,7 @@ controlGroup:
           - A(4)
         scenario: >-
           The PwDE handles Assets with high or higher impact which can not be
-          protected if product integrity is lost and no counter measures are
+          protected if its integrity is lost and no counter measures are
           taken. 
     - id: PI_VER.1.4
       title: Integrity Verification Failure
@@ -722,7 +722,7 @@ controlGroup:
       statements:
         - >-
           If the integrity verification mechanism fails, the PwDE MUST restrict
-          functionality of the product to a minimum required to notify the user
+          functionality of the PwDE to a minimum required to notify the user
           and restore the integrity of the PwDE by default. 
       mapping:
         - description: CRA Annex I Part I (2) point (f)
@@ -733,7 +733,7 @@ controlGroup:
         Verify that when the integrity verification mechanism of the PwDE fails,
         the system automatically limits its functionality to the minimum
         necessary to inform the user and initiate recovery actions. This
-        includes confirming that, by default, the product does not continue
+        includes confirming that, by default, the PwDE does not continue
         normal operation under compromised conditions and instead enters a
         restricted mode designed to preserve security and guide the user toward
         restoring integrity. The assessment should ensure that this fallback
@@ -741,9 +741,9 @@ controlGroup:
         effectively prevents further use of potentially compromised components.
       implementationGuidance: >-
         The PwDE should configure the integrity verification mechanism to
-        automatically restrict the product’s functionality to the minimum
+        automatically restrict the PwDE’s functionality to the minimum
         necessary if verification fails. This restricted mode must allow the
-        product to notify the user of the issue and initiate recovery procedures
+        PwDE to notify the user of the issue and initiate recovery procedures
         to restore integrity. The system should prevent access to critical or
         sensitive functions until integrity is re-established, ensuring that
         security properties are not compromised during this state.
@@ -757,7 +757,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles Assets with high or higher impact which can not be
-          protected if product integrity is lost and no counter measures are
+          protected if its integrity is lost and no counter measures are
           taken. The user is a layman and prone to ignore warnings.
     - id: PI_VER.1.5
       title: Integrity Verification Cryptography
@@ -788,7 +788,7 @@ controlGroup:
         hashing, RSA or ECC for digital signatures, and secure key management
         practices. The cryptographic methods must be implemented correctly and
         kept up to date to ensure the mechanism reliably detects unauthorized
-        changes and protects the product’s security properties.
+        changes and protects the PwDE’s security properties.
       risk:
         assets:
           - C(4)
@@ -796,14 +796,14 @@ controlGroup:
           - A(4)
         scenario: >-
           The PwDE handles Assets with high or higher impact which can not be
-          protected if product integrity is lost and no counter measures are
+          protected if its integrity is lost and no counter measures are
           taken. 
     - id: PI_PROT.1.1
       title: Integrity Protection
       type: Control
       statements:
         - >-
-          The product integrity controls of the PwDE MUST include an integrity
+          The integrity controls of the PwDE MUST include an integrity
           protection mechanism to protect its own integrity during normal
           operation by handling security relevant system resources in an ordered
           manner to prevent unwanted system states or system modifications.
@@ -826,14 +826,14 @@ controlGroup:
           - A(3)
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
-          be protected if product integrity is lost and no counter measures are
+          be protected if its integrity is lost and no counter measures are
           taken. 
     - id: PI_VAL.1.1
       title: Input validation
       type: Control
       statements:
         - >-
-          The product integrity controls of the PwDE MUST include an input
+          The integrity controls of the PwDE MUST include an input
           validation mechanism able to recognise and handle potentially
           malicious input.
       mapping:
@@ -862,7 +862,7 @@ controlGroup:
           - A(3)
         scenario: >-
           The PwDE handles assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The PwDE is subject to
+          be protected if its integrity is lost. The PwDE is subject to
           potentially malicious input able to endanger the integrity of the
           PwDE. 
     - id: PI_VAL.1.2
@@ -879,13 +879,13 @@ controlGroup:
           targetControl: CRA_1_2_f
       assessmentGuidance: ' Verify that the PwDE includes an input validation mechanism that effectively handles potentially malicious input by either rejecting it outright or sanitizing it to remove harmful elements. The assessment should confirm that this mechanism is consistently applied across all relevant input channels and that it aligns with secure coding practices. Testing should demonstrate that malformed, unexpected, or potentially dangerous input does not lead to unintended behavior, security vulnerabilities, or system compromise.'
       implementationGuidance: >-
-        The PwDE should ensure that all input received by the product is subject
+        The PwDE should ensure that all input received by the PwDE is subject
         to a validation mechanism that can detect potentially malicious content.
         This mechanism must either reject such input outright or sanitize it to
         remove harmful elements while preserving necessary functionality. The
         validation process should be applied consistently across all input
         channels and be designed to prevent injection attacks, buffer overflows,
-        and other forms of exploitation that could compromise the product’s
+        and other forms of exploitation that could compromise the PwDE’s
         integrity or security.
       risk:
         assets:
@@ -894,6 +894,6 @@ controlGroup:
           - A(3)
         scenario: >-
           The PwDE handles assets with moderate or higher impact which can not
-          be protected if product integrity is lost. The PwDE is subject to
+          be protected if its integrity is lost. The PwDE is subject to
           potentially malicious input able to endanger the integrity of the
           PwDE. 

@@ -22,7 +22,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The product use controls of the PwDE MUST include a permission
+          The use controls of the PwDE MUST include a permission
           mechanism to control the access to resources of the PwDE.
       mapping:       
         - description: CRA Annex I Part I (2) point (d) 

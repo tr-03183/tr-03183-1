@@ -47,7 +47,7 @@ controlGroup:
       title: Secure Decommissioning
       type: Control
       statements:
-        - "The user documentation related to the PwDE MUST contain detailed information on the secure \r\ndecommissioning of the product with digital elements, including information on how user data can \r\nbe securely removed. "
+        - "The user documentation related to the PwDE MUST contain detailed information on the secure \r\ndecommissioning of the PwDE, including information on how user data can \r\nbe securely removed. "
     - id: UD.1.8
       title: Automatic-Updates Opt-Out
       type: Control
@@ -57,4 +57,4 @@ controlGroup:
       title: Secure Integration
       type: Control
       statements:
-        - "The user documentation related to the PwDE MUST contain detailed information on where the PwDE is \r\nintended for integration into other products with digital elements and the information necessary for \r\nthe integrator to comply with the essential requirements. "
+        - "The user documentation related to the PwDE MUST contain detailed information on where the PwDE is \r\nintended for integration into other PwDEs and the information necessary for \r\nthe integrator to comply with the essential requirements. "
