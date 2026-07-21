@@ -18,7 +18,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_h
       assessmentGuidance: >-
-        Confirm that the PwDE includes a confidentiality mechanism designed to
+        Confirm that the PwDE includes a availability mechanism designed to
         protect data at rest from physical attacks that bypass authentication,
         such as full disk encryption or hardware-backed security. Verify that
         the solution is appropriate for the intended purpose and foreseeable

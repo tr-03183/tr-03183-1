@@ -15,7 +15,7 @@ The used environment indicators describe the maximum expected exposure of the Pw
 Additional expectations for the operational environment can be included in this indicator for more specific scenarios. The environment indicator is estimated using the following formula:
 
 ----
-environment = round(1 +  interface restrictions * access restriction * user capability) * 4)]
+environment = round(1 +  interface restrictions * access restriction * user capability) * 4
 ----
 
 using the interface restriction, access restriction and user capability factors as defined below:

@@ -18,7 +18,7 @@ The conformity assessment is performed on the design of the PwDE or an instance 
 
 The PwDE consists of the hardware and/or software components placed on the market according (Article 3(1) CRA). These "placed components" are distributed and placed under the control of a user.
 
-NOTE: A PwDE might have multiple users, e.g. an integrator installing the PwDE, an administrator configuring and maintaining the PwDE or an end-user actually using the functionality of the PwDE. A Distributor reselling the PwDE as is, is not regarded as a user, as the distributor neither changes the PwDE nor uses it for one of its functionalities.
+NOTE: A PwDE might have multiple users, e.g. an integrator installing the PwDE, an administrator configuring and maintaining the PwDE or an end-user actually using the functionality of the PwDE. A distributor reselling the PwDE as is, is not regarded as a user, as the distributor neither changes the PwDE nor uses it for one of its functionalities.
 
 Where the PwDE provides the possibility to be altered by hardware or software components, placed on the market by, or under control of the manufacturer or other parties, these components do not have to be considered in the assessment. The interfaces to accommodate these components on the other hand are part of the PwDE and part of the assessment. Furthermore, the effects of possible additional components have to be considered in the risk assessment.
 
@@ -52,10 +52,10 @@ As it cannot be avoided that the PwDE is modified to an insecure state by the us
 
 The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED” and “OPTIONAL” in this document are to be interpreted as described in BCP  14  (RFC 2119, RFC  8174 ) when, and only when, they appear in all capitals, as shown here.
 
-1. MUST This word, or the terms "REQUIRED" or "SHALL", mean that the
+1. MUST This word, or the terms "REQUIRED" or "SHALL", means that the
    definition is an absolute requirement of the specification.
 
-2. MUST NOT   This phrase, or the phrase "SHALL NOT", mean that the
+2. MUST NOT   This phrase, or the phrase "SHALL NOT", means that the
    definition is an absolute prohibition of the specification.
 
 3. SHOULD   This word, or the adjective "RECOMMENDED", mean that there

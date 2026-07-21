@@ -20,7 +20,7 @@ Asset: Assets are everything worth protecting which is created, processed, store
 
 (Cybersecurity) Incident: According to Article 3 an incident "is any event having an actual adverse effect on the security of network and information systems". Following this a (cybersecurity) incident is a single cybersecurity related event with an adverse effect on the security of assets of the PwDE.
 
-(Cybersecurity) Threat: According to Article 3 a threat is "Any potential circumstance, event or action that could damage, disrupt or otherwise adversely impact network and information systems, the users of such systems and other person". A threat does only conclude that there is a potential for an incident and does not include the likelihood and potential impact of the threat. This abstraction is necessary as an incident can only be handled after it occurred, in contrast a threat can be used for evaluating potential cybersecurity measures to prevent, detect and correct incidents.
+(Cybersecurity) Threat: According to Article 3 a threat is "Any potential circumstance, event or action that could damage, disrupt or otherwise adversely impact network and information systems, the users of such systems and other persons". A threat does only conclude that there is a potential for an incident and does not include the likelihood and potential impact of the threat. This abstraction is necessary as an incident can only be handled after it occurred, in contrast a threat can be used for evaluating potential cybersecurity measures to prevent, detect and correct incidents.
 
 (Cybersecurity) Risk: According to Article 3 a cybersecurity risk is the potential for loss or disruption caused by an incident and is to be expressed as a combination of the magnitude of such loss or disruption and the likelihood of occurrence of the incident. Adding the statements of likelihood and impact (magnitude of such loss or disruption) to a threat, makes it possible to plan appropriate security measures to prevent, detect and correct incidents and to prioritize their implementation.
 
@@ -42,7 +42,7 @@ This guideline can be used standalone or in conjunction with other sector specif
 
 The minimal risk handling activities as shown in <<FigRiskHandlingOverview>> are risk assessment consisting of identification, analysis and evaluation of potential risks and the risk treatment to reduce risks to an acceptable level. Both activities are based on a risk context which describes the PwDE as well as criteria for the analysis and evaluation of risks.
 
-The ISO 31000 uses the term risk management which also includes the activities "communication and consultation" for communicating and coordination risks with stakeholders, "review and monitoring" for reviewing the existing risks assessment and reacting to new risks as well as "recording and reporting" for the documentation of risks. Those activities are also partially included in the manufacturers obligations of updating the risk assessment and reporting risks and will be described separately, if needed.
+The ISO 31000 uses the term risk management which also includes the activities "communication and consultation" for communicating and coordination risks with stakeholders, "review and monitoring" for reviewing the existing risks assessment and reacting to new risks as well as "recording and reporting" for the documentation of risks. Those activities are also partially included in the manufacturer's obligations of updating the risk assessment and reporting risks and will be described separately, if needed.
 
 [#FigRiskHandlingOverview]
 .Risk Handling Overview
@@ -82,7 +82,7 @@ To assess the scope of the risk assessment it is necessary to define the context
 This means that the manufacturer can assume that their PwDEs are used for their intended purpose or other use cases that can be reasonably foreseen. 'reasonably foreseeable use' means use that is not necessarily the intended purpose supplied by the manufacturer, but which is likely
 to result from reasonably foreseeable human behaviour or technical operations or interactions.
 
-The CRA also addresses reasonably foreseeable misuse, which is in general not part of the risk assessment but has to be documented according to chapter <<USER_DOCUMENTATION>> when posing a significant security risk. 'reasonably foreseeable misuse' means the use of a product with digital elements in a way that is not in accordance with its intended purpose, but which may result from reasonably foreseeable human behaviour or interaction with other systems. Intentionally malicious or detrimental actions by the users, which deliberately endanger the security of the PwDE or other systems, e.g. jailbreaking of a device or intentionally configuring a PwDE to be insecure are generally not part of intended purpose or foreseeable use.
+The CRA also addresses reasonably foreseeable misuse, which is in general not part of the risk assessment but has to be documented according Annex II CRA when posing a significant security risk. 'reasonably foreseeable misuse' means the use of a product with digital elements in a way that is not in accordance with its intended purpose, but which may result from reasonably foreseeable human behaviour or interaction with other systems. Intentionally malicious or detrimental actions by the users, which deliberately endanger the security of the PwDE or other systems, e.g. jailbreaking of a device or intentionally configuring a PwDE to be insecure are generally not part of intended purpose or foreseeable use.
 
 Based on this assumption the manufacturer can establish his risk assessment based on the intended purpose of the product as well as the reasonably foreseeable use. Following article 13 (3) this includes among other things:
 
@@ -123,7 +123,7 @@ It is generally advisable to use existing specific standards based on existing s
 
 For the risk assessment described in this document three types of criteria will be used:
 
-- Impact criteria contain information on types of assets and the expected base impact of an incident, based on the type of affected asset and the loss of confidentiality, integrity and availability. The base impact can be raised depending the duration of the incident, the affected number of assets or on other factors.
+- Impact criteria contain information on types of assets and the expected base impact of an incident, based on the type of affected asset and the loss of confidentiality, integrity and availability. The base impact can be raised depending on the duration of the incident, the affected number of assets or on other factors.
 
 - Likelihood criteria contain information on the estimated likelihood of an incident, based on existing compensation provided by the context of the PwDE.
 
@@ -191,15 +191,15 @@ scale will be used:
 
 **Impact:**
 
-- 1 - Negligible consequences
+- 1 - Negligible impact
 
-- 2 - Minor consequences
+- 2 - Small impact
 
-- 3 - Moderate consequences
+- 3 - Moderate impact
 
-- 4 - Major consequences
+- 4 - High impact
 
-- 5 - Catastrophic consequences
+- 5 - Very high impact
 
 The impact is estimated by selecting the base impact from the impact criteria in the following tables based on the affected assets and the type of loss in confidentiality (C), integrity (I) and availability (A). The criteria can be tailored if needed.
 
@@ -244,11 +244,24 @@ The impact of security assets is equal to impact the assets they protect, this w
 | 3            
 | PII with a major impact on the associated person in case of information disclosure. This includes financial and health data. Note: This does not entail data, which is mixed with generic PII and can not be identified as important.                            
 
+| BusinessData.Generic            
+| 3               
+| 2         
+| 3           
+| Business data with moderate impact in confidentiality, e.g. metrics, 
+
+| PII.Important          
+| 4               
+| 3         
+| 3            
+| PII with a major impact on the associated person in case of information disclosure. This includes financial and health data. Note: This does not entail data, which is mixed with generic PII and can not be identified as important.   
+
+
 | Other.Telemetric      
 | 1               
 | 1         
 | 1            
-| Telemetric data containing no PII and no security relevant data have no relevant impact                                                                                                                                                                          
+| Telemetric data containing no PII and no business relevant data have no relevant impact                                                                                                                                                                          
 
 | Other.Configuration    
 | 1               
@@ -379,7 +392,7 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 | Access restrictions have an impact on the number of potential attackers and the possible attack windows, lessening the likelihood of a successful attack.
 
 | User capabilities     
-| Unskilled users have a higher likelihood to handle the PwDE incorrectly or are more vulnerable too social engineering attacks. This indicator is only used, if the treatment of a risk depends on a user.
+| Unskilled users have a higher likelihood to handle the PwDE incorrectly or are more vulnerable to social engineering attacks. This indicator is only used, if the treatment of a risk depends on a user.
 |===
  
 .Interface Restriction
@@ -391,7 +404,7 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 
 | Local |  The PwDE communicates a short distance via a local interface, e.g. embedded user interface, nfc or short distance wired connection. In the case of software this also includes interprocess communication with other software PwDEs on the same device. Attackers need direct local access to the PwDE. 
   
-| Dedicated known Network | The PwDE communicates with an adjacent network known and trusted by the user without intended connection to an external network. The network is dedicated to a use case and is as such expected to consists of limited number PwDE only using the network for the dedicated use case, e.g. local home bus system, peer-to-peer WLAN or bluetooth connection. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended
+| Dedicated known Network | The PwDE communicates with an adjacent network known and trusted by the user without intended connection to an external network. The network is dedicated to a use case and is as such expected to consist of a limited number of PwDE only using the network for the dedicated use case, e.g. local home bus system, peer-to-peer WLAN or bluetooth connection. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended
 
 | Known network | The PwDE communicates with an adjacent multi-purpose network known and trusted by the user which is shared with other PwDEs for multiple use cases, e.g. home or office network. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended  
   
@@ -424,7 +437,7 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 | User Capabilities have no impact on the likelihood of an incident
 
 | Skilled   
-| A skilled user, e.g. an IT professional, is not likely to exposed the PwDE unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise  
+| A skilled user, e.g. an IT professional, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise  
 
 | Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration   
 | Layman           | A not particular skilled user is likely to expose the PwDE unnecessarily through insufficient handling and configuration 
@@ -446,7 +459,10 @@ This guideline will use the following criteria for acceptance of risks:
 - The risk for a moderate or higher impact of a network attack is not acceptable, if the network restrictions do not prevent the access to a unknown group of potentially malicious actors with the capability to perform low complexity attacks.
 - The risk for a high or higher impact of a network attack is not acceptable, if the network restrictions do not prevent network access to a known limited group potentially malicious actors with the capability to perform high complexity attacks.
 - The risk for a moderate or higher impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a layman.
-- The risk for a high or very high impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a instructed tradesmen but not a skilled expert.
+- The risk for a high or very high impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is an instructed tradesmen but not a skilled expert.
+
+These acceptance criteria are understood as an initial baseline and have to tailored based on the product specific use case and sectorial best practices.
+
 
 The acceptance of a risk can also be evaluated by using a scoring scheme and a risk matrix, as shown in <<RISK_SCORING, Annex 3>>. This approach is highly experimental and will not be directly used in this guideline.
 
@@ -454,7 +470,7 @@ The acceptance of a risk can also be evaluated by using a scoring scheme and a r
 
 === Risk handling in practice
 
-Risk handling requires experience and is dependent on the PwDE and the persons involved as such it not really feasible to describe risk handling in a way that detailed enough to be helpful but generic enough to be applicable to all PwDEs. 
+Risk handling requires experience and is dependent on the PwDE and the persons involved as such it is not really feasible to describe risk handling in a way that detailed enough to be helpful but generic enough to be applicable to all PwDEs. 
 
-This guideline contains a simple example in <<ANNEX_EXAMPLE, Annex 2>> which can be used as an initial guidance for manufacturers without existing risk handling. 
+This guideline contains a simple example in <<ANNEX_EXAMPLE, Annex D>> which can be used as an initial guidance for manufacturers without existing risk handling. 
 

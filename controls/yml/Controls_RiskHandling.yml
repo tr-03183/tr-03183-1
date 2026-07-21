@@ -79,7 +79,7 @@ controlGroup:
         It is possible to identify the potential risks to the PwDE resulting
         from cyber threats to the previously identified assets. This includes all
         threats with potential adverse impact to the assets of the PwDE. This is
-        independent of the likeliness or impact of an incident resulting from
+        independent of the likelihood or impact of an incident resulting from
         the cyber threat as this will be considered when the to be identified
         cyber risks are analysed and evaluated.
 
@@ -99,9 +99,12 @@ controlGroup:
         done in one place and only has to be updated for each new related
         PwDE if necessary.
       input: >+
-        * Intended purpose and reasonably foreseeable use  
+        * Intended purpose and reasonably foreseeable use
+
         * PwDE architecture  
-        * List of assets(Optional: Threat catalogue)
+        
+        * List of assets (Optional: Threat catalogue)
+
       statements:
         - >
           The manufacturer MUST identify the threats to the assets and the

@@ -36,7 +36,7 @@ To keep the approach simple this guideline recommends a rough top-down-approach 
 ** Combination of all environments, e.g. interface restriction: local, remote network. This will match all controls with an interface restriction of local, remote network or *.
 . Select all controls based on combined risk profile
 . Try to implement selected control
-. If a control can not be feasibly implemented everywhere, revaluate and refine the risk profile in scope of the part of the PwDE where the control can not be implemented.  e.g. a control for remote network interface might not be able to implement on a local interface, consequently split up the risk profile in the environment for the local interface and an enviroment for the rest of the PwDE
+. If a control can not be feasibly implemented everywhere, revaluate and refine the risk profile in scope of the part of the PwDE where the control can not be implemented.  e.g. a control for remote network interface might not be able to implement on a local interface, consequently split up the risk profile in the environment for the local interface and an environment for the rest of the PwDE
 . Reevaluate the asset list for new assets after implementing all controls
 
 This approach will lead to more implemented controls than minimally necessary, but is more straight forward and more resilient to yet unknown risks.
@@ -44,7 +44,7 @@ This approach will lead to more implemented controls than minimally necessary, b
 
 === Working with predefined risk profiles
 
-To simplify the risk assessment predefined risk profiles may be used. These risk profiles contain a predefined list of assets and environment based on an intended purpose or forseeable use as well as preselected controls.
+To simplify the risk assessment predefined risk profiles may be used. These risk profiles contain a predefined list of assets and environment based on an intended purpose or foreseeable use as well as preselected controls.
 
 Generally it is not possible to completely skip the risk assessment as the risk profile also has to be evaluated based on the PwDE in scope and potentially extended with PwDE specific risks, but the risk profile sets an initial baseline which can be customized as needed.
 

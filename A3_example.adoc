@@ -93,7 +93,7 @@ The home network is expected to be protected by a home router with basic securit
 From the risk context some initial assets and asset categories can be derived. This is important to assess what has to be protected.
 
 
-Based on the further development of necessary security features there will be additional assets which can not directly derived from the pure functionality alone.
+Based on the further development of necessary security features there will be additional assets which cannot directly be derived from the pure functionality alone.
 
 Data Assets
 
@@ -251,7 +251,7 @@ The results and rationale of risk acceptance are documented after performing the
 === Mitigation of Risks
 
 Unaccepted risks have to be mitigated by appropriate controls. The manufacturer decides
-to protect the confidentiality and integrity of the PwDEs assets against network threats.
+to protect the confidentiality and integrity of the PwDE's assets against network threats.
 
 This includes for example the following controls:
 - Use of encrypted protocols for the web interface and streaming protocol following the generally acknowledged state of the art (e.g. HTTPS, DTLS-SRTP)

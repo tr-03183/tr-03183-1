@@ -20,7 +20,7 @@ To view the complete guideline follow this link: link:{pdf-path}[TR-03183-1]. {e
 
 To get controls in OSCAL, EXCEL and YAML follow this link: link:{controls-path}[Controls]. {env-github}
 
-== Respository Structure
+== Repository Structure
 
 The repository is structured in the following manner:
 
