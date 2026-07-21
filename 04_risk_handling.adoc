@@ -53,7 +53,7 @@ image::images/RiskHandlingOverview.png[Overview of Risk Handling Activities]
 
 Risk handling processes are individual based on the specific organisational needs. Generally there are some aspects to consider:
 
-- Risk handling is iterative: It is not possible to handle all relevant risks in one go, as even with the most rigorous risk assessment there will still very likely be risks not evaluated before as reality is complex and external factors can change often and risk mitigation measures will introduce new or affect existing interactions inside the PwDE, that have to be reassessed. Thus it is important to stay flexible by implementing usable and structured processes able to react to change and uncertainty. This applies to pre- as well as post-market.
+* Risk handling is iterative: It is not possible to handle all relevant risks in one go, as even with the most rigorous risk assessment there will very likely be risks not evaluated before as reality is complex and external factors can change often and risk mitigation measures will introduce new or affect existing interactions inside the PwDE, that have to be reassessed. Thus it is important to stay flexible by implementing usable and structured processes able to react to change and uncertainty. This applies to pre- as well as post-market.
 
 * Risk handling is multi-layered: Risk handling is part of every part of a PwDE's lifecycle with different layers of granularity, based on the relevant stakeholders from governance, design, development, production and operations. This multi-layered approach will ensure an appropriate stakeholder engagement as well as multiple viewpoints necessary to get a good result. This guideline will stay on a level of granularity fit for PwDE design as it is intended to help technical experts preparing for the CRA while simultaneously giving them the freedom for specific implementations.
 
@@ -105,9 +105,9 @@ should include:
 
 - The connective capabilities of the PwDE ( WAN, Bluetooth, WLAN or other )
 
-- The (potential) relation and communication of the PwDE with its remote data processing solutions
+- The (potential) relation and communication of the PwDE's components with its remote data processing solutions
 
-- The (potential) relation and communication to other PwDE
+- The (potential) relation and communication to other PwDE or PwDE components
 
 - The boundaries of the PwDE
 
@@ -248,7 +248,15 @@ The impact of security assets is equal to impact the assets they protect, this w
 | 3               
 | 2         
 | 3           
-| Business data with moderate impact in confidentiality, e.g. metrics, 
+| Business data with moderate impact in if business relevant data get disclosed or corrupted , e.g. metrics for controlling, internal reports or other 
+
+
+| BusinessData.Generic            
+| 4               
+| 4         
+| 3           
+| Business data with high impact in if business relevant data get disclosed or corrupted , e.g. intellectual property, financial data, production relevant data or other 
+
 
 | PII.Important          
 | 4               

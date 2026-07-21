@@ -30,7 +30,7 @@ Key Features:
 
 - Everyday Monitoring: Perfect for *non-security applications* like checking in on a workspace, monitoring a hobby room, or staying in touch with loved ones remotely.
 
-This simple network camera offers a convenient way to stay visually connected—without the complexity or features of a full security system.
+This simple network camera offers a convenient way to stay visually connected.
 
 ====
 
@@ -66,7 +66,7 @@ The camera is not intended
 - for professional or industrial environments,
 - for public spaces.
 
-The camera is a standalone device without need for a backend service or companion app.
+For simplicity the camera is presumed to be a standalone device without need for a backend service or companion app.
 
 The Camera possesses the following interfaces:
 
@@ -166,7 +166,6 @@ For data assets
 
 For functional assets
 
-- Loss of Integrity (Corruption of functional assets)
 - Loss of Availability
 
 This is not done verbosely here. Just a few threat examples:

@@ -49,7 +49,7 @@ The CRA does also not apply to:
 
 ==== "Placing on the market" and "Making available on the market"
 
-The CRA applies to all PwDE that are “placed on the market” in the European Union. The definition originates from "The Blue Guide on implementation of EU PwDE rules" <<BLUE>> for European PwDE legislation. 
+The CRA applies to all PwDE that are “placed on the market” in the European Union. The definition originates from "The Blue Guide on implementation of EU PwDE rules" <<BLUE>> for European PwDE legislation as well as the CRA. 
 
 *Definition:* “Placing on the market” means the moment when a PwDE is made available for the first time on the EU market. This is done by a manufacturer or an importer, and it refers to each individual PwDE, not to a type or model. Once a PwDE has been placed on the market, it can be resold or transferred further down the distribution chain without being considered as “placed on the market” again.
 
@@ -86,7 +86,7 @@ Obligations laid down in Article 14 apply to all products with digital elements 
 Products with digital elements that have been placed on the market before 11 December 2027 are only subject to the CRA, if those PwDEs have been subject to a substantial modification after 11 December 2027 (Article 69(2) CRA). 
 The above mentioned Obligations laid down in Article 14 form an exception and apply to all products with digital elements that fall within the scope of this Regulation that have been placed on the market before 11 December 2027 (Article 69(3) CRA).
 
-There will be guidance by the European commission on how to determine what constitutes a substantial modification. Based on the NLF <<NLF>> a substantial modification is given if the type and purpose of a PwDE is changed in a way which was not foreseen in the initial risk assessment. As such typical maintenance of a PwDE with security updates and bug fixes is usually not considered a substantial modification.
+ Based on the NLF <<NLF>> a substantial modification is given if the type and purpose of a PwDE is changed in a way which was not foreseen in the initial risk assessment. As such typical maintenance of a PwDE with security updates and bug fixes is usually not considered a substantial modification. The European commission is currently working on definitive guidance on how to determine what constitutes a substantial modification.
 
 === Concepts
 
