@@ -10,7 +10,7 @@ The assessment is performed by an evaluator, which can be part of the manufactur
 - The evaluator requires access to, or has to be provided with, all information required to perform the assessment
 - The evaluator has to be impartial and should, if possible not be involved in the development of the PwDE, to facilitate an independent assessment.
 
-It is always important to perform the assessment with an appropriately critical mindset and to stay objective, even if the evaluation is performed by the development team
+It is always important to perform the assessment with an appropriately impartial and independent mindset and to stay objective, even if the evaluation is performed by the development team
 
 === Assessment Scope
 
@@ -95,7 +95,7 @@ Each control consists of the following parts:
 
 === Assessment Procedure
 
-This section specifies an assessment procedure on how to assess that the security controls stated in this Technical Guideline are met. For reproducibility and consistency every assessment step should be documented by the evaluator and included in the test report as defined in section <<TestReport>>. 
+This section specifies an assessment procedure on how to assess that the security controls stated in this Technical Guideline are met. For reproducibility and consistency every assessment step should be documented by the evaluator and included in the assessment report as defined in section <<TestReport>>. 
 
 The assessment is performed by evaluating the applicability and fulfilment of every control in this document based on the following rules:
 
@@ -142,7 +142,7 @@ The overall verdict is as an indicator if a PwDE is compliant with the requireme
 A "FAIL" does not necessarily mean the PwDE is not compliant with the CRA, as some requirements of this guideline might not be applicable for every PwDE. Neither does a "PASS" mean that the PwDE is compliant with the CRA, as the PwDE might impose risks which are not covered by this Technical Guideline.
 
 [#TestReport]
-=== Test Report
+=== Assessment Report
 
 Pursuant to Article 31 CRA the manufacturer must draw up technical documentation before placing a PwDE on the market. This includes, among other things:
 
@@ -152,12 +152,12 @@ Pursuant to Article 31 CRA the manufacturer must draw up technical documentation
 * An assessment of the cybersecurity risks against which the product with digital elements is designed, developed, produced including how the essential cybersecurity requirements of Annex I Part I are applicable;
 * Reports of the tests carried out to verify the conformity of the product with digital elements and of the vulnerability handling processes with the applicable essential cybersecurity requirements as set out in Parts I and II of Annex I;
 
-Using this Technical Guideline a test report can be generated to document the assessment of the PwDE. Based on the requirements for technical documentation the test report has to include at least the following information:
+Using this Technical Guideline a assessment report can be generated to document the assessment of the PwDE. Based on the requirements for technical documentation the assessment report has to include at least the following information:
 
 * Date of the assessment
 * Identification of the PwDE, including at least:
 ** Name and model of the PwDE
-** Description of the PwDE and intended purpose and resonable forseeable use
+** Description of the PwDE and intended purpose and reasonable foreseeable use
 ** Version of hardware and software
 ** Software bill of materials (SBOM) where applicable
 ** For hardware PwDE: Photographs or illustrations showing external features, marking and internal layout as well as hardware components with digital elements

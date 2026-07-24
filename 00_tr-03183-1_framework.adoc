@@ -5,7 +5,7 @@
 :parttitle: Part 1: General requirements
 :author: Federal Office for Information Security (BSI)
 :revnumber: 1.0.0
-:revdate: {localdate}
+:revdate: 31.07.2026
 :toc: left
 :sectnums:
 :sectnumlevels: 5
@@ -15,6 +15,7 @@
 :!chapter-refsig:
 :!appendix-caption:
 :stub: true
+:nofooter:
 
 include::01_general.adoc[]
 

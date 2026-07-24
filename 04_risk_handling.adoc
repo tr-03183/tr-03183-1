@@ -92,7 +92,7 @@ Based on this assumption the manufacturer can establish his risk assessment base
 
 - The (operational) environment in which the PwDE will be used  (indoor or outside, private or office environment or other)
 
-- The intended target user and usage scenarios ( layman or professional users, single or multi user or other)
+- The intended target user and usage scenarios (layman or professional users, single or multi user or other)
 
 - Length of time the PwDE is expected to be in use
 
@@ -103,7 +103,7 @@ is also necessary to perform an effective risk assessment. The
 architecture is a high level technical description of the PwDE and
 should include:
 
-- The connective capabilities of the PwDE ( WAN, Bluetooth, WLAN or other )
+- The connective capabilities of the PwDE (WAN, Bluetooth, WLAN or other )
 
 - The (potential) relation and communication of the PwDE's components with its remote data processing solutions
 
@@ -411,11 +411,11 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 | Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software PwDEs this entails a manipulation of the internal communication/processing of the software. Attackers need direct access to the PwDE and manipulate it internally 
 
 | Local |  The PwDE communicates a short distance via a local interface, e.g. embedded user interface, nfc or short distance wired connection. In the case of software this also includes interprocess communication with other software PwDEs on the same device. Attackers need direct local access to the PwDE. 
-  
+
 | Dedicated known Network | The PwDE communicates with an adjacent network known and trusted by the user without intended connection to an external network. The network is dedicated to a use case and is as such expected to consist of a limited number of PwDE only using the network for the dedicated use case, e.g. local home bus system, peer-to-peer WLAN or bluetooth connection. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended
 
 | Known network | The PwDE communicates with an adjacent multi-purpose network known and trusted by the user which is shared with other PwDEs for multiple use cases, e.g. home or office network. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended  
-  
+
 | External Network          | The PwDE communicates with a network not under the control of the user or the organisation of the user, e.g. mobile network, WAN or unknown WLANs. Attacker can potentially access the PwDE from anywhere as the topology of the external network is not known.  
 |===
 

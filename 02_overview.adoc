@@ -75,7 +75,7 @@ This Technical Guideline will not go in detail into “distributor”, “import
 
 === Timeline
 
-The Cyber Resilience Act entered into force on 10 December 2024 but is not yet mandatory for products with digital elements placed on the European Market, as there are various transitional periods for implementing the requirements.
+The Cyber Resilience Act entered into force on 10 December 2024. There are various transitional periods in regards to implementing the requirements for products with digital elements placed on the European Market
 
 The reporting obligations (Article 14 CRA) for manufacturers to report actively exploited vulnerabilities and severe incidents will start on 11 September 2026. This applies also to PwDEs already placed on the European market. 
 
@@ -86,7 +86,7 @@ Obligations laid down in Article 14 apply to all products with digital elements 
 Products with digital elements that have been placed on the market before 11 December 2027 are only subject to the CRA, if those PwDEs have been subject to a substantial modification after 11 December 2027 (Article 69(2) CRA). 
 The above mentioned Obligations laid down in Article 14 form an exception and apply to all products with digital elements that fall within the scope of this Regulation that have been placed on the market before 11 December 2027 (Article 69(3) CRA).
 
- Based on the NLF <<NLF>> a substantial modification is given if the type and purpose of a PwDE is changed in a way which was not foreseen in the initial risk assessment. As such typical maintenance of a PwDE with security updates and bug fixes is usually not considered a substantial modification. The European commission is currently working on definitive guidance on how to determine what constitutes a substantial modification.
+Based on the NLF <<NLF>> a substantial modification is given if the type and purpose of a PwDE is changed in a way which was not foreseen in the initial risk assessment. As such typical maintenance of a PwDE with security updates and bug fixes is usually not considered a substantial modification. The European commission is currently working on definitive guidance on how to determine what constitutes a substantial modification.
 
 === Concepts
 
@@ -173,7 +173,7 @@ The Cyber Resilience Act utilises the concept of "presumption of conformity" (Ar
 
 Harmonised European standards (hEN) are drawn up at the request of the European Commission by one or more European standardisation organisations. If a harmonised standard satisfies the requirements which it aims to cover the European Commission will publish a reference in the Official Journal of the European Union. hEN listed in the OJEU and cited for presumption of conformity can be used to meet the essential (cybersecurity) requirements in their respective scope. In the context of the CRA, harmonised European Standards specify the essential cybersecurity requirements set out in Annex I or part thereof. 
 
-If a requested Harmonised European standard (hEN) can not be delivered or not be delivered in time, the European Commission may adopt implementing acts establishing common specifications covering technical requirements that provide a means to comply with the essential cybersecurity requirements set out in Annex I. 
+If a requested hEN can not be delivered or not be delivered in time, the European Commission may adopt implementing acts establishing common specifications covering technical requirements that provide a means to comply with the essential cybersecurity requirements set out in Annex I. 
 
 The European Commission may also adopt specific European cybersecurity certification schemes under the Cyber Security Act (CSA) that can be used to demonstrate conformity of products with digital elements with the essential cybersecurity requirements or parts thereof as set out in Annex I. 
 
@@ -231,8 +231,8 @@ The central requirements of the CRA are the essential requirements set out in An
 
 *Part I Cybersecurity requirements relating to the properties of products with digital elements*
 
-. products with digital elements shall be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks.
-.	On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall: 
+. Products with digital elements shall be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks.
+. On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall: 
 .. be made available on the market without known exploitable vulnerabilities; 
 .. be made available on the market with a secure by default configuration, unless otherwise agreed between manufacturer and business user in relation to a tailor-made product with digital elements, including the possibility to reset the PwDE to its original state;
 .. ensure that vulnerabilities can be addressed through security updates, including, where applicable, through automatic security updates that are installed within an appropriate timeframe enabled as a default setting, with a clear and easy-to-use opt-out mechanism, through the notification of available updates to users, and the option to temporarily postpone them;

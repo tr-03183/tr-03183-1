@@ -13,7 +13,8 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
 
   let pdfOptions: any = {
     preferCSSPageSize: true,
-    outline: true
+    outline: true,
+    tagged: false
   }
 
 
