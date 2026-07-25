@@ -1,0 +1,32 @@
+{
+  "name": "accessible-pdf-printer",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Prints a Paged.js-paginated HTML document to a tagged, PDF/UA-leaning PDF via Puppeteer, and repairs the accessibility-tree bugs Chrome's own tagged-PDF export and the Paged.js polyfill are known to introduce (orphaned table captions, split-table headers, decorative borders/list markers left untagged, redundant nested paragraphs, missing link accessible names, and more).",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc && tsc-alias",
+    "clean": "rimraf dist"
+  },
+  "keywords": [
+    "pdf",
+    "pdf-ua",
+    "accessibility",
+    "paged.js",
+    "puppeteer"
+  ],
+  "license": "ISC",
+  "peerDependencies": {
+    "puppeteer": ">=20"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.23.0",
+    "rimraf": "^6.1.3",
+    "tsc-alias": "^1.8.16",
+    "typescript": "^5.9.3"
+  }
+}

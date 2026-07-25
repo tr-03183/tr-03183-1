@@ -3,10 +3,11 @@
   "version": "0.11.0-SNAPSHOT",
   "type": "module",
   "scripts": {
-    "prepare": "npm install ./modules/utils --no-save",
+    "prepare": "npm install --prefix modules/accessible-pdf-printer && npm install ./modules/accessible-pdf-printer --no-save --prefix modules/utils && npm install ./modules/utils --no-save",
     "clean": "gulp clean",
     "build": "gulp build",
-    "build-utils": "npm run build --prefix modules/utils",
+    "build-pdf-printer": "npm run build --prefix modules/accessible-pdf-printer",
+    "build-utils": "npm run build-pdf-printer && npm run build --prefix modules/utils",
     "export": "gulp export",
     "release": "gulp release"
   },
@@ -32,7 +33,7 @@
     "@types/node": "^24.9.1",
     "@types/through2": "^2.0.41",
     "ajv": "^8.17.1",
-    "asciidoctor": "^3.0.4",
+    "asciidoctor": "^4.0.5",
     "del-cli": "^7.0.0",
     "express": "^5.1.0",
     "glob": "^11.0.3",
@@ -52,7 +53,7 @@
     "typescript": "^5.9.3",
     "webpack": "^5.105.4",
     "webpack-cli": "^7.0.2",
-    "webpack-dev-server": "^5.2.3",
+    "webpack-dev-server": "^6.0.0",
     "xlsx-js-style": "^1.2.0"
   }
 }

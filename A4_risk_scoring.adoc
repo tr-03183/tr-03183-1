@@ -22,7 +22,8 @@ using the interface restriction, access restriction and user capability factors 
 
 **Interface Restriction**
 
-[cols="1,1,1,1"]
+.Values for interface restriction
+[cols="1,1,1,1",options="header",caption='{table-caption} {counter:table-number}: ']
 |===
 | Value            | Rationale                                                                                                                   | Base | Factor 
 
@@ -38,10 +39,10 @@ using the interface restriction, access restriction and user capability factors 
 
 |===
 
-
 **Access Restrictions**
 
-[cols="1,1,1,1"]
+.Values for access restriction
+[cols="1,1,1,1",options="header",caption='{table-caption} {counter:table-number}: ',role="keep-together"]
 |===
 | Value             | Rationale                                                                               | Base | Factor 
 
@@ -56,8 +57,10 @@ using the interface restriction, access restriction and user capability factors 
 
 **User Capability**
 
-[cols="1,1,1,1"]
-|====
+
+.Values for user capabilities
+[cols="1,1,1,1",options="header",caption='{table-caption} {counter:table-number}: ']
+|===
 | Value
 | Rationale 
 | Base 
@@ -71,7 +74,7 @@ using the interface restriction, access restriction and user capability factors 
 
 | Layman           | A not particularly skilled user is likely to expose the PwDE unnecessarily through insufficient handling and configuration | 100% | 100%   
 
-|====
+|===
 
 
 The environment indicator is not a precise mathematical calculation of the likelihood of an incident, but rather a simplified indicator to support the risk assessment. The factors used for the parameters are based on a subjective estimation of protection provided by the environment using the following rationales:
@@ -112,16 +115,20 @@ The following scale will be used:
 - 4 - High
 - 5 - Very high
 
+<<<
+    
 **Acceptance Rule:**
 
 Every Low and Very Low Risk can be accepted, every other risk has to be
 treated.
 
+
+[role="keep-together"]
 NOTE:  The acceptance criteria are a tool for quick decision making, but not a substitute for a rationalized decision-making process. Generally when accepting a risk the decision must be comprehensibly justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining PwDE lifetime. High and very high risks are generally not acceptable and have to be treated.
 
-[cols="1,1,1,1,1,1"]
+[cols="1,1,1,1,1,1",options="header",caption='{table-caption} {counter:table-number}: ']
 |===
-| | Impact 1   | Impact 2   | Impact 3   | Impact 4   | Impact 5    
+|Environment | Impact 1   | Impact 2   | Impact 3   | Impact 4   | Impact 5    
 | Environment 5         | 1   | 1   | 1   | 2   | 3   
 | Environment 4         | 1   | 1   | 2   | 3   | 3   
 | Environment 3         | 2   | 2   | 3   | 4   | 4   

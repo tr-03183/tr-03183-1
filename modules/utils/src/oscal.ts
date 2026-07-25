@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
-import { Reader, Document, Extensions } from "asciidoctor"
+import { Document, IncludeProcessorDslInterface, PreprocessorReader } from "asciidoctor"
 import { Catalog } from "./model/catalog.model.js";
 
 export function registerOSCALInclude(registry: any) {
 
-  registry.includeProcessor(function (this: Extensions.IncludeProcessorDsl): void {
+  registry.includeProcessor(function (this: IncludeProcessorDslInterface): void {
 
-    let include: Extensions.IncludeProcessorDsl = this;
+    let include: IncludeProcessorDslInterface = this;
 
     include.handles(function (target: string): boolean {
 
@@ -14,7 +14,7 @@ export function registerOSCALInclude(registry: any) {
     });
 
     include.process(
-      function (this: Extensions.IncludeProcessor, doc: Document, reader: Reader, target: string, attrs: any): Reader {
+      function (this: IncludeProcessorDslInterface, doc: Document, reader: PreprocessorReader, target: string, attrs: any): void {
 
         let catalog: Catalog = readCatalog(doc, target);
         let filterGroup = attrs['group'];
@@ -22,16 +22,16 @@ export function registerOSCALInclude(registry: any) {
         let level = Number.parseInt(attrs['level']);
         let flat = attrs['flat'] == 'true' ? true : false;
         let stub = attrs['stub'] == 'true' ? true : false;
-        
+
 
         let contents: string[] = [];
 
 
-        catalog.toAsciiDoc(flat,stub,filterGroup, filterControl, level, contents);
+        catalog.toAsciiDoc(flat, stub, filterGroup, filterControl, level, contents);
 
 
 
-        return reader.pushInclude(contents, target, target, 1, attrs)
+        reader.pushInclude(contents, target, target, 1, attrs)
 
 
       }

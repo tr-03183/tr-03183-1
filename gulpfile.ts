@@ -74,8 +74,8 @@ const schemas: ModelSchema[] = [
     },
     {
         id: "tr03183-controls",
-        version: "1.1.0",
-        path: `${schemaDir}/tr03183_controls_v1.1.0.json`
+        version: "1.1.1",
+        path: `${schemaDir}/tr03183_controls_v1.1.1.json`
 
 
     },
@@ -217,9 +217,8 @@ function createHTMLTransfomer(): Duplex {
 
         // Ugly fix for dynamic import of asciidoctor
         let asciidoctor: any = (await import('asciidoctor'));
-        let proc = asciidoctor.default();
 
-        let registry = proc.Extensions.create();
+        let registry = asciidoctor.Extensions.create();
 
         await import("tr-03183-1-utils").then(e => e.registerOSCALInclude(registry));
 
@@ -241,7 +240,7 @@ function createHTMLTransfomer(): Duplex {
 
 
 
-        let data: any = proc.convert(file.contents.toString(),
+        let data: any = await asciidoctor.convert(file.contents.toString(),
             options)
 
         file.contents = Buffer.from(data)
@@ -266,7 +265,7 @@ task("build-site",
             )).pipe(dest(siteDir));
         let images: NodeJS.ReadWriteStream = src([resourcesDir + imagesDir + "/*.png", resourcesDir + imagesDir + "/*.jpg"], { encoding: false, base: resourcesDir });
         let styles: NodeJS.ReadWriteStream = src(resourcesDir + stylesDir + "/*.css", { encoding: false, base: resourcesDir });
-        let fonts: NodeJS.ReadWriteStream = src([resourcesDir + fontsDir + "/*.woff", resourcesDir + fontsDir + "/*.woff2"], { encoding: false, base: resourcesDir });
+        let fonts: NodeJS.ReadWriteStream = src([resourcesDir + fontsDir + "/*.woff", resourcesDir + fontsDir + "/*.woff2", fontsDir + "/*.ttf"], { encoding: false, base: resourcesDir });
         let pagedjs: NodeJS.ReadWriteStream = src("./node_modules/tslib/tslib.js", { encoding: false, base: "./node_modules" });
         let tslib: NodeJS.ReadWriteStream = src("./node_modules/pagedjs/dist/paged.polyfill.js", { encoding: false, base: "./node_modules" });
 
@@ -291,7 +290,7 @@ task("deploy-site", series(
             )).pipe(dest(siteDir));
         let images: NodeJS.ReadWriteStream = src([resourcesDir + imagesDir + "/*.png", resourcesDir + imagesDir + "/*.jpg"], { encoding: false, base: resourcesDir });
         let styles: NodeJS.ReadWriteStream = src(resourcesDir + stylesDir + "/*.css", { encoding: false, base: resourcesDir });
-        let fonts: NodeJS.ReadWriteStream = src([resourcesDir + fontsDir + "/*.woff", resourcesDir + fontsDir + "/*.woff2"], { encoding: false, base: resourcesDir });
+        let fonts: NodeJS.ReadWriteStream = src([resourcesDir + fontsDir + "/*.woff", resourcesDir + fontsDir + "/*.woff2", fontsDir + "/*.ttf"], { encoding: false, base: resourcesDir });
         return html.pipe(images).pipe(styles).pipe(fonts).pipe(dest(siteDir));
     }
 

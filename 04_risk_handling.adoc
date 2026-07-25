@@ -251,7 +251,7 @@ The impact of security assets is equal to impact the assets they protect, this w
 | Business data with moderate impact in if business relevant data get disclosed or corrupted , e.g. metrics for controlling, internal reports or other 
 
 
-| BusinessData.Generic            
+| BusinessData.Important           
 | 4               
 | 4         
 | 3           
@@ -384,6 +384,9 @@ Generally, likelihood is highly dependent on the specific risk and should be sup
 
 This guideline will use "environment" indicators for the likelihood of an incident based on the protection given by the expected operational environment of the PwDE or its components, lessening the likelihood of an incident. This approach can be used independent of a likelihood specific attacker profile, as this information is already included in the impact in so far that a higher impact results in a higher likelihood of attacks with higher motivation and capability. 
 
+<<<
+
+[role="keep-together"]
 NOTE: The environment indicators can be tailored to the specific use case including more sophisticated approaches. The initially defined indicators are not including the consideration of attack chains or granular defence in depth strategies, as this would require assumptions of potentially broken environments or environment sensitive changes to asset impacts.
 
 
@@ -421,7 +424,7 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 
 
 .Access Restrictions
-[cols="1,1",options="header",caption='{table-caption} {counter:table-number}: ']
+[cols="1,1",options="header",role="keep-together",caption='{table-caption} {counter:table-number}: ']
 |===
 | Value             | Rationale 
 
@@ -436,20 +439,20 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 
 .User Capability
 [cols="1,1",options="header", caption='{table-caption} {counter:table-number}: ']
-|====
+|===
 | Value
-| Rationale 
+| Rationale
 
 
-| Non-user-related 
+| Non-user-related
 | User Capabilities have no impact on the likelihood of an incident
 
-| Skilled   
-| A skilled user, e.g. an IT professional, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise  
+| Skilled
+| A skilled user, e.g. an IT professional, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise
 
-| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration   
-| Layman           | A not particular skilled user is likely to expose the PwDE unnecessarily through insufficient handling and configuration 
-|====
+| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration
+| Layman           | A not particular skilled user is likely to expose the PwDE unnecessarily through insufficient handling and configuration
+|===
 
 
 
