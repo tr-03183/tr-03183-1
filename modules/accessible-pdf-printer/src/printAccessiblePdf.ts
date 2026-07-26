@@ -11,6 +11,7 @@ import { markListLabelsAsArtifacts } from "@/listLabelArtifacts.js";
 import { fixTableStructure } from "@/tableStructureFix.js";
 import { fillLinkContents } from "@/linkContents.js";
 import { setDocumentMetadata } from "@/documentMetadata.js";
+import { prepareAsciidocPage, postprocessAsciidocPage } from "@/asciidocLayout.js";
 
 export interface PrintAccessiblePdfOptions {
   /** Passed to `puppeteer.launch()`. Defaults to `{ headless: true }`. */
@@ -134,8 +135,8 @@ export async function printAccessiblePdf(url: string, options: PrintAccessiblePd
     tslibUrl,
     pagedPolyfillUrl,
     pdfOptions = DEFAULT_PDF_OPTIONS,
-    beforePagination,
-    afterPagination,
+    beforePagination = prepareAsciidocPage,
+    afterPagination = postprocessAsciidocPage,
     debugHtmlOutputPath,
   } = options;
 

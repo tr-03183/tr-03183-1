@@ -7,6 +7,7 @@ export {
   numberHeadingsAndTocEntries,
   padTocLeaderDots,
   prepareAsciidocPage,
+  fixSplitAdmonitionBlocks,
 } from "@/asciidocLayout.js";
 export type {
   TableOfContentsOptions,

@@ -95,6 +95,35 @@ export async function convertAdmonitionBlocksToFlexLayout(page: Page, options: A
   );
 }
 
+
+export async function fixSplitAdmonitionBlocks(page: Page): Promise<void> {
+
+  const blockSelector = ".admonitionwrapper";
+
+
+  await page.evaluate(
+    (blockSelector) => {
+
+      document.querySelectorAll(blockSelector).forEach((block) => {
+
+        const admonition = block.querySelector("blockSelector");
+        if (admonition === null) return;
+
+        if (admonition.childElementCount < 2) {
+          const icon = document.createElement("div");
+          icon.setAttribute("class", "icon");
+          admonition.prepend(icon);
+
+        }
+
+
+      });
+    },
+    blockSelector
+  );
+}
+
+
 export interface HeadingNumberingOptions {
   /** Selector for headings whose leading number gets its own `.heading-number` span. Default `"h2, h3, h4, h5, h6"`. */
   headingSelector?: string;
@@ -226,4 +255,9 @@ export async function prepareAsciidocPage(page: Page, options: AsciidocPageOptio
   await moveTableOfContents(page, options.toc);
   await convertAdmonitionBlocksToFlexLayout(page, options.admonitionBlocks);
   await numberHeadingsAndTocEntries(page, options.headingNumbering);
+}
+
+export async function postprocessAsciidocPage(page: Page): Promise<void> {
+  await padTocLeaderDots(page)
+  await fixSplitAdmonitionBlocks(page)
 }

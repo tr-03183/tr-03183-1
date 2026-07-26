@@ -8,9 +8,10 @@ import rename from 'gulp-rename';
 
 import { Duplex } from "node:stream";
 import os from "os";
+import path from "node:path";
 
-import { readFileSync, rm } from "node:fs";
-import { execSync } from "node:child_process";
+import { mkdirSync, readFileSync, rm } from "node:fs";
+import { execFileSync, execSync } from "node:child_process";
 
 const controlsDir = "controls/";
 const oscalDir = controlsDir + "oscal/";
@@ -25,6 +26,7 @@ const buildDir = "./dist/";
 const resourcesDir = buildDir + "resources/";
 const siteDir = buildDir + "site/";
 const pdfDir = buildDir + "pdf/";
+const wordDir = buildDir + "word/";
 const exportDir = buildDir + "export/"
 
 
@@ -148,7 +150,8 @@ task("build-controls", (cb: Function) => {
 task("export", series(
     cb => src(resourcesDir + controlsDir + "/**", { encoding: false, base: resourcesDir }).pipe(zip('controls.zip')).pipe(dest(exportDir)),
     cb => src(siteDir + "/**", { encoding: false, base: siteDir }).pipe(zip('site.zip')).pipe(dest(exportDir)),
-    cb => src(pdfDir + "/*.pdf", { encoding: false }).pipe(dest(exportDir))
+    cb => src(pdfDir + "/*.pdf", { encoding: false }).pipe(dest(exportDir)),
+    cb => src(wordDir + "/*.docx", { encoding: false }).pipe(dest(exportDir))
 ));
 
 
@@ -168,6 +171,25 @@ task("build-pdf", (cb: Function) => {
     return src(siteDir + "/*.html", { encoding: false }).pipe(transformStream).pipe(dest(pdfDir));
 })
 
+task("build-word", (cb: Function) => {
+
+    mkdirSync(wordDir, { recursive: true });
+
+    let transformStream: NodeJS.ReadWriteStream = obj(
+        function (file: Vinyl, encoding: String, cb: Function) {
+
+            let outputPath = path.resolve(wordDir, path.basename(file.basename, path.extname(file.basename)) + ".docx");
+
+            execFileSync("pandoc", [file.basename, "-o", outputPath], { cwd: siteDir });
+
+            this.push(file);
+            cb();
+        }
+    );
+
+    return src(siteDir + "/*.html", { encoding: false }).pipe(transformStream);
+})
+
 task("build-utils",
     (cb: Function) => {
 
@@ -183,6 +205,9 @@ task("build-utils",
         return src(".").pipe(execStream);
     }
 );
+
+
+
 
 
 task("copy-resources",
@@ -308,7 +333,7 @@ function getDocument(path: rename.ParsedPath) {
 
 
 task("build", series("clean", "build-utils"));
-task("export", series("build", "copy-resources", "build-controls", "build-site", "build-pdf", "export"));
+task("export", series("build", "copy-resources", "build-controls", "build-site", "build-pdf", "build-word", "export"));
 task("default", series("export"));
 
 

@@ -1,7 +1,7 @@
 import Vinyl from 'vinyl';
 import express, { Application } from 'express';
 import { Server } from 'http';
-import { printAccessiblePdf, prepareAsciidocPage, padTocLeaderDots } from 'accessible-pdf-printer';
+import { printAccessiblePdf, prepareAsciidocPage, padTocLeaderDots, fixSplitAdmonitionBlocks } from 'accessible-pdf-printer';
 
 const PORT = 3000;
 
@@ -24,8 +24,6 @@ export async function printPdf(file: Vinyl): Promise<Vinyl> {
     tslibUrl: "./tslib/tslib.js",
     pagedPolyfillUrl: "./pagedjs/dist/paged.polyfill.js",
     debugHtmlOutputPath: "./dist/out.html",
-    beforePagination: prepareAsciidocPage,
-    afterPagination: padTocLeaderDots,
   });
 
   await server.close();
