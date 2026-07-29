@@ -31,6 +31,7 @@ controlGroup:
         mechanisms, and resource management strategies to prevent single points
         of failure and maintain service continuity under normal and adverse
         conditions.
+      remarks: "Risk Profile (source spreadsheet): Home."
     - id: PA_REC.1.1
       title: Recovery mechanism
       type: Control
@@ -57,6 +58,7 @@ controlGroup:
         maintain the integrity and confidentiality of data and processes during
         and after recovery, using reliable and tested methods appropriate for
         the system’s use case.
+      remarks: "Risk Profile (source spreadsheet): Home."
     - id: PA_REC.1.2
       title: Recovery after loss of network
       type: Control
@@ -77,6 +79,7 @@ controlGroup:
         interruptions to ensure recovery is reliable, does not require manual
         intervention, and maintains all security controls.
       implementationGuidance: ' The PwDE must include an availability recovery mechanism that automatically restores secure operations after a temporary loss of network or network resources. This mechanism should ensure that security controls remain effective during recovery and that reconnection processes do not expose sensitive data or compromise system integrity.'
+      remarks: "Risk Profile (source spreadsheet): Hybrid."
     - id: PA_REC.1.3
       title: Recovery after loss of power
       type: Control
@@ -100,6 +103,7 @@ controlGroup:
         This mechanism should ensure that all security controls remain enforced
         during recovery, prevent data corruption, and use tested procedures or
         technologies appropriate for the system’s criticality.
+      remarks: "Risk Profile (source spreadsheet): Home."
     - id: PA_REC.1.4
       title: Automatic recovery after loss of power
       type: Control
@@ -113,6 +117,36 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_h
+      assessmentGuidance: >-
+        Verify that the PwDE automatically restarts into a safe operational
+        state after a temporary power outage.
+
+        Specifically:
+
+        Test power loss scenarios (sudden power off/on) and observe the restart
+        behavior.
+
+        Verify that the system automatically recovers without manual
+        intervention.
+
+        Verify that security controls remain active after a reboot
+        (authentication, configuration, policies).
+
+        Ensure that no unsafe fallback state occurs (e.g., open access, debug
+        modes).
+
+        Verify that data integrity is maintained (no corruption of
+        security-relevant data).
+
+        Non-compliance if restart requires manual action, security controls are
+        not properly restored, or the system boots into an unsafe state
+      implementationGuidance: >-
+        After a temporary power interruption, the PwDE must automatically return
+        to a safe operating state without manual intervention. This requires
+        controlled restart procedures, preservation of essential configuration
+        and security settings, and validation of the integrity of critical
+        components before resuming normal operation.
+      remarks: "Risk Profile (source spreadsheet): Hybrid."
     - id: PA_REC.1.5
       title: Availability protection
       type: Control
@@ -139,6 +173,7 @@ controlGroup:
         critical security functions and prevent data loss or compromise, using
         reliable and tested technologies appropriate for the system’s
         operational context.
+      remarks: "Risk Profile (source spreadsheet): Home."
     - id: PA_REC.1.6
       title: Availability protection for local safety functions
       type: Control
@@ -163,6 +198,7 @@ controlGroup:
         to operate independently of external connectivity and maintain secure
         and reliable performance appropriate to the system’s safety
         requirements.
+      remarks: "Risk Profile (source spreadsheet): Hybrid."
     - id: PA_REC.1.7
       title: Availability protection for local essential functions
       type: Control
@@ -183,6 +219,7 @@ controlGroup:
         temporary loss of network or network resources. This mechanism should be
         designed to maintain secure operations without relying on external
         connectivity, using reliable and context-appropriate technologies.
+      remarks: "Risk Profile (source spreadsheet): Hybrid."
     - id: PA_NET.1.1
       title: Network Availability
       type: Control
@@ -209,6 +246,7 @@ controlGroup:
         architectures, monitoring systems, and mitigation strategies to ensure
         secure and continuous operation during network disruptions or resource
         constraints.
+      remarks: "Risk Profile (source spreadsheet): Hybrid."
     - id: PA_NET.1.2
       title: Network usage
       type: Control
@@ -242,6 +280,7 @@ controlGroup:
         should reflect an understanding of the network’s performance
         characteristics and include safeguards to prevent overuse or
         misallocation of bandwidth and connectivity.
+      remarks: "Risk Profile (source spreadsheet): Hybrid."
     - id: PA_NET.1.3
       title: Network usage error handling
       type: Control
@@ -267,6 +306,7 @@ controlGroup:
         be achieved through standardized signalling, status reporting, and
         fallback procedures that maintain operational integrity and support
         coordinated recovery actions.
+      remarks: "Risk Profile (source spreadsheet): Home."
     - id: PA_NET.1.4
       title: Network usage consideration
       type: Control
@@ -292,6 +332,7 @@ controlGroup:
         adjust usage patterns accordingly. The implementation should ensure that
         resource allocation remains within the operational limits of the
         network, preventing overload and maintaining service quality.
+      remarks: "Risk Profile (source spreadsheet): Hybrid."
     - id: PA_NET.1.5
       title: Network usage limitation
       type: Control
@@ -320,3 +361,34 @@ controlGroup:
         capacity, such as rate limiting, traffic shaping, or dynamic resource
         allocation. The goal is to maintain stable performance and prevent
         service degradation due to sudden surges in network usage.
+      remarks: "Risk Profile (source spreadsheet): Business."
+    - id: PA_NET.1.6
+      title: Network usage limitation
+      type: Control
+      statements:
+        - >-
+          The network usage mechanism of the PwDE MUST support redundancy and
+          scalability functions, i.e. integration in a DdoS protection or in a
+          load balancer infrastructure
+      mapping:
+        - description: CRA Annex I Part I (2) point (i)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_i
+      assessmentGuidance: >-
+        The manufacturer has to take into account the number of active PwDE
+        instances placed on the market as well as the load generated by the
+        affected PwDE functions to prevent an accidental DoS of the PwDE.
+        Commonly used prevention mechanisms are caching of results as well as
+        randomisation of network operations with a heavy load, e.g. download of
+        updates.
+      implementationGuidance: >-
+        The network usage mechanism of the PwDE should be configured to monitor
+        and regulate traffic patterns in real time, ensuring that the load
+        remains within the thresholds defined by the expected network
+        capabilities. This involves implementing safeguards that detect and
+        mitigate potential spikes in demand before they exceed the network’s
+        capacity, such as rate limiting, traffic shaping, or dynamic resource
+        allocation. The goal is to maintain stable performance and prevent
+        service degradation due to sudden surges in network usage.
+      remarks: "Risk Profile (source spreadsheet): Business."

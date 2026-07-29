@@ -37,6 +37,7 @@ controlGroup:
         techniques that can help to protect data. It is recommended that the
         measures chosen be documented and periodically evaluated for
         effectiveness and relevance.
+      remarks: "Risk Profile (source spreadsheet): Home."
     - id: DC_TRANSIT.1.2
       title: Confidentiality Mechanism for Data in Transit
       type: Control
@@ -73,6 +74,8 @@ controlGroup:
           The PwDE transmits Assets with moderate or higher impact on
           confidentiality over a network which might be subject to access to
           malicious actors.
+        profiles:
+          - Home
     - id: DC_TRANSIT.1.3
       title: Enforce Confidentiality Mechanism for Data in Transit
       type: Control
@@ -117,6 +120,8 @@ controlGroup:
           confidentiality over a network which might be subject to access to
           malicious actors. The user is a layman and might be prone to not
           appropriately use the confidentiality controls of the PwDE.
+        profiles:
+          - Home
     - id: DC_TRANSIT.2.1
       title: Cryptographic Confidentiality Mechanism for Data in Transit
       type: Control
@@ -154,6 +159,8 @@ controlGroup:
           confidentiality over a network which might be subject to access to
           malicious actors. The used confidentiality mechanism might be subject
           to cryptographic attacks.
+        profiles:
+          - Hybrid
     - id: DC_TRANSIT.2.2
       title: Known Cryptography for Confidentiality Mechanism for Data in Transit
       type: Control
@@ -192,6 +199,42 @@ controlGroup:
           confidentiality over a network which might be subject to access to
           malicious actors. The used confidentiality mechanism might be subject
           to cryptographic attacks based on implementation flaws.
+        profiles:
+          - Business
+    - id: DC_TRANSIT.2.3
+      title: Known Cryptography for Confidentially Mechanism for Data in Transit
+      type: Control
+      statements:
+        - >-
+          The confidentiality mechanism of the PwDE MUST use known and
+          trustworthy cryptographic implementations to deliver network and
+          security functionalities which are actively maintained, if such a
+          implementation is available for the corresponding use case.
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
+      assessmentGuidance: >-
+        The implementation has to be well known in the industry and actively
+        used by multiple vendors and meet the current technical standards. The
+        general idea behind this requirement is: Don't write your own
+        cryptographic implementations if not completely necessary.
+      implementationGuidance: >-
+        The confidentiality mechanism must rely on widely recognized and
+        trustworthy cryptographic implementations that are actively maintained
+        and suitable for the specific use case. Ensure the use of
+        well-established libraries or frameworks that follow current security
+        best practices, receive regular updates, and comply with industry
+        standards such as NIST or ISO.
+      risk:
+        scenario: >-
+          The PwDE transmits Assets with moderate or higher impact on
+          confidentiality over a network which might be subject to access to
+          malicious actors. The used confidentiality mechanism might be subject
+          to cryptographic attacks based on implementation flaws.
+        profiles:
+          - Hybrid
     - id: DC_REST.1.1
       title: Confidentiality Mechanism for Data at Rest
       type: Control
@@ -221,6 +264,8 @@ controlGroup:
         scenario: >-
           The PwDE stores or processes Assets with moderate or higher impact on
           confidentiality and might be subject to access from malicious actors.
+        profiles:
+          - Home
     - id: DC_REST.1.2
       title: Confidentiality Mechanism for Data at Rest by Default
       type: Control
@@ -261,6 +306,8 @@ controlGroup:
           confidentiality and might be subject to access from malicious actors.
           The user is a layman and might be prone to not appropriately use the
           confidentiality controls of the PwDE.
+        profiles:
+          - Home
     - id: DC_REST.1.3
       title: Enhanced Confidentiality Mechanism for Data at Rest
       type: Control
@@ -297,6 +344,8 @@ controlGroup:
           confidentiality and might be subject to access from malicious actors
           locally accessing the storage of the PwDE bypassing the
           authentication.
+        profiles:
+          - Hybrid
     - id: DC_REST.2.1
       title: Cryptographic Enhanced Confidentiality Mechanism for Data at Rest
       type: Control
@@ -337,6 +386,8 @@ controlGroup:
           actors locally accessing the storage of the PwDE bypassing the
           authentication. The used confidentiality mechanism might be subject to
           cryptographic attacks
+        profiles:
+          - Hybrid
     - id: DC_DM.1.1
       title: Data Minimisation
       type: Control
@@ -365,6 +416,7 @@ controlGroup:
         The manufacturer applies the GDPR concept of data minimisation according
         to the purpose of data processed and stored by the part of the PwDE
         placed on the market.
+      remarks: "Risk Profile (source spreadsheet): Home."
     - id: DC_DEST.1.1
       title: Data Destruction
       type: Control
@@ -398,6 +450,8 @@ controlGroup:
           The PwDE stores data assets with moderate or higher impact on
           confidentiality. This data might be read by a malicious actor after
           the PwDE is decommissioned.
+        profiles:
+          - Home
     - id: DC_DEST.1.2
       title: Easy Data Deletion
       type: Control
@@ -435,3 +489,5 @@ controlGroup:
           the PwDE is decommissioned. The user of the PwDE is a layman and can not
           be expected to detect and destroy all relevant confidential data
           himself.
+        profiles:
+          - Home

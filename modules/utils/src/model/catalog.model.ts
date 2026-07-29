@@ -1,16 +1,34 @@
-import { ControlGroup } from "./controlgroup.model.js";
+import { ControlGroup, formatXlsxSheet } from "./controlgroup.model.js";
 import { Convert as ConvertOscalCatalog, OscalCatalog } from "@generated/model/oscal-catalog/model_1.2.1.js";
 import { OscalMapping, ControlMapping, Convert as ConvertMapping, SubjectType } from "@generated/model/oscal-mapping/model_1.2.1.js";
 import { Convert as ConvertComponents_V110, Component as Component_V110 } from "@generated/model/tr03183-components/model_1.1.0.js";
 import { Tr03183Controls, Catalog as Tr03183Catalog } from "@generated/model/tr03183-controls/model_1.1.0.js";
 import { Convert as ConvertOscalProfile, OscalProfile } from "@generated/model/oscal-profile/model_1.2.1.js";
 import { load as loadYAML } from 'js-yaml';
+import { type WorkBook } from 'xlsx-js-style';
+import xlsx from 'xlsx-js-style';
 
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { } from 'js-yaml';
 import { randomUUID } from "node:crypto";
-import { Control } from "./control.model.js";
+import { Control, XLSX_ORDER as CONTROLS_XLSX_ORDER } from "./control.model.js";
+
+const { utils } = xlsx;
+
+const XLSX_SHEET_METADATA = "Metadata";
+const XLSX_SHEET_CONTROLS = "Controls";
+
+enum CATALOG_XLSX_COL {
+    ID = "ID",
+    TITLE = "Title",
+    VERSION = "Version",
+    CREATOR = "Creator"
+}
+
+const CATALOG_XLSX_ORDER = [CATALOG_XLSX_COL.ID, CATALOG_XLSX_COL.TITLE, CATALOG_XLSX_COL.VERSION, CATALOG_XLSX_COL.CREATOR];
+
+const CONTROLS_XLSX_COL_GROUP = "Group";
 
 
 export class Catalog {
@@ -178,6 +196,47 @@ export class Catalog {
 
 
         return ConvertMapping.oscalMappingToJson(result);
+    }
+
+
+    toExcel(): WorkBook {
+
+        let xlsx: WorkBook = utils.book_new();
+
+        let metadata: any = {};
+        metadata[CATALOG_XLSX_COL.ID] = this.id;
+        metadata[CATALOG_XLSX_COL.TITLE] = this.title;
+        metadata[CATALOG_XLSX_COL.VERSION] = this.version;
+        metadata[CATALOG_XLSX_COL.CREATOR] = this.creator;
+
+        let metadataSheet = utils.json_to_sheet([metadata], { header: CATALOG_XLSX_ORDER });
+        formatXlsxSheet(metadataSheet);
+        utils.book_append_sheet(xlsx, metadataSheet, XLSX_SHEET_METADATA);
+
+        let rows: any[] = [];
+        this.groups.forEach(group => {
+            if (group.subgroups !== undefined) {
+                group.subgroups.forEach(subgroup => {
+                    subgroup.controls?.forEach(control => {
+                        let row: any = { [CONTROLS_XLSX_COL_GROUP]: `${group.id} / ${subgroup.id}` };
+                        Object.assign(row, control.toExcel());
+                        rows.push(row);
+                    });
+                });
+            } else {
+                group.controls?.forEach(control => {
+                    let row: any = { [CONTROLS_XLSX_COL_GROUP]: group.id };
+                    Object.assign(row, control.toExcel());
+                    rows.push(row);
+                });
+            }
+        });
+
+        let controlsSheet = utils.json_to_sheet(rows, { header: [CONTROLS_XLSX_COL_GROUP, ...CONTROLS_XLSX_ORDER] });
+        formatXlsxSheet(controlsSheet);
+        utils.book_append_sheet(xlsx, controlsSheet, XLSX_SHEET_CONTROLS);
+
+        return xlsx;
     }
 
 

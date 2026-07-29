@@ -6,6 +6,7 @@ controlGroup:
   controls:
     - id: IAC.1.1
       title: Identification and authentication control
+      type: Control
       statements:
         - >-
           The PwDE MUST implement Identification and authentication controls to
@@ -16,6 +17,29 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the PwDE enforces strong, appropriate authentication and
+        identification for all relevant access points (users, administrators,
+        interfaces, APIs), in line with the intended use and threat level.
+
+        Specifically:
+
+        Verify that unique identities are used (no shared accounts).
+
+        Assess the strength of authentication (e.g., MFA where appropriate,
+        robust password policies, or alternatives such as certificates/keys).
+
+        Validate that default credentials are not present or are required to be
+        changed upon first use.
+
+        Check protection against brute-force attacks (rate limiting, lockout,
+        monitoring).
+
+        Verify that authentication is consistently enforced across all
+        interfaces (including remote, API, and maintenance).
+
+        Assess whether the measures are proportionate to the risk and usage
+        context (e.g., higher requirements for admin/remote access).
       implementationGuidance: >-
         The PwDE must implement identification and authentication controls that
         are appropriate to its intended purpose and foreseeable use. These
@@ -31,8 +55,11 @@ controlGroup:
           compromised confidentiality, integrity, and availability, potential
           safety risks, reputational damage, and failure to meet regulatory
           obligations.
+        profiles:
+          - Home
     - id: IAC.2.1
       title: Network access control by default
+      type: Control
       statements:
         - >-
           The authentication mechanism MUST require a successful authentication
@@ -43,6 +70,31 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that access to security-relevant data via network interfaces is
+        only possible after successful authentication, even in the initialized
+        (default/first-run) state.
+
+        Specifically:
+
+        Verify that no security data can be read without logging in (no open
+        endpoints, debug interfaces, or APIs).
+
+        Validate that this applies from initialization (factory settings, first
+        boot, onboarding phase).
+
+        Test all network interfaces (web UI, API, remote access, management
+        ports).
+
+        Verify that pre-authentication exposure is limited to strictly necessary
+        information (no sensitive metadata, configuration, or keys).
+
+        Check that authentication cannot be bypassed (e.g., via alternate
+        endpoints, fallback modes).
+
+        Non-compliance if security data (e.g., config, logs, credentials, keys)
+        is accessible before authentication or if initialization creates a
+        temporary bypass
       implementationGuidance: >-
         The PwDE must enforce authentication by default before allowing any
         access to security data via network interfaces in the initialized state.
@@ -59,8 +111,11 @@ controlGroup:
           interfaceRestrictions:
             - Network
             - Remote
+        profiles:
+          - Home
     - id: IAC.2.2
       title: Local access control by default
+      type: Control
       statements:
         - >-
           The authentication mechanism MUST require a successful authentication
@@ -71,6 +126,30 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that access to data via local interfaces is only possible after
+        successful authentication, including in the initialized
+        (default/first-run) state.
+
+        Specifically:
+
+        Verify that no data is accessible without logging in via local
+        interfaces (e.g., console, USB, serial ports, local UI).
+
+        Validate that this applies from initialization (factory settings, first
+        boot).
+
+        Test all relevant local access points (including maintenance and debug
+        interfaces).
+
+        Verify that pre-authentication access is strictly limited and does not
+        expose sensitive data.
+
+        Check that authentication cannot be bypassed (e.g., via recovery modes,
+        debug access, physical ports).
+
+        Non-conformity if data is accessible before authentication or if local
+        interfaces allow a bypass, even temporarily during initialization.
       implementationGuidance: >-
         The PwDE must enforce authentication by default before allowing any
         access to security data via local interfaces in the initialized state.
@@ -86,8 +165,11 @@ controlGroup:
         environment:
           accessRestrictions:
             - Non-Restricted
+        profiles:
+          - Home
     - id: IAC.2.3
       title: Network access control enforcement
+      type: Control
       statements:
         - >-
           The authentication mechanism MUST require a successful authentication
@@ -97,6 +179,30 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that access to data via all network interfaces is only possible
+        after successful authentication.
+
+        Specifically:
+
+        Verify that no data is accessible without authentication (no open APIs,
+        endpoints, or services).
+
+        Test all network interfaces (web UI, API, remote access, management
+        interfaces).
+
+        Verify that authentication is consistently enforced (no exceptions per
+        endpoint or protocol).
+
+        Verify that no indirect access is possible (e.g., via caching, error
+        responses, metadata leaks).
+
+        Ensure that session management works correctly (no access without a
+        valid session/token).
+
+        Non-compliance if data is accessible before authentication, or if
+        certain interfaces/endpoints bypass authentication or enforce it
+        inconsistently.
       implementationGuidance: >-
         The PwDE must enforce authentication before allowing any data
         to be read or modified via network interfaces in the initialized state.
@@ -109,8 +215,11 @@ controlGroup:
         assets:
           - C(4)
           - I(4)
+        profiles:
+          - Hybrid
     - id: IAC.2.4
       title: Local access control
+      type: Control
       statements:
         - >-
           The authentication mechanism MUST require a successful authentication before allowing access to data via a local interface by default.
@@ -119,6 +228,29 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that access to data via local interfaces is only possible by
+        default after successful authentication (secure-by-default).
+
+        Specifically:
+
+        Verify that the default configuration enforces authentication (no open
+        local access out-of-the-box).
+
+        Test all local interfaces (console, USB, serial ports, local UI,
+        debug/maintenance).
+
+        Verify that no data is accessible without a login in the default
+        configuration.
+
+        Check that any exceptions must be explicitly configured and are not
+        active by default.
+
+        Ensure that authentication cannot be bypassed (e.g., via debug modes or
+        physical access).
+
+        Non-compliance if the default configuration allows access without
+        authentication or if local interfaces offer a bypass.
       implementationGuidance: >-
         The PwDE must require secure authentication and unique identification
         for each human user, ensuring accountability and enabling role-based
@@ -136,8 +268,11 @@ controlGroup:
         environment:
           accessRestrictions:
             - Non-Restricted
+        profiles:
+          - Hybrid
     - id: IAC.4.1
       title: Multi user support
+      type: Control
       statements:
         - >-
           If the PwDE is intended to be used by multiple users, the
@@ -148,6 +283,28 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the PwDE, if multi-user, supports unique identification and
+        authentication for each individual user.
+
+        Specifically:
+
+        Verify that a unique identity is used for each user (no shared
+        accounts).
+
+        Verify that authentication is performed individually (credentials,
+        tokens, keys per user).
+
+        Test that users cannot use or assume each other’s identities.
+
+        Assess whether user lifecycle management is in place (creation,
+        modification, and deletion of accounts).
+
+        Check that logging/auditability per user is possible (traceable
+        actions).
+
+        Non-conformity if shared accounts are used, users are not uniquely
+        identifiable, or actions cannot be linked to an individual user.
       implementationGuidance: >-
         This requirement ensures accountability and prevents unauthorized
         access. Each user must be uniquely identifiable so that actions,
@@ -163,8 +320,11 @@ controlGroup:
         assets:
           - C(3)
           - I(3)
+        profiles:
+          - Hybrid
     - id: IAC.5.1
       title: Multi factor authentication
+      type: Control
       statements:
         - >-
           The authentication mechanism of the PwDE MUST provide the capability
@@ -174,6 +334,28 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the PwDE supports MFA for all human users.
+
+        Specifically:
+
+        Verify that MFA is technically feasible for all user types (including
+        admins).
+
+        Assess which factors are supported (e.g., password +
+        token/app/certificate/biometrics).
+
+        Verify that MFA is correctly implemented and enforceable (not merely
+        optional without a policy).
+
+        Test that MFA cannot be bypassed (e.g., via alternative login flows or
+        interfaces).
+
+        Check integration with identity providers if applicable (e.g., SSO with
+        MFA).
+
+        Non-compliance if MFA is not available to all users, does not function
+        properly, or is easy to bypass.
       implementationGuidance: >-
         The PwDE must support multi factor authentication for all human users,
         regardless of role or access method. This includes enabling combinations
@@ -190,8 +372,11 @@ controlGroup:
         environment:
           interfaceRestrictions:
             - Network
+        profiles:
+          - Home
     - id: IAC.5.2
       title: Multi factor authentication downgrade protection
+      type: Control
       statements:
         - >-
           If multi factor authentication is enabled, the PwDE MUST prevent a
@@ -201,6 +386,27 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that, when MFA is enabled, fallback to single-factor
+        authentication is not possible.
+
+        Specifically:
+
+        Verify that all authentication flows enforce MFA (no alternative login
+        without a second factor).
+
+        Test all interfaces and use cases (web, API, remote access, recovery
+        flows).
+
+        Verify that fallback mechanisms do not bypass MFA (e.g., “remember
+        device,” recovery codes, legacy protocols).
+
+        Verify that configuration or errors do not automatically disable MFA.
+
+        Ensure that policies/settings explicitly block downgrades.
+
+        Non-compliance if users can log in with only one factor while MFA is
+        enabled, or if certain paths bypass MFA.
       implementationGuidance: >-
         To meet this requirement, the PwDE must ensure that once multi factor
         authentication is enabled, it cannot be downgraded to single-factor
@@ -218,8 +424,11 @@ controlGroup:
         environment:
           interfaceRestrictions:
             - Network
+        profiles:
+          - Hybrid
     - id: IAC.5.3
       title: Multi factor authentication different factors
+      type: Control
       statements:
         - >-
           If multi factor authentication is enabled, the PwDE MUST require different kinds of
@@ -229,6 +438,27 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that, if MFA is used, at least two different factor categories
+        are used (knowledge, possession, inherence).
+
+        Specifically:
+
+        Verify that MFA combines factors from different categories (e.g.,
+        password + token/app, not password + PIN).
+
+        Assess the classification of factors (knowledge = something you know,
+        possession = something you have, inherence = something you are).
+
+        Test that configurations do not allow the use of multiple factors from
+        the same category.
+
+        Verify that all user roles can use MFA with different factor types.
+
+        Check that implementation is consistent across all interfaces.
+
+        Non-compliance if MFA uses only factors from the same category or if
+        configurations allow this
       implementationGuidance: >-
         The PwDE must enforce multi factor authentication using at least two
         distinct types of factors—such as a password (knowledge) and a hardware
@@ -245,8 +475,11 @@ controlGroup:
         environment:
           interfaceRestrictions:
             - Network
+        profiles:
+          - Home
     - id: IAC.6.1
       title: Account Management
+      type: Control
       statements:
         - >-
           The Identification and authentication controls of PwDE MUST include an
@@ -257,6 +490,26 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the PwDE includes an account management mechanism that
+        allows user accounts and credentials to be managed and modified.
+
+        Specifically:
+
+        Verify that accounts can be created, modified, and deleted.
+
+        Verify that credentials can be managed (e.g., reset, modified, revoked).
+
+        Ensure that changes are controlled and authorized (e.g., via admin
+        roles).
+
+        Test that changes are effectively enforced (e.g., old credentials no
+        longer work).
+
+        Check that account status can be managed (activate, deactivate, lock).
+
+        Non-compliance if accounts or credentials cannot be managed, changes are
+        not effective, or unauthorized modifications are possible.
       implementationGuidance: >-
         The PwDE must provide secure and user-friendly features for managing
         user accounts and credentials. This includes account creation, updates,
@@ -270,8 +523,11 @@ controlGroup:
         assets:
           - C(3)
           - I(3)
+        profiles:
+          - Home
     - id: IAC.7.1
       title: Brute force protection
+      type: Control
       statements:
         - >-
           The authentication mechanism of the PwDE MUST be able to prevent brute force
@@ -281,6 +537,27 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the PwDE implements mechanisms to mitigate brute force and
+        dictionary attacks.
+
+        Specifically:
+
+        Check for the presence of rate limiting / throttling on login attempts.
+
+        Verify account lockout or delay after repeated failed attempts.
+
+        Test that automated attempts are effectively limited (e.g., via CAPTCHA
+        or similar where appropriate).
+
+        Ensure that a strong password policy is enforced (length, complexity,
+        blacklist).
+
+        Verify that monitoring and logging of failed login attempts are in
+        place.
+
+        Non-compliance if unlimited login attempts are possible or if protective
+        measures are easy to circumvent.
       implementationGuidance: >-
         The PwDE requires user passwords to be of at least 12-14 characters that
         include a mix of uppercase and lowercase letters, numbers, and symbols,
@@ -292,8 +569,11 @@ controlGroup:
         assets:
           - C(3)
           - I(3)
+        profiles:
+          - Home
     - id: IAC.8.1
       title: Cryptography
+      type: Control
       statements:
         - >-
           The authentication mechanism of the PwDE MUST use cryptography
@@ -303,6 +583,30 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the PwDE uses state-of-the-art cryptography within the
+        authentication mechanism.
+
+        Specifically:
+
+        Check for the use of strong, up-to-date cryptographic algorithms and
+        protocols (no outdated ones such as MD5, SHA-1, DES).
+
+        Verify that credentials are processed and stored securely (e.g., salted
+        hashing with appropriate algorithms such as bcrypt/Argon2).
+
+        Ensure that communication during authentication is encrypted (e.g., TLS
+        with correct configuration).
+
+        Check that key management is adequate (generation, storage, rotation,
+        protection).
+
+        Validate that configurations follow best practices and current
+        standards.
+
+        Non-compliance if outdated or weak cryptography is used, or if
+        implementation is not in line with generally recognized state-of-the-art
+        practices.
       implementationGuidance: >-
         The authentication mechanism must employ cryptographic algorithms and
         protocols that are widely recognized as secure by current industry
@@ -318,8 +622,11 @@ controlGroup:
         assets:
           - C(3)
           - I(3)
+        profiles:
+          - Home
     - id: IAC.9.1
       title: Limit unsuccessful authentication attempts
+      type: Control
       statements:
         - >-
           The authentication mechanism of the PwDE MUST be able to limit
@@ -329,6 +636,27 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the PwDE effectively limits failed authentication attempts.
+
+        Specifically:
+
+        Check the implementation of rate limiting / throttling on login
+        attempts.
+
+        Verify account lockout or progressive delay after repeated failed
+        attempts.
+
+        Test that limits apply consistently across all interfaces (web, API,
+        local).
+
+        Ensure that reset mechanisms are secure (e.g., lockout cannot be easily
+        circumvented).
+
+        Verify that attempts are logged and detectable.
+
+        Non-compliance if unlimited attempts are possible, limits are missing,
+        or are easy to circumvent.
       implementationGuidance: >-
         The authentication mechanism must enforce a limit on consecutive failed
         login attempts (e.g., 5 tries), followed by temporary account lockout or
@@ -343,8 +671,11 @@ controlGroup:
         assets:
           - C(3)
           - I(3)
+        profiles:
+          - Hybrid
     - id: IAC.9.2
       title: Notify unsuccessful authentication attempts
+      type: Control
       statements:
         - >-
           The authentication mechanism of the PwDE MUST provide a function to
@@ -354,6 +685,27 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the PwDE can notify authorized users of failed login
+        attempts.
+
+        Specifically:
+
+        Verify that notifications are in place (e.g., email, UI notification,
+        log alerts).
+
+        Verify that notifications are directed to the correct user or admin.
+
+        Assess the content of the notification (e.g., time, number of attempts,
+        source if relevant).
+
+        Test that notifications are generated in a timely and reliable manner.
+
+        Check that false positives and overload are kept to a minimum (no spam,
+        useful signals).
+
+        Non-compliance if no notification mechanism exists, notifications do not
+        arrive, or contain insufficient information to take action.
       implementationGuidance: >-
         The authentication mechanism must include a function that alerts
         authorized users of failed login attempts. Notifications should be sent
@@ -368,3 +720,50 @@ controlGroup:
         assets:
           - C(4)
           - I(4)
+        profiles:
+          - Business
+    - id: IAC.9.3
+      title: Secure Intergration of thrid-party IAM Services
+      type: Control
+      statements:
+        - >-
+          If the integration of third-party IAM services is supported, 
+          the authentication control must be able to securely integrate this
+          third-party IAM service (SSO) via a trust relationship.
+      mapping:
+        - description: CRA Annex I Part I (2) point (d)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the PwDE can securely integrate with an external IAM/SSO
+        solution via a trust relationship.
+
+        Specifically:
+
+        Check for support of common federation protocols (e.g., SAML, OIDC,
+        OAuth 2.0).
+
+        Verify that the trust relationship is set up correctly (certificates,
+        keys, metadata validation).
+
+        Ensure that tokens/assertions are validated (signature, issuer,
+        audience, expiry).
+
+        Test that authentication via SSO is enforced correctly and consistently
+        across all relevant interfaces.
+
+        Check that the fallback to local authentication is controlled and does
+        not create a bypass.
+
+        Non-compliance if the integration is insecure (e.g., insufficient token
+        validation), misconfigured, or if SSO mechanisms can be bypassed.
+      implementationGuidance: >-
+        The authentication control must securely integrate with approved
+        third-party IAM (SSO) providers through a formally established and
+        security-reviewed trust relationship using industry-standard federation
+        protocols (e.g., SAML, OAuth 2.0, or OpenID Connect), enforcing strong
+        cryptographic protections, strict token validation, least-privilege
+        authorization, MFA for privileged access, secure key management, and
+        continuous logging and monitoring.
+      remarks: "Risk Profile (source spreadsheet): Business."

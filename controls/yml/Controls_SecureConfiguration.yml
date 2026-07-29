@@ -35,6 +35,7 @@ controlGroup:
         safeguards that detect and respond to abnormal behavior, and confirm
         that the configuration supports secure operation throughout the
         PwDE’s lifecycle.
+      remarks: "Risk Profile (source spreadsheet): Home."
     - id: SC_SMF.1.2
       title: Security Configuration Mechanism
       type: Control
@@ -64,6 +65,8 @@ controlGroup:
           The configuration required for secure usage of the PwDE is not applied
           leaving the PwDE vulnerable to attacks with a moderate impact on
           confidentiality, integrity and/or availability.
+        profiles:
+          - Home
     - id: SC_SMF.1.3
       title: Enforce Security Configuration
       type: Control
@@ -99,6 +102,8 @@ controlGroup:
           The configuration required for secure usage of the PwDE is not applied
           leaving the PwDE vulnerable to attacks with a moderate impact on
           confidentiality, integrity and/or availability.
+        profiles:
+          - Home
     - id: SC_SMF.1.4
       title: Default values for non-user specified security properties
       type: Control
@@ -134,6 +139,8 @@ controlGroup:
           The PwDE is not securely configured without additional user
           configuration and thus vulnerable to attacks with a moderate impact on
           confidentiality, integrity and/or availability.
+        profiles:
+          - Home
     - id: SC_SMF.1.5
       title: 'Editable Security Configuration '
       type: Control
@@ -170,6 +177,8 @@ controlGroup:
           The PwDE is not securely configured without additional user
           configuration and thus vulnerable to attacks with a moderate impact on
           confidentiality, integrity and/or availability.
+        profiles:
+          - Home
     - id: SC_SMF.1.6
       title: No undefined security properties
       type: Control
@@ -207,6 +216,8 @@ controlGroup:
           The PwDE is not securely configured without additional user
           configuration and thus vulnerable to attacks with a moderate impact on
           confidentiality, integrity and/or availability.
+        profiles:
+          - Home
     - id: SC_SMF.1.7
       title: Simple Security Configuration
       type: Control
@@ -227,6 +238,12 @@ controlGroup:
         defaults are applied automatically, that user prompts are limited to
         essential inputs, and that the overall process avoids unnecessary
         complexity without compromising the PwDE’s security.
+      implementationGuidance: >-
+        The PwDE must use secure configurations by default (“secure by default”)
+        so that installation and management require minimal user intervention.
+        Security-critical settings must be configured correctly out of the box,
+        with simple and clear options for necessary configuration, and without
+        complex or error-prone choices that could compromise security.
       risk:
         assets:
           - C(2)
@@ -240,6 +257,8 @@ controlGroup:
           configuration. The user is a layman and is prone to misconfiguration
           potentially leaving the PwDE vulnerable to attacks with a moderate
           impact on confidentiality, integrity and/or availability.
+        profiles:
+          - Home
     - id: SC_SMF.1.8
       title: Default values for user specified security properties
       type: Control
@@ -253,6 +272,32 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
+      assessmentGuidance: >-
+        Verify that the PwDE applies secure-by-default configurations for all
+        non-confidential security settings.
+
+        Specifically:
+
+        Verify that default values are secure (e.g., minimal attack surface,
+        secure protocols, logging enabled).
+
+        Verify that insecure options are not enabled by default.
+
+        Assess whether defaults align with best practices and intended use.
+
+        Test that user-initiated changes must be made explicitly and
+        intentionally.
+
+        Verify that resetting to default restores a secure configuration.
+
+        Non-compliance if default settings are insecure or introduce unnecessary
+        risks.
+      implementationGuidance: >-
+        The PwDE must use secure default settings for all non-confidential
+        security settings (“secure by default”), which provide protection
+        without user intervention. If these settings are configurable, they must
+        be chosen in such a way that any deviations do not cause an unintended
+        weakening of security, and they must be clearly documented.
       risk:
         assets:
           - C(2)
@@ -266,6 +311,8 @@ controlGroup:
           configuration. The user is a layman and is prone to misconfiguration
           potentially leaving the PwDE vulnerable to attacks with a moderate
           impact on confidentiality, integrity and/or availability.
+        profiles:
+          - Home
     - id: SC_SMF.1.9
       title: Restore security configuration
       type: Control
@@ -279,6 +326,33 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
+      assessmentGuidance: >-
+        Verify that the PwDE provides an easy-to-use mechanism for resetting
+        security configurations to secure defaults.
+
+        Specifically:
+
+        Verify that a reset function is available and accessible to authorized
+        users.
+
+        Verify that the reset restores all relevant security settings to secure
+        defaults.
+
+        Test that user configurations are effectively overwritten after a reset.
+
+        Assess that the mechanism is simple and straightforward to use (no
+        complex or error-prone steps).
+
+        Check that reset actions are logged and do not create an insecure state.
+
+        Non-compliance if the reset is missing, incomplete, difficult to
+        perform, or does not result in a secure default configuration.
+      implementationGuidance: >-
+        The PwDE must provide a simple and accessible reset function that allows
+        security configurations to be restored to secure default values,
+        including the reversal of user modifications. This reset must be
+        reliable, have a clear impact on all relevant settings, and be protected
+        against unauthorized use.
       risk:
         assets:
           - C(2)
@@ -293,6 +367,8 @@ controlGroup:
           and requires means to revert a misconfiguration as well as deletion of
           secrets and other sensitive security configuration before
           decomissioning of the PwDE.
+        profiles:
+          - Home
     - id: SC_SMF.1.10
       title: No hard-coded secrets
       type: Control
@@ -306,6 +382,32 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
+      assessmentGuidance: >-
+        Verify that confidential security values are unique and product-specific
+        by default, unless set by a user.
+
+        Specifically:
+
+        Verify that no generic/default secrets are used (e.g., shared keys,
+        default passwords).
+
+        Verify that unique values are generated per device/instance (e.g., keys,
+        tokens, credentials).
+
+        Assess the generation mechanism (sufficient entropy, secure storage).
+
+        Test that values are not predictable or traceable.
+
+        Check that documentation does not contain hardcoded or shared values.
+
+        Non-compliance if identical or predictable confidential values are used
+        across multiple PwDE instances.
+      implementationGuidance: >-
+        By default, the PwDE must use unique and product-specific confidential
+        security values (e.g., credentials, keys) unless these are set by an
+        authorized user. Generic or shared default values are not permitted;
+        values must be securely generated, stored, and protected against
+        unauthorized access or extraction.
       risk:
         assets:
           - C(3)
@@ -314,6 +416,8 @@ controlGroup:
           be reconstructed using another instance of the PwDE or public
           available resources thus making the PwDE vulnerable to attacks using
           the known security assets.
+        profiles:
+          - Home
     - id: SC_SMF.1.11
       title: Secure Management
       type: Control
@@ -329,6 +433,36 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
+      assessmentGuidance: >-
+        Verify that confidential security values (keys, secrets) are generated
+        and distributed in accordance with state-of-the-art key/secret
+        management practices.
+
+        Specifically:
+
+        Verify that generation uses sufficient entropy and employs
+        cryptographically secure mechanisms.
+
+        Verify that distribution is secure (e.g., encrypted channels, no
+        plaintext transmission).
+
+        Ensure that secrets are protected during storage (e.g., secure storage,
+        HSM/TPM where appropriate).
+
+        Check that access to secrets is strictly limited (least privilege).
+
+        Verify that rotation, replacement, and revocation are possible.
+
+        Non-compliance if secrets are generated, shared, or stored insecurely,
+        or if management does not comply with state-of-the-art practices.
+      implementationGuidance: >-
+        The PwDE must generate confidential security values using
+        cryptographically strong randomization and distribute them exclusively
+        via secure channels (e.g., encrypted and authenticated). Storage and use
+        must follow best practices (e.g., protection against unauthorized
+        access, use of secure storage), and the lifecycle (generation, rotation,
+        revocation) must be managed to prevent misuse and exposure.
+      remarks: "Risk Profile (source spreadsheet): Hybrid."
     - id: SC_MF.1.1
       title: No unnecessary attack surface
       type: Control
@@ -339,6 +473,35 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_j
+      assessmentGuidance: >-
+        Verify that unnecessary interfaces and services are disabled by default
+        (secure-by-default).
+
+        Specifically:
+
+        Verify that only necessary services are active in the default
+        configuration.
+
+        Verify that unused network interfaces, ports, and protocols are
+        disabled.
+
+        Test that debug, test, and maintenance interfaces are not accessible by
+        default.
+
+        Ensure that the activation of additional services must be done
+        explicitly and intentionally.
+
+        Verify that a reset to default settings restores a minimal attack
+        surface.
+
+        Non-compliance if unnecessary interfaces/services are active by default
+        or create an unnecessary attack surface.
+      implementationGuidance: >-
+        By default, the PwDE should only enable interfaces and services that are
+        strictly necessary for the intended use. Non-essential functionality
+        must be explicitly disabled (“secure by default”) and may only be
+        enabled through authorized and audited configuration.
+      remarks: "Risk Profile (source spreadsheet): Home."
     - id: SC_MF.1.2
       title: Disable debug interface
       type: Control
@@ -352,3 +515,33 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_j
+      assessmentGuidance: >-
+        Verify that debug interfaces and functions that could bypass security
+        are disabled by default.
+
+        Specifically:
+
+        Verify that debug/maintenance interfaces are not active in the default
+        configuration.
+
+        Verify that debug functions do not grant access to sensitive operations
+        or bypasses.
+
+        Test all potential debug channels (e.g., JTAG, UART, debug APIs, hidden
+        endpoints).
+
+        Ensure that debug activation must be explicit, controlled, and
+        authorized.
+
+        Verify that debug activation is logged and does not cause a permanent
+        weakening of security.
+
+        Non-compliance if debug interfaces are active by default or can be used
+        to bypass security controls.
+      implementationGuidance: >-
+        The PwDE must disable by default any debugging interfaces and
+        functionalities that could circumvent security mechanisms. Activation
+        should only be possible for authorized users, under controlled
+        conditions, and must be limited, traceable, and protected against
+        misuse.
+      remarks: "Risk Profile (source spreadsheet): Home."

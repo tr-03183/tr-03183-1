@@ -22,6 +22,47 @@ const XLSX_SHEET_METADATA = "Metadata";
 const XLSX_SHEET_CONTROLS = "Controls";
 const XLSX_SHEET_SUBGROUPS = "Subgroups";
 
+export function formatXlsxSheet(worksheet: WorkSheet) {
+    const range = utils.decode_range(worksheet["!ref"] ?? "")
+    const rowCount = range.e.r
+    const columnCount = range.e.c
+
+    worksheet["!autofilter"] = { ref: utils.encode_range({ c: 0, r: 0 }, { c: columnCount, r: 0 }) };
+    worksheet["!cols"] = [];
+    for (let i = 0; i <= columnCount; i++) {
+        worksheet["!cols"].push({ wch: 30 })
+    }
+
+    // Add formatting by looping through data in sheet
+    for (let row = 0; row <= rowCount; row++) {
+        for (let col = 0; col <= columnCount; col++) {
+            const cellRef = utils.encode_cell({ r: row, c: col })
+
+            if (worksheet[cellRef] != undefined) {
+                // Add this format to every cell
+                worksheet[cellRef].s = {
+                    alignment: {
+                        horizontal: "left",
+                        wrapText: true,
+                    },
+                }
+
+                // Format headers bold
+                if (row === 0) {
+
+                    worksheet[cellRef].s = {
+                        //spreads in previous cell settings
+                        ...worksheet[cellRef].s,
+                        font: { bold: true, color: { rgb: "FFFFFF" } },
+                        fill: { fgColor: { rgb: "5B9BD5" } }
+                    }
+                }
+            }
+        }
+
+    }
+}
+
 export class ControlGroup {
 
     clone(component?: Component_V110): ControlGroup {
@@ -264,46 +305,7 @@ export class ControlGroup {
 
 
     formatSheet(worksheet: WorkSheet) {
-        const range = utils.decode_range(worksheet["!ref"] ?? "")
-        const rowCount = range.e.r
-        const columnCount = range.e.c
-
-        worksheet["!autofilter"] = { ref: utils.encode_range({ c: 0, r: 0 }, { c: columnCount, r: 0 }) };
-        worksheet["!cols"] = [];
-        for (let i = 0; i <= columnCount; i++) {
-            worksheet["!cols"].push({ wch: 30 })
-        }
-
-        // Add formatting by looping through data in sheet 
-        for (let row = 0; row <= rowCount; row++) {
-            for (let col = 0; col <= columnCount; col++) {
-                const cellRef = utils.encode_cell({ r: row, c: col })
-
-                if (worksheet[cellRef] != undefined) {
-                    // Add this format to every cell
-                    worksheet[cellRef].s = {
-                        alignment: {
-                            horizontal: "left",
-                            wrapText: true,
-                        },
-                    }
-
-                    // Format headers bold
-                    if (row === 0) {
-
-                        worksheet[cellRef].s = {
-                            //spreads in previous cell settings
-                            ...worksheet[cellRef].s,
-                            font: { bold: true, color: { rgb: "FFFFFF" } },
-                            fill: { fgColor: { rgb: "5B9BD5" } }
-                        }
-                    }
-                }
-            }
-
-        }
-
-
+        formatXlsxSheet(worksheet);
     }
 
 

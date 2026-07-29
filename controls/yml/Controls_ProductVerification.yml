@@ -25,6 +25,8 @@ controlGroup:
           interfaceRestrictions:
             - Known Network
             - Network
+        profiles:
+          - Home
       statements:
         - The manufacturer MUST address and remediate all vulnerabilities known to the manufacturer with a low or higher impact which can be exploited via a known or remote network before placing the PwDE on the market.
       output: Remediated exploitable vulnerabilities
@@ -48,6 +50,8 @@ controlGroup:
             - Public Restricted
             - Movable
             - Non-Restricted
+        profiles:
+          - Home
       statements:
         - The manufacturer MUST address and remediate all vulnerabilities known to the manufacturer with a low or higher impact which can be exploited via a local interface before placing the PwDE on the market.
       output: Remediated exploitable vulnerabilities
@@ -66,6 +70,8 @@ controlGroup:
           - C(3)
           - I(3)
           - A(3)
+        profiles:
+          - Hybrid
       statements:
         - The manufacturer MUST assess the PwDE or parts thereof for potential exploitable vulnerabilities in accordance with the potential impact of the PwDE before placing it on the market.
       output: Known exploitable vulnerabilities
@@ -88,6 +94,8 @@ controlGroup:
           - C(4)
           - I(4)
           - A(4)
+        profiles:
+          - Business
       statements:
         - The manufacturer MUST assess the PwDE or parts thereof for potential exploitable vulnerabilities by simulating commonly used attack methods either automated or manually before placing the PwDE on the market.
       output: Known exploitable vulnerabilities

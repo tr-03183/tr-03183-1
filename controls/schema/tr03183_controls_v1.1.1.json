@@ -255,7 +255,7 @@
         "environment": {
           "$ref": "#/$defs/environment"
         },
-        "usecases": {
+        "profiles": {
           "type": "array",
           "items": {
             "type": "string"

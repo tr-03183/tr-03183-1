@@ -31,6 +31,7 @@ controlGroup:
         for purpose throughout its lifecycle. The implementation should be
         documented and justified through risk analysis, testing, and alignment
         with relevant standards or best practices.
+      remarks: "Risk Profile (source spreadsheet): Home."
     - id: PI_UPD.1.1
       title: Update Mechanisms
       type: Control
@@ -83,6 +84,8 @@ controlGroup:
           mechanisms lost integrity   which can only be mitigated with an update
           and can not be isolated from shared known networks or external
           networks.
+        profiles:
+          - Home
     - id: PI_UPD.1.2
       title: Update Error Handling
       type: Control
@@ -124,6 +127,8 @@ controlGroup:
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if its integrity is lost. A necessary update could
           not be installed, making human intervention necessary.
+        profiles:
+          - Home
     - id: PI_UPD.1.3
       title: Update Rollback
       type: Control
@@ -166,6 +171,8 @@ controlGroup:
           be protected if its integrity is lost. A necessary update could
           not be installed and leaves the PwDE in an undefined and potentially
           insecure state.
+        profiles:
+          - Home
     - id: PI_UPD.2.1
       title: Secure Updates
       type: Control
@@ -208,6 +215,8 @@ controlGroup:
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if its integrity is lost. The update mechanism can be
           used to disturb the integrity of the PwDE via an external network.
+        profiles:
+          - Home
     - id: PI_UPD.2.2
       title: Deny Untrusted Updates
       type: Control
@@ -253,6 +262,8 @@ controlGroup:
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if its integrity is lost. The update mechanism can be
           used to disturb the integrity of the PwDE  via an external network.
+        profiles:
+          - Home
     - id: PI_UPD.2.3
       title: Secure Updates with Cryptography
       type: Control
@@ -293,7 +304,9 @@ controlGroup:
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if its integrity is lost. The update mechanism can be
           used to disturb the integrity of the PwDE via an external network.
-    - id: SI_UPD.3.1
+        profiles:
+          - Home
+    - id: PI_UPD.3.1
       title: Automatic Update Mechanism
       type: Control
       statements:
@@ -340,6 +353,8 @@ controlGroup:
           be protected if its integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
+        profiles:
+          - Home
     - id: PI_UPD.3.2
       title: Automatic Update Check Interval
       type: Control
@@ -383,6 +398,8 @@ controlGroup:
           be protected if its integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
+        profiles:
+          - Home
     - id: PI_UPD.3.4
       title: Automatic Update Notification
       type: Control
@@ -429,6 +446,8 @@ controlGroup:
           be protected if its integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
+        profiles:
+          - Home
     - id: PI_UPD.3.5
       title: Automatic Update Default
       type: Control
@@ -475,6 +494,8 @@ controlGroup:
           be protected if its integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
+        profiles:
+          - Home
     - id: PI_UPD.3.6
       title: Automatic Update Opt-Out
       type: Control
@@ -517,6 +538,8 @@ controlGroup:
           The PwDE handles Assets with moderate or higher impact  on
           availability which can be lost during or after the installation of an
           update.
+        profiles:
+          - Home
     - id: PI_UPD.3.7
       title: Automatic Update Installation
       type: Control
@@ -567,6 +590,8 @@ controlGroup:
           be protected if its integrity is lost. The user is a layman not
           installing updates in regular intervals leaving the PwDE vulnerable to
           attack via external networks.
+        profiles:
+          - Home
     - id: PI_UPD.3.8
       title: Automatic Update Postpone
       type: Control
@@ -608,6 +633,8 @@ controlGroup:
           The PwDE handles Assets with moderate or higher impact  on
           availability which can be lost during or after the installation of an
           update.
+        profiles:
+          - Home
     - id: PI_VER.1.1
       title: Integrity Verification Mechanism
       type: Control
@@ -644,6 +671,8 @@ controlGroup:
           The PwDE handles Assets with high or higher impact which can not be
           protected if its integrity is lost and no counter measures are
           taken. 
+        profiles:
+          - Hybrid
     - id: PI_VER.1.2
       title: Integrity Verification Default
       type: Control
@@ -679,6 +708,8 @@ controlGroup:
           protected if its integrity is lost and no counter measures are
           taken. The user is a layman and is not likely to enable appropriate
           security mechanisms.
+        profiles:
+          - Hybrid
     - id: PI_VER.1.3
       title: Integrity Verification Notification
       type: Control
@@ -716,6 +747,8 @@ controlGroup:
           The PwDE handles Assets with high or higher impact which can not be
           protected if its integrity is lost and no counter measures are
           taken. 
+        profiles:
+          - Hybrid
     - id: PI_VER.1.4
       title: Integrity Verification Failure
       type: Control
@@ -759,6 +792,8 @@ controlGroup:
           The PwDE handles Assets with high or higher impact which can not be
           protected if its integrity is lost and no counter measures are
           taken. The user is a layman and prone to ignore warnings.
+        profiles:
+          - Hybrid
     - id: PI_VER.1.5
       title: Integrity Verification Cryptography
       type: Control
@@ -798,6 +833,8 @@ controlGroup:
           The PwDE handles Assets with high or higher impact which can not be
           protected if its integrity is lost and no counter measures are
           taken. 
+        profiles:
+          - Hybrid
     - id: PI_PROT.1.1
       title: Integrity Protection
       type: Control
@@ -828,6 +865,8 @@ controlGroup:
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if its integrity is lost and no counter measures are
           taken. 
+        profiles:
+          - Hybrid
     - id: PI_VAL.1.1
       title: Input validation
       type: Control
@@ -865,6 +904,8 @@ controlGroup:
           be protected if its integrity is lost. The PwDE is subject to
           potentially malicious input able to endanger the integrity of the
           PwDE. 
+        profiles:
+          - Home
     - id: PI_VAL.1.2
       title: Handle malicious input
       type: Control
@@ -897,3 +938,5 @@ controlGroup:
           be protected if its integrity is lost. The PwDE is subject to
           potentially malicious input able to endanger the integrity of the
           PwDE. 
+        profiles:
+          - Home

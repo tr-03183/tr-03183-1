@@ -97,11 +97,12 @@ export const enum XLSX_COL {
     GENERAL = "General",
     SCENARIO = "Risk Scenario",
     ASSETS = "Assets",
+    PROFILES = "Risk Profiles",
     INPUT = "Input",
     CONTROL = "Control",
     OUTPUT = "Output",
     CRA = "CRA",
-    DOCUMENTATION = "Documentation",
+    VERDICT = "Verdict",
     ENHANCEMENTS = "Enhancements",
     REMARKS = "Remarks",
     ASSESSMENTGUIDANCE = "Assessment Guidance",
@@ -123,14 +124,14 @@ export const XLSX_ORDER: XLSX_COL[] = [
     XLSX_COL.ENVIRONMENT_ACCESS,
     XLSX_COL.ENVIRONMENT_INTERFACE,
     XLSX_COL.ENVIRONMENT_USER,
+    XLSX_COL.PROFILES,
     XLSX_COL.INPUT,
     XLSX_COL.CONTROL,
     XLSX_COL.OUTPUT,
     XLSX_COL.IMPLEMENTATIONGUIDANCE,
     XLSX_COL.ASSESSMENTGUIDANCE,
-    XLSX_COL.DOCUMENTATION,
     XLSX_COL.CRA,
-    XLSX_COL.ENHANCEMENTS,
+    XLSX_COL.VERDICT,
     XLSX_COL.REMARKS
 ];
 
@@ -215,6 +216,10 @@ export class Control {
             result.assets = control.risk.assets;
         }
 
+        if (control.risk !== undefined && (control.risk as any).profiles !== undefined) {
+            result.profiles = (control.risk as any).profiles;
+        }
+
         if (control.mapping !== undefined) {
             result.mappings = control.mapping.map((e: MappingV1) => new Mapping(e.description, e.relationship, e.targetCatalog, e.targetControl));
         }
@@ -277,6 +282,7 @@ export class Control {
     general?: string | undefined;
     scenario?: string | undefined;
     assets?: string[] | undefined;
+    profiles?: string[] | undefined;
     environment: Environment = new Environment();
     input?: string | undefined;
     statements!: string[];
@@ -298,6 +304,7 @@ export class Control {
         result.general = this.general;
         result.scenario = this.scenario;
         result.assets = this.assets?.slice();
+        result.profiles = this.profiles?.slice();
         result.environment = this.environment.clone();
         result.input = this.input;
         result.statements = this.statements?.slice()
@@ -354,7 +361,7 @@ export class Control {
                     case XLSX_COL.CRA:
                         control.mappings = Control.parseList(value).map(e => new Mapping(e, Relationship.SubsetOf, REFERENCE_BACKMATTER_CRA, value));
                         break;
-                    case XLSX_COL.DOCUMENTATION:
+                    case XLSX_COL.VERDICT:
                         control.documentation = value;
                         break;
                     case XLSX_COL.ENHANCEMENTS:
@@ -368,6 +375,9 @@ export class Control {
                         break;
                     case XLSX_COL.ASSETS:
                         control.assets = Control.parseList(value);
+                        break;
+                    case XLSX_COL.PROFILES:
+                        control.profiles = Control.parseList(value);
                         break;
                     case XLSX_COL.ENVIRONMENT_ACCESS:
                         control.environment.accessRestrictions = Control.parseList(value);
@@ -600,6 +610,9 @@ export class Control {
                     userCapabilities: this.environment.userCapabilities.flatMap(e => e as UserCapability)
                 }
             }
+            if (this.profiles !== undefined && this.profiles.length > 0) {
+                (result.risk as any).profiles = this.profiles;
+            }
         }
         return result
     }
@@ -612,8 +625,7 @@ export class Control {
         row[XLSX_COL.ASSETS] = this.assets?.join("\n") || "*";
         row[XLSX_COL.CONTROL] = this.statements?.join("\n") || "";
         row[XLSX_COL.CRA] = this.mappings?.map(e => e.description).join("\n") || "";
-        row[XLSX_COL.DOCUMENTATION] = this.documentation || "";
-        row[XLSX_COL.ENHANCEMENTS] = this.enhancements?.join("\n") || "";
+        row[XLSX_COL.VERDICT] = "";
         row[XLSX_COL.ENVIRONMENT_ACCESS] = this.environment?.accessRestrictions?.join("\n") || "*";
         row[XLSX_COL.ENVIRONMENT_INTERFACE] = this.environment?.interfaceRestrictions?.join("\n") || "*";
         row[XLSX_COL.ENVIRONMENT_USER] = this.environment?.userCapabilities?.join("\n") || "*";
@@ -622,6 +634,7 @@ export class Control {
         row[XLSX_COL.IMPLEMENTATIONGUIDANCE] = this.implementationGuidance || "";
         row[XLSX_COL.INPUT] = this.input || "";
         row[XLSX_COL.OUTPUT] = this.output || "";
+        row[XLSX_COL.PROFILES] = this.profiles?.join("\n") || "*";
         row[XLSX_COL.REMARKS] = this.remarks || "";
         row[XLSX_COL.SCENARIO] = this.scenario || "";
         row[XLSX_COL.TITLE] = this.title || "";

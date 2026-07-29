@@ -106,6 +106,12 @@ export function buildControls(files: Vinyl[], options: any): Vinyl[] {
                 result.push(jsonFile);
             });
 
+            let allControlsFile: Vinyl = new Vinyl({
+                path: options.controlsDir + "./xlsx/" + catalog.id + "/Controls_" + catalog.id + ".xlsx",
+                contents: Xlsx.write(catalog.toExcel(), { type: "buffer" })
+            });
+            result.push(allControlsFile);
+
 
 
         }
