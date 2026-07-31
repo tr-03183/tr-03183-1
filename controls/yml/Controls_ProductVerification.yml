@@ -10,6 +10,21 @@ controlGroup:
       statements:
         - The manufacturer MUST address and remediate all vulnerabilities known to the manufacturer which can be exploited in the intended environment of the PwDE or parts thereof before placing the PwDE on the market in accordance with the associated risk.
       output: Remediated exploitable vulnerabilities
+      assessmentGuidance: >-
+        Verify that the manufacturer has remediated all
+        exploitable vulnerabilities of the PwDE known to him before it is placed on the
+        market. The assessment should ensure that no known exploitable vulnerability
+        remains unaddressed without a documented risk-based justification.
+      implementationGuidance: >-
+        The manufacturer should establish a process to mitigate known
+        exploitable vulnerabilities affecting the PwDE before the PwDE is
+        placed on the market. Remediation priority and depth should be
+        proportionate to the associated risk, and vulnerabilities that
+        cannot be fully remediated should be documented with a risk-based
+        justification.
+      risk:
+        profiles:
+          - Home
       mapping:
         - description: CRA Annex I Part I (2) point (a)
           relationship: subset-of
@@ -30,6 +45,16 @@ controlGroup:
       statements:
         - The manufacturer MUST address and remediate all vulnerabilities known to the manufacturer with a low or higher impact which can be exploited via a known or remote network before placing the PwDE on the market.
       output: Remediated exploitable vulnerabilities
+      assessmentGuidance: >-
+        Verify that the manufacturer has remediated all
+        exploitable vulnerabilities via remote interfaces of the PwDE known to him before it is placed on the
+        market. The assessment should ensure that no known exploitable vulnerability
+        remains unaddressed without a documented risk-based justification.
+      implementationGuidance: >-
+        The manufacturer should remediate known vulnerabilities 
+        reachable via network interfaces, prioritising those with at least
+        low impact on confidentiality, integrity or availability before placing it on the
+        market. This includes patching, disabling unnecessary network services or other mitigation strategies.
       mapping:
         - description: CRA Annex I Part I (2) point (a)
           relationship: subset-of
@@ -55,6 +80,17 @@ controlGroup:
       statements:
         - The manufacturer MUST address and remediate all vulnerabilities known to the manufacturer with a low or higher impact which can be exploited via a local interface before placing the PwDE on the market.
       output: Remediated exploitable vulnerabilities
+      assessmentGuidance: >-
+        Verify that the manufacturer has remediated all
+        exploitable vulnerabilities via local interfaces of the PwDE known to him before it is placed on the
+        market. The assessment should ensure that no known exploitable vulnerability
+        remains unaddressed without a documented risk-based justification.
+      implementationGuidance: >-
+        The manufacturer should identify and remediate known vulnerabilities
+        reachable through local interfaces, e.g. physical ports, local
+        peripherals or on-device access, prioritizing those with at least
+        low impact. Where an immediate fix is not feasible, physical or
+        access-based mitigations.
       mapping:
         - description: CRA Annex I Part I (2) point (a)
           relationship: subset-of
@@ -75,6 +111,8 @@ controlGroup:
       statements:
         - The manufacturer MUST assess the PwDE or parts thereof for potential exploitable vulnerabilities in accordance with the potential impact of the PwDE before placing it on the market.
       output: Known exploitable vulnerabilities
+      assessmentGuidance: >-
+        Verify that the manufacturer has performed a vulnerability assessment in accordance with the product risk.
       implementationGuidance: >-
         The manufacturer assesses the PwDE or parts thereof for potential
         exploitable vulnerabilities using a known vulnerability database either
@@ -99,6 +137,14 @@ controlGroup:
       statements:
         - The manufacturer MUST assess the PwDE or parts thereof for potential exploitable vulnerabilities by simulating commonly used attack methods either automated or manually before placing the PwDE on the market.
       output: Known exploitable vulnerabilities
+      assessmentGuidance: >-
+        Verify that the manufacturer has performed a vulnerability assessment by simulating common attacks.
+      implementationGuidance: >-
+        The manufacturer performs penetration testing on the PwDE or parts
+        thereof prior to market placement, simulating commonly used attack
+        techniques either manually or with automated tooling, to identify
+        vulnerabilities that could be exploited in the PwDE's intended
+        environment.
       mapping:
         - description: CRA Annex I Part I (2) point (a)
           relationship: subset-of

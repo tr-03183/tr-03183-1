@@ -40,12 +40,14 @@ controlGroup:
         name, or brand, and at least one direct contact method (mailing address,
         email, or digital equivalent). Where available, the website must also be
         listed so that users can easily identify and contact the manufacturer.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: UD.1.2
       title: Identification of the PwDE
       type: Control
       statements:
-        - "The user documentation related to the PwDE MUST contain the name and type and any additional \r\ninformation enabling the unique identification of the PwDE."
+        - "The user documentation related to the PwDE MUST contain the name and type and any additional information enabling the unique identification of the PwDE."
       assessmentGuidance: >-
         Verify that the user documentation unambiguously identifies the PwDE.
 
@@ -73,6 +75,9 @@ controlGroup:
         relevant unique characteristics (e.g., version, serial number, or
         product code). This information must be consistent with the product
         itself and usable for management, support, and security tracking.
+      risk:
+        profiles:
+          - Home
     - id: UD.1.3
       title: Support Period
       type: Control
@@ -110,7 +115,9 @@ controlGroup:
         end date of the support period. This information must enable users to
         correctly understand and plan for the expected security support and
         product lifecycle.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: UD.1.4
       title: Secure Setup
       type: Control
@@ -145,7 +152,9 @@ controlGroup:
         lifecycle (e.g., configuration, updates, access management).
         Instructions should focus on maintaining a secure configuration and
         mitigating known risks.
-      remarks: "Risk Profile (source spreadsheet): Hybrid."
+      risk:
+        profiles:
+          - Hybrid
     - id: UD.1.5
       title: Consequences of modifications
       type: Control
@@ -179,6 +188,9 @@ controlGroup:
         security. This should enable users to understand the risks associated
         with such changes and take appropriate measures to ensure data
         protection.
+      risk:
+        profiles:
+          - Home
     - id: UD.1.6
       title: Installation of Updates
       type: Control
@@ -213,6 +225,9 @@ controlGroup:
         including requirements, steps, and verification of successful
         installation. Instructions must enable users to apply updates correctly
         and in a timely manner.
+      risk:
+        profiles:
+          - Home
     - id: UD.1.7
       title: Secure Decommissioning
       type: Control
@@ -247,6 +262,9 @@ controlGroup:
         user data. This includes practical steps (e.g., resetting, wiping,
         removing storage devices and accounts) to ensure that no sensitive data
         remains after decommissioning.
+      risk:
+        profiles:
+          - Home
     - id: UD.1.8
       title: Automatic-Updates Opt-Out
       type: Control
@@ -276,6 +294,9 @@ controlGroup:
         disabling the default automatic installation of security updates. These
         instructions must be understandable to the intended user and explicitly
         state the impact of disabling this feature on security.
+      risk:
+        profiles:
+          - Home
     - id: UD.1.9
       title: Secure Integration
       type: Control
@@ -309,4 +330,6 @@ controlGroup:
         necessary information (e.g., interfaces, dependencies, security
         requirements) so that integrators can correctly implement and comply
         with the relevant security requirements.
-      remarks: "Risk Profile (source spreadsheet): Business."
+      risk:
+        profiles:
+          - Business

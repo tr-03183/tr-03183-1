@@ -766,4 +766,6 @@ controlGroup:
         cryptographic protections, strict token validation, least-privilege
         authorization, MFA for privileged access, secure key management, and
         continuous logging and monitoring.
-      remarks: "Risk Profile (source spreadsheet): Business."
+      risk:
+        profiles:
+          - Business

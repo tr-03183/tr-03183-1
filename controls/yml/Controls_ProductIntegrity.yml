@@ -31,7 +31,9 @@ controlGroup:
         for purpose throughout its lifecycle. The implementation should be
         documented and justified through risk analysis, testing, and alignment
         with relevant standards or best practices.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: PI_UPD.1.1
       title: Update Mechanisms
       type: Control

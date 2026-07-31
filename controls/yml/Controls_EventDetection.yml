@@ -57,7 +57,9 @@ controlGroup:
         including secure and reliable storage and/or export of logs. The
         effectiveness of the detection must be demonstrable through targeted
         test scenarios.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: EC.2.1
       title: Security logging mechanism
       type: Control

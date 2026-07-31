@@ -31,7 +31,9 @@ controlGroup:
         mechanisms, and resource management strategies to prevent single points
         of failure and maintain service continuity under normal and adverse
         conditions.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: PA_REC.1.1
       title: Recovery mechanism
       type: Control
@@ -58,7 +60,9 @@ controlGroup:
         maintain the integrity and confidentiality of data and processes during
         and after recovery, using reliable and tested methods appropriate for
         the system’s use case.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: PA_REC.1.2
       title: Recovery after loss of network
       type: Control
@@ -79,7 +83,9 @@ controlGroup:
         interruptions to ensure recovery is reliable, does not require manual
         intervention, and maintains all security controls.
       implementationGuidance: ' The PwDE must include an availability recovery mechanism that automatically restores secure operations after a temporary loss of network or network resources. This mechanism should ensure that security controls remain effective during recovery and that reconnection processes do not expose sensitive data or compromise system integrity.'
-      remarks: "Risk Profile (source spreadsheet): Hybrid."
+      risk:
+        profiles:
+          - Hybrid
     - id: PA_REC.1.3
       title: Recovery after loss of power
       type: Control
@@ -103,7 +109,9 @@ controlGroup:
         This mechanism should ensure that all security controls remain enforced
         during recovery, prevent data corruption, and use tested procedures or
         technologies appropriate for the system’s criticality.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: PA_REC.1.4
       title: Automatic recovery after loss of power
       type: Control
@@ -146,7 +154,9 @@ controlGroup:
         controlled restart procedures, preservation of essential configuration
         and security settings, and validation of the integrity of critical
         components before resuming normal operation.
-      remarks: "Risk Profile (source spreadsheet): Hybrid."
+      risk:
+        profiles:
+          - Hybrid
     - id: PA_REC.1.5
       title: Availability protection
       type: Control
@@ -173,7 +183,9 @@ controlGroup:
         critical security functions and prevent data loss or compromise, using
         reliable and tested technologies appropriate for the system’s
         operational context.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: PA_REC.1.6
       title: Availability protection for local safety functions
       type: Control
@@ -198,7 +210,9 @@ controlGroup:
         to operate independently of external connectivity and maintain secure
         and reliable performance appropriate to the system’s safety
         requirements.
-      remarks: "Risk Profile (source spreadsheet): Hybrid."
+      risk:
+        profiles:
+          - Hybrid
     - id: PA_REC.1.7
       title: Availability protection for local essential functions
       type: Control
@@ -219,7 +233,9 @@ controlGroup:
         temporary loss of network or network resources. This mechanism should be
         designed to maintain secure operations without relying on external
         connectivity, using reliable and context-appropriate technologies.
-      remarks: "Risk Profile (source spreadsheet): Hybrid."
+      risk:
+        profiles:
+          - Hybrid
     - id: PA_NET.1.1
       title: Network Availability
       type: Control
@@ -246,7 +262,9 @@ controlGroup:
         architectures, monitoring systems, and mitigation strategies to ensure
         secure and continuous operation during network disruptions or resource
         constraints.
-      remarks: "Risk Profile (source spreadsheet): Hybrid."
+      risk:
+        profiles:
+          - Hybrid
     - id: PA_NET.1.2
       title: Network usage
       type: Control
@@ -280,7 +298,9 @@ controlGroup:
         should reflect an understanding of the network’s performance
         characteristics and include safeguards to prevent overuse or
         misallocation of bandwidth and connectivity.
-      remarks: "Risk Profile (source spreadsheet): Hybrid."
+      risk:
+        profiles:
+          - Hybrid
     - id: PA_NET.1.3
       title: Network usage error handling
       type: Control
@@ -306,7 +326,9 @@ controlGroup:
         be achieved through standardized signalling, status reporting, and
         fallback procedures that maintain operational integrity and support
         coordinated recovery actions.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: PA_NET.1.4
       title: Network usage consideration
       type: Control
@@ -332,7 +354,9 @@ controlGroup:
         adjust usage patterns accordingly. The implementation should ensure that
         resource allocation remains within the operational limits of the
         network, preventing overload and maintaining service quality.
-      remarks: "Risk Profile (source spreadsheet): Hybrid."
+      risk:
+        profiles:
+          - Hybrid
     - id: PA_NET.1.5
       title: Network usage limitation
       type: Control
@@ -361,7 +385,9 @@ controlGroup:
         capacity, such as rate limiting, traffic shaping, or dynamic resource
         allocation. The goal is to maintain stable performance and prevent
         service degradation due to sudden surges in network usage.
-      remarks: "Risk Profile (source spreadsheet): Business."
+      risk:
+        profiles:
+          - Business
     - id: PA_NET.1.6
       title: Network usage limitation
       type: Control
@@ -391,4 +417,6 @@ controlGroup:
         capacity, such as rate limiting, traffic shaping, or dynamic resource
         allocation. The goal is to maintain stable performance and prevent
         service degradation due to sudden surges in network usage.
-      remarks: "Risk Profile (source spreadsheet): Business."
+      risk:
+        profiles:
+          - Business

@@ -46,7 +46,9 @@ controlGroup:
         Access must be limited to authorized entities in accordance with the
         principle of least privilege, and protected against unauthorized or
         abusive access.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: UC.2.1
       title: Permission mechanism
       type: Control

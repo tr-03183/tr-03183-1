@@ -262,9 +262,6 @@
           }
         }
       },
-      "required": [
-        "scenario"
-      ],
       "additionalProperties": false
     },
     "mapping": {

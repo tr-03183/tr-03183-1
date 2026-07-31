@@ -635,6 +635,51 @@ controlGroup:
         and correctness. This verification process should be documented and
         aligned with the risk assessment to confirm that the controls adequately
         mitigate the identified risks.
+    - id: RH_RT.1.4
+      title: Cybersecure environment
+      type: Activity
+      general: >-
+        Although no direct impact on the designed cybersecurity of the PwDE the development, production 
+        and operation environment of a manufacturer might have an impact on the implemented cybersecurity 
+        of a PwDE when as well as after placing the PwDE on the market. As such all processes having an impact
+        on the implemented or realised cybersecurity have to be protected.
+      input: >
+        * Development, design and operation processes under the control of the manufacturer
+      statements:
+        - >-
+          The manufacturer MUST ensure that it's organisation has all necessary 
+          technical, physical and organisational measures in place to ensure a 
+          cybersecure environment for the development, production and operation 
+          of the PwDE or part there of. 
+      output: |
+        * Controls to secure development, design and operation processes under the control of the manufacturer
+      mapping:
+        - description: CRA Annex I Part I (1)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_1
+      assessmentGuidance: >-
+        Verify that the manufacturer has identified and implemented technical,
+        physical and organisational measures to protect the development,
+        production and operation processes that have an impact on the
+        implemented or realised cybersecurity of the PwDE. This includes
+        reviewing evidence such as access control for development
+        environments, secure build and release processes, and physical
+        security of production facilities as well as secure operation for RDPS.
+        The assessment should confirm that these measures are proportionate to the risk the respective
+        process poses to the PwDE and are maintained both before and after
+        the PwDE is placed on the market.
+      implementationGuidance: >-
+        The manufacturer should establish technical, physical and
+        organisational measures to protect development, production and
+        operation processes with an impact on the PwDE's cybersecurity, such
+        as access control for source code and build systems, secure handling
+        of signing keys, and physical security of production sites. These
+        measures should be proportionate to the risk each process poses to
+        the PwDE and maintained both before and after the PwDE is placed on
+        the market. Common approaches are information security management system 
+        frameworks like CyFun, GS++ and ISO 27001. Based on TR-03183-H an ISMS 
+        can also be used to demonstrate full CRA compliance using Module H. 
     - id: RH_DOC.1
       title: Documentation of the risk assessment
       type: Activity

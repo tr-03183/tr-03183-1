@@ -37,7 +37,9 @@ controlGroup:
         techniques that can help to protect data. It is recommended that the
         measures chosen be documented and periodically evaluated for
         effectiveness and relevance.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: DC_TRANSIT.1.2
       title: Confidentiality Mechanism for Data in Transit
       type: Control
@@ -416,7 +418,9 @@ controlGroup:
         The manufacturer applies the GDPR concept of data minimisation according
         to the purpose of data processed and stored by the part of the PwDE
         placed on the market.
-      remarks: "Risk Profile (source spreadsheet): Home."
+      risk:
+        profiles:
+          - Home
     - id: DC_DEST.1.1
       title: Data Destruction
       type: Control
