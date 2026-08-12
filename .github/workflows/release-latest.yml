@@ -41,6 +41,7 @@ jobs:
         {
         echo 'PACKAGE_JSON<<EOF'
         cat ./package.json
+        echo
         echo "EOF"
         } >> "$GITHUB_OUTPUT"
     
