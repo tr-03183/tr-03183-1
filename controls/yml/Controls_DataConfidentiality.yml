@@ -42,6 +42,7 @@ controlGroup:
           - Home
     - id: DC_TRANSIT.1.2
       title: Confidentiality Mechanism for Data in Transit
+      title: Confidentiality Mechanism for Data in Transit
       type: Control
       statements:
         - >-

@@ -30,6 +30,7 @@ As this technical guideline will only handle risks related to cybersecurity, the
 === Tailoring of the risk-based approach
 
 The appropriate handling of risks is highly specific to the type of PwDE and its intended purpose and foreseeable use. The risk handling in this technical guideline is based on the ISO 31000 and constitutes a general set of activities common to risk-based approaches, which can be
+The appropriate handling of risks is highly specific to the type of PwDE and its intended purpose and foreseeable use. The risk handling in this technical guideline is based on the ISO 31000 and constitutes a general set of activities common to risk-based approaches, which can be
 used for every kind of PwDE. To simplify the risk handling for a specific use case and to ease the implementation into existing processes the activities as well as the input and output can generally be customized, as long as it meets the general aspects and requirements set
 out in this document. The practice of customization to a specific use case is called "tailoring" and will be indicated throughout this document if encouraged.
 
@@ -77,7 +78,7 @@ The risk context contains all information necessary to perform the risk assessme
 
 Risks which only impact the manufacturer, i.e. costs of necessary cybersecurity measures or the impact of cybersecurity measures on potential business opportunities, are generally not considered and are up to the manufacturer.
 
-To assess the scope of the risk assessment it is necessary to define the context of the PwDE in regards to cybersecurity. Based on Article 13(1) products with digital elements shall be made available on the market only where they meet the essential cybersecurity requirements set out in Annex I Part I, provided that they are properly installed, maintained, used for their intended purpose or under conditions which can reasonably be foreseen, and, where applicable, the necessary security updates have been installed; and the processes put in place by the manufacturer comply with the essential cybersecurity requirements set out in Annex I Part I.
+To assess the scope of the risk assessment it is necessary to define the context of the PwDE in regard to cybersecurity. Based on Article 13(1) products with digital elements shall be made available on the market only where they meet the essential cybersecurity requirements set out in Annex I Part I, provided that they are properly installed, maintained, used for their intended purpose or under conditions which can reasonably be foreseen, and, where applicable, the necessary security updates have been installed; and the processes put in place by the manufacturer comply with the essential cybersecurity requirements set out in Annex I Part I.
 
 This means that the manufacturer can assume that their PwDEs are used for their intended purpose or other use cases that can be reasonably foreseen. 'reasonably foreseeable use' means use that is not necessarily the intended purpose supplied by the manufacturer, but which is likely
 to result from reasonably foreseeable human behaviour or technical operations or interactions.
@@ -152,7 +153,7 @@ include::controls/oscal/TR-03183-1_catalog.json[flat=true,stub={stub},group=RH,c
 [#Risk_Treatment]
 === RH_RT.1 - Risk Treatment
 
-Risks which a not accepted have to be treated. Treatment does not entail the complete eradication of a risk, as that is generally not possible. The goal of the treatment is to reduce the impact or likelihood of a risk to an acceptable level by implementing appropriate security
+Risks which are not accepted have to be treated. Treatment does not entail the complete eradication of a risk, as that is generally not possible. The goal of the treatment is to reduce the impact or likelihood of a risk to an acceptable level by implementing appropriate security
 measures based on the essential cybersecurity requirements of Annex I Part I. 
  
 The first essential cybersecurity requirement Part I (1) of Annex I states that "products with digital elements shall be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks". This entails that an appropriate risk treatment based on the risk is a required part of the PwDE design. If the PwDE design is properly implemented it will result in a secure development and production.
@@ -201,6 +202,7 @@ scale will be used:
 
 - 5 - Very high impact
 
+The impact is estimated by selecting the base impact from the impact criteria in the following tables based on the affected assets and the type of loss in confidentiality \(C), integrity (I) and availability (A). The criteria can be tailored if needed.
 The impact is estimated by selecting the base impact from the impact criteria in the following tables based on the affected assets and the type of loss in confidentiality \(C), integrity (I) and availability (A). The criteria can be tailored if needed.
 
 
@@ -298,13 +300,13 @@ The impact of security assets is equal to impact the assets they protect, this w
 | -               
 | -         
 | 1            
-| Functions of the PwDE which might be part of the intended purpose and foreseeable use but whose availability have a negligible  impact for the user, e.g. advertisement, additional information on a video stream, AI generated hints or other                
+| Functions of the PwDE which might be part of the intended purpose and foreseeable use but whose availability has a negligible  impact for the user, e.g. advertisement, additional information on a video stream, AI generated hints or other                
 
 | Functions.Safety       
 | -               
 | -         
 | 5            
-| Functions of the PwDE in relation to safety whose availability have a major impact on the user                                                                                                                                                                
+| Functions of the PwDE in relation to safety whose availability has a major impact on the user                                                                                                                                                                
 
 | Functions.CommunicationNetwork
 | -               
@@ -349,7 +351,7 @@ The impact of security assets is equal to impact the assets they protect, this w
 | 1               
 | I' / C'         
 | A'            
-| Security relevant configuration, whose loss of confidentiality has no impact on the protected assets still needs to be protected in regard to integrity and availability depending on the confidentiality or integrity of the protected asset. This includes e.g. server certificates or cypher suites for cryptographic negotiation.
+| Security relevant configuration, whose loss of confidentiality has no impact on the protected assets still needs to be protected in regard to integrity and availability depending on the confidentiality or integrity of the protected asset. This includes e.g. server certificates or cipher suites for cryptographic negotiation.
 
 | Security.Logs                 
 | C'               
@@ -415,7 +417,7 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 
 | Local |  The PwDE communicates a short distance via a local interface, e.g. embedded user interface, nfc or short distance wired connection. In the case of software this also includes interprocess communication with other software PwDEs on the same device. Attackers need direct local access to the PwDE. 
 
-| Dedicated known Network | The PwDE communicates with an adjacent network known and trusted by the user without intended connection to an external network. The network is dedicated to a use case and is as such expected to consist of a limited number of PwDE only using the network for the dedicated use case, e.g. local home bus system, peer-to-peer WLAN or bluetooth connection. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended
+| Dedicated known Network | The PwDE communicates with an adjacent network known and trusted by the user without intended connection to an external network. The network is dedicated to a use case and is as such expected to consist of a limited number of PwDEs only using the network for the dedicated use case, e.g. local home bus system, peer-to-peer WLAN or bluetooth connection. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended
 
 | Known network | The PwDE communicates with an adjacent multi-purpose network known and trusted by the user which is shared with other PwDEs for multiple use cases, e.g. home or office network. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended  
 
@@ -467,7 +469,7 @@ This guideline will use the following criteria for acceptance of risks:
 
 - The risk for a moderate or higher impact of a local attack is not acceptable, if the access restrictions do not prevent the local access to potentially malicious actors with the capability to perform low complexity attacks.
 - The risk for a high or higher impact of a local attack is not acceptable, if the access restrictions do not prevent local access to a known but potentially malicious group of actors with the capability to perform high complexity attacks.
-- The risk for a moderate or higher impact of a network attack is not acceptable, if the network restrictions do not prevent the access to a unknown group of potentially malicious actors with the capability to perform low complexity attacks.
+- The risk for a moderate or higher impact of a network attack is not acceptable, if the network restrictions do not prevent the access to an unknown group of potentially malicious actors with the capability to perform low complexity attacks.
 - The risk for a high or higher impact of a network attack is not acceptable, if the network restrictions do not prevent network access to a known limited group potentially malicious actors with the capability to perform high complexity attacks.
 - The risk for a moderate or higher impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is a layman.
 - The risk for a high or very high impact based on an initial misconfiguration of the PwDE is not acceptable, if the user is an instructed tradesmen but not a skilled expert.

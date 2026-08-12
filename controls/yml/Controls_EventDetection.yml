@@ -218,7 +218,7 @@ controlGroup:
         scenario: >-
           The PwDE handles assets with moderate or higher impact. The log
           mechanisms contain unnecessary information constituting an additional
-          risk for unwanted infromation disclosure.
+          risk for unwanted information disclosure.
         profiles:
           - Home
     - id: EC.2.4
@@ -314,6 +314,7 @@ controlGroup:
         users with sufficient permissions. If an external log service can be
         configured, the PwDE has to ensure that this configuration is performed
         by a user who is also able to access the logs.
+        by a user who is also able to access the logs.
       risk:
         assets:
           - C(3)
@@ -365,6 +366,7 @@ controlGroup:
         Read access to security log data should only be granted to authorized
         users with sufficient permissions. If an external log service can be
         configured, the PwDE has to ensure that this configuration is performed
+        by a user who is also able to access the logs.
         by a user who is also able to access the logs.
       risk:
         assets:
@@ -426,7 +428,7 @@ controlGroup:
           - I(3)
         scenario: >-
           The PwDE handles assets with moderate or higher impact. Failed
-          authentication attemps showing a potential brute force attack are not
+          authentication attempts showing a potential brute force attack are not
           recorded and consequently not handled.
         profiles:
           - Home
@@ -480,7 +482,7 @@ controlGroup:
           - C(5)
           - I(5)
         scenario: >-
-          The PwDE handles assets with very high impact. Authentication attemps
+          The PwDE handles assets with very high impact. Authentication attempts
           showing a potential malicious access are not recorded and consequently
           not handled.
         profiles:
@@ -537,7 +539,7 @@ controlGroup:
             - Layman
         scenario: >-
           The PwDE handles assets with moderate or higher impact. Failed
-          authentication attemps showing a potential brute force attack are not
+          authentication attempts showing a potential brute force attack are not
           recorded and consequently not handled. The user is a layman and can
           not be expected to enable logging by himself.
         profiles:
@@ -593,7 +595,7 @@ controlGroup:
           userCapabilities:
             - Layman
         scenario: >-
-          The PwDE handles assets with very high impact. Authentication attemps
+          The PwDE handles assets with very high impact. Authentication attempts
           showing a potential malicious access are not recorded and consequently
           not handled. The user is a layman and can not be expected to enable
           logging by himself.

@@ -193,7 +193,9 @@ controlGroup:
           targetControl: CRA_2_2
       assessmentGuidance: >-
         Trusted update sources are the manufacturer of the PwDE or part thereof
+        Trusted update sources are the manufacturer of the PwDE or part thereof
         as well as any update source defined as trustworthy by an authorized
+        user. Every update whose source can not be verified as trusted, is
         user. Every update whose source can not be verified as trusted, is
         untrusted.
       implementationGuidance: >-
@@ -653,7 +655,7 @@ controlGroup:
       assessmentGuidance: >-
         There is typically an external or internal component required for the
         verification which cannot be verified itself and has to be otherwise
-        protected against unwanted tampering, e.g. boat loader or external
+        protected against unwanted tampering, e.g. boot loader or external
         verification service.
       implementationGuidance: >-
         The PwDE should incorporate an integrity verification mechanism capable
@@ -694,7 +696,7 @@ controlGroup:
       assessmentGuidance: >-
         There is typically an external or internal component required for the
         verification which cannot be verified itself and has to be otherwise
-        protected against unwanted tampering, e.g. boat loader or external
+        protected against unwanted tampering, e.g. boot loader or external
         verification service.
       implementationGuidance: ' The integrity verification mechanism should be configured to run automatically before the PwDE begins normal operation. This ensures that any unauthorized changes to the software or security configurations are detected early, preventing compromised functionality or security risks. The verification must be reliable, fast, and integrated into the startup process, so that the PwDE only proceeds if its integrity is confirmed.'
       risk:
