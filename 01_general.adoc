@@ -27,7 +27,7 @@ This document does NOT
 - provide presumption of conformity for essential cybersecurity requirements of the CRA when applied;
 - always reflect the current state of standardisation contents;
 - address cybersecurity requirements in other European legislations
-- describe the only way to be address the essential cybersecurity requirements laid out in the CRA.
+- describe the only way to address the essential cybersecurity requirements laid out in the CRA.
 
 
 

@@ -10,7 +10,7 @@ controlGroup:
       statements:
         - >-
           The PwDE MUST protect the availability of essential and basic function
-          according according to product availability controls, suitable for the
+          according to product availability controls, suitable for the
           corresponding intended purpose and foreseeable use.
       cra:
         - CRA Annex I Part I (2) point (h)
@@ -164,8 +164,8 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The PwDE MUST protect the the availability of networks or network
-          resources according according to network availability controls,
+          The PwDE MUST protect the availability of networks or network
+          resources according to network availability controls,
           suitable for the corresponding intended purpose and foreseeable use.
       cra:
         - CRA Annex I Part I (2) point (i)

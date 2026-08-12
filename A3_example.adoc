@@ -244,7 +244,7 @@ Local Threats to data assets with moderate impact can be accepted, as they are m
 
 Network Threats to data assets with moderate impact might be accepted, as they are mitigated by the closed network behind a gateway. As the network is not dedicated and might contain other potentially compromised devices, this is not advisable. As assets with a high impact are exchanged via the network, these threats are definitely not acceptable as an attacker might be motivated and capable enough to compromise the surrounding network.
 
-Threats on misconfiguration can also not be accepted as the user is a layman and might easily misconfigure the device resulting in an adverse affect.
+Threats on misconfiguration can also not be accepted as the user is a layman and might easily misconfigure the device resulting in an adverse effect.
 
 The results and rationale of risk acceptance are documented after performing the risk evaluation for all identified threats.
 
@@ -254,7 +254,7 @@ Unaccepted risks have to be mitigated by appropriate controls. The manufacturer 
 to protect the confidentiality and integrity of the PwDEs assets against network threats.
 
 This includes for example the following controls:
-- Use of encrypted protocols für the web interface and streaming protocol following the generally acknowledged state of the art (e.g. HTTPS, DTLS-SRTP)
+- Use of encrypted protocols for the web interface and streaming protocol following the generally acknowledged state of the art (e.g. HTTPS, DTLS-SRTP)
 - Authentication for access to the web and streaming interface following the generally acknowledged state of the art (e.g. strong passwords, no default passwords)
 - Additional protection of the WPA-Key against information disclosure by storing in the PwDE with exclusive read-only access for the WLAN service and exclusive write-only access for configuration changes via the web interface.
 

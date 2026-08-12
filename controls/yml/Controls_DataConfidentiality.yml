@@ -35,7 +35,7 @@ controlGroup:
         measures chosen be documented and periodically evaluated for
         effectiveness and relevance.
     - id: DC_TRANSIT.1.2
-      title: Confidentially Mechanism for Data in Transit
+      title: Confidentiality Mechanism for Data in Transit
       type: Control
       statements:
         - >-
@@ -102,14 +102,14 @@ controlGroup:
             - Known Network
             - Network
           userCapabilities:
-            - Laymen
+            - Layman
         scenario: >-
           The PwDE transmits Assets with moderate or higher impact on
           confidentiality over a network which might be subject to access to
-          malicious actors. The user is a laymen and might be prone to not
+          malicious actors. The user is a layman and might be prone to not
           appropriately use the confidentiality controls of the PwDE.
     - id: DC_TRANSIT.2.1
-      title: Cryptographic Confidentially Mechanism for Data in Transit
+      title: Cryptographic Confidentiality Mechanism for Data in Transit
       type: Control
       statements:
         - >-
@@ -145,7 +145,7 @@ controlGroup:
           malicious actors. The used confidentiality mechanism might be subject
           to cryptographic attacks.
     - id: DC_TRANSIT.2.2
-      title: Known Cryptography for Confidentially Mechanism for Data in Transit
+      title: Known Cryptography for Confidentiality Mechanism for Data in Transit
       type: Control
       statements:
         - >-
@@ -182,7 +182,7 @@ controlGroup:
           malicious actors. The used confidentiality mechanism might be subject
           to cryptographic attacks based on implementation flaws.
     - id: DC_REST.1.1
-      title: Confidentially Mechanism for Data at Rest
+      title: Confidentiality Mechanism for Data at Rest
       type: Control
       statements:
         - >-
@@ -198,7 +198,7 @@ controlGroup:
         cryptographic solutions, and that no outdated or custom algorithms are
         used where secure alternatives are available.
       implementationGuidance: >-
-        The confidentiality of data at rest is protected by an user
+        The confidentiality of data at rest is protected by a user
         authorization and enforced permission system, granting only access to
         authorized users.
       risk:
@@ -208,7 +208,7 @@ controlGroup:
           The PwDE stores or processes Assets with moderate or higher impact on
           confidentiality and might be subject to access from malicious actors.
     - id: DC_REST.1.2
-      title: Confidentially Mechanism for Data at Rest by Default
+      title: Confidentiality Mechanism for Data at Rest by Default
       type: Control
       statements:
         - >-
@@ -237,14 +237,14 @@ controlGroup:
           accessRestrictions: []
           interfaceRestrictions: []
           userCapabilities:
-            - Laymen
+            - Layman
         scenario: >-
           The PwDE stores or processes Assets with moderate or higher impact on
           confidentiality and might be subject to access from malicious actors.
-          The user is a laymen and might be prone to not appropriately use the
+          The user is a layman and might be prone to not appropriately use the
           confidentiality controls of the PwDE.
     - id: DC_REST.1.3
-      title: Enhanced Confidentially Mechanism for Data at Rest
+      title: Enhanced Confidentiality Mechanism for Data at Rest
       type: Control
       statements:
         - >-
@@ -279,7 +279,7 @@ controlGroup:
           locally accessing the storage of the PwDE bypassing the
           authentication.
     - id: DC_REST.2.1
-      title: Cryptographic Enhanced Confidentially Mechanism for Data at Rest
+      title: Cryptographic Enhanced Confidentiality Mechanism for Data at Rest
       type: Control
       statements:
         - >-
@@ -364,7 +364,7 @@ controlGroup:
           - C(3)
         scenario: >-
           The PwDE stores data assets with moderate or higher impact on
-          confidentiality. This data might be read from an malicious actor after
+          confidentiality. This data might be read from a malicious actor after
           the PwDE decommissioned.
     - id: DC_DEST.1.2
       title: Easy Data Deletion
@@ -393,7 +393,7 @@ controlGroup:
           - C(3)
         scenario: >-
           The PwDE stores data assets with moderate or higher impact on
-          confidentiality. This data might be read from an malicious actor after
-          the PwDE decommissioned. The user of the PwDE is a laymen and can not
+          confidentiality. This data might be read from a malicious actor after
+          the PwDE decommissioned. The user of the PwDE is a layman and can not
           be expected to detect and destroy all relevant confidential data
           himself.

@@ -9,7 +9,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The PwDE MUST protect the access to it's resources and functions with
+          The PwDE MUST protect the access to its resources and functions with
           use controls, suitable for the corresponding intended purpose and
           foreseeable use.
       cra:
@@ -25,7 +25,7 @@ controlGroup:
         - CRA Annex I (2) point (d)
       implementationGuidance: >-
         Typical examples are a discretionary access control for file system and
-        a a role-based access control for APIs.
+        a role-based access control for APIs.
       risk:
         assets:
           - C(3)
