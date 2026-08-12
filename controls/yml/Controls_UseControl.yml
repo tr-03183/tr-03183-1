@@ -29,7 +29,7 @@ controlGroup:
         Verify that privileges are properly segregated (least privilege,
         user/admin separation).
 
-        Test that unauthorized actions are effectively blocked.
+        Test that unauthorised actions are effectively blocked.
 
         Assess that controls apply consistently across all interfaces (web, API,
         local).
@@ -41,10 +41,10 @@ controlGroup:
         or controls are inconsistent or can be circumvented.
       implementationGuidance: >-
         The PwDE must enforce access to resources and functionalities through
-        appropriate access controls (e.g., authentication, authorization,
+        appropriate access controls (e.g., authentication, authorisation,
         role-based access), tailored to the risk profile and intended use.
-        Access must be limited to authorized entities in accordance with the
-        principle of least privilege, and protected against unauthorized or
+        Access must be limited to authorised entities in accordance with the
+        principle of least privilege, and protected against unauthorised or
         abusive access.
       risk:
         profiles:
@@ -72,7 +72,7 @@ controlGroup:
 
         Verify that access is based on roles/attributes (e.g., RBAC/ABAC).
 
-        Test that unauthorized access is effectively blocked.
+        Test that unauthorised access is effectively blocked.
 
         Assess that least privilege is applied (no excessive rights).
 
@@ -129,7 +129,7 @@ controlGroup:
         possible without explicit permission.
       implementationGuidance: >-
         For file systems a common discretionary access control is sufficient for
-        most use case. For APIs which are not file based a role or attribute
+        most use cases. For APIs which are not file based a role or attribute
         based access control should be implemented differentiating between
         different kinds of users and use cases.
       risk:
@@ -212,7 +212,7 @@ controlGroup:
         Verify that all access paths are subject to permission checks (web, API,
         local, background services).
 
-        Test that no access is possible without explicit authorization (default
+        Test that no access is possible without explicit authorisation (default
         deny).
 
         Verify that checks occur with every request/action (no caching or
@@ -262,7 +262,7 @@ controlGroup:
         default).
 
         Verify that third-party software does not receive elevated privileges
-        without explicit authorization.
+        without explicit authorisation.
 
         Test that critical actions require higher privileges (controlled
         privilege escalation).

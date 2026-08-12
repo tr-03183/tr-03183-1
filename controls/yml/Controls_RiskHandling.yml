@@ -9,7 +9,7 @@ controlGroup:
       type: Activity
       general: >+
         To identify potential risks to a PwDE it is necessary to identify the
-        assets of the PwDE potentially affected by the realization of a risk.
+        assets of the PwDE potentially affected by the realisation of a risk.
         Assets are everything of the PwDE worth protecting.
 
 
@@ -33,7 +33,7 @@ controlGroup:
         criteria may be used as a base for the asset management.
 
       input: >+
-        * Functionality of the PwDE with digital elements based on the
+        * Functionality of the product with digital elements based on the
         intended purpose and reasonably foreseeable use
 
         * Recommended: Catalogue of common assets and asset categories
@@ -42,18 +42,18 @@ controlGroup:
         - >-
           The manufacturer MUST identify all assets of the PwDE.
       output: |
-        * (Categorized) List of Assets of the PwDE
+        * (Categorised) List of Assets of the PwDE
       mapping:
         - description: CRA Annex I Part I (1)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_1
       assessmentGuidance: >-
-        Evaluate whether the functionality of the PwDE with digital elements
+        Evaluate whether the functionality of the product with digital elements
         (PwDE) aligns with its intended purpose and reasonably foreseeable use.
         This involves reviewing the PwDE’s documented use cases, user
         environment, and expected interactions to ensure that its features and
-        behavior are appropriate and secure under normal and expected
+        behaviour are appropriate and secure under normal and expected
         conditions. It is recommended to use a catalogue of common assets and
         asset categories to identify relevant components, data types, and usage
         scenarios that may influence the assessment. This helps ensure that the
@@ -63,7 +63,7 @@ controlGroup:
         Begin by clearly defining the intended purpose of the PwDE with
         digital elements (PwDE) and identifying the contexts in which it is
         reasonably expected to be used. This includes considering typical user
-        behavior, environmental conditions, and potential misuse that could
+        behaviour, environmental conditions, and potential misuse that could
         realistically occur. Based on this understanding, ensure that the
         PwDE’s functionality supports safe, reliable, and secure operation
         under those conditions. It is recommended to use a catalogue of common
@@ -216,7 +216,7 @@ controlGroup:
         risk, instead of taking the effort to precisely assess the impact and
         likelihood.  To support this statement and not give a false sense of
         numerical accuracy, this Technical Guideline does not use a quantitative
-        approach. Instead, a qualitative approach using parametrized risk
+        approach. Instead, a qualitative approach using parametrised risk
         scenarios will be used based on asset categories and operational
         environments. 
 
@@ -246,14 +246,14 @@ controlGroup:
         identified risks. This includes confirming that the analysis considers
         realistic threat scenarios, asset exposure, and the consequences of
         failure or compromise. The assessment should ensure that the
-        manufacturer has used a structured method to prioritize risks and inform
+        manufacturer has used a structured method to prioritise risks and inform
         decisions about necessary safeguards and design choices.
       implementationGuidance: >-
         The manufacturer should carry out a structured risk analysis that
         evaluates each identified threat in terms of how likely it is to occur
         and the potential impact it could have on the PwDE. This involves using
         a consistent methodology, such as a risk matrix or scoring system, to
-        prioritize risks and guide decisions on mitigation measures. The
+        prioritise risks and guide decisions on mitigation measures. The
         analysis should be documented and regularly updated to reflect changes
         in the PwDE, its environment, or emerging threats.
     - id: RH_RA.1.3
@@ -355,7 +355,7 @@ controlGroup:
         Verify that the manufacturer has selected appropriate controls and matched them to the evaluated risks of the PwDE. Confirm that appropriate controls have been chosen to reduce those risks to an acceptable level and that these controls are integrated into the PwDE’s design. The assessment should ensure traceability between risks, selected and implemented controls, demonstrating a structured and risk-based approach to cybersecurity.
       implementationGuidance: >-
         The manufacturer should use the results of the risk evaluation to select
-        appropriate controls that directly address the identified risks. Appropriate technical and organizational controls must then be chosen to reduce those risks to an acceptable level. These controls should be integrated into the PwDE’s design from the outset, ensuring that cybersecurity is embedded in the architecture, development, and operational behavior of the PwDE.
+        appropriate controls that directly address the identified risks. Appropriate technical and organizational controls must then be chosen to reduce those risks to an acceptable level. These controls should be integrated into the PwDE’s design from the outset, ensuring that cybersecurity is embedded in the architecture, development, and operational behaviour of the PwDE.
     - id: RH_RT.1.1.2
       title: Select Applicable Essential Cybersecurity Requirements
       type: Activity
@@ -447,7 +447,7 @@ controlGroup:
         controls must then be chosen to reduce those risks to an acceptable
         level. These controls should be integrated into the PwDE’s design
         from the outset, ensuring that cybersecurity is embedded in the
-        architecture, development, and operational behavior of the PwDE.
+        architecture, development, and operational behaviour of the PwDE.
     - id: RH_RT.1.2.1
       title: Risk Sharing with Suppliers
       type: Activity
@@ -647,7 +647,7 @@ controlGroup:
         * Development, design and operation processes under the control of the manufacturer
       statements:
         - >-
-          The manufacturer MUST ensure that it's organisation has all necessary 
+          The manufacturer MUST ensure that its organisation has all necessary
           technical, physical and organisational measures in place to ensure a 
           cybersecure environment for the development, production and operation 
           of the PwDE or part there of. 

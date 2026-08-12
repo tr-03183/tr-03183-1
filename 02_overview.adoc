@@ -14,11 +14,11 @@ For additional Information not given in this overview consult <<CRA_FAQ>>.
 
 === New Legislative Framework
 
-The CRA is part of the New Legislative Framework (NLF)<<NLF>> that is a set of European Union (EU) regulations and decisions adopted in 2008, which came into full effect in 2010. It is designed to improve the functioning of the internal market for goods and to strengthen PwDE safety and now security and regulatory coherence across the EU. It aims to facilitate the free movement of goods within the EU by harmonizing PwDE legislation and reducing technical barriers to trade. It reinforces market surveillance rules to better protect consumers and professionals from unsafe and now unsecure PwDEs, including those imported from outside the EU. The framework sets clear rules for conformity assessments, ensuring PwDEs meet EU legislation supported by harmonised European standards before being placed on the market. The NLF provides a common legal framework for PwDEs and harmonises obligations for economic operators in the EU. 
+The CRA is part of the New Legislative Framework (NLF)<<NLF>> that is a set of European Union (EU) regulations and decisions adopted in 2008, which came into full effect in 2010. It is designed to improve the functioning of the internal market for goods and to strengthen PwDE safety and now security and regulatory coherence across the EU. It aims to facilitate the free movement of goods within the EU by harmonising PwDE legislation and reducing technical barriers to trade. It reinforces market surveillance rules to better protect consumers and professionals from unsafe and now insecure PwDEs, including those imported from outside the EU. The framework sets clear rules for conformity assessments, ensuring PwDEs meet EU legislation supported by harmonised European standards before being placed on the market. The NLF provides a common legal framework for PwDEs and harmonises obligations for economic operators in the EU. 
 
 The fundamental idea of the New Legislative Framework is trust before control. The framework obliges manufacturers to ensure that the PwDE fulfils the applicable legal requirements. By affixing the CE marking on the PwDE, they declare that the PwDE complies with the requirements of the relevant directives and regulations. 
 
-Market surveillance authorities then carry out checks, e.g. through random sampling, via investigations of incidents or coordinated joint activities (sweeps), rather than requiring pre-market approval for most PwDEs. A pre-market conformity assessment by an authorized independent third party - a notified body - is only necessary for specific PwDE categories laid out in the corresponding regulations.
+Market surveillance authorities then carry out checks, e.g. through random sampling, via investigations of incidents or coordinated joint activities (sweeps), rather than requiring pre-market approval for most PwDEs. A pre-market conformity assessment by an authorised independent third party - a notified body - is only necessary for specific PwDE categories laid out in the corresponding regulations.
  
 Regulations of the NLF, like the CRA, set out essential requirements related to PwDEs. Manufacturers are free to choose any technical solution to meet these requirements.
 
@@ -106,7 +106,7 @@ Manufacturers are responsible for cybersecurity throughout the entire lifecycle 
     
 *Transparency and Information for Users*
 
-The CRA emphasizes transparency, requiring manufacturers to provide clear and comprehensible information about the security features, contact information for vulnerability reporting and update policies of their PwDEs.  This enables consumers and businesses to make informed decisions and enables stakeholders to timely communicate security issues about the PwDEs they purchase and use.
+The CRA emphasises transparency, requiring manufacturers to provide clear and comprehensible information about the security features, contact information for vulnerability reporting and update policies of their PwDEs.  This enables consumers and businesses to make informed decisions and enables stakeholders to timely communicate security issues about the PwDEs they purchase and use.
 
 === Obligations of the manufacturer
 
@@ -160,7 +160,7 @@ Examples are given in <<CRA_FAQ>>.
 
 Besides the mandatory reports manufacturers and other parties may voluntarily report any vulnerability or cyber threat that could affect the risk profile of the PwDE as well as any incident or near-miss impacting the PwDE's security, according to CRA Article 15. These voluntary notifications can be made to the CSIRT or ENISA. Voluntary reporting does not impose additional obligations on the notifier beyond what would exist without notification.
 
-CSIRTs and ENISA must ensure confidentiality and appropriate protection of the information provided. If a party other than the manufacturer notifies a vulnerability or severe incident, the CSIRT must inform the manufacturer without undue delay. The CSIRT may prioritize mandatory notifications over voluntary ones and will process all notifications according to the procedures in Article 16 of the CRA.
+CSIRTs and ENISA must ensure confidentiality and appropriate protection of the information provided. If a party other than the manufacturer notifies a vulnerability or severe incident, the CSIRT must inform the manufacturer without undue delay. The CSIRT may prioritise mandatory notifications over voluntary ones and will process all notifications according to the procedures in Article 16 of the CRA.
 
 *Additional obligations for third-party components*
 
@@ -204,7 +204,7 @@ Includes all products with digital elements that are not explicitly listed as im
 
 products with digital elements which have the core functionality of a PwDE category set out in Annex III are considered important. Important PwDEs are split into Class I and Class II. Class I includes for example identity management systems, privileged access management software/hardware, standalone/embedded browsers, password managers, anti-malware software, VPN PwDEs, network management systems, operating systems, routers, modems, switches, microprocessors/microcontrollers with security-related functions, smart home PwDEs with security features, internet-connected toys, personal wearable devices. 
            
-*How to demonstrate conformity?* Generally, a self-assessment by the manufacturer using a cited harmonized European standard or common specification is the primary way to demonstrate conformity to the essential cybersecurity requirements based on presumption of conformity (Article 32 (2) CRA) as described in section <<PresumptionOfConformity>>. Alternatively, or in the case that no cited hEN are available, a third-party assessment by a notified body based on module B+C or H (see next section) can be used on a voluntary basis as well as presumption of conformity via a European cybersecurity certification scheme.
+*How to demonstrate conformity?* Generally, a self-assessment by the manufacturer using a cited harmonised European standard or common specification is the primary way to demonstrate conformity to the essential cybersecurity requirements based on presumption of conformity (Article 32 (2) CRA) as described in section <<PresumptionOfConformity>>. Alternatively, or in the case that no cited hEN are available, a third-party assessment by a notified body based on module B+C or H (see next section) can be used on a voluntary basis as well as presumption of conformity via a European cybersecurity certification scheme.
 
 ==== Important PwDEs Class II
 

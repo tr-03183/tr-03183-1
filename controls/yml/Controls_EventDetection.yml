@@ -104,7 +104,7 @@ controlGroup:
         to be logged must be determined on a risk-based basis (such as
         authentication, access control, and configuration changes). Logs must
         contain sufficient detail to support analysis and incident response, and
-        must be protected against manipulation or unauthorized access. Logging
+        must be protected against manipulation or unauthorised access. Logging
         must be reliable (no silent failures) and, where necessary, exportable
         for further processing.
       risk:
@@ -136,7 +136,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_l
       assessmentGuidance: >-
-        Verify that logs contain sufficient information to analyze the time,
+        Verify that logs contain sufficient information to analyse the time,
         type, and impact of security events.
 
         Specifically:
@@ -144,7 +144,7 @@ controlGroup:
         Verify that each event contains at least a timestamp, event type, and
         result/effect (success/failure, change).
 
-        Verify that timestamps are consistent and synchronized (e.g., via NTP).
+        Verify that timestamps are consistent and synchronised (e.g., via NTP).
 
         Assess whether logs contain sufficient context (e.g., user/actor,
         source, affected component).
@@ -156,7 +156,7 @@ controlGroup:
         where possible).
 
         Non-conformity if logs contain insufficient detail to correctly
-        reconstruct or analyze events.
+        reconstruct or analyse events.
       implementationGuidance: >-
         The logging mechanism should record the timestamp, type and affected
         part of the PwDE for each relevant event.
@@ -188,7 +188,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_l
       assessmentGuidance: >-
-        Verify that logging applies data minimization by default and only
+        Verify that logging applies data minimisation by default and only
         records data necessary for security analysis.
 
         Specifically:
@@ -251,7 +251,7 @@ controlGroup:
         Verify that logs remain available throughout the entire retention period
         (no premature overwriting/loss).
 
-        Test behavior at storage limits (e.g., rotation, archiving instead of
+        Test behaviour at storage limits (e.g., rotation, archiving instead of
         data loss).
 
         Check that retention is applied consistently across all log sources.
@@ -291,26 +291,26 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_l
       assessmentGuidance: >-
-        Verify that access to logs is strictly limited to authorized users.
+        Verify that access to logs is strictly limited to authorised users.
 
         Specifically:
 
         Verify that access controls for logs are implemented (e.g., RBAC, least
         privilege).
 
-        Verify that only authorized roles can view, export, or manage logs.
+        Verify that only authorised roles can view, export, or manage logs.
 
-        Test that unauthorized access is not possible (directly or indirectly).
+        Test that unauthorised access is not possible (directly or indirectly).
 
-        Ensure that authentication and authorization are enforced for all log
+        Ensure that authentication and authorisation are enforced for all log
         access (including API, UI, and storage).
 
         Verify that access to logs is logged itself (audit trail).
 
-        Non-compliance if logs are accessible without proper authorization or if
+        Non-compliance if logs are accessible without proper authorisation or if
         access control is missing or can be bypassed.
       implementationGuidance: >-
-        Read access to security log data should only be granted to authorized
+        Read access to security log data should only be granted to authorised
         users with sufficient permissions. If an external log service can be
         configured, the PwDE has to ensure that this configuration is performed
         by a user who is also able to access the logs.
@@ -347,7 +347,7 @@ controlGroup:
 
         Specifically:
 
-        Test behavior during logging failures (e.g., storage full, log service
+        Test behaviour during logging failures (e.g., storage full, log service
         down, write errors).
 
         Verify that the system gracefully degrades (no crashes, no blocking of
@@ -363,7 +363,7 @@ controlGroup:
         Non-conformity if logging errors lead to disruption, crash, or
         unavailability of the PwDE.
       implementationGuidance: >-
-        Read access to security log data should only be granted to authorized
+        Read access to security log data should only be granted to authorised
         users with sufficient permissions. If an external log service can be
         configured, the PwDE has to ensure that this configuration is performed
         by a user who is also able to access the logs.
@@ -384,7 +384,7 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST be able to record failed
           authentication attempts including the time of the attempt, the
-          accessed ressource and the result of the logging attempt.
+          accessed resource and the result of the logging attempt.
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -439,7 +439,7 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST be able to record all
           authentication attempts including the time of the attempt, the
-          accessed ressource and the result of the logging attempt.
+          accessed resource and the result of the logging attempt.
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -585,7 +585,7 @@ controlGroup:
         By default, the PwDE must log all authentication attempts (successful
         and failed) without requiring additional configuration. Logging must be
         consistent, complete, and reliable, providing sufficient detail to
-        detect and analyze abuse, and must not be easily disabled or bypassed
+        detect and analyse abuse, and must not be easily disabled or bypassed
         without the appropriate permissions.
       risk:
         assets:
@@ -744,7 +744,7 @@ controlGroup:
         Verify that the opt-out is explicitly configurable (not implicit or
         enabled by default).
 
-        Verify that only authorized roles can use this option.
+        Verify that only authorised roles can use this option.
 
         Ensure that the impact and risk are clear (e.g., a warning when
         disabling).
@@ -759,7 +759,7 @@ controlGroup:
       implementationGuidance: >-
         The PwDE must provide an explicit opt-out option for logging
         security-related data, with clear configuration and documentation. This
-        option must be available only to authorized users and must be designed
+        option must be available only to authorised users and must be designed
         in such a way that essential security functionality is not inadvertently
         compromised; where relevant, warnings or restrictions must be provided
         when the option is disabled.
@@ -803,17 +803,17 @@ controlGroup:
         truncation).
 
         Ensure that access control and integration configuration are restricted
-        to authorized users.
+        to authorised users.
 
         Non-compliance if integration is missing, insecure (e.g., plaintext
         transmission), or logs are stored externally in an incomplete or
         unreliable manner.
       implementationGuidance: >-
-        The PwDE must provide a standardized and documented interface (e.g.,
+        The PwDE must provide a standardised and documented interface (e.g.,
         API, syslog, log forwarding) to integrate logs with external logging
         infrastructure. The transfer must be secure (e.g., encryption,
         authentication) and compatible with common tools, so that logs can be
-        stored and analyzed centrally and securely.
+        stored and analysed centrally and securely.
       risk:
         scenario: >-
           The logging mechanism of the PwDE records security events with high or
@@ -842,24 +842,24 @@ controlGroup:
         Verify that remote configuration is possible (e.g., via API, management
         interface).
 
-        Verify that strong authentication and authorization are required (e.g.,
+        Verify that strong authentication and authorisation are required (e.g.,
         RBAC, MFA where appropriate).
 
         Ensure that communication is secure (e.g., TLS, certificate validation).
 
         Test that configuration changes are validated and reviewed (no
-        unauthorized changes).
+        unauthorised changes).
 
         Check that all remote changes are logged and traceable.
 
         Non-compliance if remote configuration is insecure, can occur without
-        authorization, or takes place without an audit trail.
+        authorisation, or takes place without an audit trail.
       implementationGuidance: >-
         The PwDE must support secure remote configuration of logging (e.g., via
         a secure API or management interface), with strong authentication and
-        encrypted communication. Access must be restricted to authorized
+        encrypted communication. Access must be restricted to authorised
         entities, and changes must be logged and verifiable to prevent misuse or
-        unauthorized modifications.
+        unauthorised modifications.
       risk:
         scenario: >-
           The logging mechanism of the PwDE records security events with high or

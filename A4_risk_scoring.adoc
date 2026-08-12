@@ -48,9 +48,9 @@ using the interface restriction, access restriction and user capability factors 
 
 | Restricted        | The access to the PwDE is restricted, only a group of known people have access to the PwDE.     | 10%  | 42%    
 
-| Public Restricted | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The window for an attack is generally limited.  | 20%  | 58%   
+| Public Restricted | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorised person. The window for an attack is generally limited.  | 20%  | 58%   
 
-| Movable           | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The PwDE is movable and can be removed by an attacker. The window for an attack is generally limited, but can be extended by moving the object. | 50%  | 81%   
+| Movable           | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorised person. The PwDE is movable and can be removed by an attacker. The window for an attack is generally limited, but can be extended by moving the object. | 50%  | 81%   
 
 | Non Restricted    | No particular access restriction, there is no limitation on potential attacker and attack window. This also applies if the local access is restricted, but the attack can be executed without local access.                                            | 100% | 100%  
 |===
@@ -93,7 +93,7 @@ The factors used for the formula are derived using the following approach:
     
 -   The factor is calculated based on estimated base
     percentages b and f =(number of factors)^2 following the formula
-    factor = Log_f( (b*(f-1))+1). This is done in order to compensate
+    factor = Log_f( (b*(f-1))+1). This is done in order to compensate for
     the multiplication used in the calculation of the risk indicator.
 
 -   The factor 1 has no effect on the calculation and can also be used
@@ -119,12 +119,12 @@ The following scale will be used:
     
 **Acceptance Rule:**
 
-Every Low and Very Low Risk can be accepted, every other risk has to be
+Every Low and Very Low Risk can be accepted; every other risk has to be
 treated.
 
 
 [role="keep-together"]
-NOTE:  The acceptance criteria are a tool for quick decision making, but not a substitute for a rationalized decision-making process. Generally when accepting a risk the decision must be comprehensibly justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining PwDE lifetime. High and very high risks are generally not acceptable and have to be treated.
+NOTE:  The acceptance criteria are a tool for quick decision making, but not a substitute for a rationalised decision-making process. Generally when accepting a risk the decision must be comprehensibly justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining PwDE lifetime. High and very high risks are generally not acceptable and have to be treated.
 
 [cols="1,1,1,1,1,1",options="header",caption='{table-caption} {counter:table-number}: ']
 |===

@@ -200,8 +200,8 @@ Data Assets
 
 Security Assets
 
-- WPA-Key for WLAN access (Security.Secrets.NetworkCredentials): (4/3/3) Note: Integrity and availability is 3 because both will impact the availability of essential functions (A:3).
-- WLAN Configuration (Security.PrivateConfiguration.Confidentiality): (3/3/3) Confidentiality and Integrity is 3 because both will impact the confidentiality of PII.Generic (C:3).
+- WPA-Key for WLAN access (Security.Secrets.NetworkCredentials): (4/3/3) Note: Integrity and availability are 3 because both will impact the availability of essential functions (A:3).
+- WLAN Configuration (Security.PrivateConfiguration.Confidentiality): (3/3/3) Confidentiality and Integrity are 3 because both will impact the confidentiality of PII.Generic (C:3).
 
 Functional Assets
 

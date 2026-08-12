@@ -68,7 +68,7 @@ controlGroup:
         cannot be updated, the PwDE must clearly document the technical or
         security reasons that justify this limitation and ensure that
         alternative measures are in place to mitigate associated risks. The
-        update process should be designed to minimize disruption, maintain
+        update process should be designed to minimise disruption, maintain
         PwDE integrity, and comply with relevant cybersecurity and quality
         standards.
       risk:
@@ -194,7 +194,7 @@ controlGroup:
       assessmentGuidance: >-
         Trusted update sources are the manufacturer of the PwDE or part thereof
         Trusted update sources are the manufacturer of the PwDE or part thereof
-        as well as any update source defined as trustworthy by an authorized
+        as well as any update source defined as trustworthy by an authorised
         user. Every update whose source can not be verified as trusted, is
         user. Every update whose source can not be verified as trusted, is
         untrusted.
@@ -203,7 +203,7 @@ controlGroup:
         authenticity and integrity of any incoming update before installation.
         This involves using trusted sources, secure communication channels, and
         cryptographic validation such as digital signatures. The mechanism must
-        reject updates that fail these checks, preventing unauthorized or
+        reject updates that fail these checks, preventing unauthorised or
         potentially harmful software from being applied to the PwDE. This
         protects the PwDE from compromise and maintains user trust in the
         update process.
@@ -238,21 +238,21 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
       assessmentGuidance: >-
-        Assess whether the PwDE (PwDE with Digital Elements) has a mechanism
+        Assess whether the PwDE (product with digital elements) has a mechanism
         in place that, by default, blocks updates from sources that are not
         explicitly trusted. This includes verifying that the system does not
         allow updates from unknown, unsigned, or tampered sources unless the
         user or administrator has explicitly configured it to do so. The default
-        configuration should prioritize security by enforcing strict source
-        validation, and any deviation from this behavior must require deliberate
+        configuration should prioritise security by enforcing strict source
+        validation, and any deviation from this behaviour must require deliberate
         and authenticated user action.
       implementationGuidance: >-
         The PwDE should configure the update mechanism to automatically reject
         any update that originates from an untrusted source. This default
-        behavior must be enforced through strict validation procedures, such as
+        behaviour must be enforced through strict validation procedures, such as
         verifying digital signatures or trusted certificates, before allowing
         any update to proceed. The mechanism should be designed so that no
-        manual override can bypass this protection without proper authorization,
+        manual override can bypass this protection without proper authorisation,
         ensuring that only verified and secure updates are installed.
       risk:
         assets:
@@ -286,7 +286,7 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
-      assessmentGuidance: ' Verify that the PwDE’s update mechanism uses cryptographic methods that align with the generally acknowledged state of the art to authenticate the source of updates and ensure their integrity. This means updates must be signed by a trusted entity, and the system must validate both the authenticity and integrity of the update package before installation. The mechanism should reliably detect and reject any update that has been altered or originates from an untrusted source, thereby protecting the PwDE from tampering or unauthorized modifications.'
+      assessmentGuidance: ' Verify that the PwDE’s update mechanism uses cryptographic methods that align with the generally acknowledged state of the art to authenticate the source of updates and ensure their integrity. This means updates must be signed by a trusted entity, and the system must validate both the authenticity and integrity of the update package before installation. The mechanism should reliably detect and reject any update that has been altered or originates from an untrusted source, thereby protecting the PwDE from tampering or unauthorised modifications.'
       implementationGuidance: >-
         The PwDE should integrate cryptographic measures that ensure updates are
         both sourced from a trusted origin and have not been altered during
@@ -294,7 +294,7 @@ controlGroup:
         algorithms, and certificate validation in accordance with the generally
         acknowledged state of the art. The update mechanism must verify these
         cryptographic proofs before proceeding with installation, thereby
-        protecting the PwDE from tampering, unauthorized modifications, or
+        protecting the PwDE from tampering, unauthorised modifications, or
         malicious software.
       risk:
         assets:
@@ -473,7 +473,7 @@ controlGroup:
         that the default configuration includes automatic update checks and,
         where applicable, automatic installation or notification of updates. Any
         option to disable this feature should require deliberate user action,
-        ensuring that the system prioritizes security and update continuity by
+        ensuring that the system prioritises security and update continuity by
         default.
       implementationGuidance: >-
         The automatic update mechanism should be configured to be active by
@@ -523,7 +523,7 @@ controlGroup:
         automatic installation of updates. The opt-out mechanism should be easy
         to locate within the settings or configuration interface, and it must
         not require advanced technical knowledge to use. The assessment should
-        confirm that users can exercise control over the update behavior without
+        confirm that users can exercise control over the update behaviour without
         compromising the usability or core functionality of the PwDE.
       implementationGuidance: >-
         The automatic update mechanism should include a clearly accessible and
@@ -550,7 +550,7 @@ controlGroup:
       statements:
         - >-
           The automatic update mechanism of the PwDE MUST install new updates
-          automatically or provide an authorized user with an easy-to-use
+          automatically or provide an authorised user with an easy-to-use
           mechanism to install the new update.
       mapping:
         - description: CRA Annex I Part I (2) point (c)
@@ -564,7 +564,7 @@ controlGroup:
       assessmentGuidance: >-
         Verify that the PwDE either installs updates automatically without
         requiring user intervention or provides an interface that allows an
-        authorized user to easily initiate the installation process. The
+        authorised user to easily initiate the installation process. The
         mechanism should be intuitive and accessible, ensuring that updates can
         be applied promptly and without unnecessary complexity. The assessment
         should confirm that the user experience supports timely update
@@ -573,7 +573,7 @@ controlGroup:
       implementationGuidance: >-
         The automatic update mechanism should be designed to either install
         updates automatically without user intervention or provide an intuitive
-        and accessible interface that allows an authorized user to initiate the
+        and accessible interface that allows an authorised user to initiate the
         installation process easily. The system must ensure that the update
         procedure is straightforward, secure, and clearly communicates the steps
         or status to the user, supporting both fully automated and
@@ -601,7 +601,7 @@ controlGroup:
       type: Control
       statements:
         - >-
-          The automatic update mechanism of the PwDE MUST notify an authorized
+          The automatic update mechanism of the PwDE MUST notify an authorised
           user that a new update will be installed and give the user the option
           and sufficient opportunity to postpone the update, before the new
           update is installed automatically.
@@ -623,7 +623,7 @@ controlGroup:
         waiting time and several notifications to the user.
       implementationGuidance: >-
         The automatic update mechanism should be designed to notify an
-        authorized user in advance of any scheduled update installation. The
+        authorised user in advance of any scheduled update installation. The
         notification must clearly indicate that an update is about to be
         installed and offer the user a straightforward way to postpone it. The
         system should allow sufficient time for the user to respond before
@@ -646,7 +646,7 @@ controlGroup:
         - >-
           The integrity controls of the PwDE MUST include an integrity
           verification mechanism able to verify its own integrity, to prevent
-          unauthorized tampering with security properties of the PwDE
+          unauthorised tampering with security properties of the PwDE
       mapping:
         - description: CRA Annex I Part I (2) point (f)
           relationship: subset-of
@@ -660,7 +660,7 @@ controlGroup:
       implementationGuidance: >-
         The PwDE should incorporate an integrity verification mechanism capable
         of regularly checking the PwDE’s own software and configuration for
-        unauthorized changes. This mechanism must be designed to detect
+        unauthorised changes. This mechanism must be designed to detect
         tampering that could compromise the PwDE’s security properties and
         respond appropriately, such as by alerting the user or initiating
         recovery procedures. The verification process should rely on secure
@@ -698,7 +698,7 @@ controlGroup:
         verification which cannot be verified itself and has to be otherwise
         protected against unwanted tampering, e.g. boot loader or external
         verification service.
-      implementationGuidance: ' The integrity verification mechanism should be configured to run automatically before the PwDE begins normal operation. This ensures that any unauthorized changes to the software or security configurations are detected early, preventing compromised functionality or security risks. The verification must be reliable, fast, and integrated into the startup process, so that the PwDE only proceeds if its integrity is confirmed.'
+      implementationGuidance: ' The integrity verification mechanism should be configured to run automatically before the PwDE begins normal operation. This ensures that any unauthorised changes to the software or security configurations are detected early, preventing compromised functionality or security risks. The verification must be reliable, fast, and integrated into the startup process, so that the PwDE only proceeds if its integrity is confirmed.'
       risk:
         assets:
           - C(4)
@@ -772,9 +772,9 @@ controlGroup:
         necessary to inform the user and initiate recovery actions. This
         includes confirming that, by default, the PwDE does not continue
         normal operation under compromised conditions and instead enters a
-        restricted mode designed to preserve security and guide the user toward
+        restricted mode designed to preserve security and guide the user towards
         restoring integrity. The assessment should ensure that this fallback
-        behavior is enforced without requiring user configuration and that it
+        behaviour is enforced without requiring user configuration and that it
         effectively prevents further use of potentially compromised components.
       implementationGuidance: >-
         The PwDE should configure the integrity verification mechanism to
@@ -812,21 +812,21 @@ controlGroup:
           targetControl: CRA_1_2_f
       assessmentGuidance: >-
         Verify that the PwDE uses cryptographic techniques that are widely
-        recognized as secure and current according to industry standards and
+        recognised as secure and current according to industry standards and
         best practices. This includes ensuring that the integrity verification
         mechanism relies on algorithms and protocols that are not deprecated or
-        vulnerable, and that it is capable of detecting any unauthorized
+        vulnerable, and that it is capable of detecting any unauthorised
         modifications to the software or data. The assessment should confirm
         that the cryptographic implementation is robust, properly configured,
         and regularly updated to reflect the evolving state of the art in
         cybersecurity.
       implementationGuidance: >-
         The integrity verification mechanism should use cryptographic techniques
-        that are widely recognized as secure and effective according to current
+        that are widely recognised as secure and effective according to current
         industry standards. This includes algorithms such as SHA-256 for
         hashing, RSA or ECC for digital signatures, and secure key management
         practices. The cryptographic methods must be implemented correctly and
-        kept up to date to ensure the mechanism reliably detects unauthorized
+        kept up to date to ensure the mechanism reliably detects unauthorised
         changes and protects the PwDE’s security properties.
       risk:
         assets:
@@ -859,7 +859,7 @@ controlGroup:
         protection, freeing up unused resources, protection against reading
         undefined memory blocks or other mechanisms used to protect the PwDE
         against unforeseen behaviour 
-      implementationGuidance: ' The PwDE should include an integrity protection mechanism that actively monitors and manages security-relevant system resources during normal operation. This mechanism must ensure that these resources are accessed and modified in a controlled and predictable sequence, preventing race conditions, inconsistent states, or unauthorized changes. By maintaining an ordered handling of critical components, the system can avoid unwanted behaviors and preserve its integrity throughout its operational lifecycle.'
+      implementationGuidance: ' The PwDE should include an integrity protection mechanism that actively monitors and manages security-relevant system resources during normal operation. This mechanism must ensure that these resources are accessed and modified in a controlled and predictable sequence, preventing race conditions, inconsistent states, or unauthorised changes. By maintaining an ordered handling of critical components, the system can avoid unwanted behaviours and preserve its integrity throughout its operational lifecycle.'
       risk:
         assets:
           - C(3)
@@ -893,10 +893,10 @@ controlGroup:
       implementationGuidance: >-
         The PwDE should include an input validation mechanism that can detect
         and appropriately handle potentially malicious or malformed input during
-        normal operation. This mechanism must analyze incoming data for patterns
+        normal operation. This mechanism must analyse incoming data for patterns
         or content that could compromise system integrity or security, such as
         injection attempts, buffer overflows, or unexpected formats. It should
-        sanitize, reject, or safely process such input to prevent exploitation,
+        sanitise, reject, or safely process such input to prevent exploitation,
         ensuring that only valid and safe data is accepted by the system.
       risk:
         assets:
@@ -916,17 +916,17 @@ controlGroup:
       statements:
         - >-
           The input validation mechanism of the PwDE MUST either reject or
-          sanitize potentially malicious input.
+          sanitise potentially malicious input.
       mapping:
         - description: CRA Annex I Part I (2) point (f)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_f
-      assessmentGuidance: ' Verify that the PwDE includes an input validation mechanism that effectively handles potentially malicious input by either rejecting it outright or sanitizing it to remove harmful elements. The assessment should confirm that this mechanism is consistently applied across all relevant input channels and that it aligns with secure coding practices. Testing should demonstrate that malformed, unexpected, or potentially dangerous input does not lead to unintended behavior, security vulnerabilities, or system compromise.'
+      assessmentGuidance: ' Verify that the PwDE includes an input validation mechanism that effectively handles potentially malicious input by either rejecting it outright or sanitising it to remove harmful elements. The assessment should confirm that this mechanism is consistently applied across all relevant input channels and that it aligns with secure coding practices. Testing should demonstrate that malformed, unexpected, or potentially dangerous input does not lead to unintended behaviour, security vulnerabilities, or system compromise.'
       implementationGuidance: >-
         The PwDE should ensure that all input received by the PwDE is subject
         to a validation mechanism that can detect potentially malicious content.
-        This mechanism must either reject such input outright or sanitize it to
+        This mechanism must either reject such input outright or sanitise it to
         remove harmful elements while preserving necessary functionality. The
         validation process should be applied consistently across all input
         channels and be designed to prevent injection attacks, buffer overflows,

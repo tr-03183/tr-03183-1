@@ -22,7 +22,7 @@ Asset: Assets are everything worth protecting which is created, processed, store
 
 (Cybersecurity) Threat: According to Article 3 a threat is "Any potential circumstance, event or action that could damage, disrupt or otherwise adversely impact network and information systems, the users of such systems and other persons". A threat does only conclude that there is a potential for an incident and does not include the likelihood and potential impact of the threat. This abstraction is necessary as an incident can only be handled after it occurred, in contrast a threat can be used for evaluating potential cybersecurity measures to prevent, detect and correct incidents.
 
-(Cybersecurity) Risk: According to Article 3 a cybersecurity risk is the potential for loss or disruption caused by an incident and is to be expressed as a combination of the magnitude of such loss or disruption and the likelihood of occurrence of the incident. Adding the statements of likelihood and impact (magnitude of such loss or disruption) to a threat, makes it possible to plan appropriate security measures to prevent, detect and correct incidents and to prioritize their implementation.
+(Cybersecurity) Risk: According to Article 3 a cybersecurity risk is the potential for loss or disruption caused by an incident and is to be expressed as a combination of the magnitude of such loss or disruption and the likelihood of occurrence of the incident. Adding the statements of likelihood and impact (magnitude of such loss or disruption) to a threat, makes it possible to plan appropriate security measures to prevent, detect and correct incidents and to prioritise their implementation.
 
 As this technical guideline will only handle risks related to cybersecurity, the term cybersecurity will not be explicitly stated in conjunction with incident, threat and risk.
 
@@ -31,8 +31,8 @@ As this technical guideline will only handle risks related to cybersecurity, the
 
 The appropriate handling of risks is highly specific to the type of PwDE and its intended purpose and foreseeable use. The risk handling in this technical guideline is based on the ISO 31000 and constitutes a general set of activities common to risk-based approaches, which can be
 The appropriate handling of risks is highly specific to the type of PwDE and its intended purpose and foreseeable use. The risk handling in this technical guideline is based on the ISO 31000 and constitutes a general set of activities common to risk-based approaches, which can be
-used for every kind of PwDE. To simplify the risk handling for a specific use case and to ease the implementation into existing processes the activities as well as the input and output can generally be customized, as long as it meets the general aspects and requirements set
-out in this document. The practice of customization to a specific use case is called "tailoring" and will be indicated throughout this document if encouraged.
+used for every kind of PwDE. To simplify the risk handling for a specific use case and to ease the implementation into existing processes the activities as well as the input and output can generally be customised, as long as it meets the general aspects and requirements set
+out in this document. The practice of customisation to a specific use case is called "tailoring" and will be indicated throughout this document if encouraged.
 
 It is generally advisable to use well known standards and frameworks for the tailoring of the risk based approach to incorporate existing sectorial knowledge about existing PwDE specific risks and their appropriate treatment.
 
@@ -432,9 +432,9 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 
 | Restricted        | The access to the PwDE is restricted, only a group of known people have access to the PwDE.  
 
-| Public Restricted | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The window for an attack is generally limited. 
+| Public Restricted | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorised person. The window for an attack is generally limited. 
 
-| Movable           | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The PwDE is movable and can be removed by an attacker. The window for an attack is generally limited, but can be extended by moving the object. 
+| Movable           | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorised person. The PwDE is movable and can be removed by an attacker. The window for an attack is generally limited, but can be extended by moving the object. 
 
 | Non Restricted    | No particular access restriction, there is no limitation on potential attacker and attack window. This also applies if the local access is restricted, but the attack can be executed without local access.
 |===
@@ -453,7 +453,7 @@ NOTE: The environment indicators can be tailored to the specific use case includ
 | A skilled user, e.g. an IT professional, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise
 
 | Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration
-| Layman           | A not particular skilled user is likely to expose the PwDE unnecessarily through insufficient handling and configuration
+| Layman           | A not particularly skilled user is likely to expose the PwDE unnecessarily through insufficient handling and configuration
 |===
 
 

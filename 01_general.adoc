@@ -26,7 +26,7 @@ This document does NOT
 - establish any obligations on manufacturers;
 - provide presumption of conformity for essential cybersecurity requirements of the CRA when applied;
 - always reflect the current state of standardisation contents;
-- address cybersecurity requirements in other European legislations
+- address cybersecurity requirements in other European legislation;
 - describe the only way to address the essential cybersecurity requirements laid out in the CRA.
 
 

@@ -17,7 +17,7 @@ Whether a risk applies to the PwDE can be evaluated following these steps:
 
 . Perform the risk assessment as described in risk handling.
 
-. Categorize the assets identified according to the impact criteria and the environment the component of the PwDE handling the asset is in. This will result in a mapping from asset to base impact in confidentiality, integrity and availability and corresponding environment.
+. Categorise the assets identified according to the impact criteria and the environment the component of the PwDE handling the asset is in. This will result in a mapping from asset to base impact in confidentiality, integrity and availability and corresponding environment.
 
 . Separate the PwDE into different environments. Following the likelihood criteria the environment is a tuple of access restriction, user capability and interface restriction. Note the tuple describing the environment. This can be started on a component basis and refined on an interface and functions basis later on. For RDPS under its responsibility the manufacturer is able to choose the environment it is willing to provide for the operation of the RDPS.
 
@@ -36,17 +36,17 @@ To keep the approach simple this guideline recommends a rough top-down-approach 
 ** Combination of all environments, e.g. interface restriction: local, remote network. This will match all controls with an interface restriction of local, remote network or *.
 . Select all controls based on combined risk profile
 . Try to implement selected control
-. If a control can not be feasibly implemented everywhere, revaluate and refine the risk profile in scope of the part of the PwDE where the control can not be implemented.  e.g. a control for remote network interface might not be able to implement on a local interface, consequently split up the risk profile in the environment for the local interface and an environment for the rest of the PwDE
+. If a control can not be feasibly implemented everywhere, reevaluate and refine the risk profile in scope of the part of the PwDE where the control can not be implemented.  e.g. a control for remote network interface might not be able to implement on a local interface, consequently split up the risk profile in the environment for the local interface and an environment for the rest of the PwDE
 . Reevaluate the asset list for new assets after implementing all controls
 
-This approach will lead to more implemented controls than minimally necessary, but is more straight forward and more resilient to yet unknown risks.
+This approach will lead to more implemented controls than minimally necessary, but is more straightforward and more resilient to yet unknown risks.
 
 
 === Working with predefined risk profiles
 
 To simplify the risk assessment predefined risk profiles may be used. These risk profiles contain a predefined list of assets and environment based on an intended purpose or foreseeable use as well as preselected controls.
 
-Generally it is not possible to completely skip the risk assessment as the risk profile also has to be evaluated based on the PwDE in scope and potentially extended with PwDE specific risks, but the risk profile sets an initial baseline which can be customized as needed.
+Generally it is not possible to completely skip the risk assessment as the risk profile also has to be evaluated based on the PwDE in scope and potentially extended with PwDE specific risks, but the risk profile sets an initial baseline which can be customised as needed.
 
 Predefined risk profiles come with a list of preselected controls and can be used as follows:
 
@@ -63,7 +63,7 @@ Predefined risk profiles come with a list of preselected controls and can be use
 
 A placed component with a layman consumer, restricted indoor access and connected to a remote network, resulting in (Layman, Restricted, External network) environment.
     
-A RDPS component with a professional it operation, in a restricted data center and connected to a remote network, resulting in (Skilled, Restricted, External network) environment.
+A RDPS component with a professional IT operation, in a restricted data center and connected to a remote network, resulting in (Skilled, Restricted, External network) environment.
 
 *Impact categorisation*
  
@@ -110,13 +110,13 @@ ARCs are an approach to select controls applicable to cybersecurity appropriate 
 
 * What must be protected?
 +
-This is defined by the assets identified in asset identification and their potential impact. Following the impact categorization described step 2, an indicator for the amount of protection for confidentiality, integrity and availability can be derived. 
+This is defined by the assets identified in asset identification and their potential impact. Following the impact categorisation described step 2, an indicator for the amount of protection for confidentiality, integrity and availability can be derived. 
  
 * What must be protected against? 
 +
-This is defined by the threats identified in threat analysis and the likelihood of their occurrence. The categorization of assets into different impact classes also generates three generic threats, i.e. loss of confidentiality, loss of integrity and loss of availability. This also includes the likelihood of occurrence of these threats as the impact has a direct relation to the motivation and consequently the potential capability of malicious actors. 
+This is defined by the threats identified in threat analysis and the likelihood of their occurrence. The categorisation of assets into different impact classes also generates three generic threats, i.e. loss of confidentiality, loss of integrity and loss of availability. This also includes the likelihood of occurrence of these threats as the impact has a direct relation to the motivation and consequently the potential capability of malicious actors. 
 +
-If nothing else is known about the PwDE the worst case can be assumed, i.e. that all three threats apply and are likely relative to their potential impact. Generally this is not the case as based on the environment the PwDE already has some level of protection and thus a reduced likelihood of an incident based on existing access restrictions, communicative restrictions or other security controls already realized and expected by the environment. A special environmental factor is the user capability, as a high user capability indicates an environment with mature administrative controls in place and the expected capability to set up certain restrictions or other technical/physical controls. Although not malicious an unskilled user will require additional support for the secure operation of the PwDE.
+If nothing else is known about the PwDE the worst case can be assumed, i.e. that all three threats apply and are likely relative to their potential impact. Generally this is not the case as based on the environment the PwDE already has some level of protection and thus a reduced likelihood of an incident based on existing access restrictions, communicative restrictions or other security controls already realised and expected by the environment. A special environmental factor is the user capability, as a high user capability indicates an environment with mature administrative controls in place and the expected capability to set up certain restrictions or other technical/physical controls. Although not malicious an unskilled user will require additional support for the secure operation of the PwDE.
 
 
 Environments can be used for composition of components of the PwDE. A component of the PwDE can expect an environment the manufacturer has provided when integrating the component. The manufacturer has to provide the expected environment in full or can delegate the expectation to the next user in the supply chain. If this is done, the manufacturer has to enable the next user to meet the expectations. This does at least include a transparent description of the delegated expectations as well as the means to meet the expectations, e.g. a configuration interface if some additional configuration is expected.

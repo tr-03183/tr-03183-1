@@ -30,9 +30,9 @@ More about Asciidoc: https://asciidoctor.org/.
 
 There are two versions of this technical guideline:
 
-The complete version (link:./00_tr-03183-1.adoc[]) including all PwDE and vulnerability handling controls
+The complete version (link:./00_tr-03183-1.adoc[]) includes all PwDE and vulnerability handling controls
 
-A reduced version (link:./00_tr-03183-1_framework.adoc[]) containing only the necessary information about the CRA, risk handling and usage of the Technical Guideline but not the PwDE or vulnerability handling controls. 
+A reduced version (link:./00_tr-03183-1_framework.adoc[]) contains only the necessary information about the CRA, risk handling and usage of the Technical Guideline but not the PwDE or vulnerability handling controls.
 
 The "link:./images[images]"-directory includes images included in the document as well as source files for diagrams. The diagrams can be edited with link:https://www.drawio.com/[draw.io]
 

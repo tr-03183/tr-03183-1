@@ -33,7 +33,7 @@ Besides the software and hardware components placed on the market, the PwDE also
 [caption='{figure-caption} {counter:figure-number} ']
 image::images/GenericArchitecture.png[Generic PwDE Architecture]
 
-According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission. For the meantime this technical guideline will assume that every software designed and developed by or on behalf of the manufacturer, which provides a function used by the "placed components" are "RDPS" of the PwDE. Development also includes the customization of third-party software and implementation of new features used by the PwDE. The act of configuring a third-party software is not regarded as development. 
+According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission. For the meantime this technical guideline will assume that every software designed and developed by or on behalf of the manufacturer, which provides a function used by the "placed components" are "RDPS" of the PwDE. Development also includes the customisation of third-party software and implementation of new features used by the PwDE. The act of configuring a third-party software is not regarded as development. 
 
 This includes RDPS designed and developed by the manufacturer required for essential functionalities of the PwDE as well as RDPS necessary for other PwDE functionalities without importance for the user, like telemetry or advertisement, as these non-essential functions might also pose a risk to the PwDE. Software with no impact on the functionality of the PwDE is not part of the PwDE even if developed by the manufacturer.
 
@@ -152,7 +152,7 @@ Pursuant to Article 31 CRA the manufacturer must draw up technical documentation
 * An assessment of the cybersecurity risks against which the product with digital elements is designed, developed, produced including how the essential cybersecurity requirements of Annex I Part I are applicable;
 * Reports of the tests carried out to verify the conformity of the product with digital elements and of the vulnerability handling processes with the applicable essential cybersecurity requirements as set out in Parts I and II of Annex I;
 
-Using this Technical Guideline a assessment report can be generated to document the assessment of the PwDE. Based on the requirements for technical documentation the assessment report has to include at least the following information:
+Using this Technical Guideline an assessment report can be generated to document the assessment of the PwDE. Based on the requirements for technical documentation the assessment report has to include at least the following information:
 
 * Date of the assessment
 * Identification of the PwDE, including at least:

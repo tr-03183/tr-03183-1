@@ -18,7 +18,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_h
       assessmentGuidance: >-
-        Confirm that the PwDE includes a availability mechanism designed to
+        Confirm that the PwDE includes an availability mechanism designed to
         protect data at rest from physical attacks that bypass authentication,
         such as full disk encryption or hardware-backed security. Verify that
         the solution is appropriate for the intended purpose and foreseeable
@@ -79,7 +79,7 @@ controlGroup:
       assessmentGuidance: >-
         Confirm that the availability recovery mechanism of the PwDE can
         automatically restore secure operations after a temporary loss of
-        network or network resources. Review system behavior during simulated
+        network or network resources. Review system behaviour during simulated
         interruptions to ensure recovery is reliable, does not require manual
         intervention, and maintains all security controls.
       implementationGuidance: ' The PwDE must include an availability recovery mechanism that automatically restores secure operations after a temporary loss of network or network resources. This mechanism should ensure that security controls remain effective during recovery and that reconnection processes do not expose sensitive data or compromise system integrity.'
@@ -132,7 +132,7 @@ controlGroup:
         Specifically:
 
         Test power loss scenarios (sudden power off/on) and observe the restart
-        behavior.
+        behaviour.
 
         Verify that the system automatically recovers without manual
         intervention.
@@ -282,7 +282,7 @@ controlGroup:
       assessmentGuidance: >-
         The network availability controls of the PwDE should demonstrate a
         structured approach to managing network resources during normal
-        operations. This includes implementing a mechanism that prioritizes and
+        operations. This includes implementing a mechanism that prioritises and
         allocates network usage in alignment with the expected capabilities and
         limitations of the network infrastructure. The assessment should verify
         that the mechanism ensures orderly access to network resources, avoids
@@ -323,7 +323,7 @@ controlGroup:
         consistent interaction with other PwDEs. It must include
         error-handling capabilities that enable connected systems to detect,
         interpret, and respond appropriately to faults or disruptions. This can
-        be achieved through standardized signalling, status reporting, and
+        be achieved through standardised signalling, status reporting, and
         fallback procedures that maintain operational integrity and support
         coordinated recovery actions.
       risk:
@@ -348,7 +348,7 @@ controlGroup:
         central components such as the RPDS.
       implementationGuidance: >-
         The network usage mechanism of the PwDE should be designed to actively
-        recognize and adapt to the known capabilities of the network resources
+        recognise and adapt to the known capabilities of the network resources
         it relies on. This involves configuring the mechanism to monitor
         bandwidth, latency, and other relevant performance indicators, and to
         adjust usage patterns accordingly. The implementation should ensure that
@@ -394,7 +394,7 @@ controlGroup:
       statements:
         - >-
           The network usage mechanism of the PwDE MUST support redundancy and
-          scalability functions, i.e. integration in a DdoS protection or in a
+          scalability functions, i.e. integration in a DDoS protection or in a
           load balancer infrastructure
       mapping:
         - description: CRA Annex I Part I (2) point (i)

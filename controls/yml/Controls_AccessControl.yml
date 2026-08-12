@@ -10,7 +10,7 @@ controlGroup:
       statements:
         - >-
           The PwDE MUST implement Identification and authentication controls to
-          protect the PwDE from unauthorized access, suitable for the
+          protect the PwDE from unauthorised access, suitable for the
           intended purpose and foreseeable use.
       mapping:
         - description: CRA Annex I Part I (2) point (d)
@@ -43,12 +43,12 @@ controlGroup:
       implementationGuidance: >-
         The PwDE must implement identification and authentication controls that
         are appropriate to its intended purpose and foreseeable use. These
-        controls must protect against unauthorized access across all interfaces
+        controls must protect against unauthorised access across all interfaces
         and usage scenarios, ensuring secure and accountable operation.
       risk:
         scenario: >-
           If the PwDE does not have suitable identification and authentication
-          controls aligned with its purpose and foreseeable use, unauthorized
+          controls aligned with its purpose and foreseeable use, unauthorised
           individuals or systems may gain access. This could lead to exposure or
           manipulation of sensitive data, disruption of critical functions, or
           misuse of the PwDE in ways not originally intended. The result may be
@@ -64,7 +64,7 @@ controlGroup:
         - >-
           The authentication mechanism MUST require a successful authentication
           before allowing access to security data via a network interface in the
-          initialized state.
+          initialised state.
       mapping:
         - description: CRA Annex I Part I (2) point (d)
           relationship: subset-of
@@ -72,7 +72,7 @@ controlGroup:
           targetControl: CRA_1_2_d
       assessmentGuidance: >-
         Verify that access to security-relevant data via network interfaces is
-        only possible after successful authentication, even in the initialized
+        only possible after successful authentication, even in the initialised
         (default/first-run) state.
 
         Specifically:
@@ -80,7 +80,7 @@ controlGroup:
         Verify that no security data can be read without logging in (no open
         endpoints, debug interfaces, or APIs).
 
-        Validate that this applies from initialization (factory settings, first
+        Validate that this applies from initialisation (factory settings, first
         boot, onboarding phase).
 
         Test all network interfaces (web UI, API, remote access, management
@@ -93,13 +93,13 @@ controlGroup:
         endpoints, fallback modes).
 
         Non-compliance if security data (e.g., config, logs, credentials, keys)
-        is accessible before authentication or if initialization creates a
+        is accessible before authentication or if initialisation creates a
         temporary bypass
       implementationGuidance: >-
         The PwDE must enforce authentication by default before allowing any
-        access to security data via network interfaces in the initialized state.
-        This ensures that only authorized users can read or modify sensitive
-        data, protecting the system from unauthorized access and remote threats.
+        access to security data via network interfaces in the initialised state.
+        This ensures that only authorised users can read or modify sensitive
+        data, protecting the system from unauthorised access and remote threats.
       risk:
         scenario: >-
           The access to security data with moderate or higher impact is possible
@@ -120,7 +120,7 @@ controlGroup:
         - >-
           The authentication mechanism MUST require a successful authentication
           before allowing access to data via a local interface in the
-          initialized state.
+          initialised state.
       mapping:
         - description: CRA Annex I Part I (2) point (d)
           relationship: subset-of
@@ -128,7 +128,7 @@ controlGroup:
           targetControl: CRA_1_2_d
       assessmentGuidance: >-
         Verify that access to data via local interfaces is only possible after
-        successful authentication, including in the initialized
+        successful authentication, including in the initialised
         (default/first-run) state.
 
         Specifically:
@@ -136,7 +136,7 @@ controlGroup:
         Verify that no data is accessible without logging in via local
         interfaces (e.g., console, USB, serial ports, local UI).
 
-        Validate that this applies from initialization (factory settings, first
+        Validate that this applies from initialisation (factory settings, first
         boot).
 
         Test all relevant local access points (including maintenance and debug
@@ -149,12 +149,12 @@ controlGroup:
         debug access, physical ports).
 
         Non-conformity if data is accessible before authentication or if local
-        interfaces allow a bypass, even temporarily during initialization.
+        interfaces allow a bypass, even temporarily during initialisation.
       implementationGuidance: >-
         The PwDE must enforce authentication by default before allowing any
-        access to security data via local interfaces in the initialized state.
-        This ensures that only authorized users can read or modify sensitive
-        data, protecting the system from unauthorized access or tampering.
+        access to security data via local interfaces in the initialised state.
+        This ensures that only authorised users can read or modify sensitive
+        data, protecting the system from unauthorised access or tampering.
       risk:
         scenario: >-
           The access to data with moderate or higher impact is possible
@@ -205,9 +205,9 @@ controlGroup:
         inconsistently.
       implementationGuidance: >-
         The PwDE must enforce authentication before allowing any data
-        to be read or modified via network interfaces in the initialized state.
-        This ensures that only authorized users can access or manipulate data,
-        protecting against unauthorized access and network-based threats.
+        to be read or modified via network interfaces in the initialised state.
+        This ensures that only authorised users can access or manipulate data,
+        protecting against unauthorised access and network-based threats.
       risk:
         scenario: >-
           The access to data with moderate or higher impact is possible without
@@ -256,8 +256,8 @@ controlGroup:
         for each human user, ensuring accountability and enabling role-based
         access control and auditing. Additionally, the PwDE must enforce
         authentication by default before allowing any data to be read or
-        modified via local interfaces in the initialized state. This protects
-        against unauthorized access and ensures secure operation.
+        modified via local interfaces in the initialised state. This protects
+        against unauthorised access and ensures secure operation.
       risk:
         scenario: >-
           The access to data with moderate or higher impact is possible without
@@ -306,7 +306,7 @@ controlGroup:
         Non-conformity if shared accounts are used, users are not uniquely
         identifiable, or actions cannot be linked to an individual user.
       implementationGuidance: >-
-        This requirement ensures accountability and prevents unauthorized
+        This requirement ensures accountability and prevents unauthorised
         access. Each user must be uniquely identifiable so that actions,
         configurations, and security events can be traced to an individual
         account, reducing the risk of shared or anonymous access. Think about:
@@ -463,7 +463,7 @@ controlGroup:
         The PwDE must enforce multi factor authentication using at least two
         distinct types of factors—such as a password (knowledge) and a hardware
         token or authenticator app (ownership), or a biometric scan (identity).
-        This ensures stronger protection against unauthorized access.
+        This ensures stronger protection against unauthorised access.
       risk:
         scenario: >-
           The access to data with high or very high impact is protected by
@@ -500,7 +500,7 @@ controlGroup:
 
         Verify that credentials can be managed (e.g., reset, modified, revoked).
 
-        Ensure that changes are controlled and authorized (e.g., via admin
+        Ensure that changes are controlled and authorised (e.g., via admin
         roles).
 
         Test that changes are effectively enforced (e.g., old credentials no
@@ -509,7 +509,7 @@ controlGroup:
         Check that account status can be managed (activate, deactivate, lock).
 
         Non-compliance if accounts or credentials cannot be managed, changes are
-        not effective, or unauthorized modifications are possible.
+        not effective, or unauthorised modifications are possible.
       implementationGuidance: >-
         The PwDE must provide secure and user-friendly features for managing
         user accounts and credentials. This includes account creation, updates,
@@ -519,7 +519,7 @@ controlGroup:
       risk:
         scenario: >-
           Credentials of a user get corrupted and can not be changed allowing
-          access to data with moderate or higher impact to unauthorized actors.
+          access to data with moderate or higher impact to unauthorised actors.
         assets:
           - C(3)
           - I(3)
@@ -565,7 +565,7 @@ controlGroup:
       risk:
         scenario: >-
           Credentials of a user can be broken by brute force allowing access to
-          data with moderate or higher impact to unauthorized actors.
+          data with moderate or higher impact to unauthorised actors.
         assets:
           - C(3)
           - I(3)
@@ -605,11 +605,11 @@ controlGroup:
         standards.
 
         Non-compliance if outdated or weak cryptography is used, or if
-        implementation is not in line with generally recognized state-of-the-art
+        implementation is not in line with generally recognised state-of-the-art
         practices.
       implementationGuidance: >-
         The authentication mechanism must employ cryptographic algorithms and
-        protocols that are widely recognized as secure by current industry
+        protocols that are widely recognised as secure by current industry
         standards. This includes using strong password hashing algorithms (e.g.,
         Argon2id), enforcing TLS 1.3 for secure communication, and supporting
         multi-factor authentication (MFA). All cryptographic components should
@@ -618,7 +618,7 @@ controlGroup:
       risk:
         scenario: >-
           Cryptographic authentication mechanisms can be broken allowing access
-          to data with moderate or higher impact to unauthorized actors.
+          to data with moderate or higher impact to unauthorised actors.
         assets:
           - C(3)
           - I(3)
@@ -666,7 +666,7 @@ controlGroup:
       risk:
         scenario: >-
           Credentials of a user can be broken by frequent brute force attacks
-          allowing access to data with moderate or higher impact to unauthorized
+          allowing access to data with moderate or higher impact to unauthorised
           actors.
         assets:
           - C(3)
@@ -679,14 +679,14 @@ controlGroup:
       statements:
         - >-
           The authentication mechanism of the PwDE MUST provide a function to
-          notify an authorized user about unsuccessful logging attempts.
+          notify an authorised user about unsuccessful logging attempts.
       mapping:
         - description: CRA Annex I Part I (2) point (d)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_d
       assessmentGuidance: >-
-        Verify that the PwDE can notify authorized users of failed login
+        Verify that the PwDE can notify authorised users of failed login
         attempts.
 
         Specifically:
@@ -708,22 +708,22 @@ controlGroup:
         arrive, or contain insufficient information to take action.
       implementationGuidance: >-
         The authentication mechanism must include a function that alerts
-        authorized users of failed login attempts. Notifications should be sent
+        authorised users of failed login attempts. Notifications should be sent
         via secure channels (e.g., email or push) and include relevant details
         such as time, location, and device information. This helps users detect
-        and respond to potential unauthorized access.
+        and respond to potential unauthorised access.
       risk:
         scenario: >-
           Credentials of a user can be broken by unnoticed long term brute force
           attacks allowing access to data with moderate or higher impact to
-          unauthorized actors.
+          unauthorised actors.
         assets:
           - C(4)
           - I(4)
         profiles:
           - Business
     - id: IAC.9.3
-      title: Secure Intergration of thrid-party IAM Services
+      title: Secure Integration of third-party IAM Services
       type: Control
       statements:
         - >-
@@ -764,7 +764,7 @@ controlGroup:
         security-reviewed trust relationship using industry-standard federation
         protocols (e.g., SAML, OAuth 2.0, or OpenID Connect), enforcing strong
         cryptographic protections, strict token validation, least-privilege
-        authorization, MFA for privileged access, secure key management, and
+        authorisation, MFA for privileged access, secure key management, and
         continuous logging and monitoring.
       risk:
         profiles:

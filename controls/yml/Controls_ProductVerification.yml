@@ -88,7 +88,7 @@ controlGroup:
       implementationGuidance: >-
         The manufacturer should identify and remediate known vulnerabilities
         reachable through local interfaces, e.g. physical ports, local
-        peripherals or on-device access, prioritizing those with at least
+        peripherals or on-device access, prioritising those with at least
         low impact. Where an immediate fix is not feasible, physical or
         access-based mitigations.
       mapping:
