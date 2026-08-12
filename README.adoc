@@ -1,7 +1,7 @@
 = TR-03183-1 - Cyber Resilience Requirements for Manufacturers - General Requirements
 ifdef::env-github[]
-:pdf-path: ./../../releases/download/0.11.0-SNAPSHOT/TR-03183-1.pdf
-:controls-path: ./../../releases/download/0.11.0-SNAPSHOT/controls.zip
+:pdf-path: ./../../releases/download/1.0.0-SNAPSHOT/TR-03183-1.pdf
+:controls-path: ./../../releases/download/1.0.0-SNAPSHOT/controls.zip
 endif::[]
 ifndef::env-github[]
 :release-path: ./dist/export/TR-03183-1.pdf
