@@ -29,6 +29,9 @@ jobs:
 
     - name: Fix App Armor
       run: sh .github/workflows/fixAppArmor.sh
+
+    - name: Install Pandoc
+      run: apt-get install -y pandoc
     
     - name: Get current date
       id: date
