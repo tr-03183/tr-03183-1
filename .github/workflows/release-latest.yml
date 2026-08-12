@@ -41,7 +41,7 @@ jobs:
         {
         echo 'PACKAGE_JSON<<EOF'
         cat ./package.json
-        echo EOF
+        echo "EOF"
         } >> "$GITHUB_OUTPUT"
     
     - name: Read Version 
