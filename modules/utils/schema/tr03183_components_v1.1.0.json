@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tr-03183/components/v1",
+  "type": "object",
+  "title": "PwDE Components Model V1.1.0",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "pwde": {
+      "$ref": "#/$defs/component"
+    }
+  },
+  "required": [
+    "pwde"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "component": {
+      "title": "Component",
+      "type": "object",
+      "properties": {
+        "creator": {
+          "type": "string"
+        },
+        "manufacturer": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "version": {
+          "type": "string"
+        },
+        "risk": {
+          "$ref": "#/$defs/risk"
+        },
+        "implementation": {
+          "$ref": "#/$defs/implementation"
+        },
+        "attestation": {
+          "$ref": "#/$defs/attestation"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/component"
+          }
+        }
+      },
+      "required": [
+        "creator",
+        "title",
+        "id",
+        "description",
+        "uuid",
+        "version",
+        "risk"
+      ],
+      "additionalProperties": false
+    },
+    "attestation": {
+      "title": "Attestation",
+      "type": "object",
+      "properties": {
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assessment"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "assessments"
+      ]
+    },
+    "assessment": {
+      "title": "Assessment",
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/controlRef"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Attested",
+            "Not Attested",
+            "In Progress"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "INTERVIEW",
+            "EXAMINE"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "report": {
+          "$ref": "#/$defs/data"
+        },
+        "details": {
+          "$ref": "#/$defs/data"
+        },
+        "tester": {
+          "type": "string",
+          "enum": [
+            "Manufacturer",
+            "CAB"
+          ]
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INCONCLUSIVE"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/data"
+        }
+      },
+      "required": [
+        "reference",
+        "summary",
+        "method",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "implementation": {
+      "title": "Implementation",
+      "type": "object",
+      "properties": {
+        "system": {
+          "$ref": "#/$defs/system"
+        },
+        "users": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/user"
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/controlImplementation"
+          }
+        }
+      },
+      "required": [
+        "system",
+        "users"
+      ],
+      "additionalProperties": false
+    },
+    "controlImplementation": {
+      "title": "ControlImplementation",
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/controlRef"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Implemented",
+            "Partially Implemented",
+            "Planned",
+            "Not Applicable"
+          ]
+        },
+        "justification": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "report": {
+          "$ref": "#/$defs/data"
+        },
+        "details": {
+          "$ref": "#/$defs/data"
+        },
+        "userConfiguration": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "summary",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "controlRef": {
+      "title": "ControlRef",
+      "type": "object",
+      "properties": {
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "href",
+        "id"
+      ]
+    },
+    "data": {
+      "title": "Data",
+      "type": "object",
+      "properties": {
+        "media-type": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "media-type",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "risk": {
+      "title": "Risk",
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[CIA]{1}\\(\\d+\\)$"
+          },
+          "minItems": 1
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        }
+      },
+      "required": [
+        "scenario"
+      ],
+      "additionalProperties": false
+    },
+    "system": {
+      "title": "System",
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "description": {
+          "$ref": "#/$defs/data"
+        },
+        "structure": {
+          "$ref": "#/$defs/systemStructure"
+        }
+      },
+      "required": [
+        "uuid",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "systemStructure": {
+      "title": "SystemStructure",
+      "type": "object"
+    },
+    "user": {
+      "title": "User",
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "uuid",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "environment": {
+      "title": "Environment",
+      "type": "object",
+      "properties": {
+        "interfaceRestrictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Local",
+              "Known Network",
+              "Dedicated Known Network",
+              "Network",
+              "Remote"
+            ]
+          },
+          "minItems": 1
+        },
+        "accessRestrictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Internal",
+              "Local",
+              "Public Restricted",
+              "Movable",
+              "Non-Restricted"
+            ]
+          },
+          "minItems": 1
+        },
+        "userCapabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Layman",
+              "Instructed",
+              "Skilled"
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "interfaceRestrictions"
+          ]
+        },
+        {
+          "required": [
+            "accessRestrictions"
+          ]
+        },
+        {
+          "required": [
+            "userCapabilities"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

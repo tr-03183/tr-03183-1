@@ -4,16 +4,19 @@
 
 === A.1 Essential Cybersecurity Requirements Part I
 
-[cols="1,1,1", options="header"]
+.Essential Cybersecurity Requirements Part I Number 1
+[cols="1,1,1", options="header",caption='{table-caption} {counter:table-number}: ]
 |====
 | Requirement ID | CRA Reference | Requirement 
 
-| ER.0 | Annex I Part I 1 | Products with digital elements shall be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks.
+| ER.0 | Annex I Part I 1 | products with digital elements shall be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks.
 
 |====
 
 On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall: 
 
+.Essential Cybersecurity Requirements Part I Number 2
+[cols="1,1,1", options="header",caption='{table-caption} {counter:table-number}: ]
 [cols="1,1,1", options="header"]
 |====
 | Requirement ID | CRA Reference | Requirement
@@ -22,7 +25,7 @@ On the basis of the cybersecurity risk assessment referred to in Article 13(2) a
 
 | ER.2 | Annex I Part I 2 Point b | be made available on the market with a secure by default configuration, unless otherwise agreed between manufacturer and business user in relation to a tailor-made product with digital elements
 
-| ER.3a | Annex I Part I 2 Point b | including the possibility to reset the product to its original state;
+| ER.3a | Annex I Part I 2 Point b | including the possibility to reset the PwDE to its original state;
 
 | ER.4 | Annex I Part I 2 Point c | ensure that vulnerabilities can be addressed through security updates,
 
@@ -50,7 +53,7 @@ On the basis of the cybersecurity risk assessment referred to in Article 13(2) a
 
 | ER.9a | Annex I Part I 2 Point h | including through resilience and mitigation measures against denial-of-service attacks;
 
-| ER.10 | Annex I Part I 2 Point i | minimise the negative impact by the products themselves or connected devices on the availability of services provided by other devices or networks;
+| ER.10 | Annex I Part I 2 Point i | minimise the negative impact by the PwDEs themselves or connected devices on the availability of services provided by other devices or networks;
 
 | ER.11 | Annex I Part I 2 Point j | be designed, developed and produced to limit attack surfaces,
 
@@ -64,21 +67,23 @@ On the basis of the cybersecurity risk assessment referred to in Article 13(2) a
 
 | ER.13b | Annex I Part I 2 Point l | with an opt-out mechanism for the user;
 
-| ER.14 | Annex I Part I 2 Point m | provide the possibility for users to securely and easily remove on a permanent basis all data and settings and,.
+| ER.14 | Annex I Part I 2 Point m | provide the possibility for users to securely and easily remove on a permanent basis all data and settings and,
 
-| ER.14a | Annex I Part I 2 Point m | where such data can be transferred to other products or systems, ensure that this is done in a secure manner
+| ER.14a | Annex I Part I 2 Point m | where such data can be transferred to other PwDEs or systems, ensure that this is done in a secure manner
 
 |====
 
 Manufacturers of products with digital elements shall:
 
+.Essential Cybersecurity Requirements Part II
+[cols="1,1,1", options="header",caption='{table-caption} {counter:table-number}: ]
 [cols="1,1,1", options="header"]
 |====
 | Requirement ID | CRA Reference | Requirement
 	
 | VH.1 | Annex I Part II 1 | identify and document vulnerabilities and components contained in products with digital elements, 
 
-| VH.1a | Annex I Part II 1 | including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies of the products;
+| VH.1a | Annex I Part II 1 | including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies of the PwDEs;
 
 | VH.2a | Annex I Part II 2 | in relation to the risks posed to products with digital elements, address and remediate vulnerabilities without delay, including by providing security updates; where technically feasible, new security updates shall be provided separately from functionality updates;
 
@@ -89,7 +94,7 @@ Manufacturers of products with digital elements shall:
 
 | VH.5 | Annex I Part II 5 | put in place and enforce a policy on coordinated vulnerability disclosure;
 
-| VH.6 | Annex I Part II 6 | take measures to facilitate the sharing of information about potential vulnerabilities in their product with digital elements as well as in third-party components contained in that product,
+| VH.6 | Annex I Part II 6 | take measures to facilitate the sharing of information about potential vulnerabilities in their product with digital elements as well as in third-party components contained in that PwDE,
 
 | VH.6a | Annex I Part II 4 | including by providing a contact address for the reporting of the vulnerabilities discovered in the product with digital elements;
 

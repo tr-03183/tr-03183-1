@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
-schemaVersion: 1.0.0
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.1.json
+schemaVersion: 1.1.1
 controlGroup:
   id: DC
   title: Data Confidentiality
@@ -12,18 +12,21 @@ controlGroup:
           The PwDE MUST protect the confidentiality of data at rest and in
           transit with confidentiality control, suitable for the intended
           purpose and foreseeable use.
-      cra:
-        - CRA Annex I Part I (2) point (e)
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
       assessmentGuidance: >-
         Are there measures in place to support the confidentiality of stored and
-        transmitted data?Assess whether control mechanisms have been applied
+        transmitted data? Assess whether control mechanisms have been applied
         that are appropriate to the type of data and its intended use. Are
         generally accepted techniques used to protect data? Check whether
         methods such as encryption, access control or authentication have been
         implemented. Is the chosen approach tailored to the expected use and
-        risk?Check whether the level of protection is proportionate to the
+        risk? Check whether the level of protection is proportionate to the
         sensitivity of the data and the usage scenario. Is there documentation
-        available that describes the confidentiality measures?Check whether the
+        available that describes the confidentiality measures? Check whether the
         controls applied have been documented and whether there is a process in
         place for periodic evaluation.
       implementationGuidance: >-
@@ -34,6 +37,9 @@ controlGroup:
         techniques that can help to protect data. It is recommended that the
         measures chosen be documented and periodically evaluated for
         effectiveness and relevance.
+      risk:
+        profiles:
+          - Home
     - id: DC_TRANSIT.1.2
       title: Confidentiality Mechanism for Data in Transit
       type: Control
@@ -41,8 +47,11 @@ controlGroup:
         - >-
           The PwDE MUST provide confidentiality mechanism to protect the
           confidentiality of data in transit.
-      cra:
-        - CRA Annex I Part I (2) point (e)
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
       assessmentGuidance: >-
         This includes the use of generally accepted encryption, reliable
         authentication and integrity checks. The configuration of network
@@ -60,15 +69,15 @@ controlGroup:
         assets:
           - C(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Known Network
             - Network
-          userCapabilities: []
         scenario: >-
           The PwDE transmits Assets with moderate or higher impact on
           confidentiality over a network which might be subject to access to
           malicious actors.
+        profiles:
+          - Home
     - id: DC_TRANSIT.1.3
       title: Enforce Confidentiality Mechanism for Data in Transit
       type: Control
@@ -76,9 +85,15 @@ controlGroup:
         - >-
           The PwDE MUST always use the  confidentiality mechanism to protect
           data in transit.
-      cra:
-        - CRA Annex I Part I (2) point (b)
-        - CRA Annex I (2) point (e)
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
       assessmentGuidance: >-
         Confirm that all data transmitted by the PwDE is consistently protected
         using an approved confidentiality mechanism such as TLS or equivalent
@@ -97,7 +112,6 @@ controlGroup:
         assets:
           - C(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Known Network
             - Network
@@ -108,6 +122,8 @@ controlGroup:
           confidentiality over a network which might be subject to access to
           malicious actors. The user is a layman and might be prone to not
           appropriately use the confidentiality controls of the PwDE.
+        profiles:
+          - Home
     - id: DC_TRANSIT.2.1
       title: Cryptographic Confidentiality Mechanism for Data in Transit
       type: Control
@@ -115,16 +131,19 @@ controlGroup:
         - >-
           The confidentiality mechanism of the PwDE MUST use generally
           acknowledged state of the art cryptography to protect data in transit.
-      cra:
-        - CRA Annex I Part I (2) point (e)
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
       assessmentGuidance: >-
         Verify that the confidentiality mechanism uses cryptographic algorithms
         and protocols considered state of the art, such as TLS 1.2 or higher and
         AES-256, and that these implementations are up to date and compliant
-        with recognized standards like NIST or ISO. Confirm that no deprecated
+        with recognised standards like NIST or ISO. Confirm that no deprecated
         or weak algorithms (e.g., SSL, RC4) are in use.
       implementationGuidance: >-
-        The confidentiality mechanism must implement widely recognized,
+        The confidentiality mechanism must implement widely recognised,
         state-of-the-art cryptographic standards such as AES-256 for symmetric
         encryption and TLS 1.2 or higher (preferably TLS 1.3) for data in
         transit. Use trusted certificates, enable Perfect Forward Secrecy, and
@@ -134,16 +153,16 @@ controlGroup:
         assets:
           - C(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Known Network
             - Network
-          userCapabilities: []
         scenario: >-
           The PwDE transmits Assets with moderate or higher impact on
           confidentiality over a network which might be subject to access to
           malicious actors. The used confidentiality mechanism might be subject
           to cryptographic attacks.
+        profiles:
+          - Hybrid
     - id: DC_TRANSIT.2.2
       title: Known Cryptography for Confidentiality Mechanism for Data in Transit
       type: Control
@@ -151,17 +170,20 @@ controlGroup:
         - >-
           The confidentiality mechanism of the PwDE MUST use known and
           trustworthy cryptographic implementations to deliver network and
-          security functionalities which are actively maintained, if such a
+          security functionalities which are actively maintained, if such an
           implementation is available for the corresponding use case.
-      cra:
-        - CRA Annex I Part I (2) point (e)
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
       assessmentGuidance: >-
         The implementation has to be well known in the industry and actively
         used by multiple vendors and meet the current technical standards. The
         general idea behind this requirement is: Don't write your own
         cryptographic implementations if not completely necessary.
       implementationGuidance: >-
-        The confidentiality mechanism must rely on widely recognized and
+        The confidentiality mechanism must rely on widely recognised and
         trustworthy cryptographic implementations that are actively maintained
         and suitable for the specific use case. Ensure the use of
         well-established libraries or frameworks that follow current security
@@ -171,16 +193,50 @@ controlGroup:
         assets:
           - C(3)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
             - Known Network
             - Network
-          userCapabilities: []
         scenario: >-
           The PwDE transmits Assets with moderate or higher impact on
           confidentiality over a network which might be subject to access to
           malicious actors. The used confidentiality mechanism might be subject
           to cryptographic attacks based on implementation flaws.
+        profiles:
+          - Business
+    - id: DC_TRANSIT.2.3
+      title: Known Cryptography for Confidentiality Mechanism for Data in Transit
+      type: Control
+      statements:
+        - >-
+          The confidentiality mechanism of the PwDE MUST use known and
+          trustworthy cryptographic implementations to deliver network and
+          security functionalities which are actively maintained, if such an
+          implementation is available for the corresponding use case.
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
+      assessmentGuidance: >-
+        The implementation has to be well known in the industry and actively
+        used by multiple vendors and meet the current technical standards. The
+        general idea behind this requirement is: Don't write your own
+        cryptographic implementations if not completely necessary.
+      implementationGuidance: >-
+        The confidentiality mechanism must rely on widely recognised and
+        trustworthy cryptographic implementations that are actively maintained
+        and suitable for the specific use case. Ensure the use of
+        well-established libraries or frameworks that follow current security
+        best practices, receive regular updates, and comply with industry
+        standards such as NIST or ISO.
+      risk:
+        scenario: >-
+          The PwDE transmits Assets with moderate or higher impact on
+          confidentiality over a network which might be subject to access to
+          malicious actors. The used confidentiality mechanism might be subject
+          to cryptographic attacks based on implementation flaws.
+        profiles:
+          - Hybrid
     - id: DC_REST.1.1
       title: Confidentiality Mechanism for Data at Rest
       type: Control
@@ -189,8 +245,11 @@ controlGroup:
           The confidentiality controls of the PwDE MUST  implement a mechanism
           to protect the confidentiality of data at rest processed by the PwDE,
           suitable for the corresponding use case.
-      cra:
-        - CRA Annex I Part I  (2) point (e)
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
       assessmentGuidance: >-
         Check that the PwDE uses a confidentiality mechanism to protect data at
         rest that is appropriate for the specific use case. Confirm that the
@@ -199,14 +258,16 @@ controlGroup:
         used where secure alternatives are available.
       implementationGuidance: >-
         The confidentiality of data at rest is protected by a user
-        authorization and enforced permission system, granting only access to
-        authorized users.
+        authorisation and enforced permission system, granting only access to
+        authorised users.
       risk:
         assets:
           - C(3)
         scenario: >-
           The PwDE stores or processes Assets with moderate or higher impact on
           confidentiality and might be subject to access from malicious actors.
+        profiles:
+          - Home
     - id: DC_REST.1.2
       title: Confidentiality Mechanism for Data at Rest by Default
       type: Control
@@ -215,9 +276,15 @@ controlGroup:
           The PwDE MUST by default use the confidentiality mechanism to protect
           the confidentiality of data at rest, suitable for the corresponding
           use case.
-      cra:
-        - CRA Annex I (2) point (b)
-        - CRA Annex I (2) point (e)
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_b
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
       assessmentGuidance: >-
         Confirm that the PwDE applies a confidentiality mechanism by default to
         protect data at rest, using cryptographic solutions that are appropriate
@@ -234,8 +301,6 @@ controlGroup:
         assets:
           - C(3)
         environment:
-          accessRestrictions: []
-          interfaceRestrictions: []
           userCapabilities:
             - Layman
         scenario: >-
@@ -243,6 +308,8 @@ controlGroup:
           confidentiality and might be subject to access from malicious actors.
           The user is a layman and might be prone to not appropriately use the
           confidentiality controls of the PwDE.
+        profiles:
+          - Home
     - id: DC_REST.1.3
       title: Enhanced Confidentiality Mechanism for Data at Rest
       type: Control
@@ -251,8 +318,11 @@ controlGroup:
           The confidentiality mechanism of the PwDE MUST implement a mechanism
           to protect the confidentiality of data at rest against physical
           attacks bypassing the authentication mechanism.
-      cra:
-        - CRA Annex I Part I (2) point (e)
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
       assessmentGuidance: >-
         Verify that the confidentiality mechanism includes protection for data
         at rest against physical attacks that bypass authentication, such as
@@ -261,7 +331,7 @@ controlGroup:
         actively maintained technologies designed to mitigate such threats.
       implementationGuidance: >-
         The confidentiality of data at rest is protected by encrypting the user
-        data at rest using a device unique key and password of the authorized
+        data at rest using a device unique key and password of the authorised
         user.
       risk:
         assets:
@@ -271,13 +341,13 @@ controlGroup:
             - Public Restricted
             - Movable
             - Non-Restricted
-          interfaceRestrictions: []
-          userCapabilities: []
         scenario: >-
           The PwDE stores or processes Assets with high or very high impact on
           confidentiality and might be subject to access from malicious actors
           locally accessing the storage of the PwDE bypassing the
           authentication.
+        profiles:
+          - Hybrid
     - id: DC_REST.2.1
       title: Cryptographic Enhanced Confidentiality Mechanism for Data at Rest
       type: Control
@@ -286,18 +356,21 @@ controlGroup:
           The confidentiality mechanism of the PwDE MUST use generally
           acknowledged state of the art cryptography to protect the
           confidentiality of data at rest.
-      cra:
-        - CRA Annex I Part I (2) point (e)
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
       assessmentGuidance: >-
         Verify that the confidentiality mechanism protecting data at rest uses
         cryptographic algorithms and protocols considered state of the art, such
         as AES-256 or equivalent, and that the implementation is up to date,
-        actively maintained, and compliant with recognized standards like NIST
+        actively maintained, and compliant with recognised standards like NIST
         or ISO. Ensure no deprecated or weak algorithms are in use.
       implementationGuidance: >-
         The confidentiality mechanism must use cryptographic methods that are
-        widely recognized as state of the art to protect data at rest. This
-        includes applying strong, standardized encryption algorithms such as
+        widely recognised as state of the art to protect data at rest. This
+        includes applying strong, standardised encryption algorithms such as
         AES-256, implemented through actively maintained and trusted libraries,
         ensuring the solution is appropriate for the specific use case and
         compliant with relevant security standards.
@@ -309,14 +382,14 @@ controlGroup:
             - Public Restricted
             - Movable
             - Non-Restricted
-          interfaceRestrictions: []
-          userCapabilities: []
         scenario: >-
           The PwDE stores or processes data assets with high or very high impact
           on confidentiality and might be subject to access from malicious
           actors locally accessing the storage of the PwDE bypassing the
           authentication. The used confidentiality mechanism might be subject to
           cryptographic attacks
+        profiles:
+          - Hybrid
     - id: DC_DM.1.1
       title: Data Minimisation
       type: Control
@@ -326,19 +399,28 @@ controlGroup:
           loss of confidentiality by ensuring that only data is processed, which
           is adequate, relevant and limited to what is necessary to fulfil its
           intended purpose and reasonably foreseeable use.
-      cra:
-        - CRA Annex I (2) point (e)
-        - CRA Annex I (2) point (g)
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
+        - description: CRA Annex I Part I (2) point (g)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_g
       assessmentGuidance: >-
         QTI: Generally data minimisation is a process requirement and can not be
         provided by a security mechanism. What is better: This approach of
-        including data minimisation as a product requirement under the guise of
-        confidentiality or handle it as a risk minimisation activity in risk
+        including data minimisation as a PwDE requirement under the guise of
+        confidentiality or handling it as a risk minimisation activity in risk
         handling?
       implementationGuidance: >-
         The manufacturer applies the GDPR concept of data minimisation according
         to the purpose of data processed and stored by the part of the PwDE
         placed on the market.
+      risk:
+        profiles:
+          - Home
     - id: DC_DEST.1.1
       title: Data Destruction
       type: Control
@@ -348,12 +430,18 @@ controlGroup:
           destruction mechanism which can be used to render all confidential
           data on the PwDE unreadable or otherwise indefinitely protected from
           unauthorised access.
-      cra:
-        - CRA Annex I (2) point (e)
-        - CRA Annex I (2) point (m)
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
+        - description: CRA Annex I Part I (2) point (m)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_m
       assessmentGuidance: >-
         Hardcoded secrets can generally not be deleted, but are in the case of
-        decommission not considered confidential anyone. This also include data
+        decommission not considered confidential anymore. This also includes data
         on RDPS components. As that is generally not feasible to directly delete
         all personal data on a RDPS, it is also sufficient to mark the data as
         deleted, block access to the data and delete it after the existing data
@@ -364,8 +452,10 @@ controlGroup:
           - C(3)
         scenario: >-
           The PwDE stores data assets with moderate or higher impact on
-          confidentiality. This data might be read from a malicious actor after
-          the PwDE decommissioned.
+          confidentiality. This data might be read by a malicious actor after
+          the PwDE is decommissioned.
+        profiles:
+          - Home
     - id: DC_DEST.1.2
       title: Easy Data Deletion
       type: Control
@@ -373,9 +463,15 @@ controlGroup:
         - >-
           The data destruction mechanism of the PwDE MUST enable the user to
           easily delete all confidential data on the PwDE.
-      cra:
-        - CRA Annex I (2) point (e)
-        - CRA Annex I (2) point (m)
+      mapping:
+        - description: CRA Annex I Part I (2) point (e)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_e
+        - description: CRA Annex I Part I (2) point (m)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_m
       assessmentGuidance: >-
         Verify that the PwDE provides a user-accessible mechanism to securely
         and completely delete all confidential data. Confirm that the deletion
@@ -387,13 +483,15 @@ controlGroup:
         easily and securely delete all confidential data.  This should include a
         clear and accessible process that ensures complete removal or
         cryptographic erasure of sensitive information, preventing recovery by
-        unauthorized parties.
+        unauthorised parties.
       risk:
         assets:
           - C(3)
         scenario: >-
           The PwDE stores data assets with moderate or higher impact on
-          confidentiality. This data might be read from a malicious actor after
-          the PwDE decommissioned. The user of the PwDE is a layman and can not
+          confidentiality. This data might be read by a malicious actor after
+          the PwDE is decommissioned. The user of the PwDE is a layman and can not
           be expected to detect and destroy all relevant confidential data
           himself.
+        profiles:
+          - Home

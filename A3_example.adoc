@@ -2,12 +2,12 @@
 [#Annex_Example]
 == Example
 
-This example illustrates how the risk assessment for a product with digital elements might be performed, based on a simple network-connected camera. The example is not exhaustive and does not cover all possible threats, vulnerabilities, or controls that may be relevant for such a product. It is intended to provide a general idea of the risk assessment process and the types of considerations that may be involved.
+This example illustrates how the risk assessment for a product with digital elements might be performed, based on a simple network-connected camera. The example is not exhaustive and does not cover all possible threats, vulnerabilities, or controls that may be relevant for such a PwDE. It is intended to provide a general idea of the risk assessment process and the types of considerations that may be involved.
 
 
-=== Product description
+=== PwDE description
 
-Following is a brief description of the example product from the manufacturer's marketing material:
+Following is a brief description of the example PwDE from the manufacturer's marketing material:
 
 [quote]
 ====
@@ -30,22 +30,22 @@ Key Features:
 
 - Everyday Monitoring: Perfect for *non-security applications* like checking in on a workspace, monitoring a hobby room, or staying in touch with loved ones remotely.
 
-This simple network camera offers a convenient way to stay visually connected—without the complexity or features of a full security system.
+This simple network camera offers a convenient way to stay visually connected.
 
 ====
 
 
-.Product image SNC X5
+.PwDE image SNC X5
 [#img_example_product,caption='{figure-caption} {counter:figure-number}: ', .center]
-image::images/Example_SNC-X5.jpg[Picture of example product, align="center"]
+image::images/Example_SNC-X5.jpg[Picture of example PwDE, align="center"]
 
 
 
 === Risk context
 
-For simplicity this example will derive a risk context from the product description above. 
+For simplicity this example will derive a risk context from the PwDE description above. 
 
-The risk context is a summary of the intended purpose, foreseeable user and environment of the product, as well as its main functions and interfaces. Implementation and design documents are normally a better source for this information than a marketing description.
+The risk context is a summary of the intended purpose, foreseeable user and environment of the PwDE, as well as its main functions and interfaces. Implementation and design documents are normally a better source for this information than a marketing description.
 
 The camera is intended to perform the following functions:
 
@@ -66,7 +66,7 @@ The camera is not intended
 - for professional or industrial environments,
 - for public spaces.
 
-The camera is a standalone device without need for a backend service or companion app.
+For simplicity the camera is presumed to be a standalone device without need for a backend service or companion app.
 
 The Camera possesses the following interfaces:
 
@@ -80,7 +80,7 @@ The communicative relationships of the camera as shown in <<img_example_network>
 
 .Network Architecture SNC X5
 [#img_example_network,caption='{figure-caption} {counter:figure-number}: ', .center]
-image::images/Example_SNC-X5_Architecture.drawio.png[Example product architecture]
+image::images/Example_SNC-X5_Architecture.drawio.png[Example PwDE architecture]
 
 The camera is not intended to access the internet but is connected to a home network which presumably has internet access via a gateway. The home network is not dedicated to the camera and is shared with other devices.
 
@@ -93,7 +93,7 @@ The home network is expected to be protected by a home router with basic securit
 From the risk context some initial assets and asset categories can be derived. This is important to assess what has to be protected.
 
 
-Based on the further development of necessary security features there will be additional assets which can not directly derived from the pure functionality alone.
+Based on the further development of necessary security features there will be additional assets which cannot directly be derived from the pure functionality alone.
 
 Data Assets
 
@@ -123,11 +123,11 @@ Functional assets are in the same way affected depending on the environment they
 
 Communication not involving data assets can be ignored, in this case the power supply interface is not relevant as it does not involve data communication.
 
-To the identified assets are stored and communicated as following this data flow diagram:
+The identified assets are stored and communicated as shown in the following data flow diagram:
 
 .Data Flow Diagram SNC X5
 [#img_example_dfd,caption='{figure-caption} {counter:figure-number}: ', .center]
-image::images/Example_SNC-X5_DataFlow.drawio.png[Example product data flow]
+image::images/Example_SNC-X5_DataFlow.drawio.png[Example PwDE data flow]
 
 Following this the PwDE has three different communicative environments:
 
@@ -166,7 +166,6 @@ For data assets
 
 For functional assets
 
-- Loss of Integrity (Corruption of functional assets)
 - Loss of Availability
 
 This is not done verbosely here. Just a few threat examples:
@@ -201,8 +200,8 @@ Data Assets
 
 Security Assets
 
-- WPA-Key for WLAN access (Security.Secrets.NetworkCredentials): (4/3/3) Note: Integrity and availability is 3 because both will impact the availability of essential functions (A:3).
-- WLAN Configuration (Security.PrivateConfiguration.Confidentiality): (3/3/3) Confidentiality and Integrity is 3 because both will impact the confidentiality of PII.Generic (C:3).
+- WPA-Key for WLAN access (Security.Secrets.NetworkCredentials): (4/3/3) Note: Integrity and availability are 3 because both will impact the availability of essential functions (A:3).
+- WLAN Configuration (Security.PrivateConfiguration.Confidentiality): (3/3/3) Confidentiality and Integrity are 3 because both will impact the confidentiality of PII.Generic (C:3).
 
 Functional Assets
 
@@ -238,7 +237,7 @@ For assets handled in the known network environment (3) the following parameters
 
 Based on the impact and likelihood the risks can be evaluated in regards to their acceptance following the acceptance criteria in <<ACCEPTANCE_CRITERIA>>.
 
-In the given example has generally assets with a moderate impact at best with the exception of the WPA-Key with a high impact on confidentiality.
+The given example generally has assets with a moderate impact at best, with the exception of the WPA-Key, which has a high impact on confidentiality.
 
 Local Threats to data assets with moderate impact can be accepted, as they are mitigated by the local access restriction. There are no threats with high or very high impact in the local environment.
 
@@ -251,7 +250,7 @@ The results and rationale of risk acceptance are documented after performing the
 === Mitigation of Risks
 
 Unaccepted risks have to be mitigated by appropriate controls. The manufacturer decides
-to protect the confidentiality and integrity of the PwDEs assets against network threats.
+to protect the confidentiality and integrity of the PwDE's assets against network threats.
 
 This includes for example the following controls:
 - Use of encrypted protocols for the web interface and streaming protocol following the generally acknowledged state of the art (e.g. HTTPS, DTLS-SRTP)
@@ -262,9 +261,9 @@ Risks mitigated by these controls have to be re-evaluated in the updated risk as
 
 === Updating the Risk Assessment
 
-Following the implementation of the controls the risk assessment has to be updated to reflect the changed situation. This includes an update of the assets as the implementation of authentication and encryption made additional security asset necessary.
+Following the implementation of the controls the risk assessment has to be updated to reflect the changed situation. This includes an update of the assets as the implementation of authentication and encryption made additional security assets necessary.
 
-The encryption of the web and streaming interface is based on public and private keys provided by the manufacturer and stored on the PwDE. The public key is not confidential and regarded public configuration.
+The encryption of the web and streaming interface is based on public and private keys provided by the manufacturer and stored on the PwDE. The public key is not confidential and is regarded as public configuration.
 
 The HTTPS Key will protect the confidentiality of video and audio streams as well as configuration data in transit against eavesdropping, like the WPA-Key during set up. The WPA-Key has the highest confidentiality impact and will be used to calculate the impact of the HTTPS-keys:
 
@@ -286,7 +285,7 @@ Thus the impact of the user credentials used as a secret to protect the confiden
 
 - User Credentials (Security.Secrets): Environment 1 & 3: (3/3/3)
 
-The user credentials also protecting the integrity of the configuration and other data stored on the PwDE, which can be edited via the web interface. Taking the integrity of the protected assets into account this would yield the same result, as the maximum impact is 3 based on the integrity of the WPA-Key.
+The user credentials also protect the integrity of the configuration and other data stored on the PwDE, which can be edited via the web interface. Taking the integrity of the protected assets into account this would yield the same result, as the maximum impact is 3 based on the integrity of the WPA-Key.
 
 Besides the data assets the PwDE also has some new security relevant functions, protecting the confidentiality and integrity of the data assets, especially the WPA Key with the highest impact on confidentiality. Resulting in the following additional functional assets with network access (Environment 3) running on the PwDE (Environment 3):
 

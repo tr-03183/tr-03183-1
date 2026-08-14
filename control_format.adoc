@@ -17,7 +17,7 @@ The TR-03183 Controls Model provides a structured format for defining security c
 | Schema ID | https://bsi.bund.de/tr-03183/controls/v1
 | JSON Schema Version | Draft 2020-12
 | Schema Version | 1.0.0
-| Organization | Bundesamt für Sicherheit in der Informationstechnik (BSI)
+| Organisation | Bundesamt für Sicherheit in der Informationstechnik (BSI)
 |===
 
 == Root Structure
@@ -72,12 +72,12 @@ Or alternatively:
 
 === Catalog
 
-The `catalog` object is the top-level container for organizing multiple control groups.
+The `catalog` object is the top-level container for organising multiple control groups.
 
-**Description:** A collection of control groups organized within a catalog, providing metadata and grouping information.
+**Description:** A collection of control groups organised within a catalog, providing metadata and grouping information.
 
 **Required Properties:**
-- `creator` (string): The organization or entity that created the catalog
+- `creator` (string): The organisation or entity that created the catalog
 - `title` (string): A descriptive title for the catalog
 - `uuid` (string): A unique identifier for the catalog instance
 
@@ -95,7 +95,7 @@ The `catalog` object is the top-level container for organizing multiple control 
 | creator
 | String
 | Yes
-| Organization or entity that created the catalog
+| Organisation or entity that created the catalog
 
 | title
 | String
@@ -125,7 +125,7 @@ The `catalog` object is the top-level container for organizing multiple control 
 
 === Control Group
 
-A structured container for organizing controls, descriptions, and optionally subgroups.
+A structured container for organising controls, descriptions, and optionally subgroups.
 
 **Description:** A logical grouping of controls or subgroups, providing organizational structure and shared metadata.
 
@@ -191,9 +191,9 @@ Or:
 
 === Control Subgroup
 
-A nested grouping level for organizing controls hierarchically within a control group.
+A nested grouping level for organising controls hierarchically within a control group.
 
-**Description:** A subdivision of a control group that further organizes controls at a deeper level.
+**Description:** A subdivision of a control group that further organises controls at a deeper level.
 
 **Required Properties:**
 - `id` (string): Unique identifier for the subgroup
@@ -461,9 +461,9 @@ The minimal valid catalog requires `schemaVersion`, `creator`, `title`, and `uui
             "id": "ac-1",
             "title": "Access Control Policy",
             "type": "Control",
-            "general": "Organization establishes access control policies",
+            "general": "Organisation establishes access control policies",
             "statements": [
-              "The organization develops access control policies",
+              "The organisation develops access control policies",
               "Access control policies are documented and communicated"
             ]
           }
@@ -519,7 +519,7 @@ The minimal valid catalog requires `schemaVersion`, `creator`, `title`, and `uui
         "assessmentGuidance": "Verify that multi-factor authentication is implemented",
         "implementationGuidance": "Deploy MFA for all privileged accounts",
         "risk": {
-          "scenario": "Unauthorized user gains access to privileged functions",
+          "scenario": "Unauthorised user gains access to privileged functions",
           "assets": [
             "User accounts",
             "Privileged operations"
@@ -589,7 +589,7 @@ A control group can also be provided as the root document type:
 
 | creator
 | Yes
-| Organization or entity creating the catalog
+| Organisation or entity creating the catalog
 
 | title
 | Yes
@@ -708,7 +708,7 @@ Specifies the operational environment's constraints:
 
 == Document Structure Examples
 
-=== Hierarchical Control Organization
+=== Hierarchical Control Organisation
 
 [source]
 ----
@@ -740,7 +740,7 @@ Control Group (ID: IA)
 
 === Control ID Naming
 
-- Use consistent, standardized control IDs (e.g., "AC-1", "SC-7(1)")
+- Use consistent, standardised control IDs (e.g., "AC-1", "SC-7(1)")
 - Include enhancement numbers in parentheses for control enhancements
 - Keep IDs unique within the catalog or control group
 
@@ -748,7 +748,7 @@ Control Group (ID: IA)
 
 - **general**: Provide a high-level overview of what the control accomplishes
 - **assessmentGuidance**: Include specific verification steps and evidence to look for
-- **implementationGuidance**: Provide actionable steps for organizations to implement the control
+- **implementationGuidance**: Provide actionable steps for organisations to implement the control
 - **remarks**: Use for additional context, notes, or important caveats
 
 === Risk Assessment

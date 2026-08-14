@@ -5,7 +5,6 @@
         "outDir": "./dist",
         // Environment Settings
         // See also https://aka.ms/tsconfig/module
-        "baseUrl": "./",
         "module": "node16",
         "types": [],
         "resolveJsonModule": true,
@@ -35,14 +34,7 @@
         "isolatedModules": true,
         "noUncheckedSideEffectImports": true,
         "moduleDetection": "force",
-        "skipLibCheck": true,
-        "paths": {
-            "*": [
-                "src/*",
-                "src/@types/*",
-                "dist/generated/src/*"
-            ]
-        }
+        "skipLibCheck": true
     },
     "ts-node": {
         "require": ["tsconfig-paths/register"]

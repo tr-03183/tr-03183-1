@@ -240,7 +240,7 @@ div.text-justify>* {
 }
 
 .subheader,
-.admonitionblock td.content>.title,
+.admonitionblock .content>.title,
 .audioblock>.title,
 .exampleblock>.title,
 .imageblock>.title,
@@ -1000,7 +1000,7 @@ details>summary::after {
   left: -1.25rem;
 }
 
-.admonitionblock td.content>.title,
+.admonitionblock .content>.title,
 .audioblock>.title,
 .exampleblock>.title,
 .imageblock>.title,
@@ -1037,29 +1037,31 @@ table.tableblock.fit-content>caption.title {
   color: rgb(0 0 0 / 0.85);
 }
 
-.admonitionblock>table {
-  border-collapse: separate;
-  border: 0;
+.admonitionblock {
+  display: flex;
+  align-items: flex-start;
   background: none;
   width: 100%;
 }
 
-.admonitionblock>table td.icon {
+.admonitionblock>.icon {
+  flex: 0 0 80px;
   text-align: center;
   width: 80px;
 }
 
-.admonitionblock>table td.icon img {
+.admonitionblock>.icon img {
   max-width: none;
 }
 
-.admonitionblock>table td.icon .title {
+.admonitionblock>.icon .title {
   font-weight: bold;
   font-family: "Open Sans", "DejaVu Sans", sans-serif;
   text-transform: uppercase;
 }
 
-.admonitionblock>table td.content {
+.admonitionblock>.content {
+  flex: 1 1 auto;
   padding-left: 1.125em;
   padding-right: 1.25em;
   border-left: 1px solid #dddddf;
@@ -1067,7 +1069,7 @@ table.tableblock.fit-content>caption.title {
   word-wrap: anywhere;
 }
 
-.admonitionblock>table td.content> :last-child> :last-child {
+.admonitionblock>.content> :last-child> :last-child {
   margin-bottom: 0;
 }
 

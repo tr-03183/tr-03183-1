@@ -7,10 +7,10 @@ This Technical Guideline is intended to be used for a self-assessment by the man
 The assessment is performed by an evaluator, which can be part of the manufacturer organisation or a third party. The following aspects have to be taken into account when selecting an evaluator:
 
 - The evaluator needs sufficient technical knowledge as well as knowledge in assessment methods to perform the assessment in a qualified manner.
-- The evaluator requires access to, or be provided with, all information required to perform the assessment
-- The evaluator has to be impartial and should not be involved in the development of the PwDE, to facilitate an independent assessment.
+- The evaluator requires access to, or has to be provided with, all information required to perform the assessment
+- The evaluator has to be impartial and should, if possible not be involved in the development of the PwDE, to facilitate an independent assessment.
 
-It is always important to perform the assessment with an appropriately critical mindset and to stay objective, even if the evaluation is performed by the development team
+It is always important to perform the assessment with an appropriately impartial and independent mindset and to stay objective, even if the evaluation is performed by the development team
 
 === Assessment Scope
 
@@ -18,7 +18,7 @@ The conformity assessment is performed on the design of the PwDE or an instance 
 
 The PwDE consists of the hardware and/or software components placed on the market according (Article 3(1) CRA). These "placed components" are distributed and placed under the control of a user.
 
-NOTE: A PwDE might have multiple users, e.g. an integrator installing the PwDE, an administrator configuring and maintaining the PwDE or an end-user actually using the functionality of the PwDE. A Distributor reselling the PwDE as is, is not regarded as a user, as the distributor does neither change the PwDE nor use it for one of its functionalities.
+NOTE: A PwDE might have multiple users, e.g. an integrator installing the PwDE, an administrator configuring and maintaining the PwDE or an end-user actually using the functionality of the PwDE. A distributor reselling the PwDE as is, is not regarded as a user, as the distributor neither changes the PwDE nor uses it for one of its functionalities.
 
 Where the PwDE provides the possibility to be altered by hardware or software components, placed on the market by, or under control of the manufacturer or other parties, these components do not have to be considered in the assessment. The interfaces to accommodate these components on the other hand are part of the PwDE and part of the assessment. Furthermore, the effects of possible additional components have to be considered in the risk assessment.
 
@@ -33,7 +33,7 @@ Besides the software and hardware components placed on the market, the PwDE also
 [caption='{figure-caption} {counter:figure-number} ']
 image::images/GenericArchitecture.png[Generic PwDE Architecture]
 
-According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission. For the meantime this technical guideline will assume that every software designed and developed by or on behalf of the manufacturer, which provides a function used by the "placed components" are "RDPS" of the PwDE. Development also includes the customization of third-party software and implementation of new features used by the PwDE. The act of configuring a third-party software is not regarded as development. 
+According to CRA Article 26 additional guidance on the RDPS will be provided by the Commission. For the meantime this technical guideline will assume that every software designed and developed by or on behalf of the manufacturer, which provides a function used by the "placed components" are "RDPS" of the PwDE. Development also includes the customisation of third-party software and implementation of new features used by the PwDE. The act of configuring a third-party software is not regarded as development. 
 
 This includes RDPS designed and developed by the manufacturer required for essential functionalities of the PwDE as well as RDPS necessary for other PwDE functionalities without importance for the user, like telemetry or advertisement, as these non-essential functions might also pose a risk to the PwDE. Software with no impact on the functionality of the PwDE is not part of the PwDE even if developed by the manufacturer.
 
@@ -41,9 +41,9 @@ This includes RDPS designed and developed by the manufacturer required for essen
 
 As it cannot be avoided that the PwDE is modified to an insecure state by the user, only the state after the initial configuration following the recommendations in the user's manual and (potential) update to the newest version is relevant for the assessment. This state can be achieved by executing the following steps:
 
-*   Obtaining a new product or resetting the product to its original state, e.g. factory reset or new installation.
+*   Obtaining a new PwDE or resetting the PwDE to its original state, e.g. factory reset or new installation.
 
-*   Start-up of the product and initial setup following the recommendations in the user's manual.
+*   Start-up of the PwDE and initial setup following the recommendations in the user's manual.
 
 *   Performing an update to the newest software version, if not already done during the initial setup.
 
@@ -52,10 +52,10 @@ As it cannot be avoided that the PwDE is modified to an insecure state by the us
 
 The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED” and “OPTIONAL” in this document are to be interpreted as described in BCP  14  (RFC 2119, RFC  8174 ) when, and only when, they appear in all capitals, as shown here.
 
-1. MUST This word, or the terms "REQUIRED" or "SHALL", mean that the
+1. MUST This word, or the terms "REQUIRED" or "SHALL", means that the
    definition is an absolute requirement of the specification.
 
-2. MUST NOT   This phrase, or the phrase "SHALL NOT", mean that the
+2. MUST NOT   This phrase, or the phrase "SHALL NOT", means that the
    definition is an absolute prohibition of the specification.
 
 3. SHOULD   This word, or the adjective "RECOMMENDED", mean that there
@@ -89,13 +89,13 @@ Each control consists of the following parts:
 
 -   **Implementation Guidance (Optional):** Implementation specific information for the control, e.g. a specific cryptographic algorithm or a specific configuration of the PwDE. This is not a mandatory requirement, but rather a recommendation to implement the control in a specific way in accordance with the associated risk. 
 
--   **Compensation (Optional):** Alternative control for compensation if this control can not be fulfilled.
+-   **Compensation (Optional):** Alternative control for compensation if the initial control can not be fulfilled.
 
 -   **Reference CRA:** Essential requirement or other requirement of the CRA supported by the control. This reference can be used to identify the essential requirements implemented by the PwDE.
 
 === Assessment Procedure
 
-This section specifies an assessment procedure on how to assess that the security controls stated in this Technical Guideline are met. For reproducibility and consistency every assessment step should be documented by the evaluator and included in the test report as defined in section <<TestReport>>. 
+This section specifies an assessment procedure on how to assess that the security controls stated in this Technical Guideline are met. For reproducibility and consistency every assessment step should be documented by the evaluator and included in the assessment report as defined in section <<TestReport>>. 
 
 The assessment is performed by evaluating the applicability and fulfilment of every control in this document based on the following rules:
 
@@ -108,7 +108,7 @@ The assessment is performed by evaluating the applicability and fulfilment of ev
 
 Generally controls are specific enough for evaluation, if not the control will be supplemented by additional guidance which has to be used for assessing the control. Controls have to be at least assessed on a conceptual level based on the documentation of the PwDE. A functional assessment based on the behaviour of the PwDE or the manufacturer is recommended for additional assurance if possible, but not required. 
 
-**Risk-based Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optional assessment criteria. Risk-based controls can be not applicable (N/A) if the risk does not apply to the product. Risk-based controls are fulfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk. 
+**Risk-based Controls:** Risk-based controls consists of one or more risk-scenarios, a requirement and optional assessment criteria. Risk-based controls can be not applicable (N/A) if the risk does not apply to the PwDE. Risk-based controls are fulfilled (PASS) if the underlying control is fulfilled by the PwDE or part thereof affected by the risk. 
 
 Generally the requirements of the CRA can be satisfied with any kind of control appropriate to sufficiently mitigate cybersecurity risks. This guideline uses the following types of controls for easier differentiation:
 
@@ -128,10 +128,10 @@ The assessment step might include one of the following terms, which have to be i
 
 -   **(Generally acknowledged) state of the art** refers to the current and generally acknowledged best practices within a specific field for a specific use case. This does generally not require the usage of the latest technology, but rather the usage of well-known and established technologies, methods and processes appropriate for a specific use case. If necessary examples or criteria for state of the art will be given. 
 
--   **(Generally acknowledged) State of the art cryptography** follows common and well-known cryptographic recommendations e.g. BSI TR-02102, SOG-IS Agreed Cryptographic Mechanisms or comparable standards meeting the requirements of ISO 18033-1 Annex A. A cryptographic mechanism can be considered state of the art if it is suitable for the corresponding use case and no feasible attack with current readily available technology is known.
+-   **(Generally acknowledged) State of the art cryptography** follows common and well-known cryptographic recommendations e.g. BSI TR-02102, ECCG Agreed Cryptographic Mechanisms for EUCC or comparable standards meeting the requirements of ISO 18033-1 Annex A. A cryptographic mechanism can be considered state of the art if it is suitable for the corresponding use case and no feasible attack with current readily available technology is known.
 
--   **Provide and publish** indicates the required distribution of an information. By default the manufacturer is not required to make documentation or other records available for third-parties if not otherwise specified with provide or publish. Providing means granting access to a document for a specific third-party, e.g. the user of the PwDE. Publish means that something is documented and available for free, easy and public access.
--   **Support and implement** indicates if a functionality has to be implemented by the PwDE directly or only supported in the context of integration into another PwDE.
+-   **Provide and publish** indicates the required distribution of information. By default the manufacturer is not required to make documentation or other records available for third-parties if not otherwise specified with provide or publish. Providing means granting access to a document for a specific third-party, e.g. the user of the PwDE. Publish means that something is documented and available for free, easy and public access.
+-   **Support and implement** indicates if a functionality has to be implemented into the PwDE directly or only be supported in the context of integration into another PwDE.
 -   **By default and always** indicates the validity of a configuration/policy of the PwDE. "by default" means the PwDE behaves in a described manner if not configured otherwise by the user. "Always" means the behaviour is enforced and cannot be changed by the user.
 
 
@@ -139,25 +139,25 @@ The assessment step might include one of the following terms, which have to be i
 
 The overall verdict is as an indicator if a PwDE is compliant with the requirements of this Technical Guideline, but is no direct statement of compliance with the CRA.
 
-A "FAIL" does not necessarily mean the PwDE is not compliant with the CRA, as some requirements of this guideline might not be applicable for every product. Neither does a "PASS" mean that the PwDE is compliant with the CRA, as the PwDE might impose risks which are not covered by this Technical Guideline.
+A "FAIL" does not necessarily mean the PwDE is not compliant with the CRA, as some requirements of this guideline might not be applicable for every PwDE. Neither does a "PASS" mean that the PwDE is compliant with the CRA, as the PwDE might impose risks which are not covered by this Technical Guideline.
 
 [#TestReport]
-=== Test Report
+=== Assessment Report
 
 Pursuant to Article 31 CRA the manufacturer must draw up technical documentation before placing a PwDE on the market. This includes, among other things:
 
-* A general description of the product with digital elements, including its intended purpose, versions of software affecting compliance with essential cybersecurity requirements, user information and instructions as set out in Annex II as well as photographs or illustrations showing external features, marking, and internal layout in case of a hardware.
+* A general description of the product with digital elements, including its intended purpose, versions of software affecting compliance with essential cybersecurity requirements, user information and instructions as set out in Annex II as well as photographs or illustrations showing external features, marking, and internal layout in case of hardware.
 * A description of the design, development and production of the product with digital elements and vulnerability handling processes
 * Necessary information and specifications of the production and monitoring processes of the product with digital elements and the validation of those processes;
 * An assessment of the cybersecurity risks against which the product with digital elements is designed, developed, produced including how the essential cybersecurity requirements of Annex I Part I are applicable;
 * Reports of the tests carried out to verify the conformity of the product with digital elements and of the vulnerability handling processes with the applicable essential cybersecurity requirements as set out in Parts I and II of Annex I;
 
-Using this Technical Guideline a test report can be generated to document the assessment of the PwDE. Based on the requirements for technical documentation the test report has to include at least the following information:
+Using this Technical Guideline an assessment report can be generated to document the assessment of the PwDE. Based on the requirements for technical documentation the assessment report has to include at least the following information:
 
 * Date of the assessment
 * Identification of the PwDE, including at least:
 ** Name and model of the PwDE
-** Description of the PwDE and intended purpose 
+** Description of the PwDE and intended purpose and reasonable foreseeable use
 ** Version of hardware and software
 ** Software bill of materials (SBOM) where applicable
 ** For hardware PwDE: Photographs or illustrations showing external features, marking and internal layout as well as hardware components with digital elements

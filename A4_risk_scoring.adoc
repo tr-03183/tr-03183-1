@@ -15,18 +15,19 @@ The used environment indicators describe the maximum expected exposure of the Pw
 Additional expectations for the operational environment can be included in this indicator for more specific scenarios. The environment indicator is estimated using the following formula:
 
 ----
-environment = round(1 +  interface restrictions * access restriction * user capability) * 4)]
+environment = round(1 +  interface restrictions * access restriction * user capability) * 4
 ----
 
 using the interface restriction, access restriction and user capability factors as defined below:
 
 **Interface Restriction**
 
-[cols="1,1,1,1"]
+.Values for interface restriction
+[cols="1,1,1,1",options="header",caption='{table-caption} {counter:table-number}: ']
 |===
 | Value            | Rationale                                                                                                                   | Base | Factor 
 
-| Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software products this entails a manipulation of the internal communication/processing of the software. Attackers need direct access to the PwDE and manipulate it internally | 10%  | 38%
+| Physical         | The PwDE communicates internally and can be accessed by physical manipulation. In case of software PwDEs this entails a manipulation of the internal communication/processing of the software. Attackers need direct access to the PwDE and manipulate it internally | 10%  | 38%
 
 | Local |  The PwDE communicates a short distance via a local interface, e.g. embedded user interface, nfc or short distance wired connection. In the case of software this also includes interprocess communication with other software PwDEs on the same device. Attackers need direct local access to the PwDE. | 20%  | 55%  
   
@@ -34,57 +35,56 @@ using the interface restriction, access restriction and user capability factors 
 
 | Known network | The PwDE communicates with an adjacent multi-purpose network known and trusted by the user which is shared with other PwDEs for multiple use cases, e.g. home or office network. Attackers have to be in proximity to the PwDE to access it via the network, access from an external network is not intended    | 50%  | 80%  
   
-| External Network          | The PwDE communicates with a network not under the control of the user or the organisation of the user, e.g. mobile network, WAN or unknown WLANs. Attacker can potentially access the PwDE from anywhere as the topology of the external network is not known.   | 100% | 100%  
-|===
+| External Network          | The PwDE communicates with a network not under the control of the user or the organisation of the user, e.g. mobile network, WAN or unknown WLANs. Attacker can potentially access the PwDE from anywhere as the topology of the external network is not known.   | 100% | 100%
 
+|===
 
 **Access Restrictions**
 
-[cols="1,1,1,1"]
+.Values for access restriction
+[cols="1,1,1,1",options="header",caption='{table-caption} {counter:table-number}: ',role="keep-together"]
 |===
 | Value             | Rationale                                                                               | Base | Factor 
 
 | Restricted        | The access to the PwDE is restricted, only a group of known people have access to the PwDE.     | 10%  | 42%    
 
-| Public Restricted | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The window for an attack is generally limited.  | 20%  | 58%   
+| Public Restricted | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorised person. The window for an attack is generally limited.  | 20%  | 58%   
 
-| Movable           | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorized person. The PwDE is movable and can be removed by an attacker. The window for an attack is generally limited, but can be extended by moving the object. | 50%  | 81%   
+| Movable           | Public access is intended or unavoidable, but the PwDE is normally supervised by an authorised person. The PwDE is movable and can be removed by an attacker. The window for an attack is generally limited, but can be extended by moving the object. | 50%  | 81%   
 
 | Non Restricted    | No particular access restriction, there is no limitation on potential attacker and attack window. This also applies if the local access is restricted, but the attack can be executed without local access.                                            | 100% | 100%  
 |===
 
 **User Capability**
 
-[cols="1,1,1,1"]
-|====
+
+.Values for user capabilities
+[cols="1,1,1,1",options="header",caption='{table-caption} {counter:table-number}: ']
+|===
 | Value
 | Rationale 
 | Base 
 | Factor 
 
-| Non-user-related 
-| User Capabilities have no impact on the likelihood of an incident                                                                                           | 100% 
-| 100% 
+| Non-user-related | User Capabilities have no impact on the likelihood of an incident  | 100% | 100% 
 
-| Skilled   
-| A skilled user, e.g. an IT professional, is not likely to expose the product unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise | 20%  | 58%    
+| Skilled | A skilled user, e.g. an IT professional, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration and is able to enhance the security of the PwDE using his own expertise | 20%  | 58%    
 
-| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is not likely to expose the product unnecessarily through insufficient handling and configuration                           | 50%  | 81%   
-| Layman           | A not particular skilled user, is likely to expose the product unnecessarily through insufficient handling and configuration                                                                                       | 100% | 100%   
-|====
+| Instructed       | An instructed user, e.g. a craftsman or IT security savvy user who read the manual, is not likely to expose the PwDE unnecessarily through insufficient handling and configuration | 50%  | 81%   
 
-[IMPORTANT] 
-====
+| Layman           | A not particularly skilled user is likely to expose the PwDE unnecessarily through insufficient handling and configuration | 100% | 100%   
+
+|===
+
+
 The environment indicator is not a precise mathematical calculation of the likelihood of an incident, but rather a simplified indicator to support the risk assessment. The factors used for the parameters are based on a subjective estimation of protection provided by the environment using the following rationales:
 
-- Environments allowing an unregulated physical or logical access to the PwDE grant no protection from attackers have a factor of 100%, as they do not lessen the likelihood of an incident. Thus the likelihood of an incident can be directly based in the impact. Environments allowing only a limited physical or logical access to the PwDE grant some protection from attackers and have a factor less than 100%, as they lessen the likelihood of an incident. The factors are estimated based on potential number of entities known or unknown to the user with access to the environment.
+- Environments allowing an unregulated physical or logical access to the PwDE grant no protection from attackers and have a factor of 100%, as they do not lessen the likelihood of an incident. Thus the likelihood of an incident can be directly based on the impact. Environments allowing only a limited physical or logical access to the PwDE grant some protection from attackers and have a factor less than 100%, as they lessen the likelihood of an incident. The factors are estimated based on potential number of entities known or unknown to the user with access to the environment.
 - Environments without skilled personnel grant no protection against attacks facilitated by misconfiguration, social engineering attacks as well as attacks which can be avoided by manual monitoring of the PwDE and have a factor of 100%, as they do not lessen the likelihood of an incident. Environments with more skilled personnel are expected to be more aware and less likely subject to misconfiguration or other human errors, and thus making risks based on human error less likely. 
-====
 
+As stated before the mathematically precise calculation of impact and especially likelihood is not particularly feasible. The "calculated" likelihood in the form of environment is just an indicator used to simplify the risk analysis and is not perfect. It is always possible to deviate from the calculated likelihood using a rationale based on experience and threat intelligence. Instead of the formula the environment indicator can also be expressed with a lookup table. This approach was not used as it will get increasingly confusing with additional parameters.
 
-As stated before the mathematical precise calculation of impact and especially likelihood is not particular feasible. The "calculated" likelihood in form of environment is just an indicator used to simplify risk the analysis and is not perfect. It is always possible to deviate from the calculated likelihood using a rationale based on experience and threat intelligence. Instead of the formula the environment indicator can also be expressed with a lookup table. This approach was not used as it will get increasingly confusing with additional parameters.
-
-The factors used for the formula are derived the following approach:
+The factors used for the formula are derived using the following approach:
 
 -   The fixed factors 1 and 4 are based on the number of the target
     scale 1 to 5.
@@ -93,7 +93,7 @@ The factors used for the formula are derived the following approach:
     
 -   The factor is calculated based on estimated base
     percentages b and f =(number of factors)^2 following the formula
-    factor = Log_f( (b*(f-1))+1). This is done in order to compensate
+    factor = Log_f( (b*(f-1))+1). This is done in order to compensate for
     the multiplication used in the calculation of the risk indicator.
 
 -   The factor 1 has no effect on the calculation and can also be used
@@ -115,16 +115,20 @@ The following scale will be used:
 - 4 - High
 - 5 - Very high
 
+<<<
+    
 **Acceptance Rule:**
 
-Every Low and Very Low Risk can be accepted, every other risk has to be
+Every Low and Very Low Risk can be accepted; every other risk has to be
 treated.
 
-NOTE:  The acceptance criteria are a tool for quick decision making, but not a substitute rationalized decision making process. Generally when accepting a risk the decision must be comprehensibly justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining product lifetime. High and very high risks are generally not acceptable and have to be treated.
 
-[cols="1,1,1,1,1,1"]
+[role="keep-together"]
+NOTE:  The acceptance criteria are a tool for quick decision making, but not a substitute for a rationalised decision-making process. Generally when accepting a risk the decision must be comprehensibly justified and documented. Generally risks classified as moderate have to be treated during the course of development, but can be accepted in post-market if the effort of treatment is not in relation with the potential risk and the remaining PwDE lifetime. High and very high risks are generally not acceptable and have to be treated.
+
+[cols="1,1,1,1,1,1",options="header",caption='{table-caption} {counter:table-number}: ']
 |===
-| | Impact 1   | Impact 2   | Impact 3   | Impact 4   | Impact 5    
+|Environment | Impact 1   | Impact 2   | Impact 3   | Impact 4   | Impact 5    
 | Environment 5         | 1   | 1   | 1   | 2   | 3   
 | Environment 4         | 1   | 1   | 2   | 3   | 3   
 | Environment 3         | 2   | 2   | 3   | 4   | 4   

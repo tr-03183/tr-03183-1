@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
-schemaVersion: 1.0.0
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.1.json
+schemaVersion: 1.1.1
 controlGroup:
   id: ED
   title: Event Detection
@@ -12,19 +12,101 @@ controlGroup:
           The PwDE MUST implement event detection controls capable of detecting
           security relevant events and enabling a timely response, suitable for
           the corresponding intended purpose and foreseeable use.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE can securely integrate with an external IAM/SSO
+        solution via a trust relationship.
+
+        Specifically:
+
+        Check for support of common federation protocols (e.g., SAML, OIDC,
+        OAuth 2.0).
+
+        Verify that the trust relationship is set up correctly (certificates,
+        keys, metadata validation).
+
+        Ensure that tokens/assertions are validated (signature, issuer,
+        audience, expiry).
+
+        Test that authentication via SSO is enforced correctly and consistently
+        across all relevant interfaces.
+
+        Check that the fallback to local authentication is controlled and does
+        not create a bypass.
+
+        Non-compliance if the integration is insecure (e.g., insufficient token
+        validation), misconfigured, or if SSO mechanisms can be bypassed.
+      implementationGuidance: >-
+        The PwDE must identify security-relevant events based on a risk-based
+        scope (e.g., authentication, privilege changes, configuration, and
+        anomalies) and log them in a structured manner with sufficient context.
+        Logging alone is not sufficient: detection logic (thresholds,
+        correlation, anomaly detection) must be in place to generate meaningful
+        signals. Detection must occur in a timely manner relative to the risk
+        and must result in actionable output for response (alerts, integration
+        with security tools, or automated mitigation where appropriate). The
+        solution must be tailored to the technical context of the product,
+        including secure and reliable storage and/or export of logs. The
+        effectiveness of the detection must be demonstrable through targeted
+        test scenarios.
+      risk:
+        profiles:
+          - Home
     - id: EC.2.1
       title: Security logging mechanism
       type: Control
       statements:
         - >-
-          The product event detection controls of the PwDE MUST include a
-          logging mechanism capable to record security relevant events.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+          The event detection controls of the PwDE MUST include a
+          logging mechanism capable of recording security relevant events.
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE has a logging mechanism that records
+        security-relevant events.
+
+        Specifically:
+
+        Verify that relevant events are logged (e.g., login attempts, changes to
+        accounts/privileges, configuration changes, security alerts).
+
+        Verify that logs contain sufficient detail (timestamp, actor, action,
+        result).
+
+        Assess whether logging is consistent across all components and
+        interfaces.
+
+        Test that logs are generated for actual events (no gaps).
+
+        Check that logging is enabled by default or easy to enable.
+
+        Non-compliance if security-relevant events are not logged, logging is
+        incomplete, or contains insufficient detail for analysis.
+      implementationGuidance: >-
+        The PwDE must implement a logging mechanism that records
+        security-relevant events in a structured and consistent manner (e.g.,
+        including timestamp, event type, actor, and result). The scope of events
+        to be logged must be determined on a risk-based basis (such as
+        authentication, access control, and configuration changes). Logs must
+        contain sufficient detail to support analysis and incident response, and
+        must be protected against manipulation or unauthorised access. Logging
+        must be reliable (no silent failures) and, where necessary, exportable
+        for further processing.
       risk:
         assets:
           - C(3)
@@ -34,6 +116,8 @@ controlGroup:
           The PwDE handles assets with moderate or higher impact. Security
           incidents can not be detected because security relevant events are not
           recorded.
+        profiles:
+          - Home
     - id: EC.2.2
       title: Minimum log data content
       type: Control
@@ -42,9 +126,37 @@ controlGroup:
           The logging mechanism of the PwDE MUST record security relevant events
           in such a way that the time, type and effect of the event can be
           analysed.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that logs contain sufficient information to analyse the time,
+        type, and impact of security events.
+
+        Specifically:
+
+        Verify that each event contains at least a timestamp, event type, and
+        result/effect (success/failure, change).
+
+        Verify that timestamps are consistent and synchronised (e.g., via NTP).
+
+        Assess whether logs contain sufficient context (e.g., user/actor,
+        source, affected component).
+
+        Test that events are unambiguously interpretable (no ambiguous or
+        missing fields).
+
+        Check that the log format supports analysis and correlation (structured
+        where possible).
+
+        Non-conformity if logs contain insufficient detail to correctly
+        reconstruct or analyse events.
       implementationGuidance: >-
         The logging mechanism should record the timestamp, type and affected
         part of the PwDE for each relevant event.
@@ -57,6 +169,8 @@ controlGroup:
           The PwDE handles assets with moderate or higher impact. Security
           incidents can not be detected because security relevant events are not
           recorded with sufficient information.
+        profiles:
+          - Home
     - id: EC.2.3
       title: Unnecessary log data content
       type: Control
@@ -64,9 +178,36 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST not contain more data than
           necessary to analyse a security relevant event by default.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that logging applies data minimisation by default and only
+        records data necessary for security analysis.
+
+        Specifically:
+
+        Verify that logs do not contain unnecessary or sensitive data (e.g.,
+        full credentials, plaintext secrets, excessive PII).
+
+        Ensure that the level of detail is proportionate to the objective
+        (analysis of security events).
+
+        Verify that the default logging configuration is limited to necessary
+        fields.
+
+        Test that any extended logging must be explicitly configured.
+
+        Check that masking/redaction is applied where necessary.
+
+        Non-compliance if logs contain too much data by default or unnecessarily
+        expose sensitive information.
       implementationGuidance: >-
         Logging data should never contain secrets or a substantial amount of
         personal data by default. If more granular log data is needed, this
@@ -76,8 +217,10 @@ controlGroup:
           - C(3)
         scenario: >-
           The PwDE handles assets with moderate or higher impact. The log
-          mechanisms contains unnecessary information constituting an additional
+          mechanisms contain unnecessary information constituting an additional
           risk for unwanted information disclosure.
+        profiles:
+          - Home
     - id: EC.2.4
       title: Log data retention
       type: Control
@@ -85,9 +228,36 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST support a sufficient retention
           time of recorded data to facilitate a retrospective analysis.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE retains logs for a sufficient period of time to
+        enable retrospective security analysis.
+
+        Specifically:
+
+        Verify that a retention period is defined and configurable.
+
+        Assess whether the retention period is sufficient given the risk and use
+        case.
+
+        Verify that logs remain available throughout the entire retention period
+        (no premature overwriting/loss).
+
+        Test behaviour at storage limits (e.g., rotation, archiving instead of
+        data loss).
+
+        Check that retention is applied consistently across all log sources.
+
+        Non-compliance if retention is missing, too short for analysis, or logs
+        are lost before the end of the retention period.
       implementationGuidance: >-
         If the PwDE stores the log data directly, it should be able to retain
         logged data for a long enough time to detect and handle a potential
@@ -102,6 +272,8 @@ controlGroup:
           The PwDE handles assets with moderate or higher impact. Security
           incidents can not be detected because security relevant events are not
           retained and can not be analysed.
+        profiles:
+          - Hybrid
     - id: EC.2.5
       title: Log data access
       type: Control
@@ -109,13 +281,39 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST ensure that recorded data is
           only available to authorised users.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that access to logs is strictly limited to authorised users.
+
+        Specifically:
+
+        Verify that access controls for logs are implemented (e.g., RBAC, least
+        privilege).
+
+        Verify that only authorised roles can view, export, or manage logs.
+
+        Test that unauthorised access is not possible (directly or indirectly).
+
+        Ensure that authentication and authorisation are enforced for all log
+        access (including API, UI, and storage).
+
+        Verify that access to logs is logged itself (audit trail).
+
+        Non-compliance if logs are accessible without proper authorisation or if
+        access control is missing or can be bypassed.
       implementationGuidance: >-
-        Read access to security log data should only be granted to authorized
+        Read access to security log data should only be granted to authorised
         users with sufficient permissions. If an external log service can be
         configured, the PwDE has to ensure that this configuration is performed
+        by a user who is also able to access the logs.
         by a user who is also able to access the logs.
       risk:
         assets:
@@ -124,7 +322,9 @@ controlGroup:
           - A(3)
         scenario: >-
           The PwDE handles assets with moderate or higher impact. Security logs
-          might be used by a malicious actor to facilitate a security incident.
+          might be used by an malicious actor to facilitate a security incident.
+        profiles:
+          - Home
     - id: EC.2.6
       title: Log data error handling
       type: Control
@@ -132,13 +332,41 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST not negatively affect the
           availability of the PwDE in case of an error.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that errors in the logging mechanism do not affect the
+        availability of the PwDE.
+
+        Specifically:
+
+        Test behaviour during logging failures (e.g., storage full, log service
+        down, write errors).
+
+        Verify that the system gracefully degrades (no crashes, no blocking of
+        core functionality).
+
+        Verify that logging failures are handled correctly (e.g., fallback,
+        buffering, drop with warning).
+
+        Ensure that critical processes remain independent of logging.
+
+        Check that alerts are generated in the event of logging issues.
+
+        Non-conformity if logging errors lead to disruption, crash, or
+        unavailability of the PwDE.
       implementationGuidance: >-
-        Read access to security log data should only be granted to authorized
+        Read access to security log data should only be granted to authorised
         users with sufficient permissions. If an external log service can be
         configured, the PwDE has to ensure that this configuration is performed
+        by a user who is also able to access the logs.
         by a user who is also able to access the logs.
       risk:
         assets:
@@ -147,6 +375,8 @@ controlGroup:
           The PwDE handles assets with moderate or higher impact on
           availability. An error in logging mechanism might interrupt
           availability.
+        profiles:
+          - Hybrid
     - id: EC.3.1
       title: Access logs
       type: Control
@@ -155,9 +385,43 @@ controlGroup:
           The logging mechanism of the PwDE MUST be able to record failed
           authentication attempts including the time of the attempt, the
           accessed resource and the result of the logging attempt.
-      cra:
-        - CRA Annex I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE logs failed authentication attempts with sufficient
+        detail for analysis.
+
+        Specifically:
+
+        Verify that failed login attempts are effectively logged.
+
+        Verify that logs contain at least: timestamp, target resource/interface,
+        and result (failure).
+
+        Ensure that the correct resource is identified (e.g., endpoint, service,
+        account).
+
+        Test that logging is consistent across all authentication points (web,
+        API, local).
+
+        Check that logs are usable and unambiguously interpretable.
+
+        Non-conformity if failed authentication attempts are not logged or if
+        essential fields required for analysis are missing.
+      implementationGuidance: >-
+        The PwDE must log failed authentication attempts, including at a minimum
+        the timestamp, target resource, and result of the attempt, in a
+        consistent and structured format. Logs must be sufficiently accurate and
+        complete to detect brute-force attacks or abuse, and must be protected
+        against tampering. Logging must function reliably (no silent failures)
+        and be available for analysis or export to security tools.
       risk:
         assets:
           - C(3)
@@ -166,6 +430,8 @@ controlGroup:
           The PwDE handles assets with moderate or higher impact. Failed
           authentication attempts showing a potential brute force attack are not
           recorded and consequently not handled.
+        profiles:
+          - Home
     - id: EC.3.2
       title: Enhanced Access Logs
       type: Control
@@ -174,9 +440,43 @@ controlGroup:
           The logging mechanism of the PwDE MUST be able to record all
           authentication attempts including the time of the attempt, the
           accessed resource and the result of the logging attempt.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE logs all authentication attempts (successful and
+        failed) with sufficient detail.
+
+        Specifically:
+
+        Verify that all login attempts are logged (not just failures).
+
+        Verify that logs contain at a minimum: timestamp, target
+        resource/interface, and result (success/failure).
+
+        Assess whether the account or actor involved is identifiable.
+
+        Test that logging is consistent across all authentication mechanisms
+        (web, API, local, SSO).
+
+        Check that logs are complete and usable for correlation and analysis.
+
+        Non-compliance if not all authentication attempts are logged or if
+        essential information is missing.
+      implementationGuidance: >-
+        The PwDE must log all authentication attempts (successful and failed) in
+        a structured and consistent format, including at a minimum the
+        timestamp, target resource, and result of the attempt. Logs must contain
+        sufficient detail to detect abuse (e.g., brute-force, credential
+        stuffing) and be protected against tampering or loss. Logging must be
+        reliable (no silent failures) and available for analysis or export to
+        security tools.
       risk:
         assets:
           - C(5)
@@ -185,6 +485,8 @@ controlGroup:
           The PwDE handles assets with very high impact. Authentication attempts
           showing a potential malicious access are not recorded and consequently
           not handled.
+        profiles:
+          - Hybrid
     - id: EC.3.3
       title: Access logs by default
       type: Control
@@ -192,16 +494,47 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST record failed authentication
           attempts by default
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE logs failed authentication attempts by default.
+
+        Specifically:
+
+        Verify that failed login attempts are logged without additional
+        configuration.
+
+        Verify that this applies to all authentication points (web, API, local,
+        SSO).
+
+        Test that logging is enabled in the default configuration
+        (factory/default settings).
+
+        Assess that logs contain sufficient detail for analysis (e.g.,
+        timestamp, result, resource).
+
+        Check that logging cannot be silently disabled in the default state.
+
+        Non-conformity if failed authentication logging is not enabled by
+        default or is only enabled after configuration.
+      implementationGuidance: >-
+        The PwDE must log failed authentication attempts by default without
+        requiring additional configuration. This logging must be consistent and
+        reliable, provide sufficient detail to detect abuse (e.g., brute-force
+        attacks), and must not be easily disabled or bypassed by users or
+        processes without the appropriate permissions.
       risk:
         assets:
           - C(3)
           - I(3)
         environment:
-          accessRestrictions: []
-          interfaceRestrictions: []
           userCapabilities:
             - Layman
         scenario: >-
@@ -209,6 +542,8 @@ controlGroup:
           authentication attempts showing a potential brute force attack are not
           recorded and consequently not handled. The user is a layman and can
           not be expected to enable logging by himself.
+        profiles:
+          - Home
     - id: EC.3.4
       title: Enhanced access logs by default
       type: Control
@@ -216,16 +551,47 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST record all authentication
           attempts by default
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE logs all authentication attempts (successful and
+        failed) by default.
+
+        Specifically:
+
+        Verify that logging is enabled in the default configuration (no
+        additional setup required).
+
+        Verify that all attempts are logged (not just failures).
+
+        Test this across all authentication points (web, API, local, SSO).
+
+        Ensure that logs contain sufficient detail (e.g., timestamp, result,
+        resource, actor).
+
+        Check that default logging is not silently disabled or cannot be
+        disabled.
+
+        Non-compliance if not all authentication attempts are logged by default
+        or if logging is only active after configuration.
+      implementationGuidance: >-
+        By default, the PwDE must log all authentication attempts (successful
+        and failed) without requiring additional configuration. Logging must be
+        consistent, complete, and reliable, providing sufficient detail to
+        detect and analyse abuse, and must not be easily disabled or bypassed
+        without the appropriate permissions.
       risk:
         assets:
           - C(5)
           - I(5)
         environment:
-          accessRestrictions: []
-          interfaceRestrictions: []
           userCapabilities:
             - Layman
         scenario: >-
@@ -233,30 +599,67 @@ controlGroup:
           showing a potential malicious access are not recorded and consequently
           not handled. The user is a layman and can not be expected to enable
           logging by himself.
+        profiles:
+          - Hybrid
     - id: EC.4.1
       title: Network logs
       type: Control
       statements:
         - "The logging mechanism of the PwDE MUST be able to record  network events to detect possible security anomalies in \r\r\nthe network communication including time, source/target and type of relevant network events. "
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE logs network-related events that enable anomaly
+        detection.
+
+        Specifically:
+
+        Verify that relevant network events are logged (e.g., connections,
+        sessions, refused connections, anomalous traffic).
+
+        Verify that logs contain at a minimum: timestamp, source and destination
+        (IP/endpoint), and event type.
+
+        Assess whether events have sufficient granularity to detect anomalies.
+
+        Test that logging is consistent across all network interfaces and
+        components.
+
+        Check that logs are usable for correlation and anomaly detection.
+
+        Non-conformity if network events are not logged, or if essential fields
+        (time, source/destination, type) are missing.
+      implementationGuidance: >-
+        The PwDE must be able to log network events in a structured format,
+        including at a minimum the timestamp, source and destination
+        information, and the type of event (e.g., connections, errors, abnormal
+        traffic). The scope must be determined on a risk-based basis so that
+        relevant anomalies (e.g., unusual connections or data flows) can be
+        detected. Logs must contain sufficient detail for analysis and must be
+        protected and available for further processing or export.
       risk:
         assets:
           - C(4)
           - I(4)
           - A(4)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
-            - Dedicated known Network
-            - Known network
-            - External network
-          userCapabilities: []
+            - Dedicated Known Network
+            - Known Network
+            - Network
         scenario: >-
           The PwDE handles assets with very high impact. Network events showing
           a potential security anomaly are not recorded and consequently not
           handled. 
+        profiles:
+          - Hybrid
     - id: EC.4.2
       title: Network logs by default
       type: Control
@@ -264,20 +667,53 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST record network events to detect
           possible security anomalies by default.
-      cra:
-        - CRA Annex I Part I (2) point (k)
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (k)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE logs relevant network events by default to enable
+        anomaly detection.
+
+        Specifically:
+
+        Verify that network event logging is enabled in the default
+        configuration.
+
+        Verify that relevant events are logged (e.g., connections, refused
+        connections, sessions).
+
+        Test this across all network interfaces (including management, API, and
+        remote access).
+
+        Ensure that logs contain sufficient detail (e.g., timestamp,
+        source/destination, event type).
+
+        Verify that default logging is not disabled or easily bypassed.
+
+        Non-compliance if network events are not logged by default or if logging
+        is only enabled after configuration.
+      implementationGuidance: >-
+        The PwDE must log relevant network events by default without requiring
+        additional configuration, with a focus on detecting anomalies (e.g.,
+        unusual connections or data flows). Logging must be structured,
+        sufficiently detailed, and reliable, and must not be easily disabled or
+        bypassed without the appropriate permissions.
       risk:
         assets:
           - C(4)
           - I(4)
           - A(4)
         environment:
-          accessRestrictions: []
           interfaceRestrictions:
-            - Dedicated known Network
-            - Known network
-            - External network
+            - Dedicated Known Network
+            - Known Network
+            - Network
           userCapabilities:
             - Layman
         scenario: >-
@@ -285,6 +721,8 @@ controlGroup:
           a potential security anomaly are not recorded and consequently not
           handled. The user is a layman and can not be expected to enable
           logging by himself.
+        profiles:
+          - Hybrid
     - id: EC.5.1
       title: Opt-Out Logging
       type: Control
@@ -292,12 +730,140 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST provide the option to opt-out
           from recording security relevant data.
-      cra:
-        - CRA Annex I Part I (2) point (l)
+      mapping:
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE offers an opt-out option for logging
+        security-relevant data in a controlled and secure manner.
+
+        Specifically:
+
+        Verify that the opt-out is explicitly configurable (not implicit or
+        enabled by default).
+
+        Verify that only authorised roles can use this option.
+
+        Ensure that the impact and risk are clear (e.g., a warning when
+        disabling).
+
+        Test that the opt-out is targeted and limited in scope (not an
+        all-or-nothing option without control).
+
+        Check that changes to the logging configuration are logged themselves.
+
+        Non-compliance if opt-out is available without controls, is active by
+        default, or can be applied without traceability or security impact.
+      implementationGuidance: >-
+        The PwDE must provide an explicit opt-out option for logging
+        security-related data, with clear configuration and documentation. This
+        option must be available only to authorised users and must be designed
+        in such a way that essential security functionality is not inadvertently
+        compromised; where relevant, warnings or restrictions must be provided
+        when the option is disabled.
       risk:
         assets:
-          - Security.Logs.C(4)
+          - C(4)
         scenario: >-
           The logging mechanism of the PwDE records security events with high or
           very high impact in confidentiality. These logging mechanism might
           constitute a security risk if not deactivated.
+        profiles:
+          - Home
+    - id: EC.6.1
+      title: External logging infrastructure
+      type: Control
+      statements:
+        - >-
+          The logging mechanism of the PwDE MUST provide the option to integrate
+          third party logging infrastructure for storing logs in a secure manner
+      mapping:
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE can integrate with external logging infrastructure
+        for secure log storage.
+
+        Specifically:
+
+        Check for support for integration with common logging/SIEM solutions
+        (e.g., syslog, API, agents).
+
+        Verify that log transmission is secure (e.g., TLS, endpoint
+        authentication).
+
+        Ensure that the integrity and confidentiality of logs are maintained
+        during transport and storage.
+
+        Test that logs are transmitted correctly and completely (no loss or
+        truncation).
+
+        Ensure that access control and integration configuration are restricted
+        to authorised users.
+
+        Non-compliance if integration is missing, insecure (e.g., plaintext
+        transmission), or logs are stored externally in an incomplete or
+        unreliable manner.
+      implementationGuidance: >-
+        The PwDE must provide a standardised and documented interface (e.g.,
+        API, syslog, log forwarding) to integrate logs with external logging
+        infrastructure. The transfer must be secure (e.g., encryption,
+        authentication) and compatible with common tools, so that logs can be
+        stored and analysed centrally and securely.
+      risk:
+        scenario: >-
+          The logging mechanism of the PwDE records security events with high or
+          very high impact in confidentiality. These logging mechanism might
+          constitute a security risk if not deactivated.
+        profiles:
+          - Business
+    - id: EC.6.2
+      title: Remote Logging Configuration
+      type: Control
+      statements:
+        - >-
+          The logging mechanism of the PwDE MUST provide the option to configure
+          logging remotely in a secure manner
+      mapping:
+        - description: CRA Annex I Part I (2) point (l)
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_l
+      assessmentGuidance: >-
+        Verify that the PwDE supports remote configuration of logging in a
+        secure manner.
+
+        Specifically:
+
+        Verify that remote configuration is possible (e.g., via API, management
+        interface).
+
+        Verify that strong authentication and authorisation are required (e.g.,
+        RBAC, MFA where appropriate).
+
+        Ensure that communication is secure (e.g., TLS, certificate validation).
+
+        Test that configuration changes are validated and reviewed (no
+        unauthorised changes).
+
+        Check that all remote changes are logged and traceable.
+
+        Non-compliance if remote configuration is insecure, can occur without
+        authorisation, or takes place without an audit trail.
+      implementationGuidance: >-
+        The PwDE must support secure remote configuration of logging (e.g., via
+        a secure API or management interface), with strong authentication and
+        encrypted communication. Access must be restricted to authorised
+        entities, and changes must be logged and verifiable to prevent misuse or
+        unauthorised modifications.
+      risk:
+        scenario: >-
+          The logging mechanism of the PwDE records security events with high or
+          very high impact in confidentiality. These logging mechanism might
+          constitute a security risk if not deactivated.
+        profiles:
+          - Business

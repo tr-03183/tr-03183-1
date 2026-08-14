@@ -1,0 +1,811 @@
+
+import { AccessRestriction, Control as ControlV1, Mapping as MappingV1, InterfaceRestriction, Type, UserCapability } from "@generated/model/tr03183-controls/model_1.1.0.js";
+import { Control as ControlOscal, Property as PropertyOscal, Part as PartOscal, Link as LinkOscal } from "@generated/model/oscal-catalog/model_1.2.1.js"
+import { OscalMapping } from "@generated/model/oscal-mapping/model_1.2.1.js";
+import { Alteration as AlterationOSCAL } from "@generated/model/oscal-profile/model_1.2.1.js"
+
+class Environment {
+
+    accessRestrictions!: string[];
+    interfaceRestrictions!: string[];
+    userCapabilities!: string[];
+
+    isEmpty(): boolean {
+        return (this.accessRestrictions === undefined || this.accessRestrictions.length == 0) &&
+            (this.interfaceRestrictions === undefined || this.interfaceRestrictions.length == 0) &&
+            (this.userCapabilities === undefined || this.userCapabilities.length == 0);
+    }
+
+    clone(): Environment {
+        let result = new Environment();
+        result.accessRestrictions = this.accessRestrictions.slice();
+        result.interfaceRestrictions = this.interfaceRestrictions.slice();
+        result.userCapabilities = this.userCapabilities.slice();
+        return result;
+    }
+}
+
+export class Mapping {
+
+
+
+    private _description!: string;
+    private _relationship!: Relationship;
+    private _targetCatalog!: string;
+    private _targetControl!: string;
+
+    public constructor(description: string, relationship: Relationship, targetCatalog: string, targetControl: string) {
+        this._description = description;
+        this._relationship = relationship;
+        this._targetCatalog = targetCatalog;
+        this._targetControl = targetControl;
+
+    }
+
+    public clone(): Mapping {
+        let result = new Mapping(this.description, this.relationship, this.targetCatalog, this.targetControl);
+
+        return result;
+    }
+
+
+    public get description(): string {
+        return this._description;
+    }
+    public set description(value: string) {
+        this._description = value;
+    }
+    public get relationship(): Relationship {
+        return this._relationship;
+    }
+    public set relationship(value: Relationship) {
+        this._relationship = value;
+    }
+    public get targetCatalog(): string {
+        return this._targetCatalog;
+    }
+    public set targetCatalog(value: string) {
+        this._targetCatalog = value;
+    }
+    public get targetControl(): string {
+        return this._targetControl;
+    }
+    public set targetControl(value: string) {
+        this._targetControl = value;
+    }
+
+
+
+
+
+}
+
+export enum Relationship {
+    SubsetOf = "subset-of",
+    SupersetOf = "superset-of",
+}
+
+
+
+const REFERENCE_BACKMATTER_CRA = "#732b808a-c26b-401e-9dee-c654102cceb9";
+const separator = new RegExp('[;\\n]', 'g')
+
+export const enum XLSX_COL {
+    ID = "ID",
+    TITLE = "Title",
+    TYPE = "Type",
+    GENERAL = "General",
+    SCENARIO = "Risk Scenario",
+    ASSETS = "Assets",
+    PROFILES = "Risk Profiles",
+    INPUT = "Input",
+    CONTROL = "Control",
+    OUTPUT = "Output",
+    CRA = "CRA",
+    VERDICT = "Verdict",
+    ENHANCEMENTS = "Enhancements",
+    REMARKS = "Remarks",
+    ASSESSMENTGUIDANCE = "Assessment Guidance",
+    IMPLEMENTATIONGUIDANCE = "Implementation Guidance",
+    ENVIRONMENT_ACCESS = "Environment - Access Restrictions",
+    ENVIRONMENT_INTERFACE = "Environment - Interface Restrictions",
+    ENVIRONMENT_USER = "Environment - User Capabilities"
+
+
+}
+
+export const XLSX_ORDER: XLSX_COL[] = [
+    XLSX_COL.ID,
+    XLSX_COL.TITLE,
+    XLSX_COL.TYPE,
+    XLSX_COL.GENERAL,
+    XLSX_COL.SCENARIO,
+    XLSX_COL.ASSETS,
+    XLSX_COL.ENVIRONMENT_ACCESS,
+    XLSX_COL.ENVIRONMENT_INTERFACE,
+    XLSX_COL.ENVIRONMENT_USER,
+    XLSX_COL.PROFILES,
+    XLSX_COL.INPUT,
+    XLSX_COL.CONTROL,
+    XLSX_COL.OUTPUT,
+    XLSX_COL.IMPLEMENTATIONGUIDANCE,
+    XLSX_COL.ASSESSMENTGUIDANCE,
+    XLSX_COL.CRA,
+    XLSX_COL.VERDICT,
+    XLSX_COL.REMARKS
+];
+
+
+
+export enum ControlType {
+    CONTROL = "Control",
+    MECHANISM = "Mechanism",
+    ACTIVITY = "Activity"
+
+
+}
+
+export class Control {
+
+    toOSCALProfile(): AlterationOSCAL {
+
+        let result: AlterationOSCAL = {
+            controlID: this.id,
+            adds: []
+
+        }
+
+
+
+        let props: PropertyOscal[] = [];
+        if (typeof this.assets !== 'undefined') {
+            this.assets.forEach((asset) => props.push({ name: "marking", class: "asset", value: asset.trim() }));
+        }
+        if (typeof this.environment.accessRestrictions !== 'undefined') {
+            this.environment.accessRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-access", value: asset.trim() }));
+        }
+        if (typeof this.environment.interfaceRestrictions !== 'undefined') {
+            this.environment.interfaceRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-interface", value: asset.trim() }));
+        }
+        if (typeof this.environment.userCapabilities !== 'undefined') {
+            this.environment.userCapabilities.forEach((asset) => props.push({ name: "marking", class: "environment-user", value: asset.trim() }));
+        }
+
+        if (props.length > 0) {
+            result.adds?.push({ props: props });
+        }
+
+        if (typeof this.scenario !== 'undefined') {
+
+            let part: PartOscal = {
+                name: "overview"
+            };
+            part.class = "risk"
+            part.title = "Risk Scenario";
+            part.prose = this.scenario.trim();
+
+            result.adds?.push({ parts: [part] });
+        }
+
+
+        return result;
+    }
+
+    static fromTypeV1(type: Type): ControlType {
+        switch (type) {
+            case "Control":
+                return ControlType.CONTROL;
+            case "Mechanism":
+                return ControlType.MECHANISM;
+            case "Activity":
+                return ControlType.ACTIVITY;
+            default:
+                throw new Error("Unknown control type");
+        }
+    }
+
+
+    static fromModelV1(control: ControlV1): Control {
+
+        let result: Control = new Control();
+        if (control.assessmentGuidance !== undefined) {
+            result.assessmentGuidance = control.assessmentGuidance;
+        }
+
+        if (control.risk !== undefined && control.risk.assets !== undefined) {
+            result.assets = control.risk.assets;
+        }
+
+        if (control.risk !== undefined && (control.risk as any).profiles !== undefined) {
+            result.profiles = (control.risk as any).profiles;
+        }
+
+        if (control.mapping !== undefined) {
+            result.mappings = control.mapping.map((e: MappingV1) => new Mapping(e.description, e.relationship, e.targetCatalog, e.targetControl));
+        }
+        if (control.documentation !== undefined) {
+            result.documentation = control.documentation;
+        }
+
+        if (control.enhancements !== undefined) {
+            result.enhancements = control.enhancements;
+        }
+
+        if (control.risk !== undefined && control.risk.environment !== undefined) {
+            result.environment = new Environment();
+            result.environment.accessRestrictions = control.risk.environment.accessRestrictions || [];
+            result.environment.interfaceRestrictions = control.risk.environment.interfaceRestrictions || [];
+            result.environment.userCapabilities = control.risk.environment.userCapabilities || [];
+
+        }
+
+        if (control.general !== undefined) {
+            result.general = control.general
+        }
+
+        result.id = control.id
+
+        if (control.implementationGuidance !== undefined) {
+            result.implementationGuidance = control.implementationGuidance
+        }
+        if (control.input !== undefined) {
+            result.input = control.input
+        }
+        if (control.output !== undefined) {
+            result.output = control.output
+        }
+        if (control.remarks !== undefined) {
+            result.remarks = control.remarks
+        }
+        if (control.risk?.scenario !== undefined) {
+            result.scenario = control.risk?.scenario
+        }
+        if (control.statements !== undefined) {
+            result.statements = control.statements
+        }
+        if (control.title !== undefined) {
+            result.title = control.title
+        }
+
+        if (control.type !== undefined) {
+            result.type = Control.fromTypeV1(control.type);
+        }
+
+        return result;
+    }
+
+
+
+    id!: string;
+    title!: string;
+    type: ControlType = ControlType.CONTROL;
+    general?: string | undefined;
+    scenario?: string | undefined;
+    assets?: string[] | undefined;
+    profiles?: string[] | undefined;
+    environment: Environment = new Environment();
+    input?: string | undefined;
+    statements!: string[];
+    output?: string | undefined;
+    assessmentGuidance?: string | undefined;
+    implementationGuidance?: string | undefined;
+    mappings?: Mapping[] | undefined;
+    documentation?: string | undefined;
+    enhancements?: string[] | undefined;
+    remarks?: string | undefined;
+
+    clone(): Control {
+
+        let result: Control = new Control();
+
+        result.id = this.id;
+        result.title = this.title;
+        result.type = this.type;
+        result.general = this.general;
+        result.scenario = this.scenario;
+        result.assets = this.assets?.slice();
+        result.profiles = this.profiles?.slice();
+        result.environment = this.environment.clone();
+        result.input = this.input;
+        result.statements = this.statements?.slice()
+        result.output = this.output;
+        result.assessmentGuidance = this.assessmentGuidance;
+        result.implementationGuidance = this.implementationGuidance;
+        result.mappings = this.mappings?.flatMap(e => e.clone());
+        result.documentation = this.documentation;
+        result.enhancements = this.enhancements;
+        result.remarks = this.remarks;
+
+        return result;
+
+    }
+
+    static fromExcel(xlsx: any): Control {
+
+        let control: Control = new Control();
+        control.environment = new Environment();
+
+        for (const entry of Object.entries<any>(xlsx)) {
+            const key: string = entry[0];
+            const value: string = entry[1].toString();
+            if (value !== undefined && value.trim().length > 0) {
+
+                switch (key) {
+                    case XLSX_COL.ID:
+                        control.id = value;
+                        break;
+                    case XLSX_COL.TITLE:
+                        control.title = value;
+                        break;
+                    case XLSX_COL.TYPE:
+                        control.type = value == undefined || value == "" ? ControlType.CONTROL : value as ControlType;
+                        break;
+                    case XLSX_COL.GENERAL:
+                        control.general = value;
+                        break;
+                    case XLSX_COL.INPUT:
+                        control.input = value;
+                        break;
+                    case XLSX_COL.CONTROL:
+                        control.statements = Control.parseList(value);
+                        break;
+                    case XLSX_COL.OUTPUT:
+                        control.output = value;
+                        break;
+                    case XLSX_COL.ASSESSMENTGUIDANCE:
+                        control.assessmentGuidance = value;
+                        break;
+                    case XLSX_COL.IMPLEMENTATIONGUIDANCE:
+                        control.implementationGuidance = value;
+                        break;
+                    case XLSX_COL.CRA:
+                        control.mappings = Control.parseList(value).map(e => new Mapping(e, Relationship.SubsetOf, REFERENCE_BACKMATTER_CRA, value));
+                        break;
+                    case XLSX_COL.VERDICT:
+                        control.documentation = value;
+                        break;
+                    case XLSX_COL.ENHANCEMENTS:
+                        control.enhancements = Control.parseList(value);
+                        break;
+                    case XLSX_COL.REMARKS:
+                        control.remarks = value;
+                        break;
+                    case XLSX_COL.SCENARIO:
+                        control.scenario = value;
+                        break;
+                    case XLSX_COL.ASSETS:
+                        control.assets = Control.parseList(value);
+                        break;
+                    case XLSX_COL.PROFILES:
+                        control.profiles = Control.parseList(value);
+                        break;
+                    case XLSX_COL.ENVIRONMENT_ACCESS:
+                        control.environment.accessRestrictions = Control.parseList(value);
+                        break;
+                    case XLSX_COL.ENVIRONMENT_INTERFACE:
+                        control.environment.interfaceRestrictions = Control.parseList(value);
+                        break;
+                    case XLSX_COL.ENVIRONMENT_USER:
+                        control.environment.userCapabilities = Control.parseList(value);
+                        break;
+                    default:
+                        console.warn("Unknown column found: " + key);
+                        break;
+                }
+            }
+        }
+
+        return control;
+    }
+
+
+    static fromOSCAL(oscalControl: ControlOscal): Control {
+        let control: Control = new Control();
+
+
+        control.id = oscalControl.id;
+        control.title = oscalControl.title;
+
+        if (oscalControl.class != undefined) {
+            control.type = oscalControl.class as ControlType;
+        }
+
+        if (oscalControl.props !== undefined) {
+            control.assets = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "asset")
+                .map((prop: PropertyOscal) => prop.value.trim());
+            control.environment.accessRestrictions = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "environment-access")
+                .map((prop: PropertyOscal) => prop.value.trim());
+            control.environment.interfaceRestrictions = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "environment-interface")
+                .map((prop: PropertyOscal) => prop.value.trim());
+            control.environment.userCapabilities = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "environment-user")
+                .map((prop: PropertyOscal) => prop.value.trim());
+        }
+
+        if (oscalControl.links !== undefined) {
+            control.mappings = oscalControl.links.filter((link: any) => link.rel = "mapping").map((link: any) => {
+                let fragments: string[] = decodeURI(link["resource-fragment"]).trim().split("&");
+                let params: any = {};
+                fragments.forEach((e: string) => {
+                    let param: string[] = e.split("=");
+                    if (param.length >= 2 && param[0] !== undefined) {
+                        params[param[0]] = param[1]
+                    }
+
+                });
+                return new Mapping(link["text"], params["relationship"], (link["href"] as string).substring(1), params["control"]);
+            });
+        }
+
+        if (oscalControl.parts !== undefined) {
+            control.general = oscalControl.parts.filter((part: PartOscal) => part.class == "general")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);
+
+            control.scenario = oscalControl.parts.filter((part: PartOscal) => part.class == "risk")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
+
+            control.input = oscalControl.parts.filter((part: PartOscal) => part.class == "input")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
+            control.statements = oscalControl.parts?.filter((part: PartOscal) => part.class == "control")
+                .map((part: PartOscal) => part.prose?.trim()).filter((e: string | undefined) => e !== undefined);
+
+            control.output = oscalControl.parts?.filter((part: PartOscal) => part.class == "output")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
+            control.assessmentGuidance = oscalControl.parts?.filter((part: PartOscal) => part.class == "assessment-guidance")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
+            control.implementationGuidance = oscalControl.parts?.filter((part: PartOscal) => part.class == "implementation-guidance")
+                .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
+        }
+        return control;
+    }
+
+    static parseList(value: string): string[] {
+        return (value || "").split(separator).map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
+    }
+
+    toOSCAL(): ControlOscal {
+        let control: ControlOscal =
+        {
+            id: this.id,
+            class: this.type,
+            title: this.title
+
+        }
+
+        let links: LinkOscal[] = [];
+
+        this.mappings?.forEach(mapping => links.push(
+            {
+                rel: "mapping",
+                href: "#" + mapping.targetCatalog,
+                resourceFragment: encodeURI("control=" + mapping.targetControl + "&relationship=" + mapping.relationship),
+                text: mapping.description
+            }));
+
+
+
+        if (links.length > 0) {
+            control.links = links;
+        }
+
+
+        let parts: PartOscal[] = [];
+        if (typeof this.general !== 'undefined') {
+            let part: PartOscal = {
+                name: "overview",
+            };
+            part.class = "general"
+            part.title = "General";
+            part.prose = this.general.trim();
+            parts.push(part);
+        }
+
+        if (typeof this.input !== 'undefined') {
+            let part: PartOscal = {
+                name: "statement"
+            };
+            part.class = "input";
+            part.title = "Input";
+            part.prose = this.input.trim();
+            parts.push(part);
+        }
+
+
+        this.statements?.forEach(statement => {
+
+            let part: PartOscal = {
+                name: "statement"
+            };
+            part.class = "control"
+            part.title = "Control";
+            part.prose = statement.trim();
+            parts.push(part);
+        }
+
+        )
+
+        if (typeof this.output !== 'undefined') {
+            let part: PartOscal = {
+                name: "statement"
+            };
+            part.class = "output"
+            part.title = "Output";
+            part.prose = this.output.trim();
+            parts.push(part);
+        }
+
+        if (typeof this.assessmentGuidance !== 'undefined') {
+            let part: PartOscal = {
+                name: "guidance"
+            };
+            part.class = "assessment-guidance"
+            part.title = "Assessment Guidance";
+            part.prose = this.assessmentGuidance.trim();
+            parts.push(part);
+        }
+
+        if (typeof this.implementationGuidance !== 'undefined') {
+            let part: PartOscal = {
+                name: "guidance"
+            };
+            part.class = "implementation-guidance"
+            part.title = "Implementation Guidance";
+            part.prose = this.implementationGuidance.trim();
+            parts.push(part);
+        }
+
+        if (parts.length > 0) {
+            control.parts = parts;
+        }
+
+        return control;
+
+    }
+
+    toModelV1(): ControlV1 {
+        const result: ControlV1 = {
+            id: this.id,
+            statements: this.statements
+        };
+
+        if (this.assessmentGuidance !== undefined) {
+            result.assessmentGuidance = this.assessmentGuidance;
+        }
+        result.title = this.title;
+        result.statements = this.statements;
+        if (this.mappings !== undefined)
+            result.mapping = this.mappings;
+        if (this.documentation != undefined)
+            result.documentation = this.documentation;
+        if (this.enhancements != undefined)
+            result.enhancements = this.enhancements;
+        if (this.general !== undefined)
+            result.general = this.general;
+        if (this.implementationGuidance !== undefined) {
+            result.implementationGuidance = this.implementationGuidance;
+        }
+        if (this.input !== undefined) {
+            result.input = this.input;
+        }
+        if (this.output !== undefined) {
+            result.output = this.output;
+        }
+        if (this.remarks !== undefined) {
+            result.remarks = this.remarks
+        }
+
+        result.statements = this.statements
+
+        if (this.scenario !== undefined && this.assets !== undefined && this.scenario?.length > 0) {
+            result.risk = {
+                scenario: this.scenario,
+                assets: this.assets,
+
+            }
+            if (this.environment.accessRestrictions?.length > 0
+                || this.environment.interfaceRestrictions?.length > 0
+                || this.environment.userCapabilities?.length > 0) {
+                result.risk.environment = {
+                    accessRestrictions: this.environment.accessRestrictions.flatMap(e => e as AccessRestriction),
+                    interfaceRestrictions: this.environment.interfaceRestrictions.flatMap(e => e as InterfaceRestriction),
+                    userCapabilities: this.environment.userCapabilities.flatMap(e => e as UserCapability)
+                }
+            }
+            if (this.profiles !== undefined && this.profiles.length > 0) {
+                (result.risk as any).profiles = this.profiles;
+            }
+        }
+        return result
+    }
+
+    toExcel(): any {
+
+        let row: any = {}
+
+        row[XLSX_COL.ASSESSMENTGUIDANCE] = this.assessmentGuidance || "";
+        row[XLSX_COL.ASSETS] = this.assets?.join("\n") || "*";
+        row[XLSX_COL.CONTROL] = this.statements?.join("\n") || "";
+        row[XLSX_COL.CRA] = this.mappings?.map(e => e.description).join("\n") || "";
+        row[XLSX_COL.VERDICT] = "";
+        row[XLSX_COL.ENVIRONMENT_ACCESS] = this.environment?.accessRestrictions?.join("\n") || "*";
+        row[XLSX_COL.ENVIRONMENT_INTERFACE] = this.environment?.interfaceRestrictions?.join("\n") || "*";
+        row[XLSX_COL.ENVIRONMENT_USER] = this.environment?.userCapabilities?.join("\n") || "*";
+        row[XLSX_COL.GENERAL] = this.general || "";
+        row[XLSX_COL.ID] = this.id || "";
+        row[XLSX_COL.IMPLEMENTATIONGUIDANCE] = this.implementationGuidance || "";
+        row[XLSX_COL.INPUT] = this.input || "";
+        row[XLSX_COL.OUTPUT] = this.output || "";
+        row[XLSX_COL.PROFILES] = this.profiles?.join("\n") || "*";
+        row[XLSX_COL.REMARKS] = this.remarks || "";
+        row[XLSX_COL.SCENARIO] = this.scenario || "";
+        row[XLSX_COL.TITLE] = this.title || "";
+        row[XLSX_COL.TYPE] = this.type || ""
+
+
+        return row;
+
+
+    }
+
+
+
+    toAsciiDoc(level: number): string;
+    toAsciiDoc(level: number, stub: boolean, buffer: string[]): void;
+    toAsciiDoc(level: number = 0, stub: boolean = true, buffer?: string[]): string | void {
+        let content: string[];
+
+        if (buffer !== undefined) {
+            content = buffer;
+        } else {
+            content = [];
+        }
+
+        let heading = this.id;
+        if (this.title !== undefined) {
+            heading += " -" + this.title;
+        }
+
+        if (this.type !== undefined) {
+            heading += ` (${this.type})`;
+        }
+
+        content.push(`==${"=".repeat(level)} ${heading}`);
+        content.push("");
+
+        level++;
+
+        if (this.general != undefined && this.general.length > 0) {
+
+            content.push(`==${"=".repeat(level)}  General`);
+            content.push("");
+            pushMultiline(this.general, content);
+        }
+
+
+
+
+        if ((this.assets !== undefined && this.assets.length > 0) || !this.
+            environment.isEmpty() || this.scenario !== undefined) {
+
+            content.push(`==${"=".repeat(level)}  Risk Scenario`);
+            content.push("");
+
+            if (this.scenario !== undefined && this.scenario.length > 0) {
+
+                pushMultiline(this.scenario, content);
+                content.push("");
+            }
+
+            if (this.assets !== undefined) {
+                let separator = " or ";
+                let prefix = "- *Assets*: ";
+                printList(this.assets, content, prefix, separator);
+            }
+
+            if (this.environment?.interfaceRestrictions !== undefined) {
+                let prefix = "- *Interface Restrictions*: ";
+                let separator = " or ";
+                printList(this.environment?.interfaceRestrictions, content, prefix, separator);
+            }
+
+            if (this.environment?.accessRestrictions !== undefined) {
+                let prefix = "- *Access Restrictions*: ";
+                let separator = " or ";
+                printList(this.environment?.accessRestrictions, content, prefix, separator);
+            }
+
+            if (this.environment?.userCapabilities !== undefined) {
+                let prefix = "- *User Capabilities*: ";
+                let separator = " or ";
+                printList(this.environment?.userCapabilities, content, prefix, separator);
+            }
+        }
+
+
+        if (this.input !== undefined && this.input.length > 0) {
+
+            content.push(`==${"=".repeat(level)}  Input`);
+            content.push("");
+            pushMultiline(this.input, content);
+            content.push("");
+        }
+
+
+        if (this.statements !== undefined && this.statements.length > 0) {
+            content.push(`==${"=".repeat(level)}  Control`);
+            content.push("");
+            this.statements.forEach(statement => {
+                content.push(`* ${statement.trim()}`);
+                content.push("");
+            })
+        } else {
+            console.error(`Warning: Control [${this.id}] empty`)
+        }
+
+        if (this.output !== undefined && this.output.length > 0) {
+            content.push(`==${"=".repeat(level)} Output`);
+            content.push("");
+            pushMultiline(this.output, content);
+            content.push("");
+        }
+
+        if (!stub) {
+
+            if (this.assessmentGuidance !== undefined && this.assessmentGuidance.length > 0) {
+                content.push(`==${"=".repeat(level)}  Assessment Guidance`);
+                content.push("");
+                pushMultiline(this.assessmentGuidance, content);
+                content.push("");
+            }
+
+            if (this.implementationGuidance !== undefined && this.implementationGuidance.length > 0) {
+                content.push(`==${"=".repeat(level)}  Implementation Guidance`);
+                content.push("");
+                pushMultiline(this.implementationGuidance, content);
+                content.push("");
+            }
+        }
+
+
+
+        this.mappings?.filter((e: Mapping) => e.description !== undefined && e.description.length > 0)
+            ?.forEach((e: Mapping, idx: number) => {
+                if (idx == 0) {
+                    content.push(`==${"=".repeat(level)}  Reference CRA`);
+                    content.push("");
+                }
+                content.push(`* ${e.description} `);
+                content.push("");
+            });
+
+        content.push("");
+
+        if (buffer == undefined) {
+            return content.join('\n');
+        }
+    }
+
+}
+
+
+
+
+function pushMultiline(prose: string, content: string[]) {
+    prose.toString().split('\n').forEach(e => {
+        content.push(e);
+        content.push("");
+    });
+
+}
+
+function printList(elements: string[], content: string[], prefix: string = "", separator: string = ",") {
+
+    if (elements === undefined || elements.length == 0) {
+        content.push(prefix + "*");
+    } else {
+        content.push(prefix + elements.join(separator));
+    }
+
+    content.push("");
+}
+
+

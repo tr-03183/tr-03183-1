@@ -10,4 +10,5 @@ profile chrome $CHROMIUM_BUILD_PATH flags=(unconfined) {
   include if exists <local/chrome>
 }
 EOF
+
 sudo service apparmor reload  # reload AppArmor profiles to include the new one

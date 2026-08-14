@@ -130,21 +130,39 @@ h2 {
     break-before: always;
 }
 
-.admonitionblock table,
-.admonitionblock th,
-.admonitionblock td {
-    border: none;
+/* print.css is the only stylesheet active during PDF generation - pdf.ts
+   strips every other <link> before rendering - so the admonition's icon +
+   content layout (ordinarily just the browser's own table layout) has to
+   be spelled out here rather than relying on asciidoctor.css's rules. */
+.admonitionwrapper {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
 }
 
-.admonitionblock .icon .title {
+.admonitionwrapper .icon {
+    flex: 0 0 80px;
+    width: 80px;
+    text-align: center;
+}
+
+.admonitionwrapper .content {
+    flex: 1 1 auto;
+    width: 100%;
+}
+
+
+
+
+.admonitionwrapper .icon .title {
     text-transform: uppercase;
 }
 
-.admonitionblock .icon .title {
+.admonitionwrapper .icon .title {
     padding-right: 0.5em;
 }
 
-.admonitionblock .content {
+.admonitionwrapper .content {
     border-left: 1px solid black;
     padding-left: 0.5em;
 }
@@ -156,12 +174,13 @@ h2 {
     @top-center {
         padding-bottom: 1mm;
         border-bottom: 1px solid black;
+        margin-bottom: 1em;
     }
 
     @top-right {
         padding-bottom: 2mm;
         border-bottom: 1px solid black;
-        margin-bottom: 1mm;
+        margin-bottom: 1em;
         content: string(title);
         vertical-align: bottom;
 
@@ -170,20 +189,21 @@ h2 {
     @bottom-left {
         padding-top: 2mm;
         border-top: 1px solid black;
-        margin-top: 1mm;
+        margin-top: 1em;
         content: "Federal Office for Information Security";
         vertical-align: top;
     }
 
     @bottom-center {
         padding-top: 2mm;
+        margin-top: 1em;
         border-top: 1px solid black;
     }
 
     @bottom-right {
         padding-top: 2mm;
         border-top: 1px solid black;
-        margin-top: 1mm;
+        margin-top: 1em;
         content: counter(page);
         vertical-align: top;
     }
@@ -344,16 +364,6 @@ p {
 
 }
 
-.admonitionblock table,
-th,
-td {
-    border: none
-}
-
-.admonitionblock table td:first {
-    border-right: 1px solid black;
-}
-
 table,
 th,
 td {
@@ -367,8 +377,8 @@ table th {
 
 .imageblock .title,
 table.tableblock>.title,
-.admonitionblock td.content>.title,
-.admonitionblock>table td.icon .title,
+.admonitionblock .content>.title,
+.admonitionblock>.icon .title,
 code,
 kbd,
 pre {
@@ -389,7 +399,9 @@ h2,
 h3,
 h4,
 h5,
-h6 {
+h6,
+caption,
+.title {
     break-after: avoid;
     margin-top: 12pt;
     margin-bottom: 6pt;
@@ -434,5 +446,11 @@ h2 {
 
 .tableblock thead {
   break-after: avoid;
+}
 
+/* Diagnostic: force this specific table to never split, so it either fits
+   whole on one page or moves whole to the next - avoiding whatever Chrome/
+   Paged.js bug drops its caption+header+first rows when it tries to split. */
+table.keep-together {
+  break-inside: avoid;
 }

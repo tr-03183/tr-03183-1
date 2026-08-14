@@ -52,8 +52,8 @@ thead {
 
 .imageblock .title,
 table.tableblock>.title,
-.admonitionblock td.content>.title,
-.admonitionblock>table td.icon .title,
+.admonitionblock .content>.title,
+.admonitionblock>.icon .title,
 code,
 kbd,
 pre {

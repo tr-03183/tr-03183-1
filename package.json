@@ -1,10 +1,13 @@
 {
   "name": "tr-03183-1",
-  "version": "0.11.0-SNAPSHOT",
-  "type": "commonjs",
+  "version": "1.0.0-SNAPSHOT",
+  "type": "module",
   "scripts": {
+    "prepare": "npm install --prefix modules/accessible-pdf-printer && npm install ./modules/accessible-pdf-printer --no-save --prefix modules/utils && npm install ./modules/utils --no-save",
     "clean": "gulp clean",
     "build": "gulp build",
+    "build-pdf-printer": "npm run build --prefix modules/accessible-pdf-printer",
+    "build-utils": "npm run build-pdf-printer && npm run build --prefix modules/utils",
     "export": "gulp export",
     "release": "gulp release"
   },
@@ -30,12 +33,11 @@
     "@types/node": "^24.9.1",
     "@types/through2": "^2.0.41",
     "ajv": "^8.17.1",
-    "asciidoctor": "^3.0.4",
+    "asciidoctor": "^4.0.5",
     "del-cli": "^7.0.0",
     "express": "^5.1.0",
     "glob": "^11.0.3",
     "gulp": "^5.0.1",
-    "gulp-exec": "^5.0.0",
     "gulp-rename": "^2.1.0",
     "gulp-typescript": "^6.0.0-alpha.1",
     "gulp-zip": "^6.1.0",
@@ -44,10 +46,14 @@
     "puppeteer": "^24.23.0",
     "quicktype-core": "^23.2.6",
     "through2": "^4.0.2",
+    "ts-loader": "^9.5.7",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "tslib": "^2.8.1",
     "typescript": "^5.9.3",
+    "webpack": "^5.105.4",
+    "webpack-cli": "^7.0.2",
+    "webpack-dev-server": "^6.0.0",
     "xlsx-js-style": "^1.2.0"
   }
 }

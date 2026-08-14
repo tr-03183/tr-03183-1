@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.0.0.json
-schemaVersion: 1.0.0
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.1.json
+schemaVersion: 1.1.1
 controlGroup:
   id: UC
   title: Use Control
@@ -12,17 +12,75 @@ controlGroup:
           The PwDE MUST protect the access to its resources and functions with
           use controls, suitable for the corresponding intended purpose and
           foreseeable use.
-      cra:
-        - CRA Annex I (2) point (d)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (d) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the PwDE enforces access to resources and functions through
+        appropriate access controls, tailored to usage and risk.
+
+        Specifically:
+
+        Verify that access control is implemented (e.g., RBAC/ABAC) for each
+        resource and function.
+
+        Verify that privileges are properly segregated (least privilege,
+        user/admin separation).
+
+        Test that unauthorised actions are effectively blocked.
+
+        Assess that controls apply consistently across all interfaces (web, API,
+        local).
+
+        Check that permission management and changes are controlled and
+        traceable.
+
+        Non-compliance if access is not restricted, permissions are too broad,
+        or controls are inconsistent or can be circumvented.
+      implementationGuidance: >-
+        The PwDE must enforce access to resources and functionalities through
+        appropriate access controls (e.g., authentication, authorisation,
+        role-based access), tailored to the risk profile and intended use.
+        Access must be limited to authorised entities in accordance with the
+        principle of least privilege, and protected against unauthorised or
+        abusive access.
+      risk:
+        profiles:
+          - Home
     - id: UC.2.1
       title: Permission mechanism
       type: Control
       statements:
         - >-
-          The product use controls of the PwDE MUST include a permission
+          The use controls of the PwDE MUST include a permission
           mechanism to control the access to resources of the PwDE.
-      cra:
-        - CRA Annex I (2) point (d)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (d) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the PwDE implements a permission mechanism to control access
+        to resources.
+
+        Specifically:
+
+        Verify that rights/permissions are defined per resource and action
+        (e.g., read/write/execute).
+
+        Verify that access is based on roles/attributes (e.g., RBAC/ABAC).
+
+        Test that unauthorised access is effectively blocked.
+
+        Assess that least privilege is applied (no excessive rights).
+
+        Check that the granting and modification of rights is controlled and
+        traceable.
+
+        Non-compliance if permissions are missing, too broad, or not effectively
+        enforced.
       implementationGuidance: >-
         Typical examples are a discretionary access control for file system and
         a role-based access control for APIs.
@@ -33,6 +91,8 @@ controlGroup:
         scenario: >-
           Assets with moderate or higher impact can be accessed by potentially
           malicious actors without sufficient permissions.
+        profiles:
+          - Home
     - id: UC.2.2
       title: Permission granularity
       type: Control
@@ -40,11 +100,36 @@ controlGroup:
         - >-
           The permission mechanism of the PwDE MUST be granular enough to
           appropriately control the access to resources of the PwDE.
-      cra:
-        - CRA Annex I (2) point (d)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (d) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the permission mechanism at least distinguishes between read
+        and write access.
+
+        Specifically:
+
+        Verify that read and write permissions can be defined and assigned
+        separately.
+
+        Verify that users with read-only permissions cannot make changes.
+
+        Test that write actions are effectively blocked without explicit write
+        permission.
+
+        Ensure that this distinction is consistently applied to all relevant
+        resources.
+
+        Check that misconfigurations (e.g., implicit write via read) are not
+        possible.
+
+        Non-compliance if read/write are not separated, or if write actions are
+        possible without explicit permission.
       implementationGuidance: >-
         For file systems a common discretionary access control is sufficient for
-        most use case. For APIs which are not file based a role or attribute
+        most use cases. For APIs which are not file based a role or attribute
         based access control should be implemented differentiating between
         different kinds of users and use cases.
       risk:
@@ -56,6 +141,8 @@ controlGroup:
           malicious actors which are not intended to access these assets but
           have the permissions because the permission system is not granular
           enough.
+        profiles:
+          - Home
     - id: UC.2.3
       title: Read and write permissions
       type: Control
@@ -63,8 +150,33 @@ controlGroup:
         - >-
           The permission mechanism of the PwDE MUST at least differentiate
           between read and write access.
-      cra:
-        - CRA Annex I (2) point (d)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (d) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the permission mechanism provides sufficient granularity to
+        adequately control access to resources.
+
+        Specifically:
+
+        Verify that permissions can be granted at a granular level (per
+        user/role, resource, action).
+
+        Verify that critical functions/resources can be controlled individually
+        (no all-or-nothing access).
+
+        Ensure that granularity is aligned with risk and use case.
+
+        Test that overprivileging can be avoided (least privilege is practically
+        applicable).
+
+        Verify that granular permissions are consistently enforced across all
+        interfaces.
+
+        Non-compliance if permissions are too coarse, preventing adequate access
+        control or least privilege.
       implementationGuidance: >-
         For file systems a common discretionary access control is sufficient for
         most use cases. APIs have to be able to differentiate between read and
@@ -77,6 +189,8 @@ controlGroup:
           Assets with moderate or higher impact can be read and modified by
           potentially malicious actors which are only intended to either read or
           modify these assets.
+        profiles:
+          - Hybrid
     - id: UC.2.4
       title: Enforce permissions
       type: Control
@@ -84,12 +198,38 @@ controlGroup:
         - >-
           The permission mechanism of the PwDE MUST be enforced for every
           access.
-      cra:
-        - CRA Annex I (2) point (d)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (d) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_d
+      assessmentGuidance: >-
+        Verify that the permission mechanism is consistently enforced for every
+        access to resources and functions.
+
+        Specifically:
+
+        Verify that all access paths are subject to permission checks (web, API,
+        local, background services).
+
+        Test that no access is possible without explicit authorisation (default
+        deny).
+
+        Verify that checks occur with every request/action (no caching or
+        sessions that bypass checks).
+
+        Ensure that direct and indirect access (e.g., via API calls, backend
+        processes) is covered.
+
+        Verify that bypassing via alternative routes or interfaces is not
+        possible.
+
+        Non-compliance if permission checks are missing, applied inconsistently,
+        or can be bypassed.
       implementationGuidance: >-
         Generally this is achieved by the implementation of a policy enforcement
         point, which is controlling the access to resources. In case of file
-        access this is normally handled by the operating system .
+        access this is normally handled by the operating system.
       risk:
         assets:
           - C(3)
@@ -97,16 +237,44 @@ controlGroup:
         scenario: >-
           Assets with moderate or higher impact can be accessed by potentially
           malicious actors because the permission policy is not enforced.
+        profiles:
+          - Home
     - id: UC.3.1
       title: Least privileges
       type: Control
       statements:
         - >-
           The use controls of the PwDE MUST ensure that all users and
-          third-party software installed by the user operates with the least
+          third-party software installed by the user operate with the least
           necessary privileges by default.
-      cra:
-        - CRA Annex I (2) point (k)
+      mapping:       
+        - description: CRA Annex I Part I (2) point (k) 
+          relationship: subset-of
+          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
+          targetControl: CRA_1_2_k
+      assessmentGuidance: >-
+        Verify that users and user-installed software operate with minimal
+        privileges by default (least privilege by default).
+
+        Specifically:
+
+        Verify that default roles/privileges are restricted (no admin/root by
+        default).
+
+        Verify that third-party software does not receive elevated privileges
+        without explicit authorisation.
+
+        Test that critical actions require higher privileges (controlled
+        privilege escalation).
+
+        Assess that least privilege is practically enforceable (no structural
+        overprivileging).
+
+        Check that privilege assignment and escalation are controlled and
+        traceable.
+
+        Non-compliance if overly broad privileges are granted by default or if
+        users/software have unnecessary elevated privileges.
       implementationGuidance: >-
         The least necessary privilege principle is a trade-off between
         flexibility and security during the design of a PwDE and can generally
@@ -126,3 +294,5 @@ controlGroup:
           malicious actors which have been granted too extensive permissions.
           The PwDE is used by a layman not capable of appropriately managing
           permissions of software and users.
+        profiles:
+          - Hybrid
