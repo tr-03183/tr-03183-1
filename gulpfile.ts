@@ -158,7 +158,6 @@ function removeIfExists(targetPath: string) {
         // catches broken symlinks whose target no longer exists.
         lstatSync(targetPath);
     } catch (err) {
-        console.log(`Path ${err} does not exist, skipping removal.`);
         return;
     }
 

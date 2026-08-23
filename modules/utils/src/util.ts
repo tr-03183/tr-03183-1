@@ -2,7 +2,6 @@ import Vinyl from 'vinyl';
 import * as YAML from 'js-yaml';
 import { Catalog as CatalogInternal } from "@/model/index.js"
 import Xlsx from "xlsx-js-style";
-import { load as loadYAML } from 'js-yaml';
 import { Attachment } from './model/attachment.model';
 
 

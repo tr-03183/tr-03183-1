@@ -91,11 +91,9 @@ const schemas: ModelSchema[] = [
     }
 ]
 
-
-
-
 task("clean", (cb) => {
 
+    rm(generatedDir, { recursive: true, force: true }, cb);
     return rm(buildDir, { recursive: true, force: true }, cb);
 
 

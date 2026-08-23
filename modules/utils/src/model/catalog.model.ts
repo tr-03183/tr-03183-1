@@ -1,7 +1,6 @@
 import { ControlGroup, formatXlsxSheet } from "./controlgroup.model.js";
 import { Convert as ConvertOscalCatalog, OscalCatalog } from "@generated/model/oscal-catalog/model_1.2.1.js";
 import { OscalMapping, ControlMapping, Convert as ConvertMapping, SubjectType } from "@generated/model/oscal-mapping/model_1.2.1.js";
-import { Convert as ConvertComponents_V110, Component as Component_V110 } from "@generated/model/tr03183-components/model_1.1.0.js";
 import { Tr03183Controls, Catalog as Tr03183Catalog } from "@generated/model/tr03183-controls/model_1.1.0.js";
 import { Convert as ConvertOscalProfile, OscalProfile } from "@generated/model/oscal-profile/model_1.2.1.js";
 import { load as loadYAML } from 'js-yaml';
@@ -32,14 +31,6 @@ const CONTROLS_XLSX_COL_GROUP = "Group";
 
 
 export class Catalog {
-
-    applyPwde(contents: string): Catalog {
-
-        let component = ConvertComponents_V110.toTr03183Components(JSON.stringify(loadYAML(contents)));
-
-        return this.clone(component.pwde);
-    }
-
 
     creator!: string;
     title!: string;
@@ -77,29 +68,6 @@ export class Catalog {
         return `${protocol}://${host}/${path}`;
     }
 
-    clone(component?: Component_V110): Catalog {
-        let result = new Catalog();
-        result.creator = this.creator;
-        if (component == undefined) {
-            result.id = this.id;
-            result.title = this.title;
-        } else {
-            result.id = `${this.id}_Profile_${component.id}`;
-            result.title = `${this.title} (Profile: ${component.title})`;
-        }
-        result.uuid = this.uuid;
-        result.version = this.version;
-        if (component !== undefined) {
-            result.groups = this.groups.flatMap(e => e.clone(component));
-        } else {
-            result.groups = this.groups.slice();
-        }
-        result.backmatter = structuredClone(this.backmatter)
-        result.mapping = structuredClone(this.mapping)
-
-
-        return result;
-    }
 
 
     hasOscalProfile(): boolean {
