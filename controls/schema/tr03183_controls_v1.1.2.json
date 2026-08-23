@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "tr-03183/controls/v1",
   "type": "object",
-  "title": "Controls Model V1.1.1",
+  "title": "Controls Model V1.1.2",
   "properties": {
     "schemaVersion": {
-      "const": "1.1.1"
+      "const": "1.1.2"
     },
     "catalog": {
       "$ref": "#/$defs/catalog"
@@ -38,6 +38,9 @@
           "type": "string"
         },
         "title": {
+          "type": "string"
+        }, 
+        "package": {
           "type": "string"
         },
         "id": {

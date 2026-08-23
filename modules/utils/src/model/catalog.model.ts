@@ -45,10 +45,37 @@ export class Catalog {
     title!: string;
     uuid!: string;
     id!: string;
+    package?: string;
     version!: string;
     groups: ControlGroup[] = [];
     backmatter: any;
     mapping: any;
+
+    /**
+     * Transforms the catalog's reverse-DNS style Java package name (this.id, e.g.
+     * "de.bund.bsi.tr-03183-1") into an http(s) URL (e.g. "https://bsi.bund.de/tr-03183-1").
+     *
+     * The domain-like prefix (all segments but the last) is reversed to form the
+     * host name, and the last segment becomes the path.
+     */
+    idAsUrl(protocol: string = "https"): string {
+
+        let id = this.package ? this.package + "." + this.id.trim() : this.id.trim();
+        let segments = this.id.split(".").filter(segment => segment.length > 0);
+
+        if (segments.length === 0) {
+            throw new Error(`Invalid package name: "${this.id}"`);
+        }
+
+        if (segments.length === 1) {
+            return `${protocol}://${segments[0]}`;
+        }
+
+        let path = segments.pop();
+        let host = segments.reverse().join(".");
+
+        return `${protocol}://${host}/${path}`;
+    }
 
     clone(component?: Component_V110): Catalog {
         let result = new Catalog();
@@ -74,6 +101,18 @@ export class Catalog {
         return result;
     }
 
+
+    hasOscalProfile(): boolean {
+
+        let controls: Control[] = [];
+
+        this.groups?.flatMap(e => e.controls).forEach(e => { if (e != undefined) { controls.push(e) } });
+        this.groups?.flatMap(e => e.subgroups).flatMap(e => e?.controls).forEach(e => {
+            if (e !== undefined) { controls.push(e) }
+        });
+
+        return controls.some(control => control.hasOscalProfile());
+    }
 
     toProfileJson(): string {
         return ConvertOscalProfile.oscalProfileToJson(this.toProfile());
@@ -130,7 +169,7 @@ export class Catalog {
         return results;
     }
 
-    toMappingJson(): string {
+    toOSCALMapping(): string {
         if (this.mapping == undefined) {
             throw new Error("Mapping undefined");
         }
@@ -244,6 +283,9 @@ export class Catalog {
         let result: Catalog = new Catalog();
         result.uuid = catalog.uuid;
         result.id = catalog.id;
+        if (catalog.package !== undefined) {
+            result.package = catalog.package;
+        }
         result.version = catalog.version;
         result.title = catalog.title;
         result.backmatter = catalog.backmatter;
@@ -283,17 +325,22 @@ export class Catalog {
 
     }
 
-    toOSCALCatalog(): any {
+    toOSCALCatalog(resolve: boolean = false): any {
         let oscal: OscalCatalog = {
             schema: "../schema/oscal_catalog_schema.json",
             catalog: {
-                uuid: this.uuid,
+                uuid: randomUUID(),
                 metadata: {
                     title: this.title,
                     lastModified: new Date(),
                     version: this.version,
                     oscalVersion: "1.0.4",
                     roles: [{ "id": "author", "title": this.creator }],
+                    documentIDS: [
+                        { "identifier": this.uuid, "scheme": "rfc4122" },
+                        { "identifier": this.idAsUrl(), "scheme": "rfc1738" }
+
+                    ]
                 },
                 backMatter: this.backmatter
 
@@ -301,11 +348,14 @@ export class Catalog {
 
         }
 
-        oscal.catalog.groups = this.groups.flatMap(group => group.toOSCALCatalog());
+        oscal.catalog.groups = this.groups.flatMap(group => group.toOSCALCatalog(resolve));
 
         return ConvertOscalCatalog.oscalCatalogToJson(oscal);
 
     }
+
+
+
 
     toOSCALProfile(): any {
         let oscal: OscalProfile = {
@@ -351,7 +401,7 @@ export class Catalog {
 
         this.groups.forEach((group: ControlGroup) => {
             if (filterGroup == undefined || group.id == filterGroup) {
-                group.toAsciiDoc(flat,stub, filterControl, level, content);
+                group.toAsciiDoc(flat, stub, filterControl, level, content);
 
             }
         });

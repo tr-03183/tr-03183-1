@@ -191,6 +191,10 @@ export class Control {
         return result;
     }
 
+    hasOscalProfile(): boolean {
+        return this.scenario !== undefined || !this.environment.isEmpty();
+    }
+
     static fromTypeV1(type: Type): ControlType {
         switch (type) {
             case "Control":
@@ -462,7 +466,7 @@ export class Control {
         return (value || "").split(separator).map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
     }
 
-    toOSCAL(): ControlOscal {
+    toOSCAL(resolve: boolean = false): ControlOscal {
         let control: ControlOscal =
         {
             id: this.id,
@@ -487,8 +491,41 @@ export class Control {
             control.links = links;
         }
 
-
         let parts: PartOscal[] = [];
+        let props: PropertyOscal[] = [];
+
+        if (resolve) {
+
+            if (typeof this.assets !== 'undefined') {
+                this.assets.forEach((asset) => props.push({ name: "marking", class: "asset", value: asset.trim() }));
+            }
+            if (typeof this.environment.accessRestrictions !== 'undefined') {
+                this.environment.accessRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-access", value: asset.trim() }));
+            }
+            if (typeof this.environment.interfaceRestrictions !== 'undefined') {
+                this.environment.interfaceRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-interface", value: asset.trim() }));
+            }
+            if (typeof this.environment.userCapabilities !== 'undefined') {
+                this.environment.userCapabilities.forEach((asset) => props.push({ name: "marking", class: "environment-user", value: asset.trim() }));
+            }
+
+            if (typeof this.scenario !== 'undefined') {
+
+                let part: PartOscal = {
+                    name: "overview"
+                };
+                part.class = "risk"
+                part.title = "Risk Scenario";
+                part.prose = this.scenario.trim();
+
+                parts.push(part);
+            }
+
+        }
+
+
+
+
         if (typeof this.general !== 'undefined') {
             let part: PartOscal = {
                 name: "overview",
@@ -555,6 +592,10 @@ export class Control {
 
         if (parts.length > 0) {
             control.parts = parts;
+        }
+
+        if (props.length > 0) {
+            control.props = props;
         }
 
         return control;

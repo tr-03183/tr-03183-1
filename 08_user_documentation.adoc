@@ -5,4 +5,4 @@ User documentation is essential to enable the user to securely set up, maintain 
 
 This section outlines the minimum user documentation which has to be provided with the PwDE as defined in Annex II of the CRA.
 
-include::controls/oscal/TR-03183-1_catalog.json[group=UD,level=1]
+include::controls/oscal/tr-03183-1-resolved_catalog.json[group=UD,level=1]

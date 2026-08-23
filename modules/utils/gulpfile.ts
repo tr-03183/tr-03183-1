@@ -11,7 +11,7 @@ import os from "os";
 import { readFileSync, rm } from "node:fs";
 import { execSync, spawn } from "node:child_process";
 
-const schemaDir = "schema/";
+const schemaDir = "src/schema/";
 const buildDir = "./dist/";
 const generatedDir = "./generated/";
 
@@ -48,15 +48,7 @@ const schemas: ModelSchema[] = [
     {
         id: "tr03183-controls",
         version: "1.1.0",
-        path: `${schemaDir}/tr03183_controls_v1.1.0.json`
-
-
-    },
-    {
-
-        id: "tr03183-components",
-        version: "1.1.0",
-        path: `${schemaDir}/tr03183_components_v1.1.0.json`
+        path: `${schemaDir}/tr03183_controls_v1.1.2.json`
 
 
     },

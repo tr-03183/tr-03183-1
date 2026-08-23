@@ -309,7 +309,7 @@ export class ControlGroup {
     }
 
 
-    toOSCALCatalog(): ControlGroupOSCAL {
+    toOSCALCatalog(resolve: boolean = false): ControlGroupOSCAL {
         let group: ControlGroupOSCAL = {
             id: this.id,
             title: this.title
@@ -352,9 +352,9 @@ export class ControlGroup {
         }
 
         if (this.controls !== undefined) {
-            group.controls = this.controls.map(control => control.toOSCAL())
+            group.controls = this.controls.map(control => control.toOSCAL(resolve));
         } else if (this.subgroups !== undefined) {
-            group.groups = this.subgroups.map(subgroup => subgroup.toOSCALCatalog())
+            group.groups = this.subgroups.map(subgroup => subgroup.toOSCALCatalog(resolve))
         }
         return group;
 
@@ -409,10 +409,10 @@ export class ControlGroup {
 
             if (this.subgroups !== undefined && this.subgroups.length > 0) {
                 this.subgroups.forEach((subgroup: ControlGroup) => {
-                    subgroup.toAsciiDoc(flat,stub, filterControl, level, content);
+                    subgroup.toAsciiDoc(flat, stub, filterControl, level, content);
                 });
             } else {
-                controls?.forEach((control: Control) => control.toAsciiDoc(level,stub, content));
+                controls?.forEach((control: Control) => control.toAsciiDoc(level, stub, content));
             }
         }
         content.push("");

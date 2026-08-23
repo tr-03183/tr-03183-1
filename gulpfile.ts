@@ -7,10 +7,9 @@ import zip from 'gulp-zip';
 import rename from 'gulp-rename';
 
 import { Duplex } from "node:stream";
-import os from "os";
 import path from "node:path";
 
-import { mkdirSync, readFileSync, rm } from "node:fs";
+import { lstatSync, mkdirSync, readFileSync, rm, rmSync, symlinkSync } from "node:fs";
 import { execFileSync, execSync } from "node:child_process";
 
 const controlsDir = "controls/";
@@ -28,6 +27,9 @@ const siteDir = buildDir + "site/";
 const pdfDir = buildDir + "pdf/";
 const wordDir = buildDir + "word/";
 const exportDir = buildDir + "export/"
+const sotaDir = buildDir + "sota/"
+const utilsDir = "modules/utils/"
+const utilsSchemaDir = utilsDir + "src/schema/"
 
 
 
@@ -118,6 +120,9 @@ const schemas: ModelSchema[] = [
 
 task("clean", (cb) => {
 
+    removeIfExists(path.resolve(oscalDir));
+    removeIfExists(path.resolve(schemaDir));
+
     return rm(buildDir, { recursive: true, force: true }, cb);
 
 
@@ -144,8 +149,50 @@ task("build-controls", (cb: Function) => {
         }
     );
 
-    return srcStream.pipe(transformStream).pipe(dest(resourcesDir)).pipe(dest("."));
+    return srcStream.pipe(transformStream).pipe(dest(resourcesDir));
 })
+
+function removeIfExists(targetPath: string) {
+    try {
+        // lstat (unlike stat/existsSync) does not follow the link, so this also
+        // catches broken symlinks whose target no longer exists.
+        lstatSync(targetPath);
+    } catch (err) {
+        console.log(`Path ${err} does not exist, skipping removal.`);
+        return;
+    }
+
+    rmSync(targetPath, { recursive: true, force: true });
+}
+
+task("link-controls", (cb: Function) => {
+
+    let linkPath = path.resolve(oscalDir);
+    let targetPath = path.resolve(resourcesDir + oscalDir);
+
+    removeIfExists(linkPath);
+
+    mkdirSync(path.dirname(linkPath), { recursive: true });
+
+    symlinkSync(targetPath, linkPath, "junction");
+
+    cb();
+});
+
+task("link-schema", (cb: Function) => {
+
+    let linkPath = path.resolve(schemaDir);
+    let targetPath = path.resolve(utilsSchemaDir);
+
+    removeIfExists(linkPath);
+
+    mkdirSync(path.dirname(linkPath), { recursive: true });
+
+    symlinkSync(targetPath, linkPath, "junction");
+
+    cb();
+});
+
 
 task("export", series(
     cb => src(resourcesDir + controlsDir + "/**", { encoding: false, base: resourcesDir }).pipe(zip('controls.zip')).pipe(dest(exportDir)),
@@ -225,7 +272,14 @@ task("copy-resources",
 
 )
 
+task("build-sota",
+    (cb: Function) => {
+        let oscal: NodeJS.ReadWriteStream = src(oscalDir + "/**/*.*", { encoding: false });
 
+        return oscal.pipe(dest(sotaDir));
+    }
+
+)
 
 
 function createHTMLTransfomer(): Duplex {
@@ -332,8 +386,8 @@ function getDocument(path: rename.ParsedPath) {
 }
 
 
-task("build", series("clean", "build-utils"));
-task("export", series("build", "copy-resources", "build-controls", "build-site", "build-pdf", "build-word", "export"));
+task("build", series("clean", "build-utils", "link-schema"));
+task("export", series("build", "copy-resources", "build-controls", "link-controls", "build-sota", "build-site", "build-pdf", "build-word", "export"));
 task("default", series("export"));
 
 

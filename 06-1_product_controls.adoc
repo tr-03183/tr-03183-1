@@ -17,18 +17,18 @@ Access to the newest version in conjunction with additional information on the u
 
 Upon approval, the OSCAL controls can be accessed via the GitHub repository: https://github.com/tr-03183/tr-03183-1
 
-include::controls/oscal/TR-03183-1_catalog.json[group=SC,level=1]
+include::controls/oscal/tr-03183-1-resolved_catalog.json[group=SC,level=1]
 
-include::controls/oscal/TR-03183-1_catalog.json[group=IAC,level=1]
+include::controls/oscal/tr-03183-1-resolved_catalog.json[group=IAC,level=1]
 
-include::controls/oscal/TR-03183-1_catalog.json[group=UC,level=1]
+include::controls/oscal/tr-03183-1-resolved_catalog.json[group=UC,level=1]
 
-include::controls/oscal/TR-03183-1_catalog.json[group=DC,level=1]
+include::controls/oscal/tr-03183-1-resolved_catalog.json[group=DC,level=1]
 
-include::controls/oscal/TR-03183-1_catalog.json[group=PI,level=1]
+include::controls/oscal/tr-03183-1-resolved_catalog.json[group=PI,level=1]
 
-include::controls/oscal/TR-03183-1_catalog.json[group=PA,level=1]
+include::controls/oscal/tr-03183-1-resolved_catalog.json[group=PA,level=1]
 
-include::controls/oscal/TR-03183-1_catalog.json[group=ED,level=1]
+include::controls/oscal/tr-03183-1-resolved_catalog.json[group=ED,level=1]
 
 

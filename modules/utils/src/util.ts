@@ -62,24 +62,31 @@ export function buildControls(files: Vinyl[], options: any): Vinyl[] {
 
 
             let catalogFile: Vinyl = new Vinyl({
-                path: options.oscalDir + catalog.id + "_catalog.json",
-                contents: Buffer.from(catalog.toOSCALCatalog(), ENCODING)
+                path: options.oscalDir + "./sources/catalog/" + catalog.id + "-catalog.json",
+                contents: Buffer.from(catalog.toOSCALCatalog(false), ENCODING)
             });
             result.push(catalogFile);
 
-
-            let riskProfileFile: Vinyl = new Vinyl({
-                path: options.oscalDir + catalog.id + "_risk_profile.json",
-                contents: Buffer.from(catalog.toOSCALProfile(), ENCODING)
+            let resolvedCatalogFile: Vinyl = new Vinyl({
+                path: options.oscalDir + catalog.id + "-resolved_catalog.json",
+                contents: Buffer.from(catalog.toOSCALCatalog(true), ENCODING)
             });
-            result.push(riskProfileFile);
+            result.push(resolvedCatalogFile);
 
+
+            if (catalog.hasOscalProfile()) {
+                let riskProfileFile: Vinyl = new Vinyl({
+                    path: options.oscalDir + "./sources/profiles/" + catalog.id + "-profile.json",
+                    contents: Buffer.from(catalog.toOSCALProfile(), ENCODING)
+                });
+                result.push(riskProfileFile);
+            }
 
 
             if (catalog.mapping !== undefined) {
                 let mappingFile: Vinyl = new Vinyl({
-                    path: options.oscalDir + catalog.id + "_mapping.json",
-                    contents: Buffer.from(catalog.toMappingJson(), ENCODING)
+                    path: options.oscalDir + "./mappings/" + catalog.id + "_mapping.json",
+                    contents: Buffer.from(catalog.toOSCALMapping(), ENCODING)
                 });
 
                 result.push(mappingFile);
