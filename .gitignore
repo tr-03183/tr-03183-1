@@ -29,3 +29,4 @@ controls/import/**/*
 controls/xlsx/**
 controls/asciidoc/**
 controls/oscal/**
+controls/schema/**
