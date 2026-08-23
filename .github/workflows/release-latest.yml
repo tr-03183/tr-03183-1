@@ -81,10 +81,10 @@ jobs:
     - name: Sync SotA
       if: ${{ vars.SOTA_REPO != '' }}
       run: |
-        git config --global user.name "TR-03183-1 Automatic Release"
+        git config --global user.name "TR-03183-1"
         git config --global user.email "<>"
 
-        REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${{ vars.SOTA_REPO }}.git"
+        REMOTE="https://x-access-token:${SOTA_REPO_TOKEN}@github.com/${{ vars.SOTA_REPO }}.git"
 
         git clone --depth=1 --branch "${{ vars.SOTA_BRANCH }}" "$REMOTE" sota-checkout \
           || git clone --depth=1 "$REMOTE" sota-checkout
@@ -98,8 +98,7 @@ jobs:
         git add -A
         git commit -m "Sync SotA: ${{env.BUILD_VERSION}} - ${{env.BUILD_DATE}}" --allow-empty
         git push origin "${{ vars.SOTA_BRANCH }}"
-      env:
-        GH_TOKEN: ${{ github.token }}
+
 
 
    
