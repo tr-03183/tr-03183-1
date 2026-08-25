@@ -275,7 +275,7 @@ task("build-sota",
     (cb: Function) => {
         let oscal: NodeJS.ReadWriteStream = src(oscalDir + "/**/*.*", { encoding: false });
 
-        return oscal.pipe(dest(sotaDir + "/control_layer/TR-03183-1/")).pipe(dest(sotaDir + "control_layer/TR-03183-1_Framework/controls"));
+        return oscal.pipe(dest(sotaDir + "/control_layer/TR-03183_CRA/"));
     }
 
 )

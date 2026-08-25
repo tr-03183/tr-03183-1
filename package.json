@@ -43,7 +43,7 @@
     "gulp-zip": "^6.1.0",
     "js-yaml": "^4.1.0",
     "pagedjs": "^0.4.3",
-    "puppeteer": "^24.23.0",
+    "puppeteer": "^25.9.0",
     "quicktype-core": "^23.2.6",
     "through2": "^4.0.2",
     "ts-loader": "^9.5.7",
