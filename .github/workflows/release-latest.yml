@@ -92,7 +92,7 @@ jobs:
         cd sota-checkout
         git checkout -B "${{ vars.SOTA_BRANCH }}"
 
-        find . -mindepth 1 -maxdepth 1 -not -name '.git' -exec rm -rf {} +
+        find ./control-layer/TR-03183-1 -mindepth 1 -maxdepth 1 -not -name '.git' -exec rm -rf {} +
         cp -r ../dist/sota/. .
 
         git add -A
