@@ -86,18 +86,18 @@ jobs:
 
         REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${{ vars.SOTA_REPO }}.git"
 
-        git clone --depth=1 --branch "${{ vars.SOTA_BRANCH }}" "$REMOTE" sota-checkout \
-          || git clone --depth=1 "$REMOTE" sota-checkout
+        git clone --depth=1 --branch "develop" "$REMOTE" sota-checkout
 
         cd sota-checkout
-        git checkout -B "${{ vars.SOTA_BRANCH }}"
 
-        find ./control_layer/TR-03183_CRA -mindepth 1 -maxdepth 1 -not -name '.git' -exec rm -rf {} +
+        git push origin --delete "${{ vars.SOTA_BRANCH }}" || true
+
+        rm -rf ./control_layer/TR-03183_CRA
         cp -r ../dist/sota/. .
 
         git add -A
         git commit -m "Sync SotA: ${{env.BUILD_VERSION}} - ${{env.BUILD_DATE}}" --allow-empty
-        git push origin "${{ vars.SOTA_BRANCH }}"
+        git push origin HEAD:"${{ vars.SOTA_BRANCH }}"
       env:
         GH_TOKEN: ${{ secrets.SOTA_REPO_TOKEN }}
 
