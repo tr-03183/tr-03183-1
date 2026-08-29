@@ -1,7 +1,6 @@
 
 import { AccessRestriction, Control as ControlV1, Mapping as MappingV1, InterfaceRestriction, Type, UserCapability } from "@generated/model/tr03183-controls/model_1.1.0.js";
 import { Control as ControlOscal, Property as PropertyOscal, Part as PartOscal, Link as LinkOscal } from "@generated/model/oscal-catalog/model_1.2.1.js"
-import { OscalMapping } from "@generated/model/oscal-mapping/model_1.2.1.js";
 import { Alteration as AlterationOSCAL } from "@generated/model/oscal-profile/model_1.2.1.js"
 
 class Environment {
@@ -73,10 +72,6 @@ export class Mapping {
     public set targetControl(value: string) {
         this._targetControl = value;
     }
-
-
-
-
 
 }
 
@@ -613,14 +608,13 @@ export class Control {
     toModelV1(): ControlV1 {
         const result: ControlV1 = {
             id: this.id,
+            title: this.title,
             statements: this.statements
         };
 
         if (this.assessmentGuidance !== undefined) {
             result.assessmentGuidance = this.assessmentGuidance;
         }
-        result.title = this.title;
-        result.statements = this.statements;
         if (this.mappings !== undefined)
             result.mapping = this.mappings;
         if (this.documentation != undefined)
