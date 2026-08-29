@@ -67,7 +67,7 @@
           }
         },
         "mapping": {
-          "type": "object"
+          "$ref": "#/$defs/mappingCollection"
         },
         "backmatter": {
           "type": "object"
@@ -237,6 +237,7 @@
       },
       "required": [
         "id",
+        "title",
         "statements"
       ],
       "additionalProperties": false
@@ -358,6 +359,96 @@
             "userCapabilities"
           ]
         }
+      ],
+      "additionalProperties": false
+    },
+    "mappingCollection": {
+      "title": "Mapping Collection",
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "metadata": {
+          "title": "Mapping Metadata",
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "title": "Mapping Provenance",
+          "type": "object",
+          "properties": {
+            "matchingRationale": {
+              "type": "string",
+              "enum": [
+                "functional",
+                "semantic",
+                "syntactic"
+              ]
+            },
+            "mappingDescription": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string",
+              "enum": [
+                "automation",
+                "human",
+                "hybrid"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "deprecated",
+                "draft",
+                "not-complete",
+                "superseded"
+              ]
+            }
+          },
+          "required": [
+            "matchingRationale",
+            "mappingDescription",
+            "method",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "uuid",
+        "metadata",
+        "provenance"
       ],
       "additionalProperties": false
     }

@@ -185,8 +185,16 @@ export class Catalog {
         let result: OscalMapping = {
             schema: "../schema/oscal_mapping_schema.json",
             mappingCollection: {
-                uuid: this.mapping.uuid,
-                metadata: this.mapping.metadata,
+                uuid: randomUUID(),
+                metadata: {
+                    lastModified: new Date(),
+                    oscalVersion: "1.2.1",
+                    version: this.version,
+                    title: this.mapping.metadata.title,
+                    documentIDS: [
+                        { "identifier": this.uuid, "scheme": "rfc4122" }
+                    ]
+                },
                 provenance: {
                     mappingDescription: this.mapping.provenance.mappingDescription,
                     matchingRationale: this.mapping.provenance.matchingRationale,
@@ -196,11 +204,6 @@ export class Catalog {
                 mappings: Array.from(oscalMappings.values())
             }
         };
-
-        result.mappingCollection.metadata.lastModified = new Date();
-        result.mappingCollection.metadata.oscalVersion = "1.0.4";
-        result.mappingCollection.metadata.version = this.version;
-
 
         return ConvertMapping.oscalMappingToJson(result);
     }
@@ -305,9 +308,7 @@ export class Catalog {
                     oscalVersion: "1.0.4",
                     roles: [{ "id": "author", "title": this.creator }],
                     documentIDS: [
-                        { "identifier": this.uuid, "scheme": "rfc4122" },
-                        { "identifier": this.idAsUrl(), "scheme": "rfc1738" }
-
+                        { "identifier": this.uuid, "scheme": "rfc4122" }
                     ]
                 },
                 backMatter: this.backmatter
