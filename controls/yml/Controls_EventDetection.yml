@@ -4,7 +4,7 @@ controlGroup:
   id: ED
   title: Event Detection
   controls:
-    - id: EC.1.1
+    - id: ED.1.1
       title: Event detection
       type: Control
       statements:
@@ -60,7 +60,7 @@ controlGroup:
       risk:
         profiles:
           - Home
-    - id: EC.2.1
+    - id: ED.2.1
       title: Security logging mechanism
       type: Control
       statements:
@@ -118,7 +118,7 @@ controlGroup:
           recorded.
         profiles:
           - Home
-    - id: EC.2.2
+    - id: ED.2.2
       title: Minimum log data content
       type: Control
       statements:
@@ -171,7 +171,7 @@ controlGroup:
           recorded with sufficient information.
         profiles:
           - Home
-    - id: EC.2.3
+    - id: ED.2.3
       title: Unnecessary log data content
       type: Control
       statements:
@@ -221,7 +221,7 @@ controlGroup:
           risk for unwanted information disclosure.
         profiles:
           - Home
-    - id: EC.2.4
+    - id: ED.2.4
       title: Log data retention
       type: Control
       statements:
@@ -274,7 +274,7 @@ controlGroup:
           retained and can not be analysed.
         profiles:
           - Hybrid
-    - id: EC.2.5
+    - id: ED.2.5
       title: Log data access
       type: Control
       statements:
@@ -314,7 +314,6 @@ controlGroup:
         users with sufficient permissions. If an external log service can be
         configured, the PwDE has to ensure that this configuration is performed
         by a user who is also able to access the logs.
-        by a user who is also able to access the logs.
       risk:
         assets:
           - C(3)
@@ -325,7 +324,7 @@ controlGroup:
           might be used by an malicious actor to facilitate a security incident.
         profiles:
           - Home
-    - id: EC.2.6
+    - id: ED.2.6
       title: Log data error handling
       type: Control
       statements:
@@ -367,7 +366,6 @@ controlGroup:
         users with sufficient permissions. If an external log service can be
         configured, the PwDE has to ensure that this configuration is performed
         by a user who is also able to access the logs.
-        by a user who is also able to access the logs.
       risk:
         assets:
           - A(3)
@@ -377,7 +375,7 @@ controlGroup:
           availability.
         profiles:
           - Hybrid
-    - id: EC.3.1
+    - id: ED.3.1
       title: Access logs
       type: Control
       statements:
@@ -432,7 +430,7 @@ controlGroup:
           recorded and consequently not handled.
         profiles:
           - Home
-    - id: EC.3.2
+    - id: ED.3.2
       title: Enhanced Access Logs
       type: Control
       statements:
@@ -487,7 +485,7 @@ controlGroup:
           not handled.
         profiles:
           - Hybrid
-    - id: EC.3.3
+    - id: ED.3.3
       title: Access logs by default
       type: Control
       statements:
@@ -544,7 +542,7 @@ controlGroup:
           not be expected to enable logging by himself.
         profiles:
           - Home
-    - id: EC.3.4
+    - id: ED.3.4
       title: Enhanced access logs by default
       type: Control
       statements:
@@ -601,11 +599,11 @@ controlGroup:
           logging by himself.
         profiles:
           - Hybrid
-    - id: EC.4.1
+    - id: ED.4.1
       title: Network logs
       type: Control
       statements:
-        - "The logging mechanism of the PwDE MUST be able to record  network events to detect possible security anomalies in \r\r\nthe network communication including time, source/target and type of relevant network events. "
+        - "The logging mechanism of the PwDE MUST be able to record network events to detect possible security anomalies in the network communication including time, source/target and type of relevant network events. "
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -657,10 +655,10 @@ controlGroup:
         scenario: >-
           The PwDE handles assets with very high impact. Network events showing
           a potential security anomaly are not recorded and consequently not
-          handled. 
+          handled.
         profiles:
           - Hybrid
-    - id: EC.4.2
+    - id: ED.4.2
       title: Network logs by default
       type: Control
       statements:
@@ -723,7 +721,7 @@ controlGroup:
           logging by himself.
         profiles:
           - Hybrid
-    - id: EC.5.1
+    - id: ED.5.1
       title: Opt-Out Logging
       type: Control
       statements:
@@ -772,7 +770,7 @@ controlGroup:
           constitute a security risk if not deactivated.
         profiles:
           - Home
-    - id: EC.6.1
+    - id: ED.6.1
       title: External logging infrastructure
       type: Control
       statements:
@@ -821,7 +819,7 @@ controlGroup:
           constitute a security risk if not deactivated.
         profiles:
           - Business
-    - id: EC.6.2
+    - id: ED.6.2
       title: Remote Logging Configuration
       type: Control
       statements:

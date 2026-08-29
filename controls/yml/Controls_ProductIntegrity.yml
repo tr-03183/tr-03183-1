@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/tr03183_controls_v1.1.2.json
-schemaVersion: 1.1.2 
+schemaVersion: 1.1.2
 controlGroup:
   id: PI
   title: Product Integrity
@@ -20,7 +20,7 @@ controlGroup:
       assessmentGuidance: >-
         PwDE integrity includes the integrity of the PwDE software and
         functions in general as well as the integrity of security
-        functions/controls'  effectiveness 
+        functions/controls'  effectiveness
       implementationGuidance: >-
         The PwDE should identify the PwDE’s intended function and the
         conditions under which it will be used or misused. Based on this
@@ -48,7 +48,7 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
+        - description: CRA Annex I Part II (2)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
@@ -92,21 +92,26 @@ controlGroup:
       title: Update Error Handling
       type: Control
       statements:
-        - >-
-          The update mechanism of the PwDE MUST provide the user with sufficient
+        - The update mechanism of the PwDE MUST provide the user with sufficient
           information if an update cannot be installed
+        - The update mechanism of the PwDE MUST restore potentially affected
+          software after a failed update.
       mapping:
         - description: CRA Annex I Part I (2) point (c)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
+        - description: CRA Annex I Part II (2)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
       assessmentGuidance: >-
         Sufficient information entails at least the information that the update
         could not be installed as well as the reason for the failed installation
+
+        Possible restoration options are for example the rollback of a failed
+        update, the repeated installation of the update  or a reset to a stable
+        PwDE software by the user
       implementationGuidance: >-
         The PwDE should ensure that the update mechanism is capable of detecting
         when an update cannot be installed and clearly communicating the reason
@@ -116,6 +121,13 @@ controlGroup:
         other constraints. The goal is to maintain transparency and support
         informed decision-making while preserving trust in the PwDE’s
         integrity and update process.
+
+        If software integrity is lost after an update the PwDE should provide 
+        a recovery process that restores the affected software components 
+        to their last known stable state. This ensures that the PwDE remains 
+        functional and secure even after an unsuccessful update attempt. 
+        The restoration process should be reliable, preserve user data 
+        where applicable, and prevent further degradation or instability in the system.
       risk:
         assets:
           - C(3)
@@ -131,50 +143,6 @@ controlGroup:
           not be installed, making human intervention necessary.
         profiles:
           - Home
-    - id: PI_UPD.1.3
-      title: Update Rollback
-      type: Control
-      statements:
-        - >-
-          The update mechanism of the PwDE MUST restore potentially affected
-          software after a failed update.
-      mapping:
-        - description: CRA Annex I Part I (2) point (c)
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_2_2
-      assessmentGuidance: >-
-        Possible restoration options are for example the rollback of a failed
-        update, the repeated installation of the update  or a reset to a stable
-        PwDE software by the user
-      implementationGuidance: >-
-        The PwDE should design the update mechanism to detect when an update
-        fails and automatically initiate a recovery process that restores the
-        affected software components to their last known stable state. This
-        ensures that the PwDE remains functional and secure even after an
-        unsuccessful update attempt. The restoration process should be reliable,
-        preserve user data where applicable, and prevent further degradation or
-        instability in the system.
-      risk:
-        assets:
-          - C(3)
-          - I(3)
-          - A(3)
-        environment:
-          interfaceRestrictions:
-            - Known Network
-            - Network
-        scenario: >-
-          The PwDE handles Assets with moderate or higher impact which can not
-          be protected if its integrity is lost. A necessary update could
-          not be installed and leaves the PwDE in an undefined and potentially
-          insecure state.
-        profiles:
-          - Home
     - id: PI_UPD.2.1
       title: Secure Updates
       type: Control
@@ -187,15 +155,13 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
+        - description: CRA Annex I Part II (2)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
       assessmentGuidance: >-
         Trusted update sources are the manufacturer of the PwDE or part thereof
-        Trusted update sources are the manufacturer of the PwDE or part thereof
         as well as any update source defined as trustworthy by an authorised
-        user. Every update whose source can not be verified as trusted, is
         user. Every update whose source can not be verified as trusted, is
         untrusted.
       implementationGuidance: >-
@@ -227,13 +193,13 @@ controlGroup:
       statements:
         - >-
           The update mechanism of the PwDE MUST deny the installation of updates
-          from untrusted sources by default. 
+          from untrusted sources by default.
       mapping:
         - description: CRA Annex I Part I (2) point (c)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
+        - description: CRA Annex I Part II (2)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
@@ -282,11 +248,11 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
+        - description: CRA Annex I Part II (2)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
-      assessmentGuidance: ' Verify that the PwDE’s update mechanism uses cryptographic methods that align with the generally acknowledged state of the art to authenticate the source of updates and ensure their integrity. This means updates must be signed by a trusted entity, and the system must validate both the authenticity and integrity of the update package before installation. The mechanism should reliably detect and reject any update that has been altered or originates from an untrusted source, thereby protecting the PwDE from tampering or unauthorised modifications.'
+      assessmentGuidance: " Verify that the PwDE’s update mechanism uses cryptographic methods that align with the generally acknowledged state of the art to authenticate the source of updates and ensure their integrity. This means updates must be signed by a trusted entity, and the system must validate both the authenticity and integrity of the update package before installation. The mechanism should reliably detect and reject any update that has been altered or originates from an untrusted source, thereby protecting the PwDE from tampering or unauthorised modifications."
       implementationGuidance: >-
         The PwDE should integrate cryptographic measures that ensure updates are
         both sourced from a trusted origin and have not been altered during
@@ -316,13 +282,17 @@ controlGroup:
       statements:
         - >-
           The update mechanism of the PwDE MUST include an automatic update
-          mechanism able to check for new updates automatically.
+          mechanism able to check for new updates automatically and to notify the user if new
+          updates are available.
+        - The automatic update mechanism of the PwDE MUST install new updates
+          automatically or provide an authorised user with an easy-to-use
+          mechanism to install the new update.
       mapping:
         - description: CRA Annex I Part I (2) point (c)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
+        - description: CRA Annex I Part II (2)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
@@ -334,6 +304,15 @@ controlGroup:
         to ensure timely detection of updates. The assessment should confirm
         that the system actively initiates update checks rather than relying
         solely on user actions to trigger them.
+
+        Verify that the PwDE either installs updates automatically without
+        requiring user intervention or provides an interface that allows an
+        authorised user to easily initiate the installation process. The
+        mechanism should be intuitive and accessible, ensuring that updates can
+        be applied promptly and without unnecessary complexity. The assessment
+        should confirm that the user experience supports timely update
+        deployment, whether through automation or a straightforward manual
+        process.
       implementationGuidance: >-
         The PwDE should integrate an automatic update feature that regularly
         checks for new software updates without requiring user intervention.
@@ -342,6 +321,15 @@ controlGroup:
         system or user as appropriate. The process should be efficient,
         minimally disruptive, and designed to operate in the background while
         maintaining the integrity and security of the PwDE.
+
+        The automatic update mechanism should be designed to either install
+        updates automatically without user intervention or provide an intuitive
+        and accessible interface that allows an authorised user to initiate the
+        installation process easily. The system must ensure that the update
+        procedure is straightforward, secure, and clearly communicates the steps
+        or status to the user, supporting both fully automated and
+        user-controlled update workflows depending on the PwDE’s
+        configuration and user preferences.
       risk:
         assets:
           - C(3)
@@ -371,7 +359,7 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
+        - description: CRA Annex I Part II (2)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
@@ -404,55 +392,7 @@ controlGroup:
           attack via external networks.
         profiles:
           - Home
-    - id: PI_UPD.3.4
-      title: Automatic Update Notification
-      type: Control
-      statements:
-        - >-
-          The automatic update mechanism of the PwDE MUST notify the user if new
-          updates are available.
-      mapping:
-        - description: CRA Annex I Part I (2) point (c)
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_2_2
-      assessmentGuidance: >-
-        Confirm that the automatic update mechanism of the PwDE actively informs
-        the user when new updates are available. This notification should be
-        clear, timely, and presented through the user interface in a way that
-        ensures visibility. The assessment should verify that the notification
-        process is functional, consistent, and does not rely solely on manual
-        checks or user-initiated actions to become aware of available updates.
-      implementationGuidance: >-
-        The automatic update mechanism should be designed to actively inform the
-        user whenever a new update becomes available. This notification must be
-        clear, timely, and accessible through the PwDE’s user interface or
-        communication channels. It should provide essential details about the
-        update, such as its purpose or relevance, enabling the user to make
-        informed decisions about installation while maintaining awareness of the
-        PwDE’s maintenance status.
-      risk:
-        assets:
-          - C(3)
-          - I(3)
-          - A(3)
-        environment:
-          interfaceRestrictions:
-            - Network
-          userCapabilities:
-            - Layman
-        scenario: >-
-          The PwDE handles Assets with moderate or higher impact which can not
-          be protected if its integrity is lost. The user is a layman not
-          installing updates in regular intervals leaving the PwDE vulnerable to
-          attack via external networks.
-        profiles:
-          - Home
-    - id: PI_UPD.3.5
+    - id: PI_UPD.3.3
       title: Automatic Update Default
       type: Control
       statements:
@@ -462,7 +402,7 @@ controlGroup:
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
+        - description: CRA Annex I Part II (2)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
@@ -500,20 +440,20 @@ controlGroup:
           attack via external networks.
         profiles:
           - Home
-    - id: PI_UPD.3.6
-      title: Automatic Update Opt-Out
+    - id: PI_UPD.3.4
+      title: Automatic Update Opt-Out and Postpone
       type: Control
       statements:
         - >-
           The automatic update mechanism of the PwDE MUST provide an easy-to-use
-          opt-out mechanism for the user to deactivate automatic update checks
+          opt-out mechanism for the user to deactivate or postpone automatic update checks
           and installation.
       mapping:
         - description: CRA Annex I Part I (2) point (c)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
+        - description: CRA Annex I Part II (2)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_2_2
@@ -544,109 +484,15 @@ controlGroup:
           update.
         profiles:
           - Home
-    - id: PI_UPD.3.7
-      title: Automatic Update Installation
-      type: Control
-      statements:
-        - >-
-          The automatic update mechanism of the PwDE MUST install new updates
-          automatically or provide an authorised user with an easy-to-use
-          mechanism to install the new update.
-      mapping:
-        - description: CRA Annex I Part I (2) point (c)
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_2_2
-      assessmentGuidance: >-
-        Verify that the PwDE either installs updates automatically without
-        requiring user intervention or provides an interface that allows an
-        authorised user to easily initiate the installation process. The
-        mechanism should be intuitive and accessible, ensuring that updates can
-        be applied promptly and without unnecessary complexity. The assessment
-        should confirm that the user experience supports timely update
-        deployment, whether through automation or a straightforward manual
-        process.
-      implementationGuidance: >-
-        The automatic update mechanism should be designed to either install
-        updates automatically without user intervention or provide an intuitive
-        and accessible interface that allows an authorised user to initiate the
-        installation process easily. The system must ensure that the update
-        procedure is straightforward, secure, and clearly communicates the steps
-        or status to the user, supporting both fully automated and
-        user-controlled update workflows depending on the PwDE’s
-        configuration and user preferences.
-      risk:
-        assets:
-          - C(3)
-          - I(3)
-          - A(3)
-        environment:
-          interfaceRestrictions:
-            - Network
-          userCapabilities:
-            - Layman
-        scenario: >-
-          The PwDE handles Assets with moderate or higher impact which can not
-          be protected if its integrity is lost. The user is a layman not
-          installing updates in regular intervals leaving the PwDE vulnerable to
-          attack via external networks.
-        profiles:
-          - Home
-    - id: PI_UPD.3.8
-      title: Automatic Update Postpone
-      type: Control
-      statements:
-        - >-
-          The automatic update mechanism of the PwDE MUST notify an authorised
-          user that a new update will be installed and give the user the option
-          and sufficient opportunity to postpone the update, before the new
-          update is installed automatically.
-      mapping:
-        - description: CRA Annex I Part I (2) point (c)
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_c
-        - description: CRA Annex I Part II (2) 
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_2_2
-      assessmentGuidance: >-
-        The time given before an automatic update is performed must be
-        appropriate to the expected impact on availability and function of the
-        update. Generally an update requiring a restart of the PwDE with a
-        potential temporary loss of function or data as well as major impact on
-        functionality can only be automatically installed after a substantial
-        waiting time and several notifications to the user.
-      implementationGuidance: >-
-        The automatic update mechanism should be designed to notify an
-        authorised user in advance of any scheduled update installation. The
-        notification must clearly indicate that an update is about to be
-        installed and offer the user a straightforward way to postpone it. The
-        system should allow sufficient time for the user to respond before
-        proceeding, ensuring that updates do not interfere with critical
-        operations or user preferences while maintaining transparency and
-        control over the update process.
-      risk:
-        assets:
-          - A(3)
-        scenario: >-
-          The PwDE handles Assets with moderate or higher impact  on
-          availability which can be lost during or after the installation of an
-          update.
-        profiles:
-          - Home
     - id: PI_VER.1.1
       title: Integrity Verification Mechanism
       type: Control
       statements:
-        - >-
-          The integrity controls of the PwDE MUST include an integrity
+        - The integrity controls of the PwDE MUST include an integrity
           verification mechanism able to verify its own integrity, to prevent
-          unauthorised tampering with security properties of the PwDE
+          unauthorised tampering with security properties of the PwDE.
+        - If the integrity verification mechanism fails, the PwDE MUST notify the
+          user.
       mapping:
         - description: CRA Annex I Part I (2) point (f)
           relationship: subset-of
@@ -674,7 +520,7 @@ controlGroup:
         scenario: >-
           The PwDE handles Assets with high or higher impact which can not be
           protected if its integrity is lost and no counter measures are
-          taken. 
+          taken.
         profiles:
           - Hybrid
     - id: PI_VER.1.2
@@ -698,7 +544,7 @@ controlGroup:
         verification which cannot be verified itself and has to be otherwise
         protected against unwanted tampering, e.g. boot loader or external
         verification service.
-      implementationGuidance: ' The integrity verification mechanism should be configured to run automatically before the PwDE begins normal operation. This ensures that any unauthorised changes to the software or security configurations are detected early, preventing compromised functionality or security risks. The verification must be reliable, fast, and integrated into the startup process, so that the PwDE only proceeds if its integrity is confirmed.'
+      implementationGuidance: " The integrity verification mechanism should be configured to run automatically before the PwDE begins normal operation. This ensures that any unauthorised changes to the software or security configurations are detected early, preventing compromised functionality or security risks. The verification must be reliable, fast, and integrated into the startup process, so that the PwDE only proceeds if its integrity is confirmed."
       risk:
         assets:
           - C(4)
@@ -715,52 +561,13 @@ controlGroup:
         profiles:
           - Hybrid
     - id: PI_VER.1.3
-      title: Integrity Verification Notification
-      type: Control
-      statements:
-        - >-
-          If the integrity verification mechanism fails, the PwDE MUST notify the
-          user. 
-      mapping:
-        - description: CRA Annex I Part I (2) point (f)
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_f
-      assessmentGuidance: >-
-        Verify that the PwDE is capable of detecting when the integrity
-        verification of an update fails and that it actively notifies the user
-        in such cases. The notification should be clear and timely, informing
-        the user that the update could not be verified and therefore was not
-        applied. The assessment should confirm that this mechanism is reliably
-        triggered whenever integrity checks fail, ensuring transparency and user
-        awareness of potential security issues.
-      implementationGuidance: >-
-        The integrity verification mechanism should be designed to automatically
-        alert the user whenever it detects a failure in verifying the PwDE’s
-        integrity. This notification must be clear and immediate, providing
-        enough information for the user to understand the issue and take
-        appropriate action. The alert should be integrated into the PwDE’s
-        interface or communication system and must not be suppressible by
-        default, ensuring that potential security risks are promptly addressed.
-      risk:
-        assets:
-          - C(4)
-          - I(4)
-          - A(4)
-        scenario: >-
-          The PwDE handles Assets with high or higher impact which can not be
-          protected if its integrity is lost and no counter measures are
-          taken. 
-        profiles:
-          - Hybrid
-    - id: PI_VER.1.4
       title: Integrity Verification Failure
       type: Control
       statements:
         - >-
           If the integrity verification mechanism fails, the PwDE MUST restrict
           functionality of the PwDE to a minimum required to notify the user
-          and restore the integrity of the PwDE by default. 
+          and restore the integrity of the PwDE by default.
       mapping:
         - description: CRA Annex I Part I (2) point (f)
           relationship: subset-of
@@ -836,10 +643,10 @@ controlGroup:
         scenario: >-
           The PwDE handles Assets with high or higher impact which can not be
           protected if its integrity is lost and no counter measures are
-          taken. 
+          taken.
         profiles:
           - Hybrid
-    - id: PI_PROT.1.1
+    - id: PI_PROT.1
       title: Integrity Protection
       type: Control
       statements:
@@ -858,8 +665,8 @@ controlGroup:
         access when writing security relevant data, usage of memory access
         protection, freeing up unused resources, protection against reading
         undefined memory blocks or other mechanisms used to protect the PwDE
-        against unforeseen behaviour 
-      implementationGuidance: ' The PwDE should include an integrity protection mechanism that actively monitors and manages security-relevant system resources during normal operation. This mechanism must ensure that these resources are accessed and modified in a controlled and predictable sequence, preventing race conditions, inconsistent states, or unauthorised changes. By maintaining an ordered handling of critical components, the system can avoid unwanted behaviours and preserve its integrity throughout its operational lifecycle.'
+        against unforeseen behaviour
+      implementationGuidance: " The PwDE should include an integrity protection mechanism that actively monitors and manages security-relevant system resources during normal operation. This mechanism must ensure that these resources are accessed and modified in a controlled and predictable sequence, preventing race conditions, inconsistent states, or unauthorised changes. By maintaining an ordered handling of critical components, the system can avoid unwanted behaviours and preserve its integrity throughout its operational lifecycle."
       risk:
         assets:
           - C(3)
@@ -868,17 +675,17 @@ controlGroup:
         scenario: >-
           The PwDE handles Assets with moderate or higher impact which can not
           be protected if its integrity is lost and no counter measures are
-          taken. 
+          taken.
         profiles:
           - Hybrid
-    - id: PI_VAL.1.1
+    - id: PI_VAL.1
       title: Input validation
       type: Control
       statements:
         - >-
           The integrity controls of the PwDE MUST include an input
           validation mechanism able to recognise and handle potentially
-          malicious input.
+          malicious input, by either rejecting or sanitising it.
       mapping:
         - description: CRA Annex I Part I (2) point (f)
           relationship: subset-of
@@ -889,7 +696,7 @@ controlGroup:
         access when writing security relevant data, usage of memory access
         protection, freeing up unused resources, protection against reading
         undefined memory blocks or other mechanisms used to protect the PwDE
-        against unforeseen behaviour 
+        against unforeseen behaviour
       implementationGuidance: >-
         The PwDE should include an input validation mechanism that can detect
         and appropriately handle potentially malicious or malformed input during
@@ -907,40 +714,6 @@ controlGroup:
           The PwDE handles assets with moderate or higher impact which can not
           be protected if its integrity is lost. The PwDE is subject to
           potentially malicious input able to endanger the integrity of the
-          PwDE. 
-        profiles:
-          - Home
-    - id: PI_VAL.1.2
-      title: Handle malicious input
-      type: Control
-      statements:
-        - >-
-          The input validation mechanism of the PwDE MUST either reject or
-          sanitise potentially malicious input.
-      mapping:
-        - description: CRA Annex I Part I (2) point (f)
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_f
-      assessmentGuidance: ' Verify that the PwDE includes an input validation mechanism that effectively handles potentially malicious input by either rejecting it outright or sanitising it to remove harmful elements. The assessment should confirm that this mechanism is consistently applied across all relevant input channels and that it aligns with secure coding practices. Testing should demonstrate that malformed, unexpected, or potentially dangerous input does not lead to unintended behaviour, security vulnerabilities, or system compromise.'
-      implementationGuidance: >-
-        The PwDE should ensure that all input received by the PwDE is subject
-        to a validation mechanism that can detect potentially malicious content.
-        This mechanism must either reject such input outright or sanitise it to
-        remove harmful elements while preserving necessary functionality. The
-        validation process should be applied consistently across all input
-        channels and be designed to prevent injection attacks, buffer overflows,
-        and other forms of exploitation that could compromise the PwDE’s
-        integrity or security.
-      risk:
-        assets:
-          - C(3)
-          - I(3)
-          - A(3)
-        scenario: >-
-          The PwDE handles assets with moderate or higher impact which can not
-          be protected if its integrity is lost. The PwDE is subject to
-          potentially malicious input able to endanger the integrity of the
-          PwDE. 
+          PwDE.
         profiles:
           - Home
