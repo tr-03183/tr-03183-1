@@ -84,7 +84,7 @@ export function buildControls(files: Vinyl[], options: any): Vinyl[] {
 
             if (catalog.mapping !== undefined) {
                 let mappingFile: Vinyl = new Vinyl({
-                    path: options.oscalDir + "./mappings/" + catalog.id + "_mapping.json",
+                    path: options.oscalDir + "./mappings/" + catalog.id + "-mapping_collection.json",
                     contents: Buffer.from(catalog.toOSCALMapping(), ENCODING)
                 });
 

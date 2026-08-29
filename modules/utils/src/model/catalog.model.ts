@@ -192,7 +192,7 @@ export class Catalog {
                     version: this.version,
                     title: this.mapping.metadata.title,
                     documentIDS: [
-                        { "identifier": this.uuid, "scheme": "rfc4122" }
+                        { "identifier": this.uuid, "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
                     ]
                 },
                 provenance: {
@@ -308,7 +308,7 @@ export class Catalog {
                     oscalVersion: "1.0.4",
                     roles: [{ "id": "author", "title": this.creator }],
                     documentIDS: [
-                        { "identifier": this.uuid, "scheme": "rfc4122" }
+                        { "identifier": this.uuid, "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
                     ]
                 },
                 backMatter: this.backmatter
@@ -341,8 +341,11 @@ export class Catalog {
                     title: this.title,
                     lastModified: new Date(),
                     version: this.version,
-                    oscalVersion: "1.0.4",
+                    oscalVersion: "1.2.1",
                     roles: [{ "id": "author", "title": this.creator }],
+                    documentIDS: [
+                        { "identifier": this.uuid, "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
+                    ]
                 },
                 backMatter: this.backmatter
 
