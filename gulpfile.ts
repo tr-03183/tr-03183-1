@@ -271,12 +271,20 @@ task("copy-resources",
 
 )
 
-task("build-sota",
+task("build-sota", series(
     (cb: Function) => {
-        let oscal: NodeJS.ReadWriteStream = src(oscalDir + "/**/*.*", { encoding: false });
+        let oscalTR: NodeJS.ReadWriteStream = src([oscalDir + "/tr-03183-1*.*", oscalDir + "/sources/**/tr-03183-1*.*"], { encoding: false });
+        return oscalTR.pipe(dest(sotaDir + "/control_layer/TR-03183-1/"));
 
-        return oscal.pipe(dest(sotaDir + "/control_layer/TR-03183_CRA/"));
+    }, (cb: Function) => {
+        let oscalCRA: NodeJS.ReadWriteStream = src(oscalDir + "/cra*.*", { encoding: false });
+        return oscalCRA.pipe(dest(sotaDir + "/control_layer/CRA/"));
+    }, (cb: Function) => {
+        let oscalMapping: NodeJS.ReadWriteStream = src(oscalDir + "/mappings/*.*", { encoding: false });
+        return oscalMapping.pipe(dest(sotaDir + "/control_layer/Mappings/TR-03183-to-CRA/"));
     }
+)
+
 
 )
 
