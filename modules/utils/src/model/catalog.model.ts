@@ -322,7 +322,7 @@ export class Catalog {
                     title: this.title,
                     lastModified: new Date(),
                     version: this.version,
-                    oscalVersion: "1.0.4",
+                    oscalVersion: OSCAL_VERSION,
                     roles: [{ "id": "author", "title": this.creator }],
                     documentIDS: [
                         { "identifier": uuid, "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
