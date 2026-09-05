@@ -69,6 +69,9 @@
         "mapping": {
           "$ref": "#/$defs/mappingCollection"
         },
+        "profile": {
+          "$ref": "#/$defs/riskProfile"
+        },
         "backmatter": {
           "type": "object"
         }
@@ -449,6 +452,57 @@
         "uuid",
         "metadata",
         "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "riskProfile": {
+      "title": "Risk Profile",
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "resolveUUID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "metadata": {
+          "title": "Risk Profile Metadata",
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "uuid",
+        "metadata"
       ],
       "additionalProperties": false
     }

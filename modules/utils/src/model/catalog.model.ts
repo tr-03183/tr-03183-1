@@ -1,8 +1,8 @@
 import { ControlGroup, formatXlsxSheet } from "./controlgroup.model.js";
 import { Convert as ConvertOscalCatalog, OscalCatalog } from "@generated/model/oscal-catalog/model_1.2.1.js";
-import { OscalMapping, ControlMapping, Convert as ConvertMapping, SubjectType } from "@generated/model/oscal-mapping/model_1.2.1.js";
-import { Tr03183Controls, Catalog as Tr03183Catalog } from "@generated/model/tr03183-controls/model_1.1.0.js";
-import { Convert as ConvertOscalProfile, OscalProfile } from "@generated/model/oscal-profile/model_1.2.1.js";
+import { OscalMapping, ControlMapping, Convert as ConvertMapping, SubjectType, Matching, Method, Status } from "@generated/model/oscal-mapping/model_1.2.1.js";
+import { Tr03183Controls, Catalog as Tr03183Catalog, MappingCollection as Tr03183MappingCollection, RiskProfile as Tr03183Profile } from "@generated/model/tr03183-controls/model_1.1.0.js";
+import { Convert as ConvertOscalProfile, OscalProfile, Profile } from "@generated/model/oscal-profile/model_1.2.1.js";
 import { load as loadYAML } from 'js-yaml';
 import { type WorkBook } from 'xlsx-js-style';
 import xlsx from 'xlsx-js-style';
@@ -11,7 +11,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { } from 'js-yaml';
 import { randomUUID } from "node:crypto";
-import { Control, XLSX_ORDER as CONTROLS_XLSX_ORDER } from "./control.model.js";
+import { Control, XLSX_ORDER as CONTROLS_XLSX_ORDER, Mapping } from "./control.model.js";
 
 const { utils } = xlsx;
 
@@ -30,6 +30,7 @@ const CATALOG_XLSX_ORDER = [CATALOG_XLSX_COL.ID, CATALOG_XLSX_COL.TITLE, CATALOG
 const CONTROLS_XLSX_COL_GROUP = "Group";
 
 
+const OSCAL_VERSION = "1.2.1";
 export class Catalog {
 
     creator!: string;
@@ -40,7 +41,8 @@ export class Catalog {
     version!: string;
     groups: ControlGroup[] = [];
     backmatter: any;
-    mapping: any;
+    mapping?: Tr03183MappingCollection;
+    profile?: Tr03183Profile;
 
     /**
      * Transforms the catalog's reverse-DNS style Java package name (this.id, e.g.
@@ -103,10 +105,15 @@ export class Catalog {
         let result: OscalProfile = {
             profile: {
                 uuid: randomUUID(),
+
                 metadata: {
-                    title: `${this.title} Profile`,
+                    title: `${this.profile?.metadata.title}`,
+                    documentIDS: [
+                        { "identifier": this.profile?.uuid || "undefined", "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
+                    ],
+                    roles: this.profile?.metadata.roles || [{ "id": "author", "title": this.creator }],
                     lastModified: new Date(),
-                    oscalVersion: "1.2.1",
+                    oscalVersion: OSCAL_VERSION,
                     version: `${this.version}`
                 },
                 imports: [
@@ -188,18 +195,18 @@ export class Catalog {
                 uuid: randomUUID(),
                 metadata: {
                     lastModified: new Date(),
-                    oscalVersion: "1.2.1",
+                    oscalVersion: OSCAL_VERSION,
                     version: this.version,
                     title: this.mapping.metadata.title,
                     documentIDS: [
-                        { "identifier": this.uuid, "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
+                        { "identifier": this.mapping.uuid, "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
                     ]
                 },
                 provenance: {
                     mappingDescription: this.mapping.provenance.mappingDescription,
-                    matchingRationale: this.mapping.provenance.matchingRationale,
-                    method: this.mapping.provenance.method,
-                    status: this.mapping.provenance.status
+                    matchingRationale: this.mapping.provenance.matchingRationale as unknown as Matching,
+                    method: this.mapping.provenance.method as unknown as Method,
+                    status: this.mapping.provenance.status as unknown as Status
                 },
                 mappings: Array.from(oscalMappings.values())
             }
@@ -271,7 +278,12 @@ export class Catalog {
                 return ControlGroup.fromModelV1(yaml.controlGroup);
             });
         }
-        result.mapping = catalog.mapping;
+        if (catalog.mapping !== undefined) {
+            result.mapping = catalog.mapping;
+        }
+        if (catalog.profile !== undefined) {
+            result.profile = catalog.profile;
+        }
 
 
         return result;
@@ -297,6 +309,11 @@ export class Catalog {
     }
 
     toOSCALCatalog(resolve: boolean = false): any {
+        let uuid = this.uuid;
+        if (resolve) {
+            uuid = this.profile?.resolveUUID ?? this.uuid;
+        }
+
         let oscal: OscalCatalog = {
             schema: "../schema/oscal_catalog_schema.json",
             catalog: {
@@ -308,7 +325,7 @@ export class Catalog {
                     oscalVersion: "1.0.4",
                     roles: [{ "id": "author", "title": this.creator }],
                     documentIDS: [
-                        { "identifier": this.uuid, "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
+                        { "identifier": uuid, "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
                     ]
                 },
                 backMatter: this.backmatter
@@ -327,6 +344,7 @@ export class Catalog {
 
 
     toOSCALProfile(): any {
+
         let oscal: OscalProfile = {
             schema: "../schema/oscal_profile_schema.json",
             profile: {
@@ -338,14 +356,12 @@ export class Catalog {
                     }
                 ],
                 metadata: {
-                    title: this.title,
+                    title: this.profile?.metadata.title ?? this.title,
                     lastModified: new Date(),
                     version: this.version,
                     oscalVersion: "1.2.1",
-                    roles: [{ "id": "author", "title": this.creator }],
-                    documentIDS: [
-                        { "identifier": this.uuid, "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
-                    ]
+                    roles: this.profile?.metadata.roles ?? [{ "id": "author", "title": this.creator }],
+                    documentIDS: [{ "identifier": this.profile?.uuid ?? "undefined", "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }]
                 },
                 backMatter: this.backmatter
 
