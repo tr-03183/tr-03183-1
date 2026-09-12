@@ -79,7 +79,11 @@ The corresponding yaml controls will be updated accordingly.
 
 Newly imported xlsx files have to match the template in link:./controls/import/template/Controls_Template.xlsx[]
 
-=== Contact & Copyright
+=== Terms of use
+
+The content of this repository is subject to the following terms and conditions of use: https://www.bsi.bund.de/EN/Service/Nutzungsbedingungen/nutzungsbedingungen_node.html
+
+=== Contact
 
 Federal Office for Information Security
 

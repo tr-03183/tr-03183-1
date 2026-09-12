@@ -1,6 +1,6 @@
 {
   "name": "tr-03183-1",
-  "version": "1.0.0-SNAPSHOT",
+  "version": "1.1.0-SNAPSHOT",
   "type": "module",
   "scripts": {
     "prepare": "npm install --prefix modules/accessible-pdf-printer && npm install ./modules/accessible-pdf-printer --no-save --prefix modules/utils && npm install ./modules/utils --no-save",
