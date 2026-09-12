@@ -22,28 +22,32 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_l
       assessmentGuidance: >-
-        Verify that the PwDE can securely integrate with an external IAM/SSO
-        solution via a trust relationship.
+        Verify that the PwDE implements event detection controls that detect
+        security relevant events and enable a timely response.
 
         Specifically:
 
-        Check for support of common federation protocols (e.g., SAML, OIDC,
-        OAuth 2.0).
+        Verify that the scope of detected events is derived from the intended
+        purpose and foreseeable use of the PwDE and covers the security
+        relevant events identified by the risk assessment.
 
-        Verify that the trust relationship is set up correctly (certificates,
-        keys, metadata validation).
+        Verify that detection goes beyond recording, i.e. that detection logic
+        (thresholds, correlation, anomaly detection) turns recorded events into
+        meaningful signals.
 
-        Ensure that tokens/assertions are validated (signature, issuer,
-        audience, expiry).
+        Assess whether detection occurs in a timely manner relative to the risk
+        of the detected event.
 
-        Test that authentication via SSO is enforced correctly and consistently
-        across all relevant interfaces.
+        Check that detection results in actionable output for a response
+        (alerts, export to security tools, or automated mitigation where
+        appropriate).
 
-        Check that the fallback to local authentication is controlled and does
-        not create a bypass.
+        Test the effectiveness of the detection with targeted test scenarios
+        that trigger known security relevant events.
 
-        Non-compliance if the integration is insecure (e.g., insufficient token
-        validation), misconfigured, or if SSO mechanisms can be bypassed.
+        Non-compliance if security relevant events remain undetected, if
+        detection is limited to recording without producing actionable signals,
+        or if detection is too slow to enable a timely response.
       implementationGuidance: >-
         The PwDE must identify security-relevant events based on a risk-based
         scope (e.g., authentication, privilege changes, configuration, and
