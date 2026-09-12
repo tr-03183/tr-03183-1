@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.1.json
-schemaVersion: 1.1.1
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.2.json
+schemaVersion: 1.1.2
 controlGroup:
   id: SC
   title: Secure Configuration
@@ -12,8 +12,8 @@ controlGroup:
           The PwDE MUST establish and protect the secure and orderly behaviour of
           the PwDE according to PwDE configuration controls, suitable for the
           corresponding intended purpose and foreseeable use.
-      mapping:   
-        - description: CRA Annex I Part I (2) point (b) 
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
@@ -44,9 +44,9 @@ controlGroup:
       statements:
         - >-
           The PwDE configuration controls of the PwDE MUST include a security
-          configuration mechanism to enforce a security configuration. 
-      mapping: 
-        - description: CRA Annex I Part I (2) point (b) 
+          configuration mechanism to enforce a security configuration.
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
@@ -57,7 +57,7 @@ controlGroup:
         assessment should confirm that the configuration controls are
         functional, consistently enforced, and aligned with the PwDE’s
         security objectives and operational context.
-      implementationGuidance: 'Integrate a mechanism within the PwDE configuration controls that reliably enforces the defined security settings. This mechanism should automatically apply the intended configuration during setup or operation, prevent unauthorised changes, and ensure the PwDE maintains its secure state across updates and usage scenarios. It must be robust enough to support consistent enforcement without manual intervention and adaptable to the PwDE’s operational context.'
+      implementationGuidance: "Integrate a mechanism within the PwDE configuration controls that reliably enforces the defined security settings. This mechanism should automatically apply the intended configuration during setup or operation, prevent unauthorised changes, and ensure the PwDE maintains its secure state across updates and usage scenarios. It must be robust enough to support consistent enforcement without manual intervention and adaptable to the PwDE’s operational context."
       risk:
         assets:
           - C(2)
@@ -75,9 +75,9 @@ controlGroup:
       statements:
         - >-
           The security configuration mechanism of the PwDE MUST always enable
-          the mechanism to apply the security configuration. 
-      mapping:       
-        - description: CRA Annex I Part I (2) point (b) 
+          the mechanism to apply the security configuration.
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
@@ -112,9 +112,9 @@ controlGroup:
       statements:
         - >-
           The security configuration mechanism of the PwDE MUST provide secure
-          default values for properties which can not be changed by the user. 
-      mapping:       
-        - description: CRA Annex I Part I (2) point (b) 
+          default values for properties which can not be changed by the user.
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
@@ -144,15 +144,15 @@ controlGroup:
         profiles:
           - Home
     - id: SC_SMF.1.5
-      title: 'Editable Security Configuration '
+      title: "Editable Security Configuration "
       type: Control
       statements:
         - >-
           The security configuration mechanism of the PwDE MUST give authorised
           users the option to change the security configuration of the PwDE,
           unless a property is not intended to be configurable by a user.
-      mapping:       
-        - description: CRA Annex I Part I (2) point (b) 
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
@@ -190,8 +190,8 @@ controlGroup:
           to set all necessary but not yet defined security properties required
           for secure operation before the use of the PwDE or the function
           secured by the configuration.
-      mapping:       
-        - description: CRA Annex I Part I (2) point (b) 
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
@@ -228,8 +228,8 @@ controlGroup:
           The security configuration mechanism of the PwDE MUST require minimal
           decisions from the user for the secure installation and maintenance of
           the PwDE
-      mapping:       
-        - description: CRA Annex I Part I (2) point (b) 
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
@@ -269,8 +269,8 @@ controlGroup:
           The security configuration mechanism of the PwDE MUST provide secure
           default values  for all non confidential security properties even if
           they can be changed by the user.
-      mapping:       
-        - description: CRA Annex I Part I (2) point (b) 
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
@@ -323,8 +323,8 @@ controlGroup:
           The security configuration mechanism of the PwDE MUST provide a simple
           to use mechanism to reset the security configuration to secure default
           values and revert performed user configuration.
-      mapping:       
-        - description: CRA Annex I Part I (2) point (b) 
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
@@ -378,10 +378,9 @@ controlGroup:
         - >-
           Confidential security values provided for the security configuration
           mechanism of the PwDE MUST be specific and unique to the PwDE, if
-          mechanism of the PwDE MUST be specific and unique to the PwDE, if
           not set by an authorised user.
-      mapping:       
-        - description: CRA Annex I Part I (2) point (b) 
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
@@ -431,8 +430,8 @@ controlGroup:
           generally acknowledged state of the art key/secret management, to
           protect the confidentiality of the security values as well as the
           effectiveness of the security mechanism using the security values.
-      mapping:       
-        - description: CRA Annex I Part I (2) point (b) 
+      mapping:
+        - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_b
@@ -472,9 +471,12 @@ controlGroup:
       title: No unnecessary attack surface
       type: Control
       statements:
-        - "The PwDE configuration controls of the PwDE MUST ensure that interfaces and services not required for the intended purpose are deactivated by default.\r\r\r\r\n"
-      mapping:       
-        - description: CRA Annex I Part I (2) point (j) 
+        - >-
+          The PwDE configuration controls of the PwDE MUST ensure that
+          interfaces and services not required for the intended purpose are
+          deactivated by default.
+      mapping:
+        - description: CRA Annex I Part I (2) point (j)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_j
@@ -517,8 +519,8 @@ controlGroup:
           The PwDE configuration controls of the PwDE MUST ensure that  debug
           interfaces and functions, which can be used to bypass the security
           functions of the TOE, are disabled by default.
-      mapping:       
-        - description: CRA Annex I Part I (2) point (j) 
+      mapping:
+        - description: CRA Annex I Part I (2) point (j)
           relationship: subset-of
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_j

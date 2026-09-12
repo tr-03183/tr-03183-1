@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.1.json
-schemaVersion: 1.1.1
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.2.json
+schemaVersion: 1.1.2
 controlGroup:
   id: UD
   title: User Documentation
@@ -119,10 +119,13 @@ controlGroup:
         profiles:
           - Home
     - id: UD.1.4
-      title: Secure Setup
+      title: Secure setup, use and decommissioning
       type: Control
       statements:
-        - "The user documentation related to the PwDE MUST contain detailed information on the necessary \r\nmeasures during initial commissioning and throughout the lifetime of the PwDE to ensure its secure \r\nuse. \r\n"
+        - >-
+          The user documentation related to the PwDE MUST contain detailed
+          information on the necessary measures during initial commissioning,
+          throughout the lifetime and decommission of the PwDE to ensure its secure use.
       assessmentGuidance: >-
         Verify that the user documentation contains specific guidelines for safe
         use during initial configuration and throughout the entire lifecycle.
@@ -130,10 +133,15 @@ controlGroup:
         Specifically:
 
         Verify that initial security steps are described (e.g., changing
-        passwords, updates, configuration).
+        passwords, installation of updates, configuration).
 
         Verify that ongoing measures are included (e.g., patch management,
         monitoring, backups).
+
+        Verify that decommissioning steps are provided (e.g., data wiping,
+        removal of hardware).
+
+
 
         Assess whether instructions are sufficiently detailed and practically
         feasible.
@@ -159,7 +167,10 @@ controlGroup:
       title: Consequences of modifications
       type: Control
       statements:
-        - "The user documentation related to the PwDE MUST contain detailed information on how \r\nmodifications to the PwDE can affect the security of data. "
+        - >-
+          The user documentation related to the PwDE MUST contain detailed
+          information on how modifications to the PwDE can affect the
+          security of data.
       assessmentGuidance: >-
         Verify that the user documentation clearly explains how changes to the
         PwDE affect data security.
@@ -192,84 +203,13 @@ controlGroup:
         profiles:
           - Home
     - id: UD.1.6
-      title: Installation of Updates
-      type: Control
-      statements:
-        - "The user documentation related to the PwDE MUST contain detailed information on how security\r\nrelevant updates can be installed. "
-      assessmentGuidance: >-
-        Verify that the user documentation contains clear and actionable
-        instructions for installing security updates.
-
-        Specifically:
-
-        Verify that step-by-step instructions are available for installing
-        updates.
-
-        Verify that both automatic and manual update processes are described (if
-        applicable).
-
-        Assess whether the instructions are accurate and practically feasible on
-        the PwDE.
-
-        Check that any requirements/conditions are listed (e.g., network,
-        permissions, downtime).
-
-        Test that a user can successfully install the updates based on the
-        documentation.
-
-        Non-compliance if instructions are missing, unclear, or do not match the
-        actual update procedure.
-      implementationGuidance: >-
-        The PwDE documentation must include clear and actionable instructions
-        for installing security updates (e.g., manually and/or automatically),
-        including requirements, steps, and verification of successful
-        installation. Instructions must enable users to apply updates correctly
-        and in a timely manner.
-      risk:
-        profiles:
-          - Home
-    - id: UD.1.7
-      title: Secure Decommissioning
-      type: Control
-      statements:
-        - "The user documentation related to the PwDE MUST contain detailed information on the secure \r\ndecommissioning of the PwDE, including information on how user data can \r\nbe securely removed. "
-      assessmentGuidance: >-
-        Verify that the user documentation contains clear instructions for the
-        secure decommissioning of the PwDE, including data removal.
-
-        Specifically:
-
-        Verify that decommissioning steps are described (shutdown,
-        disconnection, reset).
-
-        Verify that secure data removal procedures are in place (e.g., wipe,
-        factory reset, key deletion).
-
-        Assess whether the instructions are sufficiently detailed and accurate
-        to be effectively carried out.
-
-        Verify that all relevant data types are covered (user data, credentials,
-        logs, keys).
-
-        Test that a user can completely and irretrievably delete data based on
-        the documentation.
-
-        Non-conformity if decommissioning or data deletion is not described, is
-        incomplete, or does not guarantee effective deletion.
-      implementationGuidance: >-
-        The PwDE documentation must include clear instructions for safe
-        decommissioning, including the complete and irreversible deletion of
-        user data. This includes practical steps (e.g., resetting, wiping,
-        removing storage devices and accounts) to ensure that no sensitive data
-        remains after decommissioning.
-      risk:
-        profiles:
-          - Home
-    - id: UD.1.8
       title: Automatic-Updates Opt-Out
       type: Control
       statements:
-        - "The user documentation related to the PwDE MUST contain detailed information on how the default \r\nsetting enabling the automatic installation of security updates can be turned off. "
+        - >-
+          The user documentation related to the PwDE MUST contain detailed
+          information on how the default setting enabling the automatic
+          installation of security updates can be turned off.
       assessmentGuidance: >-
         Verify that the user documentation clearly describes how automatic
         security updates (enabled by default) can be disabled.
@@ -297,11 +237,15 @@ controlGroup:
       risk:
         profiles:
           - Home
-    - id: UD.1.9
+    - id: UD.1.7
       title: Secure Integration
       type: Control
       statements:
-        - "The user documentation related to the PwDE MUST contain detailed information on where the PwDE is \r\nintended for integration into other PwDEs and the information necessary for \r\nthe integrator to comply with the essential requirements. "
+        - >-
+          The user documentation related to the PwDE MUST contain detailed
+          information on where the PwDE is intended for integration into
+          other PwDEs and the information necessary for the integrator to
+          comply with the essential requirements.
       assessmentGuidance: >-
         Verify that the user documentation contains integration information for
         using the PwDE in other products.

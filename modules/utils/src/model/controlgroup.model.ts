@@ -4,7 +4,6 @@ import xlsx from 'xlsx-js-style';
 import { ControlGroup as ControlGroupV1 } from "@generated/model/tr03183-controls/model_1.1.0.js"
 import { ControlGroup as ControlGroupOSCAL } from "@generated/model/oscal-catalog/model_1.2.1.js"
 import { Alteration as AlterationOSCAL } from "@generated/model/oscal-profile/model_1.2.1.js"
-import { Component as Component_V110 } from "@generated/model/tr03183-components/model_1.1.0.js";
 
 const { utils } = xlsx;
 
@@ -64,84 +63,6 @@ export function formatXlsxSheet(worksheet: WorkSheet) {
 }
 
 export class ControlGroup {
-
-    clone(component?: Component_V110): ControlGroup {
-
-        let result = new ControlGroup();
-
-        result.id = this.id;
-        result.title = this.title;
-        result.general = this.general;
-        result.description = this.description;
-        result.remarks = this.remarks;
-
-        if (this.subgroups !== undefined) {
-            result.subgroups = this.subgroups?.flatMap(e => e.clone(component));
-        } else if (component == undefined) {
-            result.controls = this.controls?.flatMap(e => e.clone());
-        } else {
-
-            let risk = component.risk;
-            let riskMap = new Map<String, Number>();
-            risk.assets?.forEach((e: string) => riskMap.set("" + e.split("(")[0], Number("" + e.split("(")[1]?.charAt(0))))
-            let filteredControls = this.controls?.filter(controls => {
-                let match = true;
-                if (riskMap.size > 0 && controls.assets !== undefined && controls.assets?.length > 0) {
-                    controls.assets?.forEach(asset => {
-                        let objControl = "" + asset.split("(")[0];
-                        let impControl: Number = Number("" + asset.split("(")[1]?.charAt(0));
-                        if (riskMap.has(objControl)) {
-                            let impProfile = riskMap.get(objControl);
-                            if (impProfile !== undefined && impProfile < impControl) {
-                                match = false;
-                            }
-                        }
-                    }
-
-                    )
-                }
-
-                let controlAR = controls.environment?.accessRestrictions?.flatMap((e: string) => e.toString());
-                if (controlAR !== undefined && controlAR.length > 1) {
-                    let profileAR = risk.environment?.accessRestrictions?.flatMap((e: string) => e.toString());
-                    if (profileAR !== undefined) {
-                        if (profileAR?.filter((e: string) => controlAR.indexOf(e) > -1).length == 0) {
-                            match = false;
-                        }
-
-                    }
-                }
-
-                let controlIR = controls.environment?.interfaceRestrictions?.flatMap((e: string) => e.toString());
-                if (controlIR !== undefined && controlIR.length > 1) {
-                    let profileIR = risk.environment?.interfaceRestrictions?.flatMap((e: string) => e.toString());
-                    if (profileIR !== undefined) {
-                        if (profileIR?.filter((e: string) => controlIR.indexOf(e) > -1).length == 0) {
-                            match = false;
-                        }
-                    }
-                }
-
-                let controlUC = controls.environment?.userCapabilities?.flatMap((e: string) => e.toString());
-                if (controlUC !== undefined && controlUC.length > 1) {
-                    let profileUC = risk.environment?.userCapabilities?.flatMap((e: string) => e.toString());
-                    if (profileUC !== undefined) {
-                        if (profileUC?.filter((e: string) => { return controlUC.indexOf(e) > -1 }).length == 0) {
-                            match = false;
-                        }
-
-                    }
-                }
-
-                return match;
-            });
-
-            result.controls = filteredControls;
-        }
-
-
-        return result;
-    }
 
 
     static fromModelV1(controlGroup: ControlGroupV1): ControlGroup {
@@ -309,7 +230,7 @@ export class ControlGroup {
     }
 
 
-    toOSCALCatalog(): ControlGroupOSCAL {
+    toOSCALCatalog(resolve: boolean = false): ControlGroupOSCAL {
         let group: ControlGroupOSCAL = {
             id: this.id,
             title: this.title
@@ -352,9 +273,9 @@ export class ControlGroup {
         }
 
         if (this.controls !== undefined) {
-            group.controls = this.controls.map(control => control.toOSCAL())
+            group.controls = this.controls.map(control => control.toOSCAL(resolve));
         } else if (this.subgroups !== undefined) {
-            group.groups = this.subgroups.map(subgroup => subgroup.toOSCALCatalog())
+            group.groups = this.subgroups.map(subgroup => subgroup.toOSCALCatalog(resolve))
         }
         return group;
 
@@ -409,10 +330,10 @@ export class ControlGroup {
 
             if (this.subgroups !== undefined && this.subgroups.length > 0) {
                 this.subgroups.forEach((subgroup: ControlGroup) => {
-                    subgroup.toAsciiDoc(flat,stub, filterControl, level, content);
+                    subgroup.toAsciiDoc(flat, stub, filterControl, level, content);
                 });
             } else {
-                controls?.forEach((control: Control) => control.toAsciiDoc(level,stub, content));
+                controls?.forEach((control: Control) => control.toAsciiDoc(level, stub, content));
             }
         }
         content.push("");

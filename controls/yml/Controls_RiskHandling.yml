@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.1.json
-schemaVersion: 1.1.1
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.2.json
+schemaVersion: 1.1.2
 controlGroup:
   id: RH
   title: Risk Handling
@@ -102,7 +102,7 @@ controlGroup:
         * Intended purpose and reasonably foreseeable use
 
         * PwDE architecture  
-        
+
         * List of assets (Optional: Threat catalogue)
 
       statements:
@@ -170,7 +170,7 @@ controlGroup:
         * Potential exposure of the PwDE through existing vulnerabilities
 
         * Potential exposure of the PwDE through the operational environment
-        
+
         * Implemented or designed security controls
 
         Generally, determining the likelihood of risks requires existing
@@ -323,7 +323,7 @@ controlGroup:
         risk management process to ensure that only acceptable risks remain
         unmitigated and that unacceptable risks are addressed through
         appropriate controls or design changes.
-    - id: RH_RT.1.1.1
+    - id: RH_RT.1.1
       title: Select appropriate controls
       type: Activity
       general: >-
@@ -343,6 +343,11 @@ controlGroup:
           The manufacturer MUST select appropriate controls to treat the
           evaluated risks and to reduce them to an acceptable level and include
           the selected controls in the design of the PwDE.
+        - >-
+          The manufacturer MUST select and document applicable essential cybersecurity requirements from Annex I Part I (2) based on the selected controls.
+        - >-
+          The manufacturer MUST document and justify any non-applicable
+          essential cybersecurity requirements from Annex I Part I (2) based on the associated risks.
       output: >-
         * List of selected controls and associated risks to be included in the
         design of the PwDE
@@ -356,100 +361,8 @@ controlGroup:
       implementationGuidance: >-
         The manufacturer should use the results of the risk evaluation to select
         appropriate controls that directly address the identified risks. Appropriate technical and organizational controls must then be chosen to reduce those risks to an acceptable level. These controls should be integrated into the PwDE’s design from the outset, ensuring that cybersecurity is embedded in the architecture, development, and operational behaviour of the PwDE.
-    - id: RH_RT.1.1.2
-      title: Select Applicable Essential Cybersecurity Requirements
-      type: Activity
-      general: >-
-        The manufacturer also has to meet and document the applicable requirements of Annex I Part I (2) on the basis of the cybersecurity risk assessment. 
-
-        This can be achieved by mapping the selected controls to the essential cybersecurity requirements of Annex I Part I (2). If a selected control addresses an essential cybersecurity requirement, this requirement is applicable.
-
-        If it is not addressed by any selected control, the manufacturer has to document and justify why the essential cybersecurity requirement is not applicable based on the associated risks.
-
-        This guideline will not contain explicit criteria when an essential cybersecurity requirement can not be applied. Nevertheless the controls set out in <<Product_Controls>> are mapped to associated risks as well as to the corresponding essential cybersecurity requirements of Annex I Part I (2). Consequently not implemented controls from this set can be used to extrapolate a justification for non-applicable essential cybersecurity requirements.
-
-        <<Annex_ECR>> contains the list of essential cybersecurity requirements and subrequirements from Annex I Part I (2) for reference and can be used to generate an applicability statement.
-
-      input: >
-        * List of selected controls and associated risks to be included in the
-        design of the PwDE
-      statements:
-        - >-
-          The manufacturer MUST select and document applicable essential cybersecurity requirements from Annex I Part I (2) based on the selected controls.
-        - >-
-          The manufacturer MUST document and justify any non-applicable
-          essential cybersecurity requirements from Annex I Part I (2) based on the associated risks.
-      output: >-
-        * List of applicable and non-applicable essential cybersecurity requirements from Annex I Part I (2)
-      mapping:
-        - description: CRA Annex I Part I (2) point (a)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_a
-        - description: CRA Annex I Part I (2) point (b)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_b
-        - description: CRA Annex I Part I (2) point (c)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_c
-        - description: CRA Annex I Part I (2) point (d)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_d
-        - description: CRA Annex I Part I (2) point (e)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_e
-        - description: CRA Annex I Part I (2) point (f)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_f
-        - description: CRA Annex I Part I (2) point (g)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_g
-        - description: CRA Annex I Part I (2) point (h)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_h
-        - description: CRA Annex I Part I (2) point (i)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_i
-        - description: CRA Annex I Part I (2) point (j)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_j
-        - description: CRA Annex I Part I (2) point (k)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_k
-        - description: CRA Annex I Part I (2) point (l)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_l
-        - description: CRA Annex I Part I (2) point (m)
-          relationship: superset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_2_m
-      assessmentGuidance: >-
-        Verify that the manufacturer has selected applicable essential
-        cybersecurity requirements from Annex I Part I (2) and matched them to the controls selected in RH_TR.1.1.1 as well.
-        
-        The assessment should ensure traceability between risks, selected requirements, and implemented controls, demonstrating a structured and risk-based approach
-        to cybersecurity.
-      implementationGuidance: >-
-        The manufacturer should use the results of the risk evaluation to select
-        relevant cybersecurity requirements from Annex I Part I that directly
-        address the identified risks. Appropriate technical and organizational
-        controls must then be chosen to reduce those risks to an acceptable
-        level. These controls should be integrated into the PwDE’s design
-        from the outset, ensuring that cybersecurity is embedded in the
-        architecture, development, and operational behaviour of the PwDE.
-    - id: RH_RT.1.2.1
-      title: Risk Sharing with Suppliers
+    - id: RH_RT.1.2
+      title: Risk Sharing
       type: Activity
       general: >
         If the manufacturer is not able to effectively lower the risk on his own,
@@ -492,6 +405,18 @@ controlGroup:
         as an open-source software steward providing support for the component.
         This will benefit the development of FOSS and can be a way to make FOSS
         viable for commercial usage.
+
+        Note: Risk sharing with the user of the PwDE is generally not a valid approach 
+        as risk sharing generally requires an agreement between two parties - either contractually
+        or implicitly given by legislation. As the user has no legal obligations 
+        to the manufacturer classical risk sharing is not possible. Nevertheless, the manufacturer has another
+        possibility as according to Article 6 CRA PwDEs shall meet the requirements of
+        Annex I Part I provided they are properly installed, maintained, used for their intended purpose 
+        or under conditions which can reasonably be foreseen, and, where applicable, 
+        the necessary security updates have been installed. As such the manufacturer can expect the user 
+        to follow the instructions provided by the manufacturer to ensure that the PwDE is used in a secure manner. 
+        This is generally dependent on the capabilities of the intended user group as only actions which 
+        are reasonably within the capabilities of the user can be expected.
       input: |
         * List of selected risks to share
       statements:
@@ -527,68 +452,6 @@ controlGroup:
         capabilities, and maintaining documentation that confirms their
         willingness and ability to manage the risks. The process should ensure
         that shared responsibilities are clearly defined and enforceable.
-    - id: RH_RT.1.2.2
-      title: Risk Sharing with Users
-      type: Activity
-      general: >
-        Risks can also be shared with the user by providing sufficient guidance
-        for setting up and maintaining the PwDE. In this case the
-        manufacturer has to take into account the capabilities of the user and
-        the infrastructure of the user. This can only be done if the shared risk
-        meets the foreseeable expectations of the user, as the user is neither
-        legally nor contractually obliged to share the risk. 
-
-        A common expectation for the end consumer context is that the PwDE is
-        secure by default and the secure configuration and operation of the PwDE
-        needs minimal user interaction. For other cases assuming a professional
-        integrator or administrator more risks might be transferred if within
-        the expectation of the user. This also includes providing PwDEs for
-        integration in other PwDEs.
-
-        It is also possible to extend risk sharing through several steps of the
-        supply chain, e.g. if the PwDE integrates a third-party software
-        using a third party RDPS which has to be explicitly enabled and agreed
-        upon by the user in the third-party software, the manufacturer of the
-        third-party application is able to perform risk-sharing directly with
-        the user independent of the integrating manufacturer. This way the
-        integrating manufacturer has to exercise due diligence when integrating
-        the third-party software, but the usage of the third-party RDPS is
-        purely between the user and the provider of the third-party application.
-      input: |
-        * List of selected risks to share
-      statements:
-        - >-
-          If sharing the risk with the user, the manufacturer MUST ensure that
-          the shared risks are within the foreseeable expectations of the user
-          and that sufficient guidance documenting the risks and the expected
-          mitigation by the user according to <<USER_DOCUMENTATION>> is
-          provided.
-      output: >
-        * List of shared risks including the actions taken by the manufacturer
-        to document shared risks
-      mapping:
-        - description: CRA Annex I Part I (1)
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_1
-      assessmentGuidance: >-
-        Verify that the manufacturer has clearly documented which risks are
-        shared with the user and that these risks fall within what a typical
-        user can reasonably be expected to understand and manage. Confirm that
-        the manufacturer provides sufficient guidance in the user documentation,
-        explaining the nature of the risks and the actions the user is expected
-        to take to mitigate them. The assessment should ensure that the
-        communication is clear, accessible, and tailored to the user's
-        capabilities and context of use.
-      implementationGuidance: >-
-        The manufacturer should identify which risks are shared with the user
-        and confirm that these risks fall within what a typical user can
-        reasonably be expected to understand and manage. The manufacturer must
-        then provide clear and accessible guidance in the user documentation,
-        describing the nature of the risks and the specific actions the user
-        should take to mitigate them. This guidance should be tailored to the
-        user's technical capabilities and usage context to ensure it is
-        practical and effective.
     - id: RH_RT.1.3
       title: Implementation and Verification
       type: Activity
@@ -650,7 +513,7 @@ controlGroup:
           The manufacturer MUST ensure that its organisation has all necessary
           technical, physical and organisational measures in place to ensure a 
           cybersecure environment for the development, production and operation 
-          of the PwDE or part there of. 
+          of the PwDE or part there of.
       output: |
         * Controls to secure development, design and operation processes under the control of the manufacturer
       mapping:
@@ -679,53 +542,7 @@ controlGroup:
         the PwDE and maintained both before and after the PwDE is placed on
         the market. Common approaches are information security management system 
         frameworks like CyFun, GS++ and ISO 27001. Based on TR-03183-H an ISMS 
-        can also be used to demonstrate full CRA compliance using Module H. 
-    - id: RH_DOC.1
-      title: Documentation of the risk assessment
-      type: Activity
-      general: >
-        Following Article 13 (3) and (4) the cybersecurity risk assessment shall
-        be documented and included in the technical documentation required
-        pursuant to Article 31 and Annex VII.
-
-        Besides that, the documentation of the risk assessment is in the
-        interest of the manufacturer as a well structured and comprehensive
-        documentation can be reused as a basis for an update of the risk
-        assessment. The usage of tools or templates for the documentation of the
-        risk assessment is advisable.
-      input: >-
-        * Risk context
-        * Evaluated risks
-        * Shared risks
-        * Implemented controls
-        * Applicable essential cybersecurity requirements
-      statements:
-        - >-
-          The manufacturer MUST document the results of the risk assessment in a
-          comprehensive manner. This includes the risk context, the evaluated
-          risks including the corresponding implemented controls and shared
-          risks as well as the applicable essential cybersecurity requirements.
-      output: |
-        * Documentation of the risk assessment
-      mapping:
-        - description: CRA Annex I Part I (1)
-          relationship: subset-of
-          targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
-          targetControl: CRA_1_1
-      assessmentGuidance: >-
-        The manufacturer should ensure that the documentation of the risk
-        assessment is complete and clearly structured. It must include the
-        context in which the risks were identified, a detailed evaluation of
-        each risk, and the corresponding controls that have been implemented.
-        Any risks that are shared or transferred must be explicitly noted.
-        Additionally, the documentation should reference the essential
-        cybersecurity requirements that apply, demonstrating how each has been
-        addressed within the assessment.
-      implementationGuidance: >-
-        The manufacturer must clearly document the risk assessment, including
-        the context, evaluated risks, implemented and shared controls, and the
-        relevant cybersecurity requirements, ensuring completeness and
-        traceability.
+        can also be used to demonstrate full CRA compliance using Module H.
     - id: RH_UPD.1
       title: Update Risk Assessment
       type: Activity

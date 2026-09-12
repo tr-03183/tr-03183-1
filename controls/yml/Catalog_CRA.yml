@@ -1,11 +1,12 @@
-# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.1.json
-schemaVersion: 1.1.1
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.2.json
+schemaVersion: 1.1.2
 catalog:
   creator: "Federal Office for Information Security (BSI)"
   title: "CRA Essential Cybersecurity Requirements Catalogue"
-  id: "CRA"
+  package: "de.bund.bsi"
+  id: "cra"
   uuid: "3db4048a-8805-4a67-ae6e-34e8d69e8ec7"
-  version: "0.10.0"
+  version: "1.0.0"
   groups:
     - id: CRA_1
       title: "Part I: Product Requirements"

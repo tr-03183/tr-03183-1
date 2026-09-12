@@ -2,7 +2,6 @@ import Vinyl from 'vinyl';
 import * as YAML from 'js-yaml';
 import { Catalog as CatalogInternal } from "@/model/index.js"
 import Xlsx from "xlsx-js-style";
-import { load as loadYAML } from 'js-yaml';
 import { Attachment } from './model/attachment.model';
 
 
@@ -60,26 +59,39 @@ export function buildControls(files: Vinyl[], options: any): Vinyl[] {
             warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
 
 
+            if (catalog.hasOscalProfile()) {
 
-            let catalogFile: Vinyl = new Vinyl({
-                path: options.oscalDir + catalog.id + "_catalog.json",
-                contents: Buffer.from(catalog.toOSCALCatalog(), ENCODING)
-            });
-            result.push(catalogFile);
+                let catalogFile: Vinyl = new Vinyl({
+                    path: options.oscalDir + "./sources/catalog/" + catalog.id + "-catalog.json",
+                    contents: Buffer.from(catalog.toOSCALCatalog(false), ENCODING)
+                });
+                result.push(catalogFile);
 
 
-            let riskProfileFile: Vinyl = new Vinyl({
-                path: options.oscalDir + catalog.id + "_risk_profile.json",
-                contents: Buffer.from(catalog.toOSCALProfile(), ENCODING)
-            });
-            result.push(riskProfileFile);
+                let riskProfileFile: Vinyl = new Vinyl({
+                    path: options.oscalDir + "./sources/profiles/" + catalog.id + "-profile.json",
+                    contents: Buffer.from(catalog.toOSCALProfile(), ENCODING)
+                });
+                result.push(riskProfileFile);
 
+                let resolvedCatalogFile: Vinyl = new Vinyl({
+                    path: options.oscalDir + catalog.id + "-resolved_catalog.json",
+                    contents: Buffer.from(catalog.toOSCALCatalog(true), ENCODING)
+                });
+                result.push(resolvedCatalogFile);
+            } else {
+                let catalogFile: Vinyl = new Vinyl({
+                    path: options.oscalDir + catalog.id + "-catalog.json",
+                    contents: Buffer.from(catalog.toOSCALCatalog(false), ENCODING)
+                });
+                result.push(catalogFile);
+            }
 
 
             if (catalog.mapping !== undefined) {
                 let mappingFile: Vinyl = new Vinyl({
-                    path: options.oscalDir + catalog.id + "_mapping.json",
-                    contents: Buffer.from(catalog.toMappingJson(), ENCODING)
+                    path: options.oscalDir + "./mappings/" + catalog.id + "-mapping_collection.json",
+                    contents: Buffer.from(catalog.toOSCALMapping(), ENCODING)
                 });
 
                 result.push(mappingFile);

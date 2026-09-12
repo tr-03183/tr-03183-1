@@ -1,7 +1,6 @@
 
 import { AccessRestriction, Control as ControlV1, Mapping as MappingV1, InterfaceRestriction, Type, UserCapability } from "@generated/model/tr03183-controls/model_1.1.0.js";
 import { Control as ControlOscal, Property as PropertyOscal, Part as PartOscal, Link as LinkOscal } from "@generated/model/oscal-catalog/model_1.2.1.js"
-import { OscalMapping } from "@generated/model/oscal-mapping/model_1.2.1.js";
 import { Alteration as AlterationOSCAL } from "@generated/model/oscal-profile/model_1.2.1.js"
 
 class Environment {
@@ -73,10 +72,6 @@ export class Mapping {
     public set targetControl(value: string) {
         this._targetControl = value;
     }
-
-
-
-
 
 }
 
@@ -161,6 +156,9 @@ export class Control {
         if (typeof this.assets !== 'undefined') {
             this.assets.forEach((asset) => props.push({ name: "marking", class: "asset", value: asset.trim() }));
         }
+        if (typeof this.profiles !== 'undefined') {
+            this.profiles.forEach((profile) => props.push({ name: "marking", class: "profile", value: profile.trim() }));
+        }
         if (typeof this.environment.accessRestrictions !== 'undefined') {
             this.environment.accessRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-access", value: asset.trim() }));
         }
@@ -189,6 +187,10 @@ export class Control {
 
 
         return result;
+    }
+
+    hasOscalProfile(): boolean {
+        return this.scenario !== undefined || (this.assets !== undefined && this.assets.length > 0) || (this.profiles !== undefined && this.profiles.length > 0) || !this.environment.isEmpty();
     }
 
     static fromTypeV1(type: Type): ControlType {
@@ -413,6 +415,8 @@ export class Control {
         if (oscalControl.props !== undefined) {
             control.assets = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "asset")
                 .map((prop: PropertyOscal) => prop.value.trim());
+            control.profiles = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "profile")
+                .map((prop: PropertyOscal) => prop.value.trim());
             control.environment.accessRestrictions = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "environment-access")
                 .map((prop: PropertyOscal) => prop.value.trim());
             control.environment.interfaceRestrictions = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "environment-interface")
@@ -462,7 +466,7 @@ export class Control {
         return (value || "").split(separator).map((s: string) => s.trim()).filter((s: string) => s.length > 0 && s !== "*").map((s: string) => s.charAt(0).toUpperCase() + s.substring(1));
     }
 
-    toOSCAL(): ControlOscal {
+    toOSCAL(resolve: boolean = false): ControlOscal {
         let control: ControlOscal =
         {
             id: this.id,
@@ -487,8 +491,44 @@ export class Control {
             control.links = links;
         }
 
-
         let parts: PartOscal[] = [];
+        let props: PropertyOscal[] = [];
+
+        if (resolve) {
+
+            if (typeof this.assets !== 'undefined') {
+                this.assets.forEach((asset) => props.push({ name: "marking", class: "asset", value: asset.trim() }));
+            }
+            if (typeof this.profiles !== 'undefined') {
+                this.profiles.forEach((profile) => props.push({ name: "marking", class: "profile", value: profile.trim() }));
+            }
+            if (typeof this.environment.accessRestrictions !== 'undefined') {
+                this.environment.accessRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-access", value: asset.trim() }));
+            }
+            if (typeof this.environment.interfaceRestrictions !== 'undefined') {
+                this.environment.interfaceRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-interface", value: asset.trim() }));
+            }
+            if (typeof this.environment.userCapabilities !== 'undefined') {
+                this.environment.userCapabilities.forEach((asset) => props.push({ name: "marking", class: "environment-user", value: asset.trim() }));
+            }
+
+            if (typeof this.scenario !== 'undefined') {
+
+                let part: PartOscal = {
+                    name: "overview"
+                };
+                part.class = "risk"
+                part.title = "Risk Scenario";
+                part.prose = this.scenario.trim();
+
+                parts.push(part);
+            }
+
+        }
+
+
+
+
         if (typeof this.general !== 'undefined') {
             let part: PartOscal = {
                 name: "overview",
@@ -557,6 +597,10 @@ export class Control {
             control.parts = parts;
         }
 
+        if (props.length > 0) {
+            control.props = props;
+        }
+
         return control;
 
     }
@@ -564,14 +608,13 @@ export class Control {
     toModelV1(): ControlV1 {
         const result: ControlV1 = {
             id: this.id,
+            title: this.title,
             statements: this.statements
         };
 
         if (this.assessmentGuidance !== undefined) {
             result.assessmentGuidance = this.assessmentGuidance;
         }
-        result.title = this.title;
-        result.statements = this.statements;
         if (this.mappings !== undefined)
             result.mapping = this.mappings;
         if (this.documentation != undefined)
@@ -718,8 +761,15 @@ export class Control {
                 let separator = " or ";
                 printList(this.environment?.userCapabilities, content, prefix, separator);
             }
+
+
         }
 
+        if (this.profiles !== undefined) {
+            let prefix = "- *Profiles*: ";
+            let separator = " or ";
+            printList(this.profiles, content, prefix, separator);
+        }
 
         if (this.input !== undefined && this.input.length > 0) {
 

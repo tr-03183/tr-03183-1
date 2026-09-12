@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "tr-03183/controls/v1",
   "type": "object",
-  "title": "Controls Model V1.1.1",
+  "title": "Controls Model V1.1.2",
   "properties": {
     "schemaVersion": {
-      "const": "1.1.1"
+      "const": "1.1.2"
     },
     "catalog": {
       "$ref": "#/$defs/catalog"
@@ -39,6 +39,9 @@
         },
         "title": {
           "type": "string"
+        }, 
+        "package": {
+          "type": "string"
         },
         "id": {
           "type": "string"
@@ -64,7 +67,10 @@
           }
         },
         "mapping": {
-          "type": "object"
+          "$ref": "#/$defs/mappingCollection"
+        },
+        "profile": {
+          "$ref": "#/$defs/riskProfile"
         },
         "backmatter": {
           "type": "object"
@@ -234,6 +240,7 @@
       },
       "required": [
         "id",
+        "title",
         "statements"
       ],
       "additionalProperties": false
@@ -355,6 +362,147 @@
             "userCapabilities"
           ]
         }
+      ],
+      "additionalProperties": false
+    },
+    "mappingCollection": {
+      "title": "Mapping Collection",
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "metadata": {
+          "title": "Mapping Metadata",
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "title": "Mapping Provenance",
+          "type": "object",
+          "properties": {
+            "matchingRationale": {
+              "type": "string",
+              "enum": [
+                "functional",
+                "semantic",
+                "syntactic"
+              ]
+            },
+            "mappingDescription": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string",
+              "enum": [
+                "automation",
+                "human",
+                "hybrid"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "deprecated",
+                "draft",
+                "not-complete",
+                "superseded"
+              ]
+            }
+          },
+          "required": [
+            "matchingRationale",
+            "mappingDescription",
+            "method",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "uuid",
+        "metadata",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "riskProfile": {
+      "title": "Risk Profile",
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "resolveUUID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "metadata": {
+          "title": "Risk Profile Metadata",
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "uuid",
+        "metadata"
       ],
       "additionalProperties": false
     }
