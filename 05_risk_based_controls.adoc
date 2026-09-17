@@ -55,6 +55,42 @@ Predefined risk profiles come with a list of preselected controls and can be use
 . Reevaluate assets and environments set out in the predefined risk profile and add missing risk, based on assets and environments
 . Enhance predefined profile with appropriate controls for added risks
 
+This guideline defines the following predefined profiles: 
+
+**@Home**
+
+Intended for consumer PwDEs used by laymen in a private residential setting, operating unattended on a shared, non-restricted home network with no dedicated physical or administrative access control.
+
+*	Assets: A:2/I:3/C:3
+*	Environment: Private residence, unguarded, shared network
+**	User Capabilities: Laymen
+**	Interface Restrictions: Network
+**	Access Restrictions: Non-Restricted
+
+
+**@Hybrid**
+
+Intended for PwDEs used by laymen across mixed home as well as small and medium enterprises settings such as offices, meeting rooms or hospitality venues, operating unattended on a network that may provide onward access to internal company infrastructure.
+
+*	Assets: A:3/I:4/C:4
+*	Environment: Home, office, meeting room, hospitality; unattended; network-connected; potential access to internal company networks
+**	User Capabilities: Laymen
+**	Interface Restrictions: Network
+**	Access Restrictions: Non-Restricted
+
+**Business**
+
+Intended for PwDEs deployed by skilled, professional users in business settings such as large offices or server rooms operating unattended on a network with potential access to critical internal company infrastructure.
+
+*	Assets: A:4/I:4/C:4
+*	Environment: Home, office, meeting room, hospitality; unattended; network-connected; potential access to critical internal company networks
+**	User Capabilities: Skilled
+**	Interface Restrictions: Network
+**	Access Restrictions: Non-Restricted
+
+
+
+
 === Example
 
 *Example:* A PwDE handling generic PIIs for the consumer market and indoor use with a RDPS operated by the manufacturer. The RDPS stores a huge amount of  PII data sets. 
