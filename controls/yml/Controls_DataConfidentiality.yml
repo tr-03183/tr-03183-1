@@ -5,6 +5,7 @@ controlGroup:
   title: Data Confidentiality
   controls:
     - id: DC_TRANSIT.1.1
+      uuid: 98beb2b0-8c19-4cea-bd03-f87f77bade60
       title: Protect Confidentiality
       type: Control
       statements:
@@ -41,6 +42,7 @@ controlGroup:
         profiles:
           - Home
     - id: DC_TRANSIT.1.2
+      uuid: 03ed052f-5efc-4c47-b93e-7a505cb87678
       title: Confidentiality Mechanism for Data in Transit
       type: Control
       statements:
@@ -79,6 +81,7 @@ controlGroup:
         profiles:
           - Home
     - id: DC_TRANSIT.1.3
+      uuid: a991821d-1809-4865-90a6-4bbe53af8844
       title: Enforce Confidentiality Mechanism for Data in Transit
       type: Control
       statements:
@@ -125,6 +128,7 @@ controlGroup:
         profiles:
           - Home
     - id: DC_TRANSIT.2.1
+      uuid: afc7a81e-f640-44d1-837f-64785d15df57
       title: Cryptographic Confidentiality Mechanism for Data in Transit
       type: Control
       statements:
@@ -164,6 +168,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: DC_TRANSIT.2.2
+      uuid: 15bb54f6-d5a1-451f-92a8-414a63b810cb
       title: Known Cryptography for Confidentiality Mechanism for Data in Transit
       type: Control
       statements:
@@ -204,6 +209,7 @@ controlGroup:
         profiles:
           - Business
     - id: DC_TRANSIT.2.3
+      uuid: 7fbb66c0-5bdb-4945-b891-4daf576de971
       title: Known Cryptography for Confidentiality Mechanism for Data in Transit
       type: Control
       statements:
@@ -238,6 +244,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: DC_REST.1.1
+      uuid: e188325d-b801-4c66-97d4-9f82d3b2942a
       title: Confidentiality Mechanism for Data at Rest
       type: Control
       statements:
@@ -269,6 +276,7 @@ controlGroup:
         profiles:
           - Home
     - id: DC_REST.1.2
+      uuid: 58719c20-32f1-487a-ab31-165aae4dd1dd
       title: Confidentiality Mechanism for Data at Rest by Default
       type: Control
       statements:
@@ -311,6 +319,7 @@ controlGroup:
         profiles:
           - Home
     - id: DC_REST.1.3
+      uuid: b08bdaaf-3168-4c55-9635-d39b5c36c104
       title: Enhanced Confidentiality Mechanism for Data at Rest
       type: Control
       statements:
@@ -349,6 +358,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: DC_REST.2.1
+      uuid: 5ec19020-a14c-4943-972c-aba8b2c49d35
       title: Cryptographic Enhanced Confidentiality Mechanism for Data at Rest
       type: Control
       statements:
@@ -391,6 +401,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: DC_DM.1.1
+      uuid: 9a350239-3ee6-452a-ad96-4768091faa85
       title: Data Minimisation
       type: Control
       statements:
@@ -422,6 +433,7 @@ controlGroup:
         profiles:
           - Home
     - id: DC_DEST.1.1
+      uuid: bb110edc-b537-4fc0-adf9-f88d13ef7cae
       title: Data Destruction
       type: Control
       statements:
@@ -457,6 +469,7 @@ controlGroup:
         profiles:
           - Home
     - id: DC_DEST.1.2
+      uuid: 15e24c93-cdb3-485f-a3d4-335f55955297
       title: Easy Data Deletion
       type: Control
       statements:

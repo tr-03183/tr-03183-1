@@ -1,4 +1,4 @@
-import { Control, XLSX_ORDER as CONTROLS_XLSX_ORDER } from "./control.model.js";
+import { Control, partId, partsOfClass, XLSX_ORDER as CONTROLS_XLSX_ORDER } from "./control.model.js";
 import { type WorkSheet, type WorkBook, read, write } from 'xlsx-js-style';
 import xlsx from 'xlsx-js-style';
 import { ControlGroup as ControlGroupV1 } from "@generated/model/tr03183-controls/model_1.1.0.js"
@@ -146,14 +146,14 @@ export class ControlGroup {
         group.id = oscalGroup.id;
         group.title = oscalGroup.title;
 
-        group.description = oscalGroup.parts?.filter((part: any) => part.class == "description")
-            .map((part: any) => part.prose.trim());
+        group.description = partsOfClass(oscalGroup.parts, group.id, "description")
+            .map((part: any) => part.prose.trim()).join("") || undefined;
 
-        group.general = oscalGroup.parts?.filter((part: any) => part.class == "general")
-            .map((part: any) => part.prose.trim());
+        group.general = partsOfClass(oscalGroup.parts, group.id, "general")
+            .map((part: any) => part.prose.trim()).join("") || undefined;
 
-        group.remarks = oscalGroup.parts?.filter((part: any) => part.class == "remarks")
-            .map((part: any) => part.prose.trim());
+        group.remarks = partsOfClass(oscalGroup.parts, group.id, "remarks")
+            .map((part: any) => part.prose.trim()).join("") || undefined;
 
 
 
@@ -243,8 +243,8 @@ export class ControlGroup {
         let parts: any[] = [];
         if (typeof this.description !== 'undefined') {
             let part: any = {};
+            part.id = partId(this.id, "description");
             part.name = "overview";
-            part.class = "description"
             part.title = "Description";
             part.prose = this.description.trim();
             parts.push(part);
@@ -252,8 +252,8 @@ export class ControlGroup {
 
         if (typeof this.general !== 'undefined') {
             let part: any = {};
+            part.id = partId(this.id, "general");
             part.name = "overview";
-            part.class = "general"
             part.title = "General";
             part.prose = this.general.trim();
             parts.push(part);
@@ -261,8 +261,8 @@ export class ControlGroup {
 
         if (typeof this.remarks !== 'undefined') {
             let part: any = {};
+            part.id = partId(this.id, "remarks");
             part.name = "overview";
-            part.class = "remarks"
             part.title = "Remarks";
             part.prose = this.remarks.trim();
             parts.push(part);

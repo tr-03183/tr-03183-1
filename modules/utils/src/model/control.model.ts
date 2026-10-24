@@ -1,6 +1,7 @@
 
 import { AccessRestriction, Control as ControlV1, Mapping as MappingV1, InterfaceRestriction, Type, UserCapability } from "@generated/model/tr03183-controls/model_1.1.0.js";
 import { Control as ControlOscal, Property as PropertyOscal, Part as PartOscal, Link as LinkOscal } from "@generated/model/oscal-catalog/model_1.2.1.js"
+import { randomUUID } from "node:crypto";
 import { Alteration as AlterationOSCAL } from "@generated/model/oscal-profile/model_1.2.1.js"
 
 class Environment {
@@ -87,6 +88,7 @@ const separator = new RegExp('[;\\n]', 'g')
 
 export const enum XLSX_COL {
     ID = "ID",
+    UUID = "UUID",
     TITLE = "Title",
     TYPE = "Type",
     GENERAL = "General",
@@ -111,6 +113,7 @@ export const enum XLSX_COL {
 
 export const XLSX_ORDER: XLSX_COL[] = [
     XLSX_COL.ID,
+    XLSX_COL.UUID,
     XLSX_COL.TITLE,
     XLSX_COL.TYPE,
     XLSX_COL.GENERAL,
@@ -138,6 +141,17 @@ export enum ControlType {
     ACTIVITY = "Activity"
 
 
+}
+
+/** Builds a part id with the former part class behind the parent id, e.g. "ctrl-1_risk" or "ctrl-1_control_2". */
+export function partId(parentId: string, partClass: string, index?: number): string {
+    return `${parentId}_${partClass}${index === undefined ? "" : "_" + index}`;
+}
+
+/** Returns the parts of the given parent whose id carries the given class behind the parent id. */
+export function partsOfClass<T extends { id?: string }>(parts: T[] | undefined, parentId: string, partClass: string): T[] {
+    const base = partId(parentId, partClass);
+    return (parts ?? []).filter(part => part.id === base || (part.id !== undefined && new RegExp("^" + base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "_\\d+$").test(part.id)));
 }
 
 export class Control {
@@ -176,9 +190,9 @@ export class Control {
         if (typeof this.scenario !== 'undefined') {
 
             let part: PartOscal = {
+                id: partId(this.id, "risk"),
                 name: "overview"
             };
-            part.class = "risk"
             part.title = "Risk Scenario";
             part.prose = this.scenario.trim();
 
@@ -246,6 +260,7 @@ export class Control {
         }
 
         result.id = control.id
+        result.uuid = control.uuid
 
         if (control.implementationGuidance !== undefined) {
             result.implementationGuidance = control.implementationGuidance
@@ -279,6 +294,7 @@ export class Control {
 
 
     id!: string;
+    uuid!: string;
     title!: string;
     type: ControlType = ControlType.CONTROL;
     general?: string | undefined;
@@ -335,6 +351,9 @@ export class Control {
                 switch (key) {
                     case XLSX_COL.ID:
                         control.id = value;
+                        break;
+                    case XLSX_COL.UUID:
+                        control.uuid = value;
                         break;
                     case XLSX_COL.TITLE:
                         control.title = value;
@@ -397,6 +416,8 @@ export class Control {
             }
         }
 
+        control.uuid ??= randomUUID();
+
         return control;
     }
 
@@ -408,11 +429,15 @@ export class Control {
         control.id = oscalControl.id;
         control.title = oscalControl.title;
 
-        if (oscalControl.class != undefined) {
-            control.type = oscalControl.class as ControlType;
-        }
-
         if (oscalControl.props !== undefined) {
+            const uuid = oscalControl.props.find((prop: PropertyOscal) => prop.name == "alt-identifier");
+            if (uuid !== undefined) {
+                control.uuid = uuid.value;
+            }
+            const type = oscalControl.props.find((prop: PropertyOscal) => prop.name == "marking" && prop.class == "type");
+            if (type !== undefined) {
+                control.type = type.value as ControlType;
+            }
             control.assets = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "asset")
                 .map((prop: PropertyOscal) => prop.value.trim());
             control.profiles = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "profile")
@@ -441,22 +466,22 @@ export class Control {
         }
 
         if (oscalControl.parts !== undefined) {
-            control.general = oscalControl.parts.filter((part: PartOscal) => part.class == "general")
+            control.general = partsOfClass(oscalControl.parts, control.id, "general")
                 .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);
 
-            control.scenario = oscalControl.parts.filter((part: PartOscal) => part.class == "risk")
+            control.scenario = partsOfClass(oscalControl.parts, control.id, "risk")
                 .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
 
-            control.input = oscalControl.parts.filter((part: PartOscal) => part.class == "input")
+            control.input = partsOfClass(oscalControl.parts, control.id, "input")
                 .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
-            control.statements = oscalControl.parts?.filter((part: PartOscal) => part.class == "control")
+            control.statements = partsOfClass(oscalControl.parts, control.id, "control")
                 .map((part: PartOscal) => part.prose?.trim()).filter((e: string | undefined) => e !== undefined);
 
-            control.output = oscalControl.parts?.filter((part: PartOscal) => part.class == "output")
+            control.output = partsOfClass(oscalControl.parts, control.id, "output")
                 .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
-            control.assessmentGuidance = oscalControl.parts?.filter((part: PartOscal) => part.class == "assessment-guidance")
+            control.assessmentGuidance = partsOfClass(oscalControl.parts, control.id, "assessment-guidance")
                 .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
-            control.implementationGuidance = oscalControl.parts?.filter((part: PartOscal) => part.class == "implementation-guidance")
+            control.implementationGuidance = partsOfClass(oscalControl.parts, control.id, "implementation-guidance")
                 .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
         }
         return control;
@@ -470,7 +495,6 @@ export class Control {
         let control: ControlOscal =
         {
             id: this.id,
-            class: this.type,
             title: this.title
 
         }
@@ -494,6 +518,14 @@ export class Control {
         let parts: PartOscal[] = [];
         let props: PropertyOscal[] = [];
 
+        if (typeof this.uuid !== 'undefined') {
+            props.push({ name: "alt-identifier", value: this.uuid });
+        }
+
+        if (typeof this.type !== 'undefined') {
+            props.push({ name: "marking", class: "type", value: this.type });
+        }
+
         if (resolve) {
 
             if (typeof this.assets !== 'undefined') {
@@ -515,9 +547,9 @@ export class Control {
             if (typeof this.scenario !== 'undefined') {
 
                 let part: PartOscal = {
+                    id: partId(this.id, "risk"),
                     name: "overview"
                 };
-                part.class = "risk"
                 part.title = "Risk Scenario";
                 part.prose = this.scenario.trim();
 
@@ -531,9 +563,9 @@ export class Control {
 
         if (typeof this.general !== 'undefined') {
             let part: PartOscal = {
+                id: partId(this.id, "general"),
                 name: "overview",
             };
-            part.class = "general"
             part.title = "General";
             part.prose = this.general.trim();
             parts.push(part);
@@ -541,21 +573,21 @@ export class Control {
 
         if (typeof this.input !== 'undefined') {
             let part: PartOscal = {
+                id: partId(this.id, "input"),
                 name: "statement"
             };
-            part.class = "input";
             part.title = "Input";
             part.prose = this.input.trim();
             parts.push(part);
         }
 
 
-        this.statements?.forEach(statement => {
+        this.statements?.forEach((statement, index) => {
 
             let part: PartOscal = {
+                id: partId(this.id, "control", index + 1),
                 name: "statement"
             };
-            part.class = "control"
             part.title = "Control";
             part.prose = statement.trim();
             parts.push(part);
@@ -565,9 +597,9 @@ export class Control {
 
         if (typeof this.output !== 'undefined') {
             let part: PartOscal = {
+                id: partId(this.id, "output"),
                 name: "statement"
             };
-            part.class = "output"
             part.title = "Output";
             part.prose = this.output.trim();
             parts.push(part);
@@ -575,9 +607,9 @@ export class Control {
 
         if (typeof this.assessmentGuidance !== 'undefined') {
             let part: PartOscal = {
+                id: partId(this.id, "assessment-guidance"),
                 name: "guidance"
             };
-            part.class = "assessment-guidance"
             part.title = "Assessment Guidance";
             part.prose = this.assessmentGuidance.trim();
             parts.push(part);
@@ -585,9 +617,9 @@ export class Control {
 
         if (typeof this.implementationGuidance !== 'undefined') {
             let part: PartOscal = {
+                id: partId(this.id, "implementation-guidance"),
                 name: "guidance"
             };
-            part.class = "implementation-guidance"
             part.title = "Implementation Guidance";
             part.prose = this.implementationGuidance.trim();
             parts.push(part);
@@ -608,6 +640,7 @@ export class Control {
     toModelV1(): ControlV1 {
         const result: ControlV1 = {
             id: this.id,
+            uuid: this.uuid,
             title: this.title,
             statements: this.statements
         };
@@ -674,6 +707,7 @@ export class Control {
         row[XLSX_COL.ENVIRONMENT_USER] = this.environment?.userCapabilities?.join("\n") || "*";
         row[XLSX_COL.GENERAL] = this.general || "";
         row[XLSX_COL.ID] = this.id || "";
+        row[XLSX_COL.UUID] = this.uuid || "";
         row[XLSX_COL.IMPLEMENTATIONGUIDANCE] = this.implementationGuidance || "";
         row[XLSX_COL.INPUT] = this.input || "";
         row[XLSX_COL.OUTPUT] = this.output || "";

@@ -5,6 +5,7 @@ controlGroup:
   title: Use Control
   controls:
     - id: UC.1.1
+      uuid: da094cba-2036-4666-9fec-e8e34237f824
       title: Use controls
       type: Control
       statements:
@@ -50,6 +51,7 @@ controlGroup:
         profiles:
           - Home
     - id: UC.2.1
+      uuid: 9161dfb3-e590-4831-af7d-0bd8e62608bb
       title: Permission mechanism
       type: Control
       statements:
@@ -94,6 +96,7 @@ controlGroup:
         profiles:
           - Home
     - id: UC.2.2
+      uuid: 219f3e50-d3d3-4e5a-beb2-d9dfb544e321
       title: Permission granularity
       type: Control
       statements:
@@ -144,6 +147,7 @@ controlGroup:
         profiles:
           - Home
     - id: UC.2.3
+      uuid: 8f3c1453-2dce-40bd-b3c5-f8082c5f7516
       title: Read and write permissions
       type: Control
       statements:
@@ -192,6 +196,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: UC.2.4
+      uuid: d3ac68a0-232b-486d-a689-97242708fca8
       title: Enforce permissions
       type: Control
       statements:
@@ -240,6 +245,7 @@ controlGroup:
         profiles:
           - Home
     - id: UC.3.1
+      uuid: 45a17177-65e7-4ed7-baf7-68dc75694207
       title: Least privileges
       type: Control
       statements:

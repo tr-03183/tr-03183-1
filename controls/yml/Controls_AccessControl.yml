@@ -5,6 +5,7 @@ controlGroup:
   title: Access Control
   controls:
     - id: IAC.1.1
+      uuid: c43dee3e-5a37-4098-a040-4c0c6b289776
       title: Identification and authentication control
       type: Control
       statements:
@@ -58,6 +59,7 @@ controlGroup:
         profiles:
           - Home
     - id: IAC.2.1
+      uuid: de9bd8aa-cee7-42f2-a485-541ede97afef
       title: Network access control by default
       type: Control
       statements:
@@ -114,6 +116,7 @@ controlGroup:
         profiles:
           - Home
     - id: IAC.2.2
+      uuid: 70a15d27-9e97-464a-8d00-c08be69f180f
       title: Local access control by default
       type: Control
       statements:
@@ -168,6 +171,7 @@ controlGroup:
         profiles:
           - Home
     - id: IAC.4.1
+      uuid: d34cc486-cc6e-40f4-bcd2-840a72ac70ad
       title: Multi user support
       type: Control
       statements:
@@ -220,6 +224,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: IAC.5.1
+      uuid: 50267ada-99de-40ae-98c9-05c364b6b460
       title: Multi factor authentication
       type: Control
       statements:
@@ -272,6 +277,7 @@ controlGroup:
         profiles:
           - Home
     - id: IAC.5.2
+      uuid: e38cadc5-7f61-46bf-8f5f-ef970eb04693
       title: Multi factor authentication downgrade protection
       type: Control
       statements:
@@ -324,6 +330,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: IAC.5.3
+      uuid: 4784eec2-f5b1-462e-a75e-8627d61978a5
       title: Multi factor authentication different factors
       type: Control
       statements:
@@ -375,6 +382,7 @@ controlGroup:
         profiles:
           - Home
     - id: IAC.6.1
+      uuid: 865212a6-2220-4da5-9b81-3dfb93b5ec09
       title: Account Management
       type: Control
       statements:
@@ -423,6 +431,7 @@ controlGroup:
         profiles:
           - Home
     - id: IAC.7.1
+      uuid: 01cdaa1c-75bf-431b-bc0f-cf91adff8214
       title: Brute force protection
       type: Control
       statements:
@@ -469,6 +478,7 @@ controlGroup:
         profiles:
           - Home
     - id: IAC.8.1
+      uuid: 0060a82a-2811-4314-a628-e566c50f73b7
       title: Cryptography
       type: Control
       statements:
@@ -522,6 +532,7 @@ controlGroup:
         profiles:
           - Home
     - id: IAC.9.1
+      uuid: b6641ea1-0d7a-4fd8-a4ba-0f2d6c865034
       title: Limit unsuccessful authentication attempts
       type: Control
       statements:
@@ -571,6 +582,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: IAC.9.2
+      uuid: ade440e9-91d3-4bc5-bacf-1bec272f7845
       title: Notify unsuccessful authentication attempts
       type: Control
       statements:
@@ -620,6 +632,7 @@ controlGroup:
         profiles:
           - Business
     - id: IAC.9.3
+      uuid: fa07dbf3-e0c0-4344-b47f-54f67b2fd389
       title: Secure Integration of third-party IAM Services
       type: Control
       statements:

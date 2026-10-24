@@ -5,6 +5,7 @@ controlGroup:
   title: Risk Handling
   controls:
     - id: RH_RA.1.1.1
+      uuid: f7b9d6bd-ed40-42df-8145-cca431362994
       title: Asset Identification
       type: Activity
       general: >+
@@ -73,6 +74,7 @@ controlGroup:
         activities to ensure the PwDE behaves as expected in its operational
         context.
     - id: RH_RA.1.1.2
+      uuid: 7905c3ab-9a86-47ec-b2f2-72f6e16c2bf2
       title: Threat Modelling
       type: Activity
       general: >
@@ -136,6 +138,7 @@ controlGroup:
         risk management decisions and guide the implementation of appropriate
         security measures.
     - id: RH_RA.1.2
+      uuid: 3fc36d1f-1b68-460d-8fe3-05683adef9fa
       title: Risk Analysis
       type: Activity
       general: >+
@@ -257,6 +260,7 @@ controlGroup:
         analysis should be documented and regularly updated to reflect changes
         in the PwDE, its environment, or emerging threats.
     - id: RH_RA.1.3
+      uuid: 02dbe897-d78a-4c31-8d9d-c03d7b0de47f
       title: Risk Evaluation
       type: Activity
       general: >+
@@ -324,6 +328,7 @@ controlGroup:
         unmitigated and that unacceptable risks are addressed through
         appropriate controls or design changes.
     - id: RH_RT.1.1
+      uuid: f28c5744-548c-488a-af6b-ef1e9bed3d81
       title: Select appropriate controls
       type: Activity
       general: >-
@@ -362,6 +367,7 @@ controlGroup:
         The manufacturer should use the results of the risk evaluation to select
         appropriate controls that directly address the identified risks. Appropriate technical and organizational controls must then be chosen to reduce those risks to an acceptable level. These controls should be integrated into the PwDE’s design from the outset, ensuring that cybersecurity is embedded in the architecture, development, and operational behaviour of the PwDE.
     - id: RH_RT.1.2
+      uuid: afa829b8-aaa2-4365-93e9-1a0dd2400562
       title: Risk Sharing
       type: Activity
       general: >
@@ -453,6 +459,7 @@ controlGroup:
         willingness and ability to manage the risks. The process should ensure
         that shared responsibilities are clearly defined and enforceable.
     - id: RH_RT.1.3
+      uuid: 62f34857-870b-4e40-9551-4db5bd819e3a
       title: Implementation and Verification
       type: Activity
       general: >-
@@ -499,6 +506,7 @@ controlGroup:
         aligned with the risk assessment to confirm that the controls adequately
         mitigate the identified risks.
     - id: RH_RT.1.4
+      uuid: d7a6cda4-fc17-468f-bce2-d5b706d8bac9
       title: Cybersecure environment
       type: Activity
       general: >-
@@ -544,6 +552,7 @@ controlGroup:
         frameworks like CyFun, GS++ and ISO 27001. Based on TR-03183-H an ISMS 
         can also be used to demonstrate full CRA compliance using Module H.
     - id: RH_UPD.1
+      uuid: cadffc5b-ff70-4a93-a4ec-6aa3ca240a6a
       title: Update Risk Assessment
       type: Activity
       general: >-

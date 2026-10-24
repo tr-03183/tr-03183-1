@@ -184,6 +184,10 @@
         "id": {
           "type": "string"
         },
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
         "title": {
           "type": "string"
         },
@@ -240,6 +244,7 @@
       },
       "required": [
         "id",
+        "uuid",
         "title",
         "statements"
       ],

@@ -5,6 +5,7 @@ controlGroup:
   title: Event Detection
   controls:
     - id: ED.1.1
+      uuid: d12318b0-6626-4806-8654-119eef817c86
       title: Event detection
       type: Control
       statements:
@@ -65,6 +66,7 @@ controlGroup:
         profiles:
           - Home
     - id: ED.2.1
+      uuid: 279f3486-8df7-420a-9220-1f4c04ae07a7
       title: Security logging mechanism
       type: Control
       statements:
@@ -123,6 +125,7 @@ controlGroup:
         profiles:
           - Home
     - id: ED.2.2
+      uuid: 91d51980-bdff-4edf-a81d-ece98715101d
       title: Minimum log data content
       type: Control
       statements:
@@ -176,6 +179,7 @@ controlGroup:
         profiles:
           - Home
     - id: ED.2.3
+      uuid: ffc837d5-0880-4c47-86d3-4f459142b7bd
       title: Unnecessary log data content
       type: Control
       statements:
@@ -226,6 +230,7 @@ controlGroup:
         profiles:
           - Home
     - id: ED.2.4
+      uuid: a16a1ffd-7478-4fdb-b2ce-71365bdb4673
       title: Log data retention
       type: Control
       statements:
@@ -279,6 +284,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: ED.2.5
+      uuid: 2fb82c5f-6fbb-4ca9-b63a-1c5ff9bad0ec
       title: Log data access
       type: Control
       statements:
@@ -329,6 +335,7 @@ controlGroup:
         profiles:
           - Home
     - id: ED.2.6
+      uuid: 097d8976-adf5-405a-a891-8d7522071577
       title: Log data error handling
       type: Control
       statements:
@@ -380,6 +387,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: ED.3.1
+      uuid: 33fa6afa-2f7b-455f-a3a5-587bf231a593
       title: Access logs
       type: Control
       statements:
@@ -435,6 +443,7 @@ controlGroup:
         profiles:
           - Home
     - id: ED.3.2
+      uuid: 93e9dfba-cfa8-477d-b49e-c9fe36e2c4dd
       title: Enhanced Access Logs
       type: Control
       statements:
@@ -490,6 +499,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: ED.3.3
+      uuid: 2a2b7d89-a560-4e16-8677-5b6c2c709d33
       title: Access logs by default
       type: Control
       statements:
@@ -547,6 +557,7 @@ controlGroup:
         profiles:
           - Home
     - id: ED.3.4
+      uuid: a084cb92-1daf-466e-8ee1-cb634a639aed
       title: Enhanced access logs by default
       type: Control
       statements:
@@ -604,6 +615,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: ED.4.1
+      uuid: 24956a9a-e42b-46a4-b15c-cb4a206999e9
       title: Network logs
       type: Control
       statements:
@@ -663,6 +675,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: ED.4.2
+      uuid: 5f7f3982-2d7c-4b1a-b7a4-725847cb9696
       title: Network logs by default
       type: Control
       statements:
@@ -726,6 +739,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: ED.5.1
+      uuid: fe0cea8d-7e14-4f30-aa24-3424d7afb40f
       title: Opt-Out Logging
       type: Control
       statements:
@@ -775,6 +789,7 @@ controlGroup:
         profiles:
           - Home
     - id: ED.6.1
+      uuid: 34bc33d6-d0f7-4ed4-965d-ff10791df431
       title: External logging infrastructure
       type: Control
       statements:
@@ -824,6 +839,7 @@ controlGroup:
         profiles:
           - Business
     - id: ED.6.2
+      uuid: cddce2e3-d9fe-4a9a-aa87-6c9dd0f11183
       title: Remote Logging Configuration
       type: Control
       statements:

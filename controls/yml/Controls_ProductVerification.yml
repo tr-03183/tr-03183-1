@@ -5,6 +5,7 @@ controlGroup:
   title: Product Verification
   controls:
     - id: PV.1.1
+      uuid: 64daa6c5-c9fe-4ab2-b0e1-bee088b9a77b
       title: Fix known exploitable vulnerabilities
       type: Activity
       statements:
@@ -31,6 +32,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_a
     - id: PV.2.1
+      uuid: 248023b0-8785-4119-af38-7dca72d67da5
       title: Pre-market vulnerability assessment
       type: Activity
       risk:
@@ -57,6 +59,7 @@ controlGroup:
           targetCatalog: 3db4048a-8805-4a67-ae6e-34e8d69e8ec7
           targetControl: CRA_1_2_a
     - id: PV.2.2
+      uuid: 37e86b65-e4e2-40f6-a04c-08ebf7fa5e7c
       title: Pre-market penetration testing
       type: Activity
       risk:

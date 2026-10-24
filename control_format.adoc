@@ -280,6 +280,11 @@ A detailed specification of a security control, mechanism, or activity with comp
 | Yes
 | Unique identifier for the control
 
+| uuid
+| String (UUID)
+| Yes
+| Globally unique, stable identifier for the control
+
 | title
 | String
 | Yes

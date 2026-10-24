@@ -5,6 +5,7 @@ controlGroup:
   title: Product Integrity
   controls:
     - id: PI_INT.1.1
+      uuid: 406e4fb6-dfaa-4785-b690-4283256d993c
       title: Integrity Control
       type: Control
       statements:
@@ -35,6 +36,7 @@ controlGroup:
         profiles:
           - Home
     - id: PI_UPD.1.1
+      uuid: 47b6b524-a21d-43f8-b066-4b0b981a1de6
       title: Update Mechanisms
       type: Control
       statements:
@@ -89,6 +91,7 @@ controlGroup:
         profiles:
           - Home
     - id: PI_UPD.1.2
+      uuid: 038938e4-68a4-40d2-9b0e-7d1d6aa90e8c
       title: Update Error Handling
       type: Control
       statements:
@@ -144,6 +147,7 @@ controlGroup:
         profiles:
           - Home
     - id: PI_UPD.2.1
+      uuid: 900b070f-46eb-4f99-9090-3a543742f77a
       title: Secure Updates
       type: Control
       statements:
@@ -188,6 +192,7 @@ controlGroup:
         profiles:
           - Home
     - id: PI_UPD.2.2
+      uuid: e93f4fd1-3c71-4ede-b248-233bbefbfc0a
       title: Deny Untrusted Updates
       type: Control
       statements:
@@ -235,6 +240,7 @@ controlGroup:
         profiles:
           - Home
     - id: PI_UPD.2.3
+      uuid: e23ad6f7-21c1-437d-adaa-ce92bfe7a0a3
       title: Secure Updates with Cryptography
       type: Control
       statements:
@@ -277,6 +283,7 @@ controlGroup:
         profiles:
           - Home
     - id: PI_UPD.3.1
+      uuid: a18e5837-1e82-4f67-ae02-bf45cb7d5bce
       title: Automatic Update Mechanism
       type: Control
       statements:
@@ -348,6 +355,7 @@ controlGroup:
         profiles:
           - Home
     - id: PI_UPD.3.2
+      uuid: cc44d18e-2327-433f-8cbb-fa56dd9fb4bd
       title: Automatic Update Check Interval
       type: Control
       statements:
@@ -393,6 +401,7 @@ controlGroup:
         profiles:
           - Home
     - id: PI_UPD.3.3
+      uuid: d99af017-ad28-45eb-97ff-475653cb7fae
       title: Automatic Update Default
       type: Control
       statements:
@@ -441,6 +450,7 @@ controlGroup:
         profiles:
           - Home
     - id: PI_UPD.3.4
+      uuid: 3923abb5-2def-4bfb-940e-6176915deead
       title: Automatic Update Opt-Out and Postpone
       type: Control
       statements:
@@ -485,6 +495,7 @@ controlGroup:
         profiles:
           - Home
     - id: PI_VER.1.1
+      uuid: c83d97b0-148f-4145-af91-ac1f07e353f9
       title: Integrity Verification Mechanism
       type: Control
       statements:
@@ -524,6 +535,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: PI_VER.1.2
+      uuid: 99265980-1118-4329-88cf-e14222780a61
       title: Integrity Verification Default
       type: Control
       statements:
@@ -561,6 +573,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: PI_VER.1.3
+      uuid: a134068c-1933-4b1a-a467-428489c5b49b
       title: Integrity Verification Failure
       type: Control
       statements:
@@ -606,6 +619,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: PI_VER.1.5
+      uuid: 12d05fe7-102f-491b-b840-2db84010a12d
       title: Integrity Verification Cryptography
       type: Control
       statements:
@@ -647,6 +661,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: PI_PROT.1
+      uuid: ed34ea52-3977-47cf-9361-c2dd34066b61
       title: Integrity Protection
       type: Control
       statements:
@@ -679,6 +694,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: PI_VAL.1
+      uuid: b2aae168-f733-4ef0-bbc4-52464e66fa02
       title: Input validation
       type: Control
       statements:

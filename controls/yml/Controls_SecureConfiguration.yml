@@ -5,6 +5,7 @@ controlGroup:
   title: Secure Configuration
   controls:
     - id: SC_SMF.1.1
+      uuid: ed97a0a3-9a57-4f93-a75f-cc009e383b7f
       title: Secure Configuration
       type: Control
       statements:
@@ -39,6 +40,7 @@ controlGroup:
         profiles:
           - Home
     - id: SC_SMF.1.2
+      uuid: 5d313448-e468-42a4-bbbf-2f8ca6ba2a0c
       title: Security Configuration Mechanism
       type: Control
       statements:
@@ -70,6 +72,7 @@ controlGroup:
         profiles:
           - Home
     - id: SC_SMF.1.3
+      uuid: 7a6c437d-c50f-47d8-8a44-a5224c3b84f9
       title: Enforce Security Configuration
       type: Control
       statements:
@@ -107,6 +110,7 @@ controlGroup:
         profiles:
           - Home
     - id: SC_SMF.1.4
+      uuid: 66ed895b-4485-47d0-be26-46470d942f41
       title: Default values for non-user specified security properties
       type: Control
       statements:
@@ -144,6 +148,7 @@ controlGroup:
         profiles:
           - Home
     - id: SC_SMF.1.5
+      uuid: 8fd19dc6-c7cd-49e0-96ee-aff2d3d4fa3d
       title: "Editable Security Configuration "
       type: Control
       statements:
@@ -182,6 +187,7 @@ controlGroup:
         profiles:
           - Home
     - id: SC_SMF.1.6
+      uuid: b497bf61-4f4f-46c0-8559-3ad6782c530e
       title: No undefined security properties
       type: Control
       statements:
@@ -221,6 +227,7 @@ controlGroup:
         profiles:
           - Home
     - id: SC_SMF.1.7
+      uuid: c02f782f-5a39-4fbd-80c8-2f6d59982872
       title: Simple Security Configuration
       type: Control
       statements:
@@ -262,6 +269,7 @@ controlGroup:
         profiles:
           - Home
     - id: SC_SMF.1.8
+      uuid: bfeda5d8-5db8-432d-ab71-1f3b10aa55a6
       title: Default values for user specified security properties
       type: Control
       statements:
@@ -316,6 +324,7 @@ controlGroup:
         profiles:
           - Home
     - id: SC_SMF.1.9
+      uuid: aa082b85-9a2a-4375-b24d-42ec91940322
       title: Restore security configuration
       type: Control
       statements:
@@ -372,6 +381,7 @@ controlGroup:
         profiles:
           - Home
     - id: SC_SMF.1.10
+      uuid: 5396d91b-1b30-4c37-86f3-89963939603f
       title: No hard-coded secrets
       type: Control
       statements:
@@ -421,6 +431,7 @@ controlGroup:
         profiles:
           - Home
     - id: SC_SMF.1.11
+      uuid: 1350e420-7a5d-43fb-9777-b29a0c0dd199
       title: Secure Management
       type: Control
       statements:
@@ -468,6 +479,7 @@ controlGroup:
         profiles:
           - Hybrid
     - id: SC_MF.1.1
+      uuid: 8bf348a4-1507-4b19-9431-2e114ec55e63
       title: No unnecessary attack surface
       type: Control
       statements:
@@ -512,6 +524,7 @@ controlGroup:
         profiles:
           - Home
     - id: SC_MF.1.2
+      uuid: 9086a51b-8f6d-4929-a27b-57c4fae69b24
       title: Disable debug interface
       type: Control
       statements:
