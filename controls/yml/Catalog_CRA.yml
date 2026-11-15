@@ -13,83 +13,97 @@ catalog:
       controls:
         - id: CRA_1_1
           uuid: d4543f40-abb0-4e6d-ba22-403e214b322e
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (1)
           statements: 
             - Products with digital elements shall be designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks.
         - id: CRA_1_2_a
           uuid: d69fb428-744e-4406-b76a-8e3d082047aa
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (a)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               be made available on the market without known exploitable vulnerabilities; 
         - id: CRA_1_2_b
           uuid: 62f8d6e9-5355-464c-82ff-097e8bd75321
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (b)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               be made available on the market with a secure by default configuration, unless otherwise agreed between manufacturer and business user in relation to a tailor-made product with digital elements, including the possibility to reset the product to its original state;
         - id: CRA_1_2_c
           uuid: 188cbdd8-b149-4939-8e36-6598c0cee156
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (c)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               ensure that vulnerabilities can be addressed through security updates, including, where applicable, through automatic security updates that are installed within an appropriate timeframe enabled as a default setting, with a clear and easy-to-use opt-out mechanism, through the notification of available updates to users, and the option to temporarily postpone them; 
         - id: CRA_1_2_d
           uuid: e7af6edc-d72e-4d33-b27a-65ee5c4d6f52
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (d)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               ensure protection from unauthorised access by appropriate control mechanisms, including but not limited to authentication, identity or access management systems, and report on possible unauthorised access;
         - id: CRA_1_2_e
           uuid: fb71e969-045f-480d-9848-c55b2e6cf05c
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (e)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               protect the confidentiality of stored, transmitted or otherwise processed data, personal or other, such as by encrypting relevant data at rest or in transit by state of the art mechanisms, and by using other technical means;
         - id: CRA_1_2_f
           uuid: 99fe4bbf-1950-4a96-9b62-9559409abccd
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (f)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               protect the integrity of stored, transmitted or otherwise processed data, personal or other, commands, programs and configuration against any manipulation or modification not authorised by the user, and report on corruptions;
         - id: CRA_1_2_g
           uuid: 6ed1182b-e7fa-438a-a24d-ac5093c6acc5
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (g)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               process only data, personal or other, that are adequate, relevant and limited to what is necessary in relation to the intended purpose of the product with digital elements (data minimisation);
         - id: CRA_1_2_h
           uuid: f5daead8-2569-453f-9d36-f5f5e9582b90
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (h)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               protect the availability of essential and basic functions, also after an incident, including through resilience and mitigation measures against denial-of-service attacks;
         - id: CRA_1_2_i
           uuid: f7f6c0ce-3617-408f-a9a5-f766e4d6d9a5
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (i)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               minimise the negative impact by the products themselves or connected devices on the availability of services provided by other devices or networks;
         - id: CRA_1_2_j
           uuid: 22aac1be-1d7b-4fba-a4d2-cda68b0e4481
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (j)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               be designed, developed and produced to limit attack surfaces, including external interfaces;
         - id: CRA_1_2_k
           uuid: c5ed6eb8-282e-4063-8bcd-decb5550692a
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (k)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               be designed, developed and produced to reduce the impact of an incident using appropriate exploitation mitigation mechanisms and techniques;
         - id: CRA_1_2_l
           uuid: 540a7b20-5e33-475d-a31c-99c68f48b7e3
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (l)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
               provide security related information by recording and monitoring relevant internal activity, including the access to or modification of data, services or functions, with an opt-out mechanism for the user;
         - id: CRA_1_2_m
           uuid: 7972cf98-2b6f-4d5e-8eeb-4a114a79e0af
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part I (2) point (m)
           statements: 
             - On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall
@@ -99,48 +113,56 @@ catalog:
       controls:
         - id: CRA_2_1
           uuid: 0d87e884-e430-4064-88c0-4f808385132f
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part II (1)
           statements: 
             - Manufacturers of products with digital elements shall
               identify and document vulnerabilities and components contained in products with digital elements, including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies of the products;
         - id: CRA_2_2
           uuid: 4f28445b-8179-4c41-b3e0-5ad8968fbcc0
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part II (2)
           statements: 
             - Manufacturers of products with digital elements shall
               in relation to the risks posed to products with digital elements, address and remediate vulnerabilities without delay, including by providing security updates; where technically feasible, new security updates shall be provided separately from functionality updates;
         - id: CRA_2_3
           uuid: 0fbac884-9a7b-4799-b69f-ef678718ffb6
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part II (3)
           statements: 
             - Manufacturers of products with digital elements shall
               apply effective and regular tests and reviews of the security of the product with digital elements;
         - id: CRA_2_4
           uuid: 3dfd4509-3811-4514-ad2a-8d9fb851bced
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part II (4)
           statements: 
             - Manufacturers of products with digital elements shall
               once a security update has been made available, share and publicly disclose information about fixed vulnerabilities, including a description of the vulnerabilities, information allowing users to identify the product with digital elements affected, the impacts of the vulnerabilities, their severity and clear and accessible information helping users to remediate the vulnerabilities; in duly justified cases, where manufacturers consider the security risks of publication to outweigh the security benefits, they may delay making public information regarding a fixed vulnerability until after users have been given the possibility to apply the relevant patch;
         - id: CRA_2_5
           uuid: 76cbf291-291d-4d4f-bc42-492e2495a3b4
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part II (5)
           statements: 
             - Manufacturers of products with digital elements shall
               put in place and enforce a policy on coordinated vulnerability disclosure;
         - id: CRA_2_6
           uuid: b814a87f-2985-4868-b4db-d10cea3e33ef
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part II (6)
           statements: 
             - Manufacturers of products with digital elements shall
               take measures to facilitate the sharing of information about potential vulnerabilities in their product with digital elements as well as in third-party components contained in that product, including by providing a contact address for the reporting of the vulnerabilities discovered in the product with digital elements;
         - id: CRA_2_7
           uuid: 966a4a08-a5f1-4dbe-968c-b5c8069d04f4
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part II (7)
           statements: 
             - Manufacturers of products with digital elements shall
               provide for mechanisms to securely distribute updates for products with digital elements to ensure that vulnerabilities are fixed or mitigated in a timely manner and, where applicable for security updates, in an automatic manner;
         - id: CRA_2_8
           uuid: e0171ba8-1f46-43c1-83f6-f099a3692b50
+          source: 732b808a-c26b-401e-9dee-c654102cceb9
           title: CRA Annex I Part II (8)
           statements: 
             - Manufacturers of products with digital elements shall

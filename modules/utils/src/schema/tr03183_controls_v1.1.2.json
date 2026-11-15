@@ -73,7 +73,7 @@
           "$ref": "#/$defs/riskProfile"
         },
         "backmatter": {
-          "type": "object"
+          "$ref": "#/$defs/backmatter"
         }
       },
       "required": [
@@ -94,6 +94,143 @@
             "groupsRef"
           ]
         }
+      ],
+      "additionalProperties": false
+    },
+    "backmatter": {
+      "title": "Backmatter",
+      "type": "object",
+      "properties": {
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "resource": {
+      "title": "Resource",
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resourceProperty"
+          }
+        },
+        "documentIDS": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scheme": {
+                "type": "string",
+                "format": "uri"
+              },
+              "identifier": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "scheme",
+              "identifier"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "citation": {
+          "type": "object"
+        },
+        "rlinks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resourceLink"
+          }
+        },
+        "base64": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "mediaType": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "remarks": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "uuid"
+      ],
+      "additionalProperties": false
+    },
+    "resourceProperty": {
+      "title": "ResourceProperty",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "ns": {
+          "type": "string",
+          "format": "uri"
+        },
+        "class": {
+          "type": "string"
+        },
+        "remarks": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "resourceLink": {
+      "title": "ResourceLink",
+      "type": "object",
+      "properties": {
+        "href": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "mediaType": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "href"
       ],
       "additionalProperties": false
     },
@@ -187,6 +324,11 @@
         "uuid": {
           "type": "string",
           "format": "uuid"
+        },
+        "source": {
+          "type": "string",
+          "format": "uuid",
+          "description": "UUID of the back-matter resource the control originates from"
         },
         "title": {
           "type": "string"

@@ -2,7 +2,7 @@
 import { AccessRestriction, Control as ControlV1, Mapping as MappingV1, InterfaceRestriction, Type, UserCapability } from "@generated/model/tr03183-controls/model_1.1.0.js";
 import { Control as ControlOscal, Property as PropertyOscal, Part as PartOscal, Link as LinkOscal } from "@generated/model/oscal-catalog/model_1.2.1.js"
 import { randomUUID } from "node:crypto";
-import { Alteration as AlterationOSCAL } from "@generated/model/oscal-profile/model_1.2.1.js"
+import { Alteration as AlterationOSCAL, Position } from "@generated/model/oscal-profile/model_1.2.1.js"
 
 class Environment {
 
@@ -143,6 +143,9 @@ export enum ControlType {
 
 }
 
+/** Namespace of the custom OSCAL properties ("marking") defined by TR-03183-1. */
+export const NS_TR03183 = "https://bsi.bund.de/tr-03183-1";
+
 /** Builds a part id with the former part class behind the parent id, e.g. "ctrl-1_risk" or "ctrl-1_control_2". */
 export function partId(parentId: string, partClass: string, index?: number): string {
     return `${parentId}_${partClass}${index === undefined ? "" : "_" + index}`;
@@ -168,23 +171,23 @@ export class Control {
 
         let props: PropertyOscal[] = [];
         if (typeof this.assets !== 'undefined') {
-            this.assets.forEach((asset) => props.push({ name: "marking", class: "asset", value: asset.trim() }));
+            this.assets.forEach((asset) => props.push({ name: "marking", ns: NS_TR03183, class: "asset", value: asset.trim() }));
         }
         if (typeof this.profiles !== 'undefined') {
-            this.profiles.forEach((profile) => props.push({ name: "marking", class: "profile", value: profile.trim() }));
+            this.profiles.forEach((profile) => props.push({ name: "marking", ns: NS_TR03183, class: "profile", value: profile.trim() }));
         }
         if (typeof this.environment.accessRestrictions !== 'undefined') {
-            this.environment.accessRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-access", value: asset.trim() }));
+            this.environment.accessRestrictions.forEach((asset) => props.push({ name: "marking", ns: NS_TR03183, class: "environment-access", value: asset.trim() }));
         }
         if (typeof this.environment.interfaceRestrictions !== 'undefined') {
-            this.environment.interfaceRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-interface", value: asset.trim() }));
+            this.environment.interfaceRestrictions.forEach((asset) => props.push({ name: "marking", ns: NS_TR03183, class: "environment-interface", value: asset.trim() }));
         }
         if (typeof this.environment.userCapabilities !== 'undefined') {
-            this.environment.userCapabilities.forEach((asset) => props.push({ name: "marking", class: "environment-user", value: asset.trim() }));
+            this.environment.userCapabilities.forEach((asset) => props.push({ name: "marking", ns: NS_TR03183, class: "environment-user", value: asset.trim() }));
         }
 
         if (props.length > 0) {
-            result.adds?.push({ props: props });
+            result.adds?.push({ position: Position.Starting, props: props });
         }
 
         if (typeof this.scenario !== 'undefined') {
@@ -261,6 +264,9 @@ export class Control {
 
         result.id = control.id
         result.uuid = control.uuid
+        if (control.source !== undefined) {
+            result.source = control.source;
+        }
 
         if (control.implementationGuidance !== undefined) {
             result.implementationGuidance = control.implementationGuidance
@@ -295,6 +301,7 @@ export class Control {
 
     id!: string;
     uuid!: string;
+    source?: string;
     title!: string;
     type: ControlType = ControlType.CONTROL;
     general?: string | undefined;
@@ -451,7 +458,11 @@ export class Control {
         }
 
         if (oscalControl.links !== undefined) {
-            control.mappings = oscalControl.links.filter((link: any) => link.rel = "mapping").map((link: any) => {
+            const reference = oscalControl.links.find((link: any) => link.rel == "reference");
+            if (reference !== undefined) {
+                control.source = reference.href.substring(1);
+            }
+            control.mappings = oscalControl.links.filter((link: any) => link.rel == "mapping").map((link: any) => {
                 let fragments: string[] = decodeURI(link["resource-fragment"]).trim().split("&");
                 let params: any = {};
                 fragments.forEach((e: string) => {
@@ -500,16 +511,22 @@ export class Control {
         }
 
         let links: LinkOscal[] = [];
+        console.error("Control.toOSCAL: " + this.id + " - " + this.title + " - resolve=" + resolve);
+        if (this.source !== undefined) {
+            links.push({ rel: "reference", href: "#" + this.source });
+        }
 
-        this.mappings?.forEach(mapping => links.push(
-            {
-                rel: "mapping",
-                href: "#" + mapping.targetCatalog,
-                resourceFragment: encodeURI("control=" + mapping.targetControl + "&relationship=" + mapping.relationship),
-                text: mapping.description
-            }));
+        if (resolve) {
 
+            this.mappings?.forEach(mapping => links.push(
+                {
+                    rel: "mapping",
+                    href: "#" + mapping.targetCatalog,
+                    resourceFragment: encodeURI("control=" + mapping.targetControl + "&relationship=" + mapping.relationship),
+                    text: mapping.description
+                }));
 
+        }
 
         if (links.length > 0) {
             control.links = links;
@@ -523,25 +540,25 @@ export class Control {
         }
 
         if (typeof this.type !== 'undefined') {
-            props.push({ name: "marking", class: "type", value: this.type });
+            props.push({ name: "marking", ns: NS_TR03183, class: "type", value: this.type });
         }
 
         if (resolve) {
 
             if (typeof this.assets !== 'undefined') {
-                this.assets.forEach((asset) => props.push({ name: "marking", class: "asset", value: asset.trim() }));
+                this.assets.forEach((asset) => props.push({ name: "marking", ns: NS_TR03183, class: "asset", value: asset.trim() }));
             }
             if (typeof this.profiles !== 'undefined') {
-                this.profiles.forEach((profile) => props.push({ name: "marking", class: "profile", value: profile.trim() }));
+                this.profiles.forEach((profile) => props.push({ name: "marking", ns: NS_TR03183, class: "profile", value: profile.trim() }));
             }
             if (typeof this.environment.accessRestrictions !== 'undefined') {
-                this.environment.accessRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-access", value: asset.trim() }));
+                this.environment.accessRestrictions.forEach((asset) => props.push({ name: "marking", ns: NS_TR03183, class: "environment-access", value: asset.trim() }));
             }
             if (typeof this.environment.interfaceRestrictions !== 'undefined') {
-                this.environment.interfaceRestrictions.forEach((asset) => props.push({ name: "marking", class: "environment-interface", value: asset.trim() }));
+                this.environment.interfaceRestrictions.forEach((asset) => props.push({ name: "marking", ns: NS_TR03183, class: "environment-interface", value: asset.trim() }));
             }
             if (typeof this.environment.userCapabilities !== 'undefined') {
-                this.environment.userCapabilities.forEach((asset) => props.push({ name: "marking", class: "environment-user", value: asset.trim() }));
+                this.environment.userCapabilities.forEach((asset) => props.push({ name: "marking", ns: NS_TR03183, class: "environment-user", value: asset.trim() }));
             }
 
             if (typeof this.scenario !== 'undefined') {
@@ -641,6 +658,7 @@ export class Control {
         const result: ControlV1 = {
             id: this.id,
             uuid: this.uuid,
+            ...(this.source !== undefined && { source: this.source }),
             title: this.title,
             statements: this.statements
         };

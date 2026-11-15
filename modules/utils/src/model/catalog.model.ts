@@ -1,5 +1,6 @@
 import { ControlGroup, formatXlsxSheet } from "./controlgroup.model.js";
-import { Convert as ConvertOscalCatalog, OscalCatalog } from "@generated/model/oscal-catalog/model_1.2.1.js";
+import { Registry, linkResource, removeUnusedBackMatter } from "./registry.model.js";
+import { Convert as ConvertOscalCatalog, OscalCatalog, BackMatter } from "@generated/model/oscal-catalog/model_1.2.1.js";
 import { OscalMapping, ControlMapping, Convert as ConvertMapping, SubjectType, Matching, Method, Status } from "@generated/model/oscal-mapping/model_1.2.1.js";
 import { Tr03183Controls, Catalog as Tr03183Catalog, MappingCollection as Tr03183MappingCollection, RiskProfile as Tr03183Profile } from "@generated/model/tr03183-controls/model_1.1.0.js";
 import { Convert as ConvertOscalProfile, OscalProfile, Profile } from "@generated/model/oscal-profile/model_1.2.1.js";
@@ -31,6 +32,13 @@ const CONTROLS_XLSX_COL_GROUP = "Group";
 
 
 const OSCAL_VERSION = "1.2.1";
+
+export const OSCAL_ROOT = "./";
+
+export function oscalCatalogDir(catalogId: string): string {
+    return `${OSCAL_ROOT}${catalogId.toUpperCase()}/`;
+}
+const NS_UUID = "https://www.ietf.org/rfc/rfc9562";
 export class Catalog {
 
     creator!: string;
@@ -40,7 +48,7 @@ export class Catalog {
     package?: string;
     version!: string;
     groups: ControlGroup[] = [];
-    backmatter: any;
+    backmatter: BackMatter = { resources: [] };
     mapping?: Tr03183MappingCollection;
     profile?: Tr03183Profile;
 
@@ -85,7 +93,7 @@ export class Catalog {
     }
 
     toProfileJson(): string {
-        return ConvertOscalProfile.oscalProfileToJson(this.toProfile());
+        return removeUnusedBackMatter(ConvertOscalProfile.oscalProfileToJson(this.toProfile()));
 
     }
 
@@ -109,7 +117,7 @@ export class Catalog {
                 metadata: {
                     title: `${this.profile?.metadata.title}`,
                     documentIDS: [
-                        { "identifier": this.profile?.uuid || "undefined", "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
+                        { "identifier": this.profile?.uuid || "undefined", "scheme": NS_UUID }
                     ],
                     roles: this.profile?.metadata.roles || [{ "id": "author", "title": this.creator }],
                     lastModified: new Date(),
@@ -144,7 +152,15 @@ export class Catalog {
         return results;
     }
 
-    toOSCALMapping(): string {
+    /** UUIDs of all catalogs the controls of this catalog are mapped to. */
+    mappingTargets(): string[] {
+        const targets = new Set<string>();
+        this.groups.flatMap(e => [...(e.controls ?? []), ...(e.subgroups ?? []).flatMap(s => s.controls ?? [])])
+            .forEach(control => control.mappings?.forEach(mapping => targets.add(mapping.targetCatalog)));
+        return Array.from(targets);
+    }
+
+    toOSCALMapping(mappingPath: string, registry: Registry): string {
         if (this.mapping == undefined) {
             throw new Error("Mapping undefined");
         }
@@ -167,7 +183,7 @@ export class Catalog {
 
                     oscalMapping = {
                         uuid: randomUUID(),
-                        sourceResource: { href: "#" + this.id, type: "catalog" },
+                        sourceResource: { href: "#" + this.uuid, type: "catalog" },
                         targetResource: { href: "#" + targetCatalog, type: "catalog" },
                         maps: []
                     }
@@ -189,8 +205,15 @@ export class Catalog {
 
         });
 
+        const existing: any[] = this.backmatter?.resources ?? [];
+        const resource = (uuid: string, fallback: any) => linkResource(registry, mappingPath, existing.find(e => e.uuid === uuid) ?? fallback);
+        const resources: any[] = [
+            resource(this.uuid, { uuid: this.uuid, title: this.title }),
+            ...Array.from(oscalMappings.keys()).map(targetCatalog => resource(targetCatalog as string, { uuid: targetCatalog }))
+        ];
+
         let result: OscalMapping = {
-            schema: "../schema/oscal_mapping_schema.json",
+            schema: "http://csrc.nist.gov/ns/oscal/1.2.1/oscal-mapping-schema.json",
             mappingCollection: {
                 uuid: randomUUID(),
                 metadata: {
@@ -199,7 +222,7 @@ export class Catalog {
                     version: this.version,
                     title: this.mapping.metadata.title,
                     documentIDS: [
-                        { "identifier": this.mapping.uuid, "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
+                        { "identifier": this.mapping.uuid, "scheme": NS_UUID }
                     ]
                 },
                 provenance: {
@@ -208,11 +231,12 @@ export class Catalog {
                     method: this.mapping.provenance.method as unknown as Method,
                     status: this.mapping.provenance.status as unknown as Status
                 },
-                mappings: Array.from(oscalMappings.values())
+                mappings: Array.from(oscalMappings.values()),
+                backMatter: { resources }
             }
         };
 
-        return ConvertMapping.oscalMappingToJson(result);
+        return removeUnusedBackMatter(ConvertMapping.oscalMappingToJson(result));
     }
 
 
@@ -266,7 +290,9 @@ export class Catalog {
         }
         result.version = catalog.version;
         result.title = catalog.title;
-        result.backmatter = catalog.backmatter;
+        if (catalog.backmatter !== undefined) {
+            result.backmatter = catalog.backmatter as BackMatter;
+        }
         result.creator = catalog.creator;
 
         if (catalog.groups !== undefined && catalog.groups.length > 0) {
@@ -298,7 +324,11 @@ export class Catalog {
         catalog.uuid = oscal.catalog.uuid;
         catalog.title = oscal.catalog.metadata.title;
         catalog.version = oscal.catalog.metadata.version;
-        catalog.backmatter = oscal.catalog["back-matter"];
+        // convert the hyphenated OSCAL keys (e.g. "media-type") of the back-matter to the model's property names
+        const backMatter = ConvertOscalCatalog.toOscalCatalog(JSON.stringify(oscal)).catalog.backMatter;
+        if (backMatter !== undefined) {
+            catalog.backmatter = backMatter;
+        }
         catalog.creator = oscal.catalog.metadata.roles.find((role: any) => role.id == "author").title;
 
         catalog.groups = oscal.catalog.groups.map((oscalGroup: any) => { return ControlGroup.fromOSCAL(oscalGroup) })
@@ -308,14 +338,14 @@ export class Catalog {
 
     }
 
-    toOSCALCatalog(resolve: boolean = false): any {
+    toOSCALCatalog(catalogPath: string, registry: Registry, resolve: boolean = false): any {
         let uuid = this.uuid;
         if (resolve) {
             uuid = this.profile?.resolveUUID ?? this.uuid;
         }
 
         let oscal: OscalCatalog = {
-            schema: "../schema/oscal_catalog_schema.json",
+            schema: "http://csrc.nist.gov/ns/oscal/1.2.1/oscal-catalog-schema.json",
             catalog: {
                 uuid: randomUUID(),
                 metadata: {
@@ -325,28 +355,29 @@ export class Catalog {
                     oscalVersion: OSCAL_VERSION,
                     roles: [{ "id": "author", "title": this.creator }],
                     documentIDS: [
-                        { "identifier": uuid, "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }
+                        { "identifier": uuid, "scheme": NS_UUID }
                     ]
                 },
-                backMatter: this.backmatter
+                backMatter: { resources: (this.backmatter?.resources ?? []).map(resource => linkResource(registry, catalogPath, resource)) }
 
             },
 
         }
 
+
         oscal.catalog.groups = this.groups.flatMap(group => group.toOSCALCatalog(resolve));
 
-        return ConvertOscalCatalog.oscalCatalogToJson(oscal);
+        return removeUnusedBackMatter(ConvertOscalCatalog.oscalCatalogToJson(oscal));
 
     }
 
 
 
 
-    toOSCALProfile(): any {
+    toOSCALProfile(profilePath: string, registry: Registry): any {
 
         let oscal: OscalProfile = {
-            schema: "../schema/oscal_profile_schema.json",
+            schema: "http://csrc.nist.gov/ns/oscal/1.2.1/oscal-profile-schema.json",
             profile: {
                 uuid: randomUUID(),
                 imports: [
@@ -361,9 +392,17 @@ export class Catalog {
                     version: this.version,
                     oscalVersion: "1.2.1",
                     roles: this.profile?.metadata.roles ?? [{ "id": "author", "title": this.creator }],
-                    documentIDS: [{ "identifier": this.profile?.uuid ?? "undefined", "scheme": "https://www.rfc-editor.org/rfc/rfc9562" }]
+                    documentIDS: [{ "identifier": this.profile?.uuid ?? "undefined", "scheme": "https://www.ietf.org/rfc/rfc9562" }]
                 },
-                backMatter: this.backmatter
+                backMatter: {
+                    resources: [
+                        linkResource(registry, profilePath, {
+                            uuid: this.uuid,
+                            title: this.title,
+                            description: "Baseline catalog for this profile"
+                        })
+                    ]
+                }
 
             },
 
@@ -373,7 +412,7 @@ export class Catalog {
             alters: this.groups.flatMap(group => group.toOSCALProfile())
         }
 
-        return ConvertOscalProfile.oscalProfileToJson(oscal);
+        return removeUnusedBackMatter(ConvertOscalProfile.oscalProfileToJson(oscal));
 
     }
 

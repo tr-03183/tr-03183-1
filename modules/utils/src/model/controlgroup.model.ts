@@ -285,7 +285,8 @@ export class ControlGroup {
     toOSCALProfile(): AlterationOSCAL[] {
 
         if (this.controls !== undefined) {
-            return this.controls.map(control => control.toOSCALProfile())
+            // OSCAL requires at least one add per alter, so skip controls without profile data
+            return this.controls.filter(control => control.hasOscalProfile()).map(control => control.toOSCALProfile())
         } else if (this.subgroups !== undefined) {
             return this.subgroups.flatMap(subgroup => subgroup.toOSCALProfile())
         }
