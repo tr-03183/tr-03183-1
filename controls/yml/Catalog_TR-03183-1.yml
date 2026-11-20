@@ -21,7 +21,6 @@ catalog:
     - ./Controls_VulnerabilityHandling.yml
   profile:
     uuid: "f0e7c1d3-4b6a-4f8e-9c5b-2f3e1a2b5c6d"
-    resolveUUID: "8056bffa-ea39-4a8f-aa35-d9f215ecfbc4"
     metadata:
       title: "Risk Profile for TR-03183-1"
       roles:

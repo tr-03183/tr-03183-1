@@ -39,7 +39,7 @@
         },
         "title": {
           "type": "string"
-        }, 
+        },
         "package": {
           "type": "string"
         },
@@ -607,10 +607,6 @@
       "type": "object",
       "properties": {
         "uuid": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "resolveUUID": {
           "type": "string",
           "format": "uuid"
         },

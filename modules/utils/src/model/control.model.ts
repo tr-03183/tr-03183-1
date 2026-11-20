@@ -511,7 +511,6 @@ export class Control {
         }
 
         let links: LinkOscal[] = [];
-        console.error("Control.toOSCAL: " + this.id + " - " + this.title + " - resolve=" + resolve);
         if (this.source !== undefined) {
             links.push({ rel: "reference", href: "#" + this.source });
         }

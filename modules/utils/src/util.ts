@@ -95,9 +95,9 @@ function createRegistry(files: Vinyl[], options: any): Registry {
             if (catalog.profile?.uuid === undefined) {
                 throw new Error(`Catalog '${catalog.id}' has risk data but no profile uuid`);
             }
-            registry[path.posix.join(prefix, dir, "catalog/" + catalog.id + "-catalog.json")] = catalog.uuid;
-            registry[path.posix.join(prefix, dir, "profiles/" + catalog.id + "-profile.json")] = catalog.profile.uuid;
-            registry[path.posix.join(prefix, dir, catalog.id + "-resolved_catalog.json")] = catalog.profile.resolveUUID ?? catalog.uuid;
+            registry[path.posix.join(prefix, dir, "sources/catalog/" + catalog.id + "-catalog.json")] = catalog.uuid;
+            registry[path.posix.join(prefix, dir, "sources/profiles/" + catalog.id + "-profile.json")] = catalog.profile.uuid;
+            registry[path.posix.join(prefix, dir, catalog.id + "-resolved_catalog.json")] = catalog.profile.uuid;
         } else {
             registry[path.posix.join(prefix, dir, catalog.id + "-catalog.json")] = catalog.uuid;
         }
@@ -141,7 +141,7 @@ export function buildControls(files: Vinyl[], options: any): Vinyl[] {
 
             if (catalog.hasOscalProfile()) {
 
-                const catalogPath = catalogDir + "catalog/" + catalog.id + "-catalog.json";
+                const catalogPath = catalogDir + "sources/catalog/" + catalog.id + "-catalog.json";
                 let catalogFile: Vinyl = new Vinyl({
                     path: catalogPath,
                     contents: Buffer.from(catalog.toOSCALCatalog(catalogPath, registry, false), ENCODING)
@@ -149,7 +149,7 @@ export function buildControls(files: Vinyl[], options: any): Vinyl[] {
                 result.push(catalogFile);
 
 
-                const profilePath = catalogDir + "profiles/" + catalog.id + "-profile.json";
+                const profilePath = catalogDir + "sources/profiles/" + catalog.id + "-profile.json";
                 let riskProfileFile: Vinyl = new Vinyl({
                     path: profilePath,
                     contents: Buffer.from(catalog.toOSCALProfile(profilePath, registry), ENCODING)
@@ -218,9 +218,3 @@ export function buildControls(files: Vinyl[], options: any): Vinyl[] {
     return result;
 }
 
-function attachmentToVinyl(options: { oscalDir: string; controlsDir: string; profilesDir: string; }, currentProfile: CatalogInternal, e: Attachment): Vinyl {
-    return new Vinyl({
-        path: options.profilesDir + `/${currentProfile.id}/` + "./oscal/" + e.filename,
-        contents: Buffer.from(e.data)
-    });
-}

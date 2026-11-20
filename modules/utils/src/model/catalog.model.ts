@@ -341,7 +341,7 @@ export class Catalog {
     toOSCALCatalog(catalogPath: string, registry: Registry, resolve: boolean = false): any {
         let uuid = this.uuid;
         if (resolve) {
-            uuid = this.profile?.resolveUUID ?? this.uuid;
+            uuid = this.profile?.uuid ?? this.uuid;
         }
 
         let oscal: OscalCatalog = {
