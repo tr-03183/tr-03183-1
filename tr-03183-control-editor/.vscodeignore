@@ -1,0 +1,8 @@
+node_modules/**
+scripts/**
+dist/**
+extension.js
+package-lock.json
+.vscode/**
+*.vsix
+.gitignore
