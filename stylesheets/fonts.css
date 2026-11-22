@@ -1,7 +1,6 @@
 @font-face {
     font-family: 'BundesSans';
-    src: url('../fonts/BundesSans-Italic.woff2') format('woff2'),
-        url('../fonts/BundesSans-Italic.woff') format('woff');
+    src: url('../fonts/BundesSans-Italic.woff2') format('woff2');
     font-weight: normal;
     font-style: italic;
     font-display: swap;
@@ -9,8 +8,7 @@
 
 @font-face {
     font-family: 'BundesSans';
-    src: url('../fonts/BundesSans-Bold.woff2') format('woff2'),
-        url('../fonts/BundesSans-Bold.woff') format('woff');
+    src: url('../fonts/BundesSans-Bold.woff2') format('woff2');
     font-weight: bold;
     font-style: normal;
     font-display: swap;
@@ -18,8 +16,7 @@
 
 @font-face {
     font-family: 'BundesSans';
-    src: url('../fonts/BundesSans.woff2') format('woff2'),
-        url('../fonts/BundesSans.woff') format('woff');
+    src: url('../fonts/BundesSans.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -27,8 +24,7 @@
 
 @font-face {
     font-family: 'BundesSans';
-    src: url('../fonts/BundesSans-BoldItalic.woff2') format('woff2'),
-        url('../fonts/BundesSans-BoldItalic.woff') format('woff');
+    src: url('../fonts/BundesSans-BoldItalic.woff2') format('woff2');
     font-weight: bold;
     font-style: italic;
     font-display: swap;
@@ -36,8 +32,7 @@
 
 @font-face {
     font-family: 'BundesSerif';
-    src: url('../fonts/BundesSerif-Italic.woff2') format('woff2'),
-        url('../fonts/BundesSerif-Italic.woff') format('woff');
+    src: url('../fonts/BundesSerif-Italic.woff2') format('woff2');
     font-weight: normal;
     font-style: italic;
     font-display: swap;
@@ -45,8 +40,7 @@
 
 @font-face {
     font-family: 'BundesSerif';
-    src: url('../fonts/BundesSerif-Bold.woff2') format('woff2'),
-        url('../fonts/BundesSerif-Bold.woff') format('woff');
+    src: url('../fonts/BundesSerif-Bold.woff2') format('woff2');
     font-weight: bold;
     font-style: normal;
     font-display: swap;
@@ -54,8 +48,7 @@
 
 @font-face {
     font-family: 'BundesSerif';
-    src: url('../fonts/BundesSerif-BoldItalic.woff2') format('woff2'),
-        url('../fonts/BundesSerif-BoldItalic.woff') format('woff');
+    src: url('../fonts/BundesSerif-BoldItalic.woff2') format('woff2');
     font-weight: bold;
     font-style: italic;
     font-display: swap;
@@ -63,8 +56,7 @@
 
 @font-face {
     font-family: 'BundesSerif'; 
-    src: url('../fonts/BundesSerif.woff2') format('woff2'),
-        url('../fonts/BundesSerif.woff') format('woff');
+    src: url('../fonts/BundesSerif.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
