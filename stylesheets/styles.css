@@ -4,7 +4,7 @@
 @import url('asciidoctor.css');
 
 body {
-  font-family: "BundesSerif";
+  font-family: "Caladea", Cambria, Georgia, "Times New Roman", serif;
   font-size: 10.5pt;
 }
 
@@ -18,7 +18,7 @@ summary,
 ul,
 ol,
 #toc ul {
-  font-family: "BundesSerif";
+  font-family: "Caladea", Cambria, Georgia, "Times New Roman", serif;
   font-size: 10.5pt;
 }
 
@@ -38,7 +38,7 @@ th,
 #toctitle,
 .title,
 thead {
-  font-family: "BundesSans";
+  font-family: "Carlito", Calibri, Verdana, Arial, Helvetica, sans-serif;
   color: black;
   break-after: avoid;
 
@@ -57,7 +57,7 @@ table.tableblock>.title,
 code,
 kbd,
 pre {
-  font-family: "BundesSans";
+  font-family: "Carlito", Calibri, Verdana, Arial, Helvetica, sans-serif;
   color: black;
 }
 

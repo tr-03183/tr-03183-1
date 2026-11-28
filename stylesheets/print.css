@@ -317,7 +317,7 @@ h2 {
 
 
 body {
-    font-family: "BundesSerif";
+    font-family: "Caladea", Cambria, Georgia, "Times New Roman", serif;
     color: black;
     font-size: 10.5pt;
 }
@@ -382,7 +382,7 @@ table.tableblock>.title,
 code,
 kbd,
 pre {
-    font-family: "BundesSans";
+    font-family: "Carlito", Calibri, Verdana, Arial, Helvetica, sans-serif;
     color: black;
 }
 
@@ -433,13 +433,13 @@ h2 {
 }
 
 .imageblock caption {
-  font-family: "BundesSans";
+  font-family: "Carlito", Calibri, Verdana, Arial, Helvetica, sans-serif;
   break-before: avoid;
   padding-top: 6pt;
 }
 
 .tableblock caption {
-  font-family: "BundesSans";
+  font-family: "Carlito", Calibri, Verdana, Arial, Helvetica, sans-serif;
   break-after: avoid;
   padding-bottom: 6pt;
 }
