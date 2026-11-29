@@ -35,7 +35,7 @@ const utilsSchemaDir = utilsDir + "src/schema/"
 
 const ENCODING = "utf-8"
 
-const version: string = JSON.parse(readFileSync("package.json", { encoding: ENCODING })).version;
+const revnumber: string = JSON.parse(readFileSync("package.json", { encoding: ENCODING })).version;
 const revdate: string = new Date().toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
 
 
@@ -339,7 +339,7 @@ function createHTMLTransfomer(): Duplex {
         attributes.webfonts = undefined
         attributes.linkcss = true
         attributes.docinfo = 'shared'
-        attributes.revnumber = version
+        attributes.revnumber = revnumber
         attributes.revdate = revdate
         options.attributes = attributes
 

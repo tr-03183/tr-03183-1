@@ -755,7 +755,7 @@ export class Control {
 
         let heading = this.id;
         if (this.title !== undefined) {
-            heading += " -" + this.title;
+            heading += " - " + this.title;
         }
 
         if (this.type !== undefined) {

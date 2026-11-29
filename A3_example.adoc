@@ -1,5 +1,5 @@
 [appendix]
-[#Annex_Example]
+[#ANNEX_EXAMPLE]
 == Example
 
 This example illustrates how the risk assessment for a product with digital elements might be performed, based on a simple network-connected camera. The example is not exhaustive and does not cover all possible threats, vulnerabilities, or controls that may be relevant for such a PwDE. It is intended to provide a general idea of the risk assessment process and the types of considerations that may be involved.
@@ -35,9 +35,9 @@ This simple network camera offers a convenient way to stay visually connected.
 ====
 
 
-.PwDE image SNC X5
+.PwDE image SNC X5 (AI generated)
 [#img_example_product,caption='{figure-caption} {counter:figure-number}: ', .center]
-image::images/Example_SNC-X5.jpg[Picture of example PwDE, align="center"]
+image::images/Example_SNC-X5.jpg[Picture of example PwDE , align="center"]
 
 
 

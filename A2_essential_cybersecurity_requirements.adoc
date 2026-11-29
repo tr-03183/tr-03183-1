@@ -5,7 +5,7 @@
 === A.1 Essential Cybersecurity Requirements Part I
 
 .Essential Cybersecurity Requirements Part I Number 1
-[cols="1,1,1", options="header",caption='{table-caption} {counter:table-number}: ]
+[cols="1,1,1", options="header",caption='{table-caption} {counter:table-number}: ']
 |====
 | Requirement ID | CRA Reference | Requirement 
 
@@ -16,7 +16,7 @@
 On the basis of the cybersecurity risk assessment referred to in Article 13(2) and where applicable, products with digital elements shall: 
 
 .Essential Cybersecurity Requirements Part I Number 2
-[cols="1,1,1", options="header",caption='{table-caption} {counter:table-number}: ]
+[cols="1,1,1", options="header",caption='{table-caption} {counter:table-number}: ']
 [cols="1,1,1", options="header"]
 |====
 | Requirement ID | CRA Reference | Requirement
@@ -76,7 +76,7 @@ On the basis of the cybersecurity risk assessment referred to in Article 13(2) a
 Manufacturers of products with digital elements shall:
 
 .Essential Cybersecurity Requirements Part II
-[cols="1,1,1", options="header",caption='{table-caption} {counter:table-number}: ]
+[cols="1,1,1", options="header",caption='{table-caption} {counter:table-number}: ']
 [cols="1,1,1", options="header"]
 |====
 | Requirement ID | CRA Reference | Requirement

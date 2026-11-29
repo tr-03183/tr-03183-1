@@ -9,7 +9,7 @@ Instead of the binary acceptance criteria in <<ACCEPTANCE_CRITERIA>> the accepta
 
 The mathematical interpretation is an experimental procedure which can be used to score the likelihood of an incident in a given environment.
 
-The used environment indicators describe the maximum expected exposure of the PwDE to the minimum expected protection of the PwDE from network, physical or misuse threats in the expected operational environment and can be used for scoring of risks. This approach is loosely based on CVSS Environmental Metrics <<CVSS_ENV,6>> and takes into account the different use cases a PwDE might be subject to.
+The used environment indicators describe the maximum expected exposure of the PwDE to the minimum expected protection of the PwDE from network, physical or misuse threats in the expected operational environment and can be used for scoring of risks. This approach is loosely based on CVSS Environmental Metrics and takes into account the different use cases a PwDE might be subject to.
 
 
 Additional expectations for the operational environment can be included in this indicator for more specific scenarios. The environment indicator is estimated using the following formula:
