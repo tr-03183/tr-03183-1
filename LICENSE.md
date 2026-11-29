@@ -29,7 +29,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 ## Content
 
-The content of the software, i.e. questions, answers, results as well as every image or text content not explicitly mentioned below, is licensed separately under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+The text, image and other content is licensed separately under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ![CC](https://mirrors.creativecommons.org/presskit/icons/cc.svg) ![BY](https://mirrors.creativecommons.org/presskit/icons/by.svg)
 

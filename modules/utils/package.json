@@ -24,7 +24,7 @@
     "ajv": "^8.17.1",
     "asciidoctor": "^4.0.5",
     "express": "^5.1.0",
-    "glob": "^11.0.3",
+    "glob": "^14.0.6",
     "js-yaml": "^4.1.0",
     "pagedjs": "^0.4.3",
     "quicktype-core": "^23.2.6",
@@ -43,5 +43,8 @@
     "require": [
       "tsconfig-paths/register"
     ]
+  },
+  "dependencies": {
+    "@babel/polyfill": "^7.12.1"
   }
 }

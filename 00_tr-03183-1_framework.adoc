@@ -4,8 +4,6 @@
 :subtitle: Cyber Resilience Requirements for Manufacturers and Products
 :parttitle: Part 1: General requirements
 :author: Federal Office for Information Security
-:revnumber: 1.0.0
-:revdate: 31.07.2026
 :toc: left
 :sectnums:
 :sectnumlevels: 5

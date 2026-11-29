@@ -36,7 +36,7 @@
     "asciidoctor": "^4.0.5",
     "del-cli": "^7.0.0",
     "express": "^5.1.0",
-    "glob": "^11.0.3",
+    "glob": "^14.0.6",
     "gulp": "^5.0.1",
     "gulp-rename": "^2.1.0",
     "gulp-typescript": "^6.0.0-alpha.1",
