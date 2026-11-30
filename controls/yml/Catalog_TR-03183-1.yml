@@ -6,7 +6,7 @@ catalog:
   package: "de.bund.bsi"
   id: "tr-03183-1"
   uuid: "9241a9bf-59e0-475c-8624-9aa816f7d795"
-  version: "1.0.0"
+  version: "1.1.0"
   groupsRef:
     - ./Controls_AccessControl.yml
     - ./Controls_DataConfidentiality.yml
