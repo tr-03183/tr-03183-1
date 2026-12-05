@@ -29,9 +29,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 ## Content
 
-The text, image and other content is licensed separately under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-
-![CC](https://mirrors.creativecommons.org/presskit/icons/cc.svg) ![BY](https://mirrors.creativecommons.org/presskit/icons/by.svg)
+The text, image and other content is licensed separately under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ## BSI Logo
 
