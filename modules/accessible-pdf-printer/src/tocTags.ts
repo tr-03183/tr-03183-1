@@ -11,6 +11,10 @@ const NAME = {
   LI: PDFName.of("LI"),
   LBody: PDFName.of("LBody"),
   Link: PDFName.of("Link"),
+  Obj: PDFName.of("Obj"),
+  Dest: PDFName.of("Dest"),
+  A: PDFName.of("A"),
+  GoTo: PDFName.of("GoTo"),
   TOC: PDFName.of("TOC"),
   TOCI: PDFName.of("TOCI"),
   NonStruct: PDFName.of("NonStruct"),
@@ -24,7 +28,7 @@ const NAME = {
  *
  * The TOC is recognised as an outermost `/L` in which every item's body
  * contains a `/Link` (a list consisting solely of links to other places in
- * the document); ordinary lists in the body text don't satisfy that.
+ * the document; external URI links, as in the bibliography, disqualify it); ordinary lists in the body text don't satisfy that.
  */
 export async function retagTableOfContents(pdfBytes: Uint8Array): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.load(pdfBytes, { updateMetadata: false });
@@ -50,12 +54,31 @@ export async function retagTableOfContents(pdfBytes: Uint8Array): Promise<Uint8A
     return out;
   };
 
-  const containsLink = (dict: PDFDict): boolean =>
-    kids(dict).some((d) => d.get(NAME.S) === NAME.Link || containsLink(d));
+  // Every /Link under `dict`, as the dict of its link annotation (if any).
+  const links = (dict: PDFDict): (PDFDict | undefined)[] =>
+    kids(dict).flatMap((d) => (d.get(NAME.S) === NAME.Link ? [annotationOf(d)] : links(d)));
+
+  const annotationOf = (link: PDFDict): PDFDict | undefined => {
+    const k = link.get(NAME.K);
+    const entries: PDFObject[] = k instanceof PDFArray ? Array.from({ length: k.size() }, (_, i) => k.get(i)) : k ? [k] : [];
+    for (const e of entries) {
+      const d = e instanceof PDFRef ? context.lookupMaybe(e, PDFDict) : e instanceof PDFDict ? e : undefined;
+      if (d?.get(NAME.Type) === NAME.OBJR) return context.lookupMaybe(d.get(NAME.Obj), PDFDict);
+    }
+    return undefined;
+  };
+
+  // Internal = jumps to a place in this document (/Dest or a /GoTo action).
+  const isInternal = (annot: PDFDict | undefined): boolean =>
+    annot !== undefined && (annot.has(NAME.Dest) || annot.lookupMaybe(NAME.A, PDFDict)?.get(NAME.S) === NAME.GoTo);
+
+  const containsLink = (dict: PDFDict): boolean => links(dict).length > 0;
 
   const isTocList = (list: PDFDict): boolean => {
     const items = kids(list).filter((d) => d.get(NAME.S) === NAME.LI);
-    return items.length > 0 && items.every((li) => containsLink(li));
+    // Only links within the document: a list of external (URI) links, like
+    // the bibliography, is not a table of contents.
+    return items.length > 0 && items.every((li) => containsLink(li) && links(li).every(isInternal));
   };
 
   const retag = (list: PDFDict): void => {
