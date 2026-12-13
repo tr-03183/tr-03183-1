@@ -35,18 +35,15 @@ const NAME = {
 // needed changing, or if the stream contains an inline image (`BI`/`ID`/
 // `EI`) - this tokenizer doesn't understand the raw binary image data in
 // between, so it bails out rather than risk misreading it as operators.
-// Tag names (the operator's own name operand, e.g. "/TD") for which a path
-// drawn *directly* inside that tag's own marked-content region - alongside
-// its real text, rather than outside any marked content - still counts as
-// decorative and gets wrapped as a nested artifact. Chrome draws a table
-// cell's CSS border, or an inline element's (e.g. a `<span>`'s) CSS border,
-// inside that element's own BDC/EMC region instead of leaving it unwrapped
-// the way it does for most other decorative paths (PAC's "Path object not
-// tagged" finding still fires for it, since being lumped in with the
-// element's real content isn't the same as being explicitly marked
-// non-content). `reorderArtifacts.ts` later pulls these nested artifacts
-// back out to the top of the stream, same as top-level ones.
-const CELL_TAG_NAMES = new Set(["/TD", "/TH", "/Span"]);
+// A path drawn inside some real tag's own marked-content region (a table
+// cell's or inline element's CSS border, a rule inside a `/P` or the
+// document root, ...) - alongside its real text, rather than outside any
+// marked content - is still decorative, and PAC's "Path object not tagged"
+// finding still fires for it. So paths are wrapped as a nested artifact
+// wherever they appear, unless the innermost open region already is an
+// artifact. `reorderArtifacts.ts` later pulls these nested artifacts back out
+// to the top of the stream, same as top-level ones.
+const ARTIFACT_TAG = "/Artifact";
 
 function wrapUntaggedContent(bytes: Uint8Array): Uint8Array | undefined {
   const tokens = tokenize(bytes);
@@ -73,10 +70,7 @@ function wrapUntaggedContent(bytes: Uint8Array): Uint8Array | undefined {
   let lastOperatorEnd = 0;
   const insertions: { at: number; text: string }[] = [];
 
-  const directlyInsideCell = () => {
-    const innermost = mcTagStack[mcTagStack.length - 1];
-    return innermost !== undefined && CELL_TAG_NAMES.has(innermost);
-  };
+  const insideRealTag = () => mcTagStack[mcTagStack.length - 1] !== ARTIFACT_TAG;
 
   for (const tok of tokens) {
     if (!tok.isOperator) continue;
@@ -133,7 +127,7 @@ function wrapUntaggedContent(bytes: Uint8Array): Uint8Array | undefined {
       continue;
     }
 
-    const insideCell = mcDepth > 0 && directlyInsideCell();
+    const insideCell = mcDepth > 0 && insideRealTag();
 
     if (mcDepth > 0 && !insideCell) {
       // Inside marked content (tagged or artifact, possibly a real tag
@@ -183,10 +177,10 @@ function wrapUntaggedContent(bytes: Uint8Array): Uint8Array | undefined {
       }
     }
 
-    // Path construction/paint is handled both at the top level and directly
-    // inside a /TD or /TH cell's own marked-content region (see
-    // `CELL_TAG_NAMES` above); everything else inside a cell (its real text,
-    // font/color state, ...) falls through to the catch-all below untouched.
+    // Path construction/paint is handled both at the top level and inside any
+    // real tag's own marked-content region; everything else inside one (its
+    // real text, font/color state, ...) falls through to the catch-all below
+    // untouched.
 
     if (PATH_CONSTRUCTION_OPS.has(text)) {
       if (pendingPathStart === null) pendingPathStart = lastOperatorEnd;
@@ -249,10 +243,12 @@ function wrapUntaggedContent(bytes: Uint8Array): Uint8Array | undefined {
  * `/Type /Layout`, images as `/Type /Background`, text as
  * `/Type /Pagination`) so they're explicitly marked as non-content,
  * without touching anything already inside some real tag or existing
- * artifact - except for one case: a table cell's own CSS border is drawn
+ * artifact - except that paths inside a real tag's region are wrapped too: a
+ * table cell's own CSS border is drawn
  * *inside* its `/TD`/`/TH` region alongside its real text, rather than
  * outside any marked content, so it still needs a nested `/Artifact` wrap
- * even though it's technically "inside a real tag" (see `CELL_TAG_NAMES`).
+ * even though it's technically "inside a real tag" - as is any other path
+ * drawn inside a real tag's region.
  */
 export async function markUntaggedContentAsArtifacts(pdfBytes: Uint8Array): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.load(pdfBytes, { updateMetadata: false });

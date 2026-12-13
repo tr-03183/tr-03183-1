@@ -31,12 +31,6 @@ function multiply(m1: Matrix, m2: Matrix): Matrix {
 const FILL_OPS = new Set(["rg", "g", "k", "sc", "scn"]);
 const STROKE_OPS = new Set(["RG", "G", "K", "SC", "SCN"]);
 
-// Tag names whose *direct* `/Artifact` children (see pathArtifacts.ts's
-// `CELL_TAG_NAMES`, which wraps a cell's/inline element's own decorative
-// path in a nested artifact right where it's drawn) get relocated out to
-// the top level here too, same as artifacts that were already top-level.
-const RELOCATABLE_ARTIFACT_PARENT_TAGS = new Set(["/TD", "/TH", "/Span"]);
-
 // The graphics state we snapshot at the point an artifact begins, and
 // replay explicitly when relocating it - everything a self-contained,
 // state-neutral artifact's appearance could depend on that isn't visible
@@ -61,9 +55,8 @@ interface ArtifactSpan {
   entryState: GState;
 }
 
-// Finds every `/Artifact` region that's either top-level (not nested inside
-// any other marked content) or a direct child of a `/TD`, `/TH`, or `/Span`
-// tag (see `RELOCATABLE_ARTIFACT_PARENT_TAGS`), whose own token span
+// Finds every outermost `/Artifact` region (top-level, or nested at any depth
+// inside tagged content - PAC: "Artifact inside tagged content"), whose own token span
 // contains no state-changing operator (q, Q, cm, color/colorspace/
 // line-width/ExtGState setters) - i.e. one that's a "pure" self-contained
 // draw whose appearance depends only on the graphics state already active
@@ -78,7 +71,7 @@ function findRelocatableArtifacts(bytes: Uint8Array): ArtifactSpan[] {
   const stateStack: GState[] = [];
   let mcDepth = 0;
   // Tag name (e.g. "/TD", "/Artifact") of each currently-open BDC/BMC
-  // region, innermost last - used only to detect the cell/span case below.
+  // region, innermost last - used to tell whether we're inside an artifact.
   const mcTagStack: (string | undefined)[] = [];
   let lastOperatorEnd = 0;
 
@@ -132,9 +125,9 @@ function findRelocatableArtifacts(bytes: Uint8Array): ArtifactSpan[] {
     if (text === "BDC" || text === "BMC") {
       const operandSpan = Buffer.from(bytes.slice(lastOperatorEnd, tok.start)).toString("latin1");
       const isArtifact = /^\s*\/Artifact\b/.test(operandSpan);
-      const parentTag = mcTagStack[mcTagStack.length - 1];
-      const eligibleParentDepth =
-        mcDepth === 0 || (mcDepth === 1 && parentTag !== undefined && RELOCATABLE_ARTIFACT_PARENT_TAGS.has(parentTag));
+      // Eligible wherever it sits, as long as it isn't itself nested inside
+      // another artifact (then it travels along with that one).
+      const eligibleParentDepth = !mcTagStack.some((t) => t === "/Artifact");
       if (eligibleParentDepth && isArtifact && candidate === null) {
         candidate = { start: lastOperatorEnd, entryState: cloneState(state), unsafe: false, parentDepth: mcDepth };
       }
@@ -201,9 +194,9 @@ function buildReorderedStream(bytes: Uint8Array, spans: ArtifactSpan[]): Uint8Ar
  * its own `q ... Q` with the graphics state (CTM, color, line width,
  * ExtGState) it depended on at its original position explicitly replayed,
  * so its appearance is unchanged even though where it sits in the stream
- * is not. This includes artifacts nested directly inside a `/TD`, `/TH`, or
- * `/Span` tag (see pathArtifacts.ts) - those get pulled out of the
- * enclosing tag's own region entirely, not just reordered within it.
+ * is not. This includes artifacts nested at any depth inside tagged content
+ * (see pathArtifacts.ts) - those get pulled out of the enclosing tags'
+ * regions entirely, not just reordered within them.
  * Regions that set any graphics state themselves (so relocating them could
  * change what state something *else* inherits) are left where they are
  * rather than risk it.
