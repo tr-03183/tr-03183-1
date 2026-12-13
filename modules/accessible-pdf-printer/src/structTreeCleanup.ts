@@ -24,7 +24,6 @@ const NAME = {
   OBJR: PDFName.of("OBJR"),
   NonStruct: PDFName.of("NonStruct"),
   Document: PDFName.of("Document"),
-  Sect: PDFName.of("Sect"),
   // Same interned name as NAME.P above (PDFName.of pools by string), used
   // here for its other meaning: the standard "Paragraph" structure type.
   Paragraph: PDFName.of("P"),
@@ -60,14 +59,9 @@ interface TagRewrite {
  * (genuine document structure - Chrome just has no ARIA role to map them
  * to). This walks the structure tree top-down and handles every
  * non-protected `/NonStruct` element:
- *  - a `/NonStruct` that's a *direct* child of the top-level `/Document` is
- *    always one of AsciiDoc's own section wrappers (nothing else lives at
- *    that level), so it's kept and retyped to `/Sect` instead of being
- *    dropped - leaving it out was exactly why every paragraph, heading and
- *    table ended up flattened straight onto `/Document` (PAC: "P structure
- *    elements used as root element" - a `/P` has no business being a
- *    top-level sibling of `/Document`'s other children);
- *  - otherwise, if any of its direct children is itself a structure element
+ *  - no `/Sect` elements are produced: AsciiDoc section wrappers are
+ *    flattened like any other wrapper;
+ *  - if any of its direct children is itself a structure element
  *    (/NonStruct or a real tag, e.g. a heading), it's a pagination grouping
  *    wrapper, so it's dropped and its children are promoted onto its
  *    parent - this also avoids nesting that child inside a synthesized
@@ -186,7 +180,6 @@ export async function removeNonStructTags(pdfBytes: Uint8Array): Promise<Uint8Ar
     ownerRef: PDFRef,
     inheritedPg: PDFObject | undefined,
     rewriteOwnerRef: PDFRef | undefined,
-    retypeNonStructAsSect = false,
   ): PDFObject[] {
     const result: PDFObject[] = [];
 
@@ -259,16 +252,8 @@ export async function removeNonStructTags(pdfBytes: Uint8Array): Promise<Uint8Ar
 
       const isNonStruct = dict.get(NAME.S) === NAME.NonStruct;
       let convertedToParagraph = false;
-      let retypedToSect = false;
 
-      if (isNonStruct && !hasProtectedAttributes(dict) && retypeNonStructAsSect) {
-        // A direct child of /Document: nothing else lives at that level, so
-        // this can only be one of AsciiDoc's own section wrappers, not
-        // pagination cruft - keep it (as /Sect) rather than dropping it and
-        // flattening its whole section onto /Document.
-        dict.set(NAME.S, NAME.Sect);
-        retypedToSect = true;
-      } else if (isNonStruct && !hasProtectedAttributes(dict)) {
+      if (isNonStruct && !hasProtectedAttributes(dict)) {
         if (hasStructElemChild(dict)) {
           // Wraps another structure element (NonStruct or a real tag):
           // drop this level rather than nest that child inside a new <P>.
@@ -290,14 +275,10 @@ export async function removeNonStructTags(pdfBytes: Uint8Array): Promise<Uint8Ar
         convertedToParagraph = true;
       }
 
-      // Survives (it was never /NonStruct, or it just became a Paragraph or
-      // a Sect above): make sure it doesn't lose the page association it
-      // used to inherit from an ancestor that's about to be removed, then
-      // recurse using itself as the owner of its own kids - retyping
-      // *its* direct NonStruct children to /Sect in turn only if it's
-      // /Document itself (so a whole 3-4 level chain of pagination
-      // wrappers immediately inside one section still collapses onto that
-      // section's own new /Sect, rather than each becoming its own /Sect).
+      // Survives (it was never /NonStruct, or it just became a Paragraph):
+      // make sure it doesn't lose the page association it used to inherit
+      // from an ancestor that's about to be removed, then recurse using
+      // itself as the owner of its own kids.
       // A just-converted element's direct content-item children were
       // tagged in the content stream to match the old /NonStruct name, so
       // those still need rewriting to the new tag; an already-correct
@@ -305,11 +286,10 @@ export async function removeNonStructTags(pdfBytes: Uint8Array): Promise<Uint8Ar
       if (inheritedPg !== undefined && !dict.has(NAME.Pg)) {
         dict.set(NAME.Pg, inheritedPg);
       }
-      const rewriteForOwnChildren = convertedToParagraph || retypedToSect ? kid : undefined;
-      const retypeChildrenAsSect = dict.get(NAME.S) === NAME.Document;
+      const rewriteForOwnChildren = convertedToParagraph ? kid : undefined;
       dict.set(
         NAME.K,
-        packK(processKids(dict.get(NAME.K), kid, dict.get(NAME.Pg), rewriteForOwnChildren, retypeChildrenAsSect)),
+        packK(processKids(dict.get(NAME.K), kid, dict.get(NAME.Pg), rewriteForOwnChildren)),
       );
       dict.set(NAME.P, ownerRef);
       result.push(kid);

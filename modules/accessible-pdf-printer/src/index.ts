@@ -21,6 +21,7 @@ export { markUntaggedContentAsArtifacts } from "@/pathArtifacts.js";
 export { markCoverImageAsArtifact } from "@/coverArtifact.js";
 export { addFigureBoundingBoxes } from "@/figureBBox.js";
 export { renameStrongToSpan } from "@/tagRename.js";
+export { retagTableOfContents } from "@/tocTags.js";
 export { unwrapNestedParagraphs } from "@/unwrapNestedParagraphs.js";
 export { reorderArtifactsToTop } from "@/reorderArtifacts.js";
 export { markListLabelsAsArtifacts } from "@/listLabelArtifacts.js";

@@ -5,6 +5,7 @@ import { markUntaggedContentAsArtifacts } from "@/pathArtifacts.js";
 import { markCoverImageAsArtifact } from "@/coverArtifact.js";
 import { addFigureBoundingBoxes } from "@/figureBBox.js";
 import { renameStrongToSpan } from "@/tagRename.js";
+import { retagTableOfContents } from "@/tocTags.js";
 import { unwrapNestedParagraphs } from "@/unwrapNestedParagraphs.js";
 import { reorderArtifactsToTop } from "@/reorderArtifacts.js";
 import { markListLabelsAsArtifacts } from "@/listLabelArtifacts.js";
@@ -194,6 +195,7 @@ export async function printAccessiblePdf(url: string, options: PrintAccessiblePd
     data = await unwrapNestedParagraphs(data);
     data = await fixTableStructure(data);
     data = await markListLabelsAsArtifacts(data);
+    data = await retagTableOfContents(data);
     data = await markCoverImageAsArtifact(data);
     data = await renameStrongToSpan(data);
     data = await addFigureBoundingBoxes(data);
