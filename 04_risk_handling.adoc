@@ -29,8 +29,7 @@ As this technical guideline will only handle risks related to cybersecurity, the
 
 === Tailoring of the risk-based approach
 
-The appropriate handling of risks is highly specific to the type of PwDE and its intended purpose and foreseeable use. The risk handling in this technical guideline is based on the ISO 31000 and constitutes a general set of activities common to risk-based approaches, which can be
-The appropriate handling of risks is highly specific to the type of PwDE and its intended purpose and foreseeable use. The risk handling in this technical guideline is based on the ISO 31000 and constitutes a general set of activities common to risk-based approaches, which can be
+The appropriate handling of risks is highly specific to the type of PwDE and its intended purpose and foreseeable use. The risk handling in this technical guideline is based on the ISO 31000 and constitutes a general set of activities common to risk-based approaches, which can be customised  appropriately. The appropriate handling of risks is highly specific to the type of PwDE and its intended purpose and foreseeable use. The risk handling in this technical guideline is based on the ISO 31000 and constitutes a general set of activities common to risk-based approaches, which can be
 used for every kind of PwDE. To simplify the risk handling for a specific use case and to ease the implementation into existing processes the activities as well as the input and output can generally be customised, as long as it meets the general aspects and requirements set
 out in this document. The practice of customisation to a specific use case is called "tailoring" and will be indicated throughout this document if encouraged.
 
