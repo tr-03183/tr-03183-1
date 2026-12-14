@@ -623,8 +623,8 @@ export class Control {
 
         if (typeof this.assessmentGuidance !== 'undefined') {
             let part: PartOscal = {
-                id: partId(this.id, "assessment-guidance"),
-                name: "guidance"
+                id: partId(this.id, "assessment-objective"),
+                name: "assessment-objective"
             };
             part.title = "Assessment Guidance";
             part.prose = this.assessmentGuidance.trim();
@@ -633,7 +633,7 @@ export class Control {
 
         if (typeof this.implementationGuidance !== 'undefined') {
             let part: PartOscal = {
-                id: partId(this.id, "implementation-guidance"),
+                id: partId(this.id, "guidance"),
                 name: "guidance"
             };
             part.title = "Implementation Guidance";
