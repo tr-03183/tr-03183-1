@@ -490,9 +490,9 @@ export class Control {
 
             control.output = partsOfClass(oscalControl.parts, control.id, "output")
                 .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
-            control.assessmentGuidance = partsOfClass(oscalControl.parts, control.id, "assessment-guidance")
+            control.assessmentGuidance = [...partsOfClass(oscalControl.parts, control.id, "assessment-objective"), ...partsOfClass(oscalControl.parts, control.id, "assessment-guidance")]
                 .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
-            control.implementationGuidance = partsOfClass(oscalControl.parts, control.id, "implementation-guidance")
+            control.implementationGuidance = [...partsOfClass(oscalControl.parts, control.id, "guidance"), ...partsOfClass(oscalControl.parts, control.id, "implementation-guidance")]
                 .map((part: PartOscal) => part.prose?.trim()).reduce((p: string | undefined, c: string | undefined) => { return `${p == undefined ? "" : p}${c}`; }, undefined);;
         }
         return control;
