@@ -534,6 +534,7 @@ controlGroup:
           taken.
         profiles:
           - Hybrid
+          - Home
     - id: PI_VER.1.2
       uuid: 99265980-1118-4329-88cf-e14222780a61
       title: Integrity Verification Default
@@ -572,6 +573,7 @@ controlGroup:
           security mechanisms.
         profiles:
           - Hybrid
+          - Home
     - id: PI_VER.1.3
       uuid: a134068c-1933-4b1a-a467-428489c5b49b
       title: Integrity Verification Failure
@@ -618,6 +620,7 @@ controlGroup:
           taken. The user is a layman and prone to ignore warnings.
         profiles:
           - Hybrid
+          - Home
     - id: PI_VER.1.5
       uuid: 12d05fe7-102f-491b-b840-2db84010a12d
       title: Integrity Verification Cryptography
@@ -660,6 +663,7 @@ controlGroup:
           taken.
         profiles:
           - Hybrid
+          - Home
     - id: PI_PROT.1
       uuid: ed34ea52-3977-47cf-9361-c2dd34066b61
       title: Integrity Protection
@@ -693,6 +697,7 @@ controlGroup:
           taken.
         profiles:
           - Hybrid
+          - Home
     - id: PI_VAL.1
       uuid: b2aae168-f733-4ef0-bbc4-52464e66fa02
       title: Input validation

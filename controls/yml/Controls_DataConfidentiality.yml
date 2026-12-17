@@ -167,6 +167,7 @@ controlGroup:
           to cryptographic attacks.
         profiles:
           - Hybrid
+          - Home
     - id: DC_TRANSIT.2.2
       uuid: 15bb54f6-d5a1-451f-92a8-414a63b810cb
       title: Known Cryptography for Confidentiality Mechanism for Data in Transit
@@ -208,6 +209,8 @@ controlGroup:
           to cryptographic attacks based on implementation flaws.
         profiles:
           - Business
+          - Hybrid
+          - Home
     - id: DC_TRANSIT.2.3
       uuid: 7fbb66c0-5bdb-4945-b891-4daf576de971
       title: Known Cryptography for Confidentiality Mechanism for Data in Transit
@@ -243,6 +246,7 @@ controlGroup:
           to cryptographic attacks based on implementation flaws.
         profiles:
           - Hybrid
+          - Home
     - id: DC_REST.1.1
       uuid: e188325d-b801-4c66-97d4-9f82d3b2942a
       title: Confidentiality Mechanism for Data at Rest
@@ -357,6 +361,7 @@ controlGroup:
           authentication.
         profiles:
           - Hybrid
+          - Home
     - id: DC_REST.2.1
       uuid: 5ec19020-a14c-4943-972c-aba8b2c49d35
       title: Cryptographic Enhanced Confidentiality Mechanism for Data at Rest
@@ -400,6 +405,7 @@ controlGroup:
           cryptographic attacks
         profiles:
           - Hybrid
+          - Home
     - id: DC_DM.1.1
       uuid: 9a350239-3ee6-452a-ad96-4768091faa85
       title: Data Minimisation

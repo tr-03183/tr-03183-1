@@ -223,6 +223,7 @@ controlGroup:
           - I(3)
         profiles:
           - Hybrid
+          - Home
     - id: IAC.5.1
       uuid: 50267ada-99de-40ae-98c9-05c364b6b460
       title: Multi factor authentication
@@ -329,6 +330,7 @@ controlGroup:
             - Network
         profiles:
           - Hybrid
+          - Home
     - id: IAC.5.3
       uuid: 4784eec2-f5b1-462e-a75e-8627d61978a5
       title: Multi factor authentication different factors
@@ -581,6 +583,7 @@ controlGroup:
           - I(3)
         profiles:
           - Hybrid
+          - Home
     - id: IAC.9.2
       uuid: ade440e9-91d3-4bc5-bacf-1bec272f7845
       title: Notify unsuccessful authentication attempts
@@ -631,6 +634,8 @@ controlGroup:
           - I(4)
         profiles:
           - Business
+          - Hybrid
+          - Home
     - id: IAC.9.3
       uuid: fa07dbf3-e0c0-4344-b47f-54f67b2fd389
       title: Secure Integration of third-party IAM Services
@@ -679,3 +684,5 @@ controlGroup:
       risk:
         profiles:
           - Business
+          - Hybrid
+          - Home

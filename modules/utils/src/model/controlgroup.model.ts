@@ -295,10 +295,18 @@ export class ControlGroup {
 
     }
 
+    private hasMatchingControls(filterControl?: any, filterProfile?: any): boolean {
+        if (this.subgroups !== undefined && this.subgroups.length > 0) {
+            return this.subgroups.some(subgroup => subgroup.hasMatchingControls(filterControl, filterProfile));
+        }
+        return (this.controls ?? []).some((control: Control) =>
+            (filterControl == undefined || control.id == filterControl)
+            && (filterProfile == undefined || (control.profiles?.includes(filterProfile) ?? false)));
+    }
 
     toAsciiDoc(): string;
-    toAsciiDoc(flat: boolean, stub: boolean, filterControl: any, level: number, buffer: string[]): void;
-    toAsciiDoc(flat: boolean = false, stub: boolean = false, filterControl?: any, level: number = 0, buffer?: string[]): string | void {
+    toAsciiDoc(flat: boolean, stub: boolean, filterControl: any, filterProfile: any, level: number, buffer: string[]): void;
+    toAsciiDoc(flat: boolean = false, stub: boolean = false, filterControl?: any, filterProfile?: any, level: number = 0, buffer?: string[]): string | void {
         let content: string[];
 
         if (buffer !== undefined) {
@@ -307,9 +315,10 @@ export class ControlGroup {
             content = [];
         }
 
-        let controls: Control[] | undefined = this.controls?.filter((control: Control) => filterControl == undefined || control.id == filterControl);
+        let controls: Control[] | undefined = this.controls?.filter((control: Control) => (filterControl == undefined || control.id == filterControl)
+            && (filterProfile == undefined || (control.profiles?.includes(filterProfile) ?? false)));
 
-        if ((controls !== undefined && controls.length > 0) || (this.subgroups !== undefined && this.subgroups.length > 0)) {
+        if (this.hasMatchingControls(filterControl, filterProfile)) {
             if (!flat) {
                 content.push(`==${"=".repeat(level)} ${this.id} - ${this.title}`);
                 content.push("");
@@ -331,7 +340,7 @@ export class ControlGroup {
 
             if (this.subgroups !== undefined && this.subgroups.length > 0) {
                 this.subgroups.forEach((subgroup: ControlGroup) => {
-                    subgroup.toAsciiDoc(flat, stub, filterControl, level, content);
+                    subgroup.toAsciiDoc(flat, stub, filterControl, filterProfile, level, content);
                 });
             } else {
                 controls?.forEach((control: Control) => control.toAsciiDoc(level, stub, content));

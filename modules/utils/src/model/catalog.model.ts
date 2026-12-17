@@ -417,7 +417,7 @@ export class Catalog {
     }
 
 
-    toAsciiDoc(flat: boolean = false, stub: boolean = false, filterGroup?: any, filterControl?: any, level: number = 0, buffer?: string[]): string | void {
+    toAsciiDoc(flat: boolean = false, stub: boolean = false, filterGroup?: any, filterControl?: any, filterProfile?: any, level: number = 0, buffer?: string[]): string | void {
         let content: string[];
 
         if (buffer !== undefined) {
@@ -428,7 +428,7 @@ export class Catalog {
 
         this.groups.forEach((group: ControlGroup) => {
             if (filterGroup == undefined || group.id == filterGroup) {
-                group.toAsciiDoc(flat, stub, filterControl, level, content);
+                group.toAsciiDoc(flat, stub, filterControl, filterProfile, level, content);
 
             }
         });

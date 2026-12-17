@@ -167,6 +167,7 @@ controlGroup:
       risk:
         profiles:
           - Hybrid
+          - Home
     - id: UD.1.5
       uuid: 0a7715d5-da77-46a9-b219-5d00b62db153
       title: Consequences of modifications
@@ -284,3 +285,5 @@ controlGroup:
       risk:
         profiles:
           - Business
+          - Hybrid
+          - Home

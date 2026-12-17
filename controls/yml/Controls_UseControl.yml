@@ -195,6 +195,7 @@ controlGroup:
           modify these assets.
         profiles:
           - Hybrid
+          - Home
     - id: UC.2.4
       uuid: d3ac68a0-232b-486d-a689-97242708fca8
       title: Enforce permissions
@@ -302,3 +303,4 @@ controlGroup:
           permissions of software and users.
         profiles:
           - Hybrid
+          - Home

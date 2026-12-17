@@ -25,6 +25,9 @@ const buildDir = "./dist/";
 const resourcesDir = buildDir + "resources/";
 const siteDir = buildDir + "site/";
 const pdfDir = buildDir + "pdf/";
+const antoraDir = buildDir + "antora/";
+const antoraContentDir = antoraDir + "content/";
+const antoraSiteDir = buildDir + "antora-site/";
 const wordDir = buildDir + "word/";
 const exportDir = buildDir + "export/"
 const sotaDir = buildDir + "sota/control_layer/";
@@ -225,6 +228,7 @@ task("link-schema", (cb: Function) => {
 task("export", series(
     cb => src(resourcesDir + controlsDir + "/**", { encoding: false, base: resourcesDir }).pipe(zip('controls.zip')).pipe(dest(exportDir)),
     cb => src(siteDir + "/**", { encoding: false, base: siteDir }).pipe(zip('site.zip')).pipe(dest(exportDir)),
+    cb => src(antoraSiteDir + "/**", { encoding: false, base: antoraSiteDir }).pipe(zip('antora-site.zip')).pipe(dest(exportDir)),
     cb => src(pdfDir + "/*.pdf", { encoding: false }).pipe(dest(exportDir)),
     cb => src(wordDir + "/*.docx", { encoding: false }).pipe(dest(exportDir))
 ));
@@ -403,6 +407,38 @@ task("deploy-site", series(
 ));
 
 
+task("prepare-antora", (cb: Function) => {
+    rmSync(antoraDir, { recursive: true, force: true });
+    mkdirSync(antoraContentDir, { recursive: true });
+
+    cb();
+});
+
+task("copy-antora", series(
+    cb => src("antora/antora.yml", { encoding: false }).pipe(dest(antoraContentDir)),
+    cb => src("antora/nav.adoc", { encoding: false }).pipe(dest(antoraContentDir + "modules/ROOT")),
+    cb => src("antora/oscal-extension.cjs", { encoding: false }).pipe(dest(antoraDir)),
+    cb => src("antora/antora-playbook.yml", { encoding: false }).pipe(dest(antoraDir)),
+    cb => src([resourcesDir + "*.adoc", "!" + resourcesDir + "README.adoc", "!" + resourcesDir + "00_*.adoc"], { encoding: false }).pipe(dest(antoraContentDir + "modules/ROOT/pages")),
+    cb => src([resourcesDir + imagesDir + "*.png", resourcesDir + imagesDir + "*.jpg"], { encoding: false }).pipe(dest(antoraContentDir + "modules/ROOT/images/" + imagesDir)),
+    cb => src(resourcesDir + ymlDir + "*.yml", { encoding: false }).pipe(dest(antoraContentDir + "modules/ROOT/pages/" + ymlDir))
+));
+
+task("build-antora", series("prepare-antora", "copy-antora", (cb: Function) => {
+    // Antora needs a git repository as content source
+    const git = (...args: string[]) => execFileSync("git", ["-c", "user.name=build", "-c", "user.email=build@localhost", ...args], { cwd: path.resolve(antoraContentDir), stdio: "inherit" });
+    git("init", "-q");
+    git("add", "-A");
+    git("commit", "-q", "-m", "antora content");
+    // The OSCAL include is resolved natively by the Antora extension (antora/oscal-extension.cjs)
+    execFileSync("npx", ["antora", "--stacktrace", "antora-playbook.yml"], {
+        cwd: path.resolve(antoraDir), stdio: "inherit", shell: true,
+        env: { ...process.env, OSCAL_BASE_DIR: path.resolve(resourcesDir) }
+    });
+    cb();
+}));
+
+
 function getDocument(path: rename.ParsedPath) {
     const document = documents.find((e: any) => e.id == path.basename);
     if (document == undefined) {
@@ -413,7 +449,7 @@ function getDocument(path: rename.ParsedPath) {
 
 
 task("build", series("clean", "build-utils", "link-schema"));
-task("export", series("build", "copy-resources", "build-registry", "build-controls", "link-controls", "build-sota", "build-site", "build-pdf", "build-word", "export"));
+task("export", series("build", "copy-resources", "build-registry", "build-controls", "link-controls", "build-sota", "build-site", "build-antora", "build-pdf", "build-word", "export"));
 task("default", series("export"));
 
 

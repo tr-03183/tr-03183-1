@@ -478,6 +478,7 @@ controlGroup:
       risk:
         profiles:
           - Hybrid
+          - Home
     - id: SC_MF.1.1
       uuid: 8bf348a4-1507-4b19-9431-2e114ec55e63
       title: No unnecessary attack surface

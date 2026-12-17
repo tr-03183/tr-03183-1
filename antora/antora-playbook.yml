@@ -1,0 +1,22 @@
+site:
+  title: TR-03183-1
+  start_page: tr-03183::01_general.adoc
+content:
+  sources:
+    - url: ./content
+      branches: HEAD
+      start_path: .
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+urls:
+  html_extension_style: indexify
+output:
+  dir: ../antora-site
+  clean: true
+asciidoc:
+  extensions:
+    - ./oscal-extension.cjs
+  attributes:
+    stub: 'false'

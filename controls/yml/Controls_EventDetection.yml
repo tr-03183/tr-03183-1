@@ -283,6 +283,7 @@ controlGroup:
           retained and can not be analysed.
         profiles:
           - Hybrid
+          - Home
     - id: ED.2.5
       uuid: 2fb82c5f-6fbb-4ca9-b63a-1c5ff9bad0ec
       title: Log data access
@@ -386,6 +387,7 @@ controlGroup:
           availability.
         profiles:
           - Hybrid
+          - Home
     - id: ED.3.1
       uuid: 33fa6afa-2f7b-455f-a3a5-587bf231a593
       title: Access logs
@@ -498,6 +500,7 @@ controlGroup:
           not handled.
         profiles:
           - Hybrid
+          - Home
     - id: ED.3.3
       uuid: 2a2b7d89-a560-4e16-8677-5b6c2c709d33
       title: Access logs by default
@@ -614,6 +617,7 @@ controlGroup:
           logging by himself.
         profiles:
           - Hybrid
+          - Home
     - id: ED.4.1
       uuid: 24956a9a-e42b-46a4-b15c-cb4a206999e9
       title: Network logs
@@ -674,6 +678,7 @@ controlGroup:
           handled.
         profiles:
           - Hybrid
+          - Home
     - id: ED.4.2
       uuid: 5f7f3982-2d7c-4b1a-b7a4-725847cb9696
       title: Network logs by default
@@ -738,6 +743,7 @@ controlGroup:
           logging by himself.
         profiles:
           - Hybrid
+          - Home
     - id: ED.5.1
       uuid: fe0cea8d-7e14-4f30-aa24-3424d7afb40f
       title: Opt-Out Logging
@@ -838,6 +844,8 @@ controlGroup:
           constitute a security risk if not deactivated.
         profiles:
           - Business
+          - Hybrid
+          - Home
     - id: ED.6.2
       uuid: cddce2e3-d9fe-4a9a-aa87-6c9dd0f11183
       title: Remote Logging Configuration
@@ -885,3 +893,5 @@ controlGroup:
           constitute a security risk if not deactivated.
         profiles:
           - Business
+          - Hybrid
+          - Home
