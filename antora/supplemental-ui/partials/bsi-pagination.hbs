@@ -1,0 +1,10 @@
+{{#if (or page.previous page.next)}}
+<nav class="bsi-pager" aria-label="Page navigation">
+  {{#if page.previous}}
+  <a class="bsi-pager-prev" href="{{{relativize page.previous.url}}}" rel="prev">&larr; {{{page.previous.content}}}</a>
+  {{else}}<span></span>{{/if}}
+  {{#if page.next}}
+  <a class="bsi-pager-next" href="{{{relativize page.next.url}}}" rel="next">{{{page.next.content}}} &rarr;</a>
+  {{/if}}
+</nav>
+{{/if}}

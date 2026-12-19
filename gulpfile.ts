@@ -419,6 +419,7 @@ task("copy-antora", series(
     cb => src("antora/nav.adoc", { encoding: false }).pipe(dest(antoraContentDir + "modules/ROOT")),
     cb => src("antora/oscal-extension.cjs", { encoding: false }).pipe(dest(antoraDir)),
     cb => src("antora/antora-playbook.yml", { encoding: false }).pipe(dest(antoraDir)),
+    cb => src("antora/supplemental-ui/**", { encoding: false, base: "antora/supplemental-ui", dot: true }).pipe(dest(antoraDir + "supplemental-ui")),
     cb => src([resourcesDir + "*.adoc", "!" + resourcesDir + "README.adoc", "!" + resourcesDir + "00_*.adoc"], { encoding: false }).pipe(dest(antoraContentDir + "modules/ROOT/pages")),
     cb => src([resourcesDir + imagesDir + "*.png", resourcesDir + imagesDir + "*.jpg"], { encoding: false }).pipe(dest(antoraContentDir + "modules/ROOT/images/" + imagesDir)),
     cb => src(resourcesDir + ymlDir + "*.yml", { encoding: false }).pipe(dest(antoraContentDir + "modules/ROOT/pages/" + ymlDir))
@@ -431,7 +432,10 @@ task("build-antora", series("prepare-antora", "copy-antora", (cb: Function) => {
     git("add", "-A");
     git("commit", "-q", "-m", "antora content");
     // The OSCAL include is resolved natively by the Antora extension (antora/oscal-extension.cjs)
-    execFileSync("npx", ["antora", "--stacktrace", "antora-playbook.yml"], {
+    // Optional "Show on GitHub" header button; the URL comes from the GITHUB_URL environment variable
+    const githubUrl = process.env.GITHUB_URL;
+    const githubArgs = githubUrl ? ["--attribute", JSON.stringify(`page-github-url=${githubUrl}`)] : [];
+    execFileSync("npx", ["antora", "--stacktrace", ...githubArgs, "antora-playbook.yml"], {
         cwd: path.resolve(antoraDir), stdio: "inherit", shell: true,
         env: { ...process.env, OSCAL_BASE_DIR: path.resolve(resourcesDir) }
     });

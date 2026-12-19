@@ -1,0 +1,15 @@
+<header class="header">
+  <div class="top-bar" aria-hidden="true"></div>
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item bsi-brand" href="{{{or site.url (or siteRootUrl siteRootPath)}}}">
+        <img class="bsi-logo" src="{{{uiRootPath}}}/img/bsi-logo.svg" alt="BSI - Bundesamt für Sicherheit in der Informationstechnik">
+      </a>
+    </div>
+    {{#if page.attributes.github-url}}
+    <div class="bsi-actions">
+      <a class="bsi-back bsi-github" href="{{{page.attributes.github-url}}}" target="_blank" rel="noopener">Show on GitHub</a>
+    </div>
+    {{/if}}
+  </nav>
+</header>

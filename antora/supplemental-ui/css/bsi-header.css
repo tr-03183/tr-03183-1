@@ -1,0 +1,68 @@
+/* BundesSans: place the font files in supplemental-ui/fonts/ (see names below) */
+@font-face { font-family: BundesSans; src: url("../fonts/BundesSans-Regular.woff2") format("woff2"), url("../fonts/BundesSans-Regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: BundesSans; src: url("../fonts/BundesSans-Italic.woff2") format("woff2"), url("../fonts/BundesSans-Italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: BundesSans; src: url("../fonts/BundesSans-Bold.woff2") format("woff2"), url("../fonts/BundesSans-Bold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: BundesSans; src: url("../fonts/BundesSans-BoldItalic.woff2") format("woff2"), url("../fonts/BundesSans-BoldItalic.woff") format("woff"); font-weight: 700; font-style: italic; font-display: swap; }
+
+:root {
+  --bsi-logo-height: 81px;
+  /* Bundesadler is ~18.3% of the logo width (logo ratio 168:81) */
+  --bsi-logo-margin: calc(var(--bsi-logo-height) * 168 / 81 * 0.183);
+  --bsi-header-height: calc(6px + var(--bsi-logo-height) + 2 * var(--bsi-logo-margin));
+  --bsi-blue: #004f80;
+}
+body { padding-top: var(--bsi-header-height); }
+.header { position: fixed; top: 0; left: 0; width: 100%; z-index: 4; background: #fff; }
+.header .top-bar { background-color: var(--bsi-blue); width: 100%; height: 6px; }
+.header .navbar { position: static; background: #fff; color: var(--bsi-blue); height: calc(var(--bsi-header-height) - 6px); }
+.header .navbar-brand { align-items: left; height: 100%; }
+.header .bsi-brand { padding: 0 0 0 var(--bsi-logo-margin); }
+.header .bsi-logo { display: block; width: 168px; height: var(--bsi-logo-height); padding: 6px 10px; box-sizing: border-box; background: #fff; border-radius: 8px; }
+.nav-container, .toolbar { top: var(--bsi-header-height); }
+@media screen and (min-width: 1024px) {
+  .nav { top: var(--bsi-header-height); height: calc(100vh - var(--bsi-header-height)); }
+}
+.header .navbar { display: flex; justify-content: space-between; align-items: left; }
+.header .bsi-actions { padding: 0 1rem; }
+.header .bsi-back { display: inline-block; text-decoration: none;  font: inherit; font-size: 1rem; color: #fff; background: var(--bsi-blue); border: 0; border-radius: 4px; padding: .5rem 1rem; cursor: pointer; }
+.header .bsi-back:hover, .header .bsi-back:focus-visible { background: #003a5e; }
+
+body, .doc, .doc p, .doc li, .doc td, .doc th { font-family: BundesSans, "BundesSans Office", Inter, "Segoe UI", Roboto, sans-serif; color: #000; }
+.doc p, .doc li { line-height: 1.6; }
+.doc h1, .doc h2, .doc h3, .doc h4, .doc h5, .doc h6 { font-family: BundesSans, "BundesSans Office", Inter, "Segoe UI", Roboto, sans-serif; color: var(--bsi-blue); }
+.doc h1 { margin: 0 0 10px; font-size: clamp(1.9rem, 2.8vw, 2.6rem); font-weight: 700; }
+.doc h2 { margin: 0 0 10px; }
+.doc h3 { margin: 18px 0 8px; font-size: 1rem; }
+.doc a { color: var(--bsi-blue); }
+.doc { font-size: 1rem; }
+html, body, button, input, .doc *:not(code):not(pre):not(kbd):not(samp) { font-family: BundesSans, "BundesSans Office", Inter, "Segoe UI", Roboto, sans-serif; }
+
+/* Page outline (TOC) on the left */
+aside.toc.sidebar { order: -1 !important; }
+aside.toc.sidebar .toc-menu { margin-right: 0; margin-left: 20px; }
+
+.header .navbar { padding: 0 max(20px, calc((100% - 1100px) / 2 + 20px)) ; }
+.header .navbar-brand { padding-left: 0; }
+.header .bsi-brand { padding: 0; }
+.header .bsi-actions { padding: var(--bsi-logo-margin) 0 0; align-self: flex-start; }
+.body { max-width: 1100px; margin: 0 auto; }
+
+/* Page TOC merged into the navigation */
+.toc.sidebar, .toc-menu { display: none !important; }
+.nav-item.is-current-page > ul.page-toc { display: block; margin: 0.25rem 0 0.25rem 0.75rem; padding: 0; }
+.page-toc .nav-item { margin: 0; }
+.page-toc .nav-link { font-size: 0.85em; padding: 0.15rem 0; display: block; }
+.page-toc .page-toc-h3 { margin-left: 0.75rem; }
+.page-toc .is-current-heading > .nav-link { font-weight: bold; }
+
+/* Previous/next pagination at the bottom of the content */
+.bsi-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e1e1e1; }
+.bsi-pager a { color: var(--bsi-blue); text-decoration: none; font-weight: 700; }
+.bsi-pager a:hover, .bsi-pager a:focus-visible { text-decoration: underline; }
+.bsi-pager-next { margin-left: auto; text-align: right; }
+
+/* White backgrounds for header, navigation, toolbar and footer */
+.header, .header .navbar, .nav, .nav-container, .nav-panel-menu, .nav-menu, .toolbar { background: #fff; }
+.nav { border-right: 1px solid #e1e1e1; }
+.toolbar { border-bottom: 1px solid #e1e1e1; }
+.footer { display: none; }
