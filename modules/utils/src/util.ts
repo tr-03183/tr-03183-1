@@ -2,7 +2,7 @@ import * as path from "node:path";
 import Vinyl from 'vinyl';
 import * as YAML from 'js-yaml';
 import { Catalog as CatalogInternal } from "@/model/index.js"
-import { OSCAL_ROOT, oscalCatalogDir } from "@/model/catalog.model.js"
+
 import { Registry } from "@/model/registry.model.js"
 import Xlsx from "xlsx-js-style";
 import { Attachment } from './model/attachment.model';
@@ -10,6 +10,8 @@ import { Attachment } from './model/attachment.model';
 
 
 const ENCODING = "utf-8"
+
+export const OSCAL_ROOT = "./";
 
 export function validateOSCAL(catalog: CatalogInternal): Array<string> {
 
@@ -39,12 +41,8 @@ export function validateOSCAL(catalog: CatalogInternal): Array<string> {
     return results;
 }
 
-
-
-/** Name of the registry file, written to the root of the dist/resources folder. */
 export const REGISTRY_FILE = "registry.json";
 
-/** catalog uuid -> id of all catalogs, to name the mapping folders after the mapped catalogs */
 function readCatalogIds(files: Vinyl[]): Map<string, string> {
     const catalogIds = new Map<string, string>();
     files.forEach((file: Vinyl) => {
@@ -56,19 +54,23 @@ function readCatalogIds(files: Vinyl[]): Map<string, string> {
     return catalogIds;
 }
 
-/** Path of the mapping collection of the catalog, relative to the OSCAL root folder. */
 function mappingPath(catalog: CatalogInternal, catalogIds: Map<string, string>): string {
     const mappingName = catalog.id.toUpperCase().replace(/-\d+$/, "") + "-to-"
         + catalog.mappingTargets().map(uuid => (catalogIds.get(uuid) ?? uuid).toUpperCase()).join("-");
     return "Mappings/" + mappingName + "/" + catalog.id + "-mapping_collection.json";
 }
 
-/**
- * Builds the registry: a mapping of every OSCAL file that will be generated to the uuid of the
- * document. The paths are relative to the registry file, i.e. prefixed with options.registryPrefix
- * (the location of the OSCAL folder within the dist/resources folder). It has to run before
- * buildControls, so the documents can look up each other.
- */
+function profileFiles(catalog: CatalogInternal, profile: { id: string, filter?: unknown }, oscalRoot: string): { catalog: string, profile: string, resolved: string } {
+    // the profile without filter (the whole catalog) is named after the catalog only
+    const name = profile.filter === undefined ? catalog.id : `${catalog.id}_${profile.id}`;
+    return {
+        catalog: `${oscalRoot}${name}/catalog/${catalog.id}-catalog.json`,
+        profile: `${oscalRoot}${name}/profiles/${name}-profile.json`,
+        resolved: `${oscalRoot}${name}/${name}-resolved_catalog.json`
+    };
+}
+
+
 export function buildRegistry(files: Vinyl[], options: any): Vinyl[] {
 
     return [new Vinyl({
@@ -89,17 +91,25 @@ function createRegistry(files: Vinyl[], options: any): Registry {
         }
         const catalog = CatalogInternal.fromV1(catalogV1.catalog, file.base);
         const prefix = options.registryPrefix ?? "";
-        const dir = oscalCatalogDir(catalog.id);
+        const dir = OSCAL_ROOT;
 
-        if (catalog.hasOscalProfile()) {
-            if (catalog.profile?.uuid === undefined) {
-                throw new Error(`Catalog '${catalog.id}' has risk data but no profile uuid`);
-            }
-            registry[path.posix.join(prefix, dir, "sources/catalog/" + catalog.id + "-catalog.json")] = catalog.uuid;
-            registry[path.posix.join(prefix, dir, "sources/profiles/" + catalog.id + "-profile.json")] = catalog.profile.uuid;
-            registry[path.posix.join(prefix, dir, catalog.id + "-resolved_catalog.json")] = catalog.profile.uuid;
-        } else {
+        if (catalog.hasProfiles()) {
+            catalog.profiles?.forEach(profile => {
+                if (profile.uuid === undefined) {
+                    throw new Error(`Catalog '${catalog.id}' has a profile without uuid`);
+                }
+            });
+        }
+
+        if (!catalog.hasProfiles()) {
             registry[path.posix.join(prefix, dir, catalog.id + "-catalog.json")] = catalog.uuid;
+        } else {
+            catalog.profiles?.forEach(profile => {
+                const names = profileFiles(catalog, profile, OSCAL_ROOT);
+                registry[path.posix.join(prefix, names.catalog)] = catalog.uuid;
+                registry[path.posix.join(prefix, names.profile)] = profile.uuid;
+                registry[path.posix.join(prefix, names.resolved)] = profile.uuid;
+            });
         }
 
         if (catalog.mapping !== undefined) {
@@ -136,35 +146,34 @@ export function buildControls(files: Vinyl[], options: any): Vinyl[] {
             let warnings: Array<string> = validateOSCAL(catalog);
             warnings.forEach(warning => console.warn("OSCAL Validation Warning: " + warning));
 
+            const catalogDir = options.oscalDir;
 
-            const catalogDir = options.oscalDir + oscalCatalogDir(catalog.id);
+            if (catalog.hasProfiles()) {
 
-            if (catalog.hasOscalProfile()) {
+                catalog.profiles?.forEach(profile => {
+                    const names = profileFiles(catalog, profile, options.oscalDir + OSCAL_ROOT);
+                    const selection = profile.filter !== undefined;
+                    const filtered = selection ? catalog.filterByProfile(profile) : catalog;
 
-                const catalogPath = catalogDir + "sources/catalog/" + catalog.id + "-catalog.json";
-                let catalogFile: Vinyl = new Vinyl({
-                    path: catalogPath,
-                    contents: Buffer.from(catalog.toOSCALCatalog(catalogPath, registry, false), ENCODING)
+                    result.push(new Vinyl({
+                        path: names.catalog,
+                        contents: Buffer.from(catalog.toOSCALCatalog(names.catalog, registry, false), ENCODING)
+                    }));
+
+                    const baseHref = path.posix.relative(path.posix.dirname(names.profile), names.catalog);
+                    result.push(new Vinyl({
+                        path: names.profile,
+                        contents: Buffer.from(filtered.toOSCALProfile(names.profile, registry, baseHref, selection ? filtered.allControls().map(control => control.id) : undefined), ENCODING)
+                    }));
+
+                    result.push(new Vinyl({
+                        path: names.resolved,
+                        contents: Buffer.from(filtered.toOSCALCatalog(names.resolved, registry, true), ENCODING)
+                    }));
                 });
-                result.push(catalogFile);
-
-
-                const profilePath = catalogDir + "sources/profiles/" + catalog.id + "-profile.json";
-                let riskProfileFile: Vinyl = new Vinyl({
-                    path: profilePath,
-                    contents: Buffer.from(catalog.toOSCALProfile(profilePath, registry), ENCODING)
-                });
-                result.push(riskProfileFile);
-
-                const resolvedCatalogPath = catalogDir + catalog.id + "-resolved_catalog.json";
-                let resolvedCatalogFile: Vinyl = new Vinyl({
-                    path: resolvedCatalogPath,
-                    contents: Buffer.from(catalog.toOSCALCatalog(resolvedCatalogPath, registry, true), ENCODING)
-                });
-                result.push(resolvedCatalogFile);
             } else {
 
-                const catalogPath = catalogDir + catalog.id + "-catalog.json";
+                const catalogPath = catalogDir + `/${catalog.id}/` + "-catalog.json";
                 let catalogFile: Vinyl = new Vinyl({
                     path: catalogPath,
                     contents: Buffer.from(catalog.toOSCALCatalog(catalogPath, registry, false), ENCODING)

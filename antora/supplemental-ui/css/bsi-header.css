@@ -66,3 +66,28 @@ aside.toc.sidebar .toc-menu { margin-right: 0; margin-left: 20px; }
 .nav { border-right: 1px solid #e1e1e1; }
 .toolbar { border-bottom: 1px solid #e1e1e1; }
 .footer { display: none; }
+
+/* Note for controls that belong to risk profiles: the section of the control has the classes
+   Profile_<ProfileName>, the note below the heading is a p.profile-note (see Control.toAsciiDoc) */
+div[class*="Profile_"] {
+  margin: 1em 0;
+  padding: 0 0 0 1em;
+  border-left: 4px solid #6c8ebf;
+}
+
+p.profile-note {
+  margin: 6pt 0 0.75em 0;
+  padding: 0.25em 0.75em;
+  background: #eef3fa;
+  color: black;
+  font-family: "BundesSans Office", "Carlito", Calibri, Verdana, Arial, Helvetica, sans-serif;
+  font-size: 0.85em;
+  font-weight: bold;
+  text-align: left;
+}
+
+/* Profile filter in the header (see js/profile-filter.js) */
+.header .bsi-profile-filter { display: flex; align-items: center; gap: .5rem; margin-left: auto; padding: var(--bsi-logo-margin) 1rem 0; align-self: flex-start; }
+.header .bsi-profile-filter label { font-size: 1rem; color: var(--bsi-blue); font-weight: 700; }
+.header .bsi-profile-filter select { font: inherit; font-size: 1rem; padding: .45rem .75rem; border: 1px solid var(--bsi-blue); border-radius: 4px; background: #fff; color: #000; cursor: pointer; }
+[hidden] { display: none !important; }

@@ -72,3 +72,22 @@ pre {
 #cover-page {
   display: hidden;
 }
+
+/* Note for controls that belong to risk profiles: the section of the control has the classes
+   Profile_<ProfileName>, the note below the heading is a p.profile-note (see Control.toAsciiDoc) */
+div[class*="Profile_"] {
+  margin: 1em 0;
+  padding: 0 0 0 1em;
+  border-left: 4px solid #6c8ebf;
+}
+
+p.profile-note {
+  margin: 0 0 0.75em 0;
+  padding: 0.25em 0.75em;
+  background: #eef3fa;
+  color: black;
+  font-family: "BundesSans Office", "Carlito", Calibri, Verdana, Arial, Helvetica, sans-serif;
+  font-size: 0.85em;
+  font-weight: bold;
+  text-align: left;
+}

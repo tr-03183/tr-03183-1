@@ -239,6 +239,10 @@ export class Control {
             result.profiles = (control.risk as any).profiles;
         }
 
+        if ((control as any).relatedControls !== undefined) {
+            result.relatedControls = (control as any).relatedControls;
+        }
+
         if (control.mapping !== undefined) {
             result.mappings = control.mapping.map((e: MappingV1) => new Mapping(e.description, e.relationship, e.targetCatalog, e.targetControl));
         }
@@ -315,6 +319,7 @@ export class Control {
     assessmentGuidance?: string | undefined;
     implementationGuidance?: string | undefined;
     mappings?: Mapping[] | undefined;
+    relatedControls?: string[] | undefined;
     documentation?: string | undefined;
     enhancements?: string[] | undefined;
     remarks?: string | undefined;
@@ -337,6 +342,7 @@ export class Control {
         result.assessmentGuidance = this.assessmentGuidance;
         result.implementationGuidance = this.implementationGuidance;
         result.mappings = this.mappings?.flatMap(e => e.clone());
+        result.relatedControls = this.relatedControls?.slice();
         result.documentation = this.documentation;
         result.enhancements = this.enhancements;
         result.remarks = this.remarks;
@@ -445,6 +451,11 @@ export class Control {
             if (type !== undefined) {
                 control.type = type.value as ControlType;
             }
+            const related = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "related")
+                .map((prop: PropertyOscal) => prop.value.trim());
+            if (related.length > 0) {
+                control.relatedControls = related;
+            }
             control.assets = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "asset")
                 .map((prop: PropertyOscal) => prop.value.trim());
             control.profiles = oscalControl.props.filter((prop: PropertyOscal) => prop.name == "marking" && prop.class == "profile")
@@ -515,18 +526,6 @@ export class Control {
             links.push({ rel: "reference", href: "#" + this.source });
         }
 
-        if (resolve) {
-
-            this.mappings?.forEach(mapping => links.push(
-                {
-                    rel: "mapping",
-                    href: "#" + mapping.targetCatalog,
-                    resourceFragment: encodeURI("control=" + mapping.targetControl + "&relationship=" + mapping.relationship),
-                    text: mapping.description
-                }));
-
-        }
-
         if (links.length > 0) {
             control.links = links;
         }
@@ -541,6 +540,8 @@ export class Control {
         if (typeof this.type !== 'undefined') {
             props.push({ name: "marking", ns: NS_TR03183, class: "type", value: this.type });
         }
+
+        this.relatedControls?.forEach(related => props.push({ name: "marking", ns: NS_TR03183, class: "related", value: related.trim() }));
 
         if (resolve) {
 
@@ -762,8 +763,20 @@ export class Control {
             heading += ` (${this.type})`;
         }
 
+        // the section of the control gets the classes Profile_<ProfileName>, to filter the controls by profile
+        const profileClasses = (this.profiles ?? []).map(profile => "Profile_" + profile.trim().replace(/\s+/g, "_"));
+        content.push(`[.${["control", ...profileClasses].join(".")}]`);
+
         content.push(`==${"=".repeat(level)} ${heading}`);
         content.push("");
+
+        // note with the profiles below the heading
+        if (profileClasses.length > 0) {
+            content.push("++++");
+            content.push(`<p class="profile-note">Profile: ${(this.profiles ?? []).map(profile => profile.trim()).join(", ")}</p>`);
+            content.push("++++");
+            content.push("");
+        }
 
         level++;
 
@@ -814,12 +827,6 @@ export class Control {
             }
 
 
-        }
-
-        if (this.profiles !== undefined) {
-            let prefix = "- *Profiles*: ";
-            let separator = " or ";
-            printList(this.profiles, content, prefix, separator);
         }
 
         if (this.input !== undefined && this.input.length > 0) {

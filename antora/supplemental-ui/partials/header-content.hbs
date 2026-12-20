@@ -6,6 +6,16 @@
         <img class="bsi-logo" src="{{{uiRootPath}}}/img/bsi-logo.svg" alt="BSI - Bundesamt für Sicherheit in der Informationstechnik">
       </a>
     </div>
+    <div class="bsi-profile-filter">
+      <label for="bsi-profile-select">Profile</label>
+      <select id="bsi-profile-select" aria-label="Show only the controls of a profile">
+        <option value="">All profiles</option>
+        <option value="Foundation">Foundation</option>
+        <option value="Home">Home</option>
+        <option value="Hybrid">Hybrid</option>
+        <option value="Business">Business</option>
+      </select>
+    </div>
     {{#if page.attributes.github-url}}
     <div class="bsi-actions">
       <a class="bsi-back bsi-github" href="{{{page.attributes.github-url}}}" target="_blank" rel="noopener">Show on GitHub</a>

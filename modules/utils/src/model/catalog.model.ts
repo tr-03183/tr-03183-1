@@ -33,11 +33,7 @@ const CONTROLS_XLSX_COL_GROUP = "Group";
 
 const OSCAL_VERSION = "1.2.1";
 
-export const OSCAL_ROOT = "./";
 
-export function oscalCatalogDir(catalogId: string): string {
-    return `${OSCAL_ROOT}${catalogId.toUpperCase()}/`;
-}
 const NS_UUID = "https://www.ietf.org/rfc/rfc9562";
 export class Catalog {
 
@@ -50,15 +46,37 @@ export class Catalog {
     groups: ControlGroup[] = [];
     backmatter: BackMatter = { resources: [] };
     mapping?: Tr03183MappingCollection;
-    profile?: Tr03183Profile;
+    profiles?: Tr03183Profile[];
 
-    /**
-     * Transforms the catalog's reverse-DNS style Java package name (this.id, e.g.
-     * "de.bund.bsi.tr-03183-1") into an http(s) URL (e.g. "https://bsi.bund.de/tr-03183-1").
-     *
-     * The domain-like prefix (all segments but the last) is reversed to form the
-     * host name, and the last segment becomes the path.
-     */
+    private activeProfile?: Tr03183Profile;
+
+    get profile(): Tr03183Profile | undefined {
+        return this.activeProfile ?? this.profiles?.find(profile => profile.filter === undefined);
+    }
+
+    filteredProfiles(): Tr03183Profile[] {
+        return (this.profiles ?? []).filter(profile => profile.filter !== undefined);
+    }
+
+    filterByProfile(profile: Tr03183Profile): Catalog {
+        const result: Catalog = Object.assign(Object.create(Object.getPrototypeOf(this)), this);
+        result.activeProfile = profile;
+        result.groups = this.groups
+            .map(group => group.filterByProfile(profile.filter?.profile ?? ""))
+            .filter((group): group is ControlGroup => group !== undefined);
+        return result;
+    }
+
+
+    allControls(): Control[] {
+        return this.groups.flatMap(group => group.allControls());
+    }
+
+    hasProfiles(): boolean {
+        return (this.profiles?.length ?? 0) > 0 && this.hasOscalProfile();
+    }
+
+
     idAsUrl(protocol: string = "https"): string {
 
         let id = this.package ? this.package + "." + this.id.trim() : this.id.trim();
@@ -307,8 +325,8 @@ export class Catalog {
         if (catalog.mapping !== undefined) {
             result.mapping = catalog.mapping;
         }
-        if (catalog.profile !== undefined) {
-            result.profile = catalog.profile;
+        if (catalog.profiles !== undefined) {
+            result.profiles = catalog.profiles;
         }
 
 
@@ -349,7 +367,7 @@ export class Catalog {
             catalog: {
                 uuid: randomUUID(),
                 metadata: {
-                    title: this.title,
+                    title: (resolve ? "Resolved Catalog: " + this.profile?.metadata.title : undefined) ?? this.title,
                     lastModified: new Date(),
                     version: this.version,
                     oscalVersion: OSCAL_VERSION,
@@ -365,7 +383,7 @@ export class Catalog {
         }
 
 
-        oscal.catalog.groups = this.groups.flatMap(group => group.toOSCALCatalog(resolve));
+        oscal.catalog.groups = this.groups.flatMap(group => group.toOSCAL(resolve));
 
         return removeUnusedBackMatter(ConvertOscalCatalog.oscalCatalogToJson(oscal));
 
@@ -374,7 +392,11 @@ export class Catalog {
 
 
 
-    toOSCALProfile(profilePath: string, registry: Registry): any {
+    /**
+     * @param baseCatalogHref link to the base catalog, if the profile is not to look it up in the registry
+     * (profiles that select a subset of the controls, they come with their own copy of the base catalog)
+     */
+    toOSCALProfile(profilePath: string, registry: Registry, baseCatalogHref?: string, includeIds?: string[]): any {
 
         let oscal: OscalProfile = {
             schema: "http://csrc.nist.gov/ns/oscal/1.2.1/oscal-profile-schema.json",
@@ -383,7 +405,7 @@ export class Catalog {
                 imports: [
                     {
                         href: `#${this.uuid}`,
-                        includeAll: {}
+                        ...(includeIds !== undefined ? { includeControls: [{ withIDS: includeIds }] } : { includeAll: {} })
                     }
                 ],
                 metadata: {
@@ -396,7 +418,12 @@ export class Catalog {
                 },
                 backMatter: {
                     resources: [
-                        linkResource(registry, profilePath, {
+                        baseCatalogHref !== undefined ? {
+                            uuid: this.uuid,
+                            title: this.title,
+                            description: "Baseline catalog for this profile",
+                            rlinks: [{ href: baseCatalogHref, mediaType: "application/json" }]
+                        } : linkResource(registry, profilePath, {
                             uuid: this.uuid,
                             title: this.title,
                             description: "Baseline catalog for this profile"

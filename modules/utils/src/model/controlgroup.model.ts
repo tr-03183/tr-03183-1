@@ -230,7 +230,7 @@ export class ControlGroup {
     }
 
 
-    toOSCALCatalog(resolve: boolean = false): ControlGroupOSCAL {
+    toOSCAL(resolve: boolean = false): ControlGroupOSCAL {
         let group: ControlGroupOSCAL = {
             id: this.id,
             title: this.title
@@ -275,12 +275,35 @@ export class ControlGroup {
         if (this.controls !== undefined) {
             group.controls = this.controls.map(control => control.toOSCAL(resolve));
         } else if (this.subgroups !== undefined) {
-            group.groups = this.subgroups.map(subgroup => subgroup.toOSCALCatalog(resolve))
+            group.groups = this.subgroups.map(subgroup => subgroup.toOSCAL(resolve))
         }
         return group;
 
     }
 
+
+    /** All controls of this group and its subgroups. */
+    allControls(): Control[] {
+        return [...(this.controls ?? []), ...(this.subgroups ?? []).flatMap(subgroup => subgroup.allControls())];
+    }
+
+    /**
+     * Copy of this group with only the controls that belong to the given risk profile (case-insensitive);
+     * undefined if no control is left.
+     */
+    filterByProfile(profile: string): ControlGroup | undefined {
+        const wanted = profile.trim().toLowerCase();
+        const result: ControlGroup = Object.assign(Object.create(Object.getPrototypeOf(this)), this);
+        if (this.controls !== undefined) {
+            result.controls = this.controls.filter(control => control.profiles?.some(p => p.trim().toLowerCase() === wanted));
+            return result.controls.length > 0 ? result : undefined;
+        }
+        if (this.subgroups !== undefined) {
+            result.subgroups = this.subgroups.map(subgroup => subgroup.filterByProfile(profile)).filter((g): g is ControlGroup => g !== undefined);
+            return result.subgroups.length > 0 ? result : undefined;
+        }
+        return undefined;
+    }
 
     toOSCALProfile(): AlterationOSCAL[] {
 
@@ -320,6 +343,8 @@ export class ControlGroup {
 
         if (this.hasMatchingControls(filterControl, filterProfile)) {
             if (!flat) {
+                // the section of the group wraps its controls, the class allows to hide it if it has none
+                content.push("[.control-group]");
                 content.push(`==${"=".repeat(level)} ${this.id} - ${this.title}`);
                 content.push("");
                 level++;

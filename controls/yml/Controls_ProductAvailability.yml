@@ -13,6 +13,8 @@ controlGroup:
           The PwDE MUST protect the availability of essential and basic function
           according to availability controls, suitable for the
           corresponding intended purpose and foreseeable use.
+      relatedControls:
+        - CRA_1_2_h
       mapping:
         - description: CRA Annex I Part I (2) point (h)
           relationship: subset-of
@@ -35,6 +37,8 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: PA_REC.1.1
       uuid: a28d9fde-1fc6-423e-a258-5ce2be02028f
       title: Recovery mechanism
@@ -45,6 +49,8 @@ controlGroup:
           availability recovery mechanism able to restore secure operations
           after a temporary interruption, including loss of network or network resources, 
           and loss of power.
+      relatedControls:
+        - CRA_1_2_h
       mapping:
         - description: CRA Annex I Part I (2) point (h)
           relationship: subset-of
@@ -66,6 +72,8 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: PA_REC.1.2
       uuid: d7b8b4b8-fa97-47d4-a78f-f9f7ac0fabd2
       title: Automatic Recovery after loss of network
@@ -75,6 +83,8 @@ controlGroup:
           The availability recovery mechanism of the PwDE MUST be able to
           restore secure operations automatically after a temporary loss of
           network or network resources.
+      relatedControls:
+        - CRA_1_2_h
       mapping:
         - description: CRA Annex I Part I (2) point (h)
           relationship: subset-of
@@ -100,6 +110,8 @@ controlGroup:
           The availability recovery mechanism of the PwDE MUST be able to
           restore secure operations automatically after a temporary loss of
           power.
+      relatedControls:
+        - CRA_1_2_h
       mapping:
         - description: CRA Annex I Part I (2) point (h)
           relationship: subset-of
@@ -147,6 +159,8 @@ controlGroup:
           The availability controls of the PwDE MUST include an
           availability protection mechanism able to protect secure operations
           during a temporary interruption.
+      relatedControls:
+        - CRA_1_2_h
       mapping:
         - description: CRA Annex I Part I (2) point (h)
           relationship: subset-of
@@ -168,6 +182,8 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: PA_REC.1.5
       uuid: b4a004ee-716f-4d50-be91-839e69d1c996
       title: Availability protection for local safety functions
@@ -177,6 +193,8 @@ controlGroup:
           The  availability protection mechanism of the PwDE MUST maintain the
           availability of local safety functions during a temporary loss of
           network or network resources.
+      relatedControls:
+        - CRA_1_2_h
       mapping:
         - description: CRA Annex I Part I (2) point (h)
           relationship: subset-of
@@ -206,6 +224,8 @@ controlGroup:
           The  availability protection mechanism of the PwDE MUST maintain local
           essential and basic functions during temporary loss of network or
           network resources.
+      relatedControls:
+        - CRA_1_2_h
       mapping:
         - description: CRA Annex I Part I (2) point (h)
           relationship: subset-of
@@ -234,6 +254,8 @@ controlGroup:
           The PwDE MUST protect the availability of networks or network
           resources according to network availability controls,
           suitable for the corresponding intended purpose and foreseeable use.
+      relatedControls:
+        - CRA_1_2_i
       mapping:
         - description: CRA Annex I Part I (2) point (i)
           relationship: subset-of
@@ -266,6 +288,8 @@ controlGroup:
           usage mechanism to handle network resources in an ordered manner
           during normal operation, with regard to the expected capabilities of
           the network or resources.
+      relatedControls:
+        - CRA_1_2_i
       mapping:
         - description: CRA Annex I Part I (2) point (i)
           relationship: subset-of
@@ -302,6 +326,8 @@ controlGroup:
         - >-
           The network usage mechanism of the PwDE MUST communicate in an orderly
           fashion and enable the other PwDEs to react to errors.
+      relatedControls:
+        - CRA_1_2_i
       mapping:
         - description: CRA Annex I Part I (2) point (i)
           relationship: subset-of
@@ -323,6 +349,8 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: PA_NET.1.4
       uuid: 0feb3043-350a-4f77-a603-44a75530bb90
       title: Network usage consideration
@@ -332,6 +360,8 @@ controlGroup:
           The network usage mechanism of the PwDE MUST take into account the
           capabilities of known network resources and prevent load spikes
           surpassing the capabilities of the expected network capabilities.
+      relatedControls:
+        - CRA_1_2_i
       mapping:
         - description: CRA Annex I Part I (2) point (i)
           relationship: subset-of
@@ -363,6 +393,8 @@ controlGroup:
           The network usage mechanism of the PwDE MUST support redundancy and
           scalability functions, i.e. integration in a DDoS protection or in a
           load balancer infrastructure
+      relatedControls:
+        - CRA_1_2_i
       mapping:
         - description: CRA Annex I Part I (2) point (i)
           relationship: subset-of

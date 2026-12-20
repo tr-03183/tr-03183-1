@@ -13,6 +13,8 @@ controlGroup:
           The PwDE MUST protect the confidentiality of data at rest and in
           transit with confidentiality control, suitable for the intended
           purpose and foreseeable use.
+      relatedControls:
+        - CRA_1_2_e
       mapping:
         - description: CRA Annex I Part I (2) point (e)
           relationship: subset-of
@@ -41,6 +43,8 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: DC_TRANSIT.1.2
       uuid: 03ed052f-5efc-4c47-b93e-7a505cb87678
       title: Confidentiality Mechanism for Data in Transit
@@ -49,6 +53,8 @@ controlGroup:
         - >-
           The PwDE MUST provide confidentiality mechanism to protect the
           confidentiality of data in transit.
+      relatedControls:
+        - CRA_1_2_e
       mapping:
         - description: CRA Annex I Part I (2) point (e)
           relationship: subset-of
@@ -80,6 +86,8 @@ controlGroup:
           malicious actors.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: DC_TRANSIT.1.3
       uuid: a991821d-1809-4865-90a6-4bbe53af8844
       title: Enforce Confidentiality Mechanism for Data in Transit
@@ -88,6 +96,9 @@ controlGroup:
         - >-
           The PwDE MUST always use the  confidentiality mechanism to protect
           data in transit.
+      relatedControls:
+        - CRA_1_2_b
+        - CRA_1_2_e
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -127,6 +138,8 @@ controlGroup:
           appropriately use the confidentiality controls of the PwDE.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: DC_TRANSIT.2.1
       uuid: afc7a81e-f640-44d1-837f-64785d15df57
       title: Cryptographic Confidentiality Mechanism for Data in Transit
@@ -135,6 +148,8 @@ controlGroup:
         - >-
           The confidentiality mechanism of the PwDE MUST use generally
           acknowledged state of the art cryptography to protect data in transit.
+      relatedControls:
+        - CRA_1_2_e
       mapping:
         - description: CRA Annex I Part I (2) point (e)
           relationship: subset-of
@@ -178,6 +193,8 @@ controlGroup:
           trustworthy cryptographic implementations to deliver network and
           security functionalities which are actively maintained, if such an
           implementation is available for the corresponding use case.
+      relatedControls:
+        - CRA_1_2_e
       mapping:
         - description: CRA Annex I Part I (2) point (e)
           relationship: subset-of
@@ -221,6 +238,8 @@ controlGroup:
           trustworthy cryptographic implementations to deliver network and
           security functionalities which are actively maintained, if such an
           implementation is available for the corresponding use case.
+      relatedControls:
+        - CRA_1_2_e
       mapping:
         - description: CRA Annex I Part I (2) point (e)
           relationship: subset-of
@@ -256,6 +275,8 @@ controlGroup:
           The confidentiality controls of the PwDE MUST  implement a mechanism
           to protect the confidentiality of data at rest processed by the PwDE,
           suitable for the corresponding use case.
+      relatedControls:
+        - CRA_1_2_e
       mapping:
         - description: CRA Annex I Part I (2) point (e)
           relationship: subset-of
@@ -279,6 +300,8 @@ controlGroup:
           confidentiality and might be subject to access from malicious actors.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: DC_REST.1.2
       uuid: 58719c20-32f1-487a-ab31-165aae4dd1dd
       title: Confidentiality Mechanism for Data at Rest by Default
@@ -288,6 +311,9 @@ controlGroup:
           The PwDE MUST by default use the confidentiality mechanism to protect
           the confidentiality of data at rest, suitable for the corresponding
           use case.
+      relatedControls:
+        - CRA_1_2_b
+        - CRA_1_2_e
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -322,6 +348,8 @@ controlGroup:
           confidentiality controls of the PwDE.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: DC_REST.1.3
       uuid: b08bdaaf-3168-4c55-9635-d39b5c36c104
       title: Enhanced Confidentiality Mechanism for Data at Rest
@@ -331,6 +359,8 @@ controlGroup:
           The confidentiality mechanism of the PwDE MUST implement a mechanism
           to protect the confidentiality of data at rest against physical
           attacks bypassing the authentication mechanism.
+      relatedControls:
+        - CRA_1_2_e
       mapping:
         - description: CRA Annex I Part I (2) point (e)
           relationship: subset-of
@@ -371,6 +401,8 @@ controlGroup:
           The confidentiality mechanism of the PwDE MUST use generally
           acknowledged state of the art cryptography to protect the
           confidentiality of data at rest.
+      relatedControls:
+        - CRA_1_2_e
       mapping:
         - description: CRA Annex I Part I (2) point (e)
           relationship: subset-of
@@ -416,6 +448,9 @@ controlGroup:
           loss of confidentiality by ensuring that only data is processed, which
           is adequate, relevant and limited to what is necessary to fulfil its
           intended purpose and reasonably foreseeable use.
+      relatedControls:
+        - CRA_1_2_e
+        - CRA_1_2_g
       mapping:
         - description: CRA Annex I Part I (2) point (e)
           relationship: subset-of
@@ -438,6 +473,8 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: DC_DEST.1.1
       uuid: bb110edc-b537-4fc0-adf9-f88d13ef7cae
       title: Data Destruction
@@ -448,6 +485,9 @@ controlGroup:
           destruction mechanism which can be used to render all confidential
           data on the PwDE unreadable or otherwise indefinitely protected from
           unauthorised access.
+      relatedControls:
+        - CRA_1_2_e
+        - CRA_1_2_m
       mapping:
         - description: CRA Annex I Part I (2) point (e)
           relationship: subset-of
@@ -474,6 +514,8 @@ controlGroup:
           the PwDE is decommissioned.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: DC_DEST.1.2
       uuid: 15e24c93-cdb3-485f-a3d4-335f55955297
       title: Easy Data Deletion
@@ -482,6 +524,9 @@ controlGroup:
         - >-
           The data destruction mechanism of the PwDE MUST enable the user to
           easily delete all confidential data on the PwDE.
+      relatedControls:
+        - CRA_1_2_e
+        - CRA_1_2_m
       mapping:
         - description: CRA Annex I Part I (2) point (e)
           relationship: subset-of
@@ -514,3 +559,5 @@ controlGroup:
           himself.
         profiles:
           - Home
+          - Hybrid
+          - Business

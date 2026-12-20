@@ -26,6 +26,10 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business
+      relatedControls:
+        - CRA_1_2_a
       mapping:
         - description: CRA Annex I Part I (2) point (a)
           relationship: subset-of
@@ -54,6 +58,8 @@ controlGroup:
         The manufacturer assesses the PwDE or parts thereof for potential
         exploitable vulnerabilities using a known vulnerability database either
         automated or manually
+      relatedControls:
+        - CRA_1_2_a
       mapping:
         - description: CRA Annex I Part I (2) point (a)
           relationship: subset-of
@@ -85,6 +91,8 @@ controlGroup:
         techniques either manually or with automated tooling, to identify
         vulnerabilities that could be exploited in the PwDE's intended
         environment.
+      relatedControls:
+        - CRA_1_2_a
       mapping:
         - description: CRA Annex I Part I (2) point (a)
           relationship: subset-of

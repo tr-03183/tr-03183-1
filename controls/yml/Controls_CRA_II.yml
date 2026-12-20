@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=../schema/tr03183_controls_v1.1.2.json
+schemaVersion: 1.1.2
+controlGroup:
+  id: CRA_2
+  title: "Part II: Vulnerability Handling"
+  controls:
+    - id: CRA_2_1
+      uuid: 0d87e884-e430-4064-88c0-4f808385132f
+      source: 732b808a-c26b-401e-9dee-c654102cceb9
+      title: CRA Annex I Part II (1)
+      statements:
+        - Manufacturers of products with digital elements shall
+          identify and document vulnerabilities and components contained in products with digital elements, including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies of the products;
+      risk:
+        profiles:
+          - Foundation
+          - Home
+          - Hybrid
+          - Business
+    - id: CRA_2_2
+      uuid: 4f28445b-8179-4c41-b3e0-5ad8968fbcc0
+      source: 732b808a-c26b-401e-9dee-c654102cceb9
+      title: CRA Annex I Part II (2)
+      statements:
+        - Manufacturers of products with digital elements shall
+          in relation to the risks posed to products with digital elements, address and remediate vulnerabilities without delay, including by providing security updates; where technically feasible, new security updates shall be provided separately from functionality updates;
+      risk:
+        profiles:
+          - Foundation
+          - Home
+          - Hybrid
+          - Business
+    - id: CRA_2_3
+      uuid: 0fbac884-9a7b-4799-b69f-ef678718ffb6
+      source: 732b808a-c26b-401e-9dee-c654102cceb9
+      title: CRA Annex I Part II (3)
+      statements:
+        - Manufacturers of products with digital elements shall
+          apply effective and regular tests and reviews of the security of the product with digital elements;
+      risk:
+        profiles:
+          - Foundation
+          - Home
+          - Hybrid
+          - Business
+    - id: CRA_2_4
+      uuid: 3dfd4509-3811-4514-ad2a-8d9fb851bced
+      source: 732b808a-c26b-401e-9dee-c654102cceb9
+      title: CRA Annex I Part II (4)
+      statements:
+        - Manufacturers of products with digital elements shall
+          once a security update has been made available, share and publicly disclose information about fixed vulnerabilities, including a description of the vulnerabilities, information allowing users to identify the product with digital elements affected, the impacts of the vulnerabilities, their severity and clear and accessible information helping users to remediate the vulnerabilities; in duly justified cases, where manufacturers consider the security risks of publication to outweigh the security benefits, they may delay making public information regarding a fixed vulnerability until after users have been given the possibility to apply the relevant patch;
+      risk:
+        profiles:
+          - Foundation
+          - Home
+          - Hybrid
+          - Business
+    - id: CRA_2_5
+      uuid: 76cbf291-291d-4d4f-bc42-492e2495a3b4
+      source: 732b808a-c26b-401e-9dee-c654102cceb9
+      title: CRA Annex I Part II (5)
+      statements:
+        - Manufacturers of products with digital elements shall
+          put in place and enforce a policy on coordinated vulnerability disclosure;
+      risk:
+        profiles:
+          - Foundation
+          - Home
+          - Hybrid
+          - Business
+    - id: CRA_2_6
+      uuid: b814a87f-2985-4868-b4db-d10cea3e33ef
+      source: 732b808a-c26b-401e-9dee-c654102cceb9
+      title: CRA Annex I Part II (6)
+      statements:
+        - Manufacturers of products with digital elements shall
+          take measures to facilitate the sharing of information about potential vulnerabilities in their product with digital elements as well as in third-party components contained in that product, including by providing a contact address for the reporting of the vulnerabilities discovered in the product with digital elements;
+      risk:
+        profiles:
+          - Foundation
+          - Home
+          - Hybrid
+          - Business
+    - id: CRA_2_7
+      uuid: 966a4a08-a5f1-4dbe-968c-b5c8069d04f4
+      source: 732b808a-c26b-401e-9dee-c654102cceb9
+      title: CRA Annex I Part II (7)
+      statements:
+        - Manufacturers of products with digital elements shall
+          provide for mechanisms to securely distribute updates for products with digital elements to ensure that vulnerabilities are fixed or mitigated in a timely manner and, where applicable for security updates, in an automatic manner;
+      risk:
+        profiles:
+          - Foundation
+          - Home
+          - Hybrid
+          - Business
+    - id: CRA_2_8
+      uuid: e0171ba8-1f46-43c1-83f6-f099a3692b50
+      source: 732b808a-c26b-401e-9dee-c654102cceb9
+      title: CRA Annex I Part II (8)
+      statements:
+        - Manufacturers of products with digital elements shall
+          ensure that, where security updates are available to address identified security issues, they are disseminated without delay and, unless otherwise agreed between a manufacturer and a business user in relation to a tailor-made product with digital elements, free of charge, accompanied by advisory messages providing users with the relevant information, including on potential action to be taken.
+      risk:
+        profiles:
+          - Foundation
+          - Home
+          - Hybrid
+          - Business

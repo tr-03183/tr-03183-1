@@ -69,8 +69,11 @@
         "mapping": {
           "$ref": "#/$defs/mappingCollection"
         },
-        "profile": {
-          "$ref": "#/$defs/riskProfile"
+        "profiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/riskProfile"
+          }
         },
         "backmatter": {
           "$ref": "#/$defs/backmatter"
@@ -380,6 +383,12 @@
         "remarks": {
           "type": "string"
         },
+        "relatedControls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "risk": {
           "$ref": "#/$defs/risk"
         }
@@ -606,9 +615,25 @@
       "title": "Risk Profile",
       "type": "object",
       "properties": {
+        "id": {
+          "type": "string"
+        },
         "uuid": {
           "type": "string",
           "format": "uuid"
+        },
+        "filter": {
+          "title": "Risk Profile Filter",
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
         },
         "metadata": {
           "title": "Risk Profile Metadata",
@@ -644,6 +669,7 @@
         }
       },
       "required": [
+        "id",
         "uuid",
         "metadata"
       ],

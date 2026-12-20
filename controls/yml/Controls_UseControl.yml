@@ -13,6 +13,8 @@ controlGroup:
           The PwDE MUST protect the access to its resources and functions with
           use controls, suitable for the corresponding intended purpose and
           foreseeable use.
+      relatedControls:
+        - CRA_1_2_d
       mapping:       
         - description: CRA Annex I Part I (2) point (d) 
           relationship: subset-of
@@ -50,6 +52,8 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: UC.2.1
       uuid: 9161dfb3-e590-4831-af7d-0bd8e62608bb
       title: Permission mechanism
@@ -58,6 +62,8 @@ controlGroup:
         - >-
           The use controls of the PwDE MUST include a permission
           mechanism to control the access to resources of the PwDE.
+      relatedControls:
+        - CRA_1_2_d
       mapping:       
         - description: CRA Annex I Part I (2) point (d) 
           relationship: subset-of
@@ -95,6 +101,8 @@ controlGroup:
           malicious actors without sufficient permissions.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: UC.2.2
       uuid: 219f3e50-d3d3-4e5a-beb2-d9dfb544e321
       title: Permission granularity
@@ -103,6 +111,8 @@ controlGroup:
         - >-
           The permission mechanism of the PwDE MUST be granular enough to
           appropriately control the access to resources of the PwDE.
+      relatedControls:
+        - CRA_1_2_d
       mapping:       
         - description: CRA Annex I Part I (2) point (d) 
           relationship: subset-of
@@ -146,6 +156,8 @@ controlGroup:
           enough.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: UC.2.3
       uuid: 8f3c1453-2dce-40bd-b3c5-f8082c5f7516
       title: Read and write permissions
@@ -154,6 +166,8 @@ controlGroup:
         - >-
           The permission mechanism of the PwDE MUST at least differentiate
           between read and write access.
+      relatedControls:
+        - CRA_1_2_d
       mapping:       
         - description: CRA Annex I Part I (2) point (d) 
           relationship: subset-of
@@ -204,6 +218,8 @@ controlGroup:
         - >-
           The permission mechanism of the PwDE MUST be enforced for every
           access.
+      relatedControls:
+        - CRA_1_2_d
       mapping:       
         - description: CRA Annex I Part I (2) point (d) 
           relationship: subset-of
@@ -245,6 +261,8 @@ controlGroup:
           malicious actors because the permission policy is not enforced.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: UC.3.1
       uuid: 45a17177-65e7-4ed7-baf7-68dc75694207
       title: Least privileges
@@ -254,6 +272,8 @@ controlGroup:
           The use controls of the PwDE MUST ensure that all users and
           third-party software installed by the user operate with the least
           necessary privileges by default.
+      relatedControls:
+        - CRA_1_2_k
       mapping:       
         - description: CRA Annex I Part I (2) point (k) 
           relationship: subset-of

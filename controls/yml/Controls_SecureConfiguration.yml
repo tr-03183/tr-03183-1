@@ -13,6 +13,8 @@ controlGroup:
           The PwDE MUST establish and protect the secure and orderly behaviour of
           the PwDE according to PwDE configuration controls, suitable for the
           corresponding intended purpose and foreseeable use.
+      relatedControls:
+        - CRA_1_2_b
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -39,6 +41,8 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: SC_SMF.1.2
       uuid: 5d313448-e468-42a4-bbbf-2f8ca6ba2a0c
       title: Security Configuration Mechanism
@@ -47,6 +51,8 @@ controlGroup:
         - >-
           The PwDE configuration controls of the PwDE MUST include a security
           configuration mechanism to enforce a security configuration.
+      relatedControls:
+        - CRA_1_2_b
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -71,6 +77,8 @@ controlGroup:
           confidentiality, integrity and/or availability.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: SC_SMF.1.3
       uuid: 7a6c437d-c50f-47d8-8a44-a5224c3b84f9
       title: Enforce Security Configuration
@@ -79,6 +87,8 @@ controlGroup:
         - >-
           The security configuration mechanism of the PwDE MUST always enable
           the mechanism to apply the security configuration.
+      relatedControls:
+        - CRA_1_2_b
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -109,6 +119,8 @@ controlGroup:
           confidentiality, integrity and/or availability.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: SC_SMF.1.4
       uuid: 66ed895b-4485-47d0-be26-46470d942f41
       title: Default values for non-user specified security properties
@@ -117,6 +129,8 @@ controlGroup:
         - >-
           The security configuration mechanism of the PwDE MUST provide secure
           default values for properties which can not be changed by the user.
+      relatedControls:
+        - CRA_1_2_b
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -147,6 +161,8 @@ controlGroup:
           confidentiality, integrity and/or availability.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: SC_SMF.1.5
       uuid: 8fd19dc6-c7cd-49e0-96ee-aff2d3d4fa3d
       title: "Editable Security Configuration "
@@ -156,6 +172,8 @@ controlGroup:
           The security configuration mechanism of the PwDE MUST give authorised
           users the option to change the security configuration of the PwDE,
           unless a property is not intended to be configurable by a user.
+      relatedControls:
+        - CRA_1_2_b
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -186,6 +204,8 @@ controlGroup:
           confidentiality, integrity and/or availability.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: SC_SMF.1.6
       uuid: b497bf61-4f4f-46c0-8559-3ad6782c530e
       title: No undefined security properties
@@ -196,6 +216,8 @@ controlGroup:
           to set all necessary but not yet defined security properties required
           for secure operation before the use of the PwDE or the function
           secured by the configuration.
+      relatedControls:
+        - CRA_1_2_b
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -226,6 +248,8 @@ controlGroup:
           confidentiality, integrity and/or availability.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: SC_SMF.1.7
       uuid: c02f782f-5a39-4fbd-80c8-2f6d59982872
       title: Simple Security Configuration
@@ -235,6 +259,8 @@ controlGroup:
           The security configuration mechanism of the PwDE MUST require minimal
           decisions from the user for the secure installation and maintenance of
           the PwDE
+      relatedControls:
+        - CRA_1_2_b
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -268,6 +294,8 @@ controlGroup:
           impact on confidentiality, integrity and/or availability.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: SC_SMF.1.8
       uuid: bfeda5d8-5db8-432d-ab71-1f3b10aa55a6
       title: Default values for user specified security properties
@@ -277,6 +305,8 @@ controlGroup:
           The security configuration mechanism of the PwDE MUST provide secure
           default values  for all non confidential security properties even if
           they can be changed by the user.
+      relatedControls:
+        - CRA_1_2_b
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -323,6 +353,8 @@ controlGroup:
           impact on confidentiality, integrity and/or availability.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: SC_SMF.1.9
       uuid: aa082b85-9a2a-4375-b24d-42ec91940322
       title: Restore security configuration
@@ -332,6 +364,8 @@ controlGroup:
           The security configuration mechanism of the PwDE MUST provide a simple
           to use mechanism to reset the security configuration to secure default
           values and revert performed user configuration.
+      relatedControls:
+        - CRA_1_2_b
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -380,6 +414,8 @@ controlGroup:
           decommissioning of the PwDE.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: SC_SMF.1.10
       uuid: 5396d91b-1b30-4c37-86f3-89963939603f
       title: No hard-coded secrets
@@ -389,6 +425,8 @@ controlGroup:
           Confidential security values provided for the security configuration
           mechanism of the PwDE MUST be specific and unique to the PwDE, if
           not set by an authorised user.
+      relatedControls:
+        - CRA_1_2_b
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -430,6 +468,8 @@ controlGroup:
           the known security assets.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: SC_SMF.1.11
       uuid: 1350e420-7a5d-43fb-9777-b29a0c0dd199
       title: Secure Management
@@ -441,6 +481,8 @@ controlGroup:
           generally acknowledged state of the art key/secret management, to
           protect the confidentiality of the security values as well as the
           effectiveness of the security mechanism using the security values.
+      relatedControls:
+        - CRA_1_2_b
       mapping:
         - description: CRA Annex I Part I (2) point (b)
           relationship: subset-of
@@ -488,6 +530,8 @@ controlGroup:
           The PwDE configuration controls of the PwDE MUST ensure that
           interfaces and services not required for the intended purpose are
           deactivated by default.
+      relatedControls:
+        - CRA_1_2_j
       mapping:
         - description: CRA Annex I Part I (2) point (j)
           relationship: subset-of
@@ -524,6 +568,8 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: SC_MF.1.2
       uuid: 9086a51b-8f6d-4929-a27b-57c4fae69b24
       title: Disable debug interface
@@ -533,6 +579,8 @@ controlGroup:
           The PwDE configuration controls of the PwDE MUST ensure that  debug
           interfaces and functions, which can be used to bypass the security
           functions of the TOE, are disabled by default.
+      relatedControls:
+        - CRA_1_2_j
       mapping:
         - description: CRA Annex I Part I (2) point (j)
           relationship: subset-of
@@ -570,3 +618,5 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business

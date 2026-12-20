@@ -54,8 +54,6 @@ const documents: Document[] = [
     {
         id: "00_tr-03183-1",
         document: "TR-03183-1"
-
-
     },
     {
         id: "00_tr-03183-1_framework",

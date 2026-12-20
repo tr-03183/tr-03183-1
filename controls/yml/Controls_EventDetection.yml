@@ -13,6 +13,9 @@ controlGroup:
           The PwDE MUST implement event detection controls capable of detecting
           security relevant events and enabling a timely response, suitable for
           the corresponding intended purpose and foreseeable use.
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -65,6 +68,8 @@ controlGroup:
       risk:
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: ED.2.1
       uuid: 279f3486-8df7-420a-9220-1f4c04ae07a7
       title: Security logging mechanism
@@ -73,6 +78,9 @@ controlGroup:
         - >-
           The event detection controls of the PwDE MUST include a
           logging mechanism capable of recording security relevant events.
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -124,6 +132,8 @@ controlGroup:
           recorded.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: ED.2.2
       uuid: 91d51980-bdff-4edf-a81d-ece98715101d
       title: Minimum log data content
@@ -133,6 +143,9 @@ controlGroup:
           The logging mechanism of the PwDE MUST record security relevant events
           in such a way that the time, type and effect of the event can be
           analysed.
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -178,6 +191,8 @@ controlGroup:
           recorded with sufficient information.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: ED.2.3
       uuid: ffc837d5-0880-4c47-86d3-4f459142b7bd
       title: Unnecessary log data content
@@ -186,6 +201,9 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST not contain more data than
           necessary to analyse a security relevant event by default.
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -229,6 +247,8 @@ controlGroup:
           risk for unwanted information disclosure.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: ED.2.4
       uuid: a16a1ffd-7478-4fdb-b2ce-71365bdb4673
       title: Log data retention
@@ -237,6 +257,9 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST support a sufficient retention
           time of recorded data to facilitate a retrospective analysis.
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -292,6 +315,9 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST ensure that recorded data is
           only available to authorised users.
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -335,6 +361,8 @@ controlGroup:
           might be used by an malicious actor to facilitate a security incident.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: ED.2.6
       uuid: 097d8976-adf5-405a-a891-8d7522071577
       title: Log data error handling
@@ -343,6 +371,9 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST not negatively affect the
           availability of the PwDE in case of an error.
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -397,6 +428,9 @@ controlGroup:
           The logging mechanism of the PwDE MUST be able to record failed
           authentication attempts including the time of the attempt, the
           accessed resource and the result of the logging attempt.
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -444,6 +478,8 @@ controlGroup:
           recorded and consequently not handled.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: ED.3.2
       uuid: 93e9dfba-cfa8-477d-b49e-c9fe36e2c4dd
       title: Enhanced Access Logs
@@ -453,6 +489,9 @@ controlGroup:
           The logging mechanism of the PwDE MUST be able to record all
           authentication attempts including the time of the attempt, the
           accessed resource and the result of the logging attempt.
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -509,6 +548,9 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST record failed authentication
           attempts by default
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -559,6 +601,8 @@ controlGroup:
           not be expected to enable logging by himself.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: ED.3.4
       uuid: a084cb92-1daf-466e-8ee1-cb634a639aed
       title: Enhanced access logs by default
@@ -567,6 +611,9 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST record all authentication
           attempts by default
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -624,6 +671,9 @@ controlGroup:
       type: Control
       statements:
         - "The logging mechanism of the PwDE MUST be able to record network events to detect possible security anomalies in the network communication including time, source/target and type of relevant network events. "
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -687,6 +737,9 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST record network events to detect
           possible security anomalies by default.
+      relatedControls:
+        - CRA_1_2_k
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (k)
           relationship: subset-of
@@ -752,6 +805,8 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST provide the option to opt-out
           from recording security relevant data.
+      relatedControls:
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (l)
           relationship: subset-of
@@ -794,6 +849,8 @@ controlGroup:
           constitute a security risk if not deactivated.
         profiles:
           - Home
+          - Hybrid
+          - Business
     - id: ED.6.1
       uuid: 34bc33d6-d0f7-4ed4-965d-ff10791df431
       title: External logging infrastructure
@@ -802,6 +859,8 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST provide the option to integrate
           third party logging infrastructure for storing logs in a secure manner
+      relatedControls:
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (l)
           relationship: subset-of
@@ -854,6 +913,8 @@ controlGroup:
         - >-
           The logging mechanism of the PwDE MUST provide the option to configure
           logging remotely in a secure manner
+      relatedControls:
+        - CRA_1_2_l
       mapping:
         - description: CRA Annex I Part I (2) point (l)
           relationship: subset-of
